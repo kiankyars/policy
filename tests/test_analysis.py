@@ -1,0 +1,49 @@
+"""The whole pipeline on a made-up country: plant an effect, check it comes out; plant none, check none does."""
+import numpy as np
+import pandas as pd
+import pytest
+
+from closecalls import analysis, panel
+
+
+@pytest.fixture
+def country(tmp_path, monkeypatch):
+    def make(effect, seed=0, towns=350):
+        r = np.random.default_rng(seed)
+        ids = [f"M{25 + (i % 2)}{i:05d}" for i in range(towns)]
+        wealth = r.normal(size=towns)
+        votes = []
+        for i, g in enumerate(ids):
+            for _ in range(r.poisson(7) + 1):
+                m = float(np.clip(4 * wealth[i] + r.normal(0, 9), -45, 45))
+                votes.append(dict(source="s", state="MA", gov_id=g, gov_type="municipality", mechanism="bond", purpose="schools",
+                                  new_or_renewal="new", is_money=True, title="t", margin=m, yes_share=50 + m, passed=m > 0,
+                                  votes_cast=1000, date=pd.Timestamp(int(r.integers(2004, 2018)), int(r.integers(1, 13)), 5)))
+        v = pd.DataFrame(votes)
+        v.insert(0, "vote_id", [f"s-{i}" for i in range(len(v))])
+        months = pd.date_range("2000-01-01", "2024-12-01", freq="MS")
+        x = np.cumsum(r.normal(0.003, 0.002, (towns, len(months))) + 0.0004 * wealth[:, None], axis=1)
+        pos = {g: i for i, g in enumerate(ids)}
+        for q in v[v.passed].itertuples():
+            k = (q.date.year - 2000) * 12 + q.date.month - 1
+            x[pos[q.gov_id], k + 12:] += effect
+        z = pd.DataFrame({"gov_id": np.repeat(ids, len(months)), "month": np.tile(months, towns), "zhvi": 1e5 * np.exp(x).ravel()})
+        (tmp_path / "votes").mkdir(exist_ok=True); (tmp_path / "out").mkdir(exist_ok=True)
+        v.to_csv(tmp_path / "votes" / "s.csv.gz", index=False)
+        z.to_parquet(tmp_path / "out" / "zhvi_city.parquet")
+        yearly = z.assign(year=z.month.dt.year).groupby(["gov_id", "year"]).zhvi.mean().reset_index()
+        yearly.assign(log_index=np.log(yearly.zhvi), coverage=1.0).to_parquet(tmp_path / "out" / "hpi_area.parquet")
+        monkeypatch.setattr(panel, "VOTE_DIRS", [tmp_path / "votes"])
+        monkeypatch.setattr(panel, "OUT", tmp_path / "out"); monkeypatch.setattr(analysis, "OUT", tmp_path / "out")
+        return analysis.build()[0]
+    return make
+
+
+def test_planted_effect_is_recovered_after_but_not_before_the_vote(country):
+    v = country(0.05)
+    s = analysis.sample_new_money(v)
+    after, before = analysis.rd(s, "hv_3", covs=["hv_trend"]), analysis.rd(s, "hv_-3")
+    assert after["lo"] < 0.05 < after["hi"] and after["p"] < 0.01
+    assert before["lo"] < 0 < before["hi"]
+    blind = analysis.rd(analysis.scramble(s), "hv_3", covs=["hv_trend"])
+    assert blind["lo"] < 0 < blind["hi"]
