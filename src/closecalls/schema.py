@@ -43,8 +43,10 @@ RAW_COLUMNS = {
     "yes": True,
     "no": True,
     "threshold": True,       # percent yes needed to pass: 50, 55, 60, 66.6667
-    "passed": True,          # the official result, never inferred from the counts
+    "passed": True,          # the result
+    "passed_basis": True,    # "official": the source states it; "computed": worked out from counts and threshold
 }
+PASSED_BASIS = {"official", "computed"}
 MIN_VOTES = 20
 
 
@@ -52,6 +54,12 @@ def _required_share_met(yes, total, threshold):
     """Exact vote test. A simple majority needs more than half; a supermajority needs at least its share."""
     share = 100 * yes / total
     return np.where(np.isclose(threshold, 50), 2 * yes > total, share >= threshold - 1e-3)
+
+
+def computed_result(yes, no, threshold):
+    """Pass or fail from the counts, for sources that do not state the result."""
+    total = yes + no
+    return pd.Series(_required_share_met(yes, total.where(total > 0, 1), threshold), index=yes.index)
 
 
 def finish(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -65,7 +73,7 @@ def finish(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     df = df[list(RAW_COLUMNS)].reset_index(drop=True)
 
     for c, allowed in [("gov_type", GOV_TYPES), ("mechanism", MECHANISMS), ("purpose", PURPOSES),
-                       ("new_or_renewal", NEW_OR_RENEWAL)]:
+                       ("new_or_renewal", NEW_OR_RENEWAL), ("passed_basis", PASSED_BASIS)]:
         bad = set(df[c].dropna().unique()) - allowed
         if bad:
             raise ValueError(f"{c} has values outside the format: {sorted(map(str, bad))[:10]}")
@@ -123,6 +131,6 @@ def report(clean: pd.DataFrame, rejected: pd.DataFrame) -> str:
                  f"governments: {clean.groupby(['gov_type', 'gov_name']).ngroups:,}")
     lines.append(f"passed: {clean['passed'].mean():.1%}   within 2 points: {(clean['margin'].abs() < 2).sum():,}   "
                  f"within 5 points: {(clean['margin'].abs() < 5).sum():,}")
-    for c in ("gov_type", "mechanism", "purpose", "new_or_renewal", "threshold"):
+    for c in ("gov_type", "mechanism", "purpose", "new_or_renewal", "threshold", "passed_basis"):
         lines.append(f"{c}: " + ", ".join(f"{k}={v:,}" for k, v in clean[c].value_counts().head(12).items()))
     return "\n".join(lines)

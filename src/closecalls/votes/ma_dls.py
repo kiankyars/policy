@@ -56,6 +56,7 @@ def load() -> pd.DataFrame:
             "amount_kind": "annual_levy" if mech == "levy_limit_override" else ("principal" if "Amount" in d else "unknown"),
             "yes": num(yes), "no": num(no), "threshold": 50.0,
             "passed": d["Win / Loss"].astype("string").str.upper().str.strip().map({"WIN": True, "LOSS": False}),
+            "passed_basis": "official",
         }))
     return pd.concat(parts, ignore_index=True)
 

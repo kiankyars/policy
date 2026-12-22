@@ -7,7 +7,7 @@ from closecalls.schema import finish
 def row(**k):
     base = dict(source="t", source_ref="r1", state="MA", date="2001-05-01", gov_name="Rowley", gov_type="municipality",
                 title="Library", mechanism="levy_limit_override", purpose="parks_culture", new_or_renewal="new",
-                yes=751, no=750, threshold=50, passed=True)
+                yes=751, no=750, threshold=50, passed=True, passed_basis="official")
     return {**base, **k}
 
 
