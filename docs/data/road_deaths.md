@@ -36,7 +36,7 @@ governments that exist in 2026: 485 cities and townships of 2000, half with unde
 2020 limits. Before 2001, and where under 80% of a state's crashes have coordinates (14 states in 2001, 7 in 2002, 5 or fewer in
 2003-07), there is only a city code. It is used where later crashes that carry both show that code and map agree at least 80% both
 ways: for places of that kind and size in that state (`city code`), or for that place alone (`city code, own record`). A place is
-left out if its own later crashes fail the test, or show that the code stands for a neighbour, such as the township of the same name.
+left out if its own later crashes fail the test, or show that the code stands for a neighbor, such as the township of the same name.
 A place's rows start the year after its code was first seen, looking back to 1975 (one code in seven first appears after 1982).
 
 **Checks.** A recount of 220 random rows from the raw files found no error. US deaths equal NHTSA's totals in all nine years tested, and
@@ -59,7 +59,7 @@ Vegas 68% higher, Albuquerque 30% lower. 99.96% of crashes placed by city code l
 - *False early zeros.* About 60 places on city codes have empty runs that chance does not explain. Some were not cities yet (Elk Grove,
   California, until 2000).
 - *Boundaries are those of 2020*, also for years before land was annexed or a city founded.
-- *Border roads.* In Ohio, Texas and Wisconsin one city crash in eight is within 50 metres of the limit.
+- *Border roads.* In Ohio, Texas and Wisconsin one city crash in eight is within 50 meters of the limit.
 - *Undercounts.* In 6% of city and town rows since 2001, 5-20% of the state's crashes could not be placed (`located_share`).
 - *Road signs.* A state's local-road share jumps by over 20 points in DC (1983), SC (1988, 2012), UT (1990), NV (1991) and AK (1996,
   2023); `check` lists nine smaller breaks. "Secondary route", new in 2023, counts as a state highway in MT, PA and SC, as before.

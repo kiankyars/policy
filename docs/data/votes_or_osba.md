@@ -19,4 +19,4 @@
 - Bonds are marked "new". Whether a levy renews an older one is not stated, so levies are "unknown".
 - The fairness screen drops nothing. Bonds in 2025-26 lean towards passing (6 of 6 close ones).
 
-**Terms.** An association's data with no stated licence, so the output stays out of git (`data/interim/votes/`).
+**Terms.** An association's data with no stated license, so the output stays out of git (`data/interim/votes/`).

@@ -1,7 +1,7 @@
 # Massachusetts: local questions on state ballots, except tax-cap votes (ma_local)
 
 **What.** 1,920 votes by 351 cities and towns and 13 counties, on the ballots of 27 November state elections, 1970 to 2026
-(nothing for 2016 and 2020). 1,646 are about liquor licences, 1,404 of them from one
+(nothing for 2016 and 2020). 1,646 are about liquor licenses, 1,404 of them from one
 day in 1970 when every town voted on four questions. 110 add or raise a property tax surcharge (88 first votes on the
 Community Preservation Act, 6 increases, 15 towns on the 1998 Cape Cod land fund, 1 water fund). The rest are charters,
 fluoride, race tracks, five bonds and one marijuana question.

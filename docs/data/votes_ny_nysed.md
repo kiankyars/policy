@@ -13,7 +13,7 @@
 **What to watch.**
 - June 2012: three of 24 revotes needed 60%, no source names them, and all 24 are left out. Revote counts for 2003-2005 are not published.
 - Budgets are annual: a no is often followed by a revote within weeks, usually won, with a slightly smaller budget.
-- The subject of the extra questions is given only from 2022, in a few words. "Capital project" is labelled a bond because New York districts normally borrow for one; the source does not say so. Building bonds voted on other days of the year are not here.
+- The subject of the extra questions is given only from 2022, in a few words. "Capital project" is labeled a bond because New York districts normally borrow for one; the source does not say so. Building bonds voted on other days of the year are not here.
 - In 2024 about ten districts have no usable counts (names and numbers are on different lines). All those that can be read were clear wins.
 - Five results contradict their own counts and are left out.
 

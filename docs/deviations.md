@@ -16,7 +16,7 @@ data; most of the later changes come from them.
 | **Massachusetts town-election votes are left out** and appear only in a robustness row. State-election-day votes stay. | The state revenue department's list loses defeats. On state election days, where the state's own results site is complete, it holds 131 of 150 wins but only 56 of 131 defeats. Nothing completes it for spring town elections. |
 | Texas city and county bonds before September 2002, and LandVote's Missouri measures, are left out. | Two failures in the first hundred Texas bonds on file, about one in five afterwards. All 25 Missouri measures on file passed. |
 | **A vote that two lists hold counts once**: Ohio's three lists against each other, and LandVote against every other list. A copy is a question of the same place and kind in the same week whose yes share is within three points, or one with identical counts within 45 days; copies are paired one to one. The better list's copy stays, unless its years failed the screen. What it does not know (new or renewed, for what purpose) is taken from the other copy. | About 2,800 Ohio votes and 434 LandVote votes were on file twice. Where each Ohio list has a single question, the lists never disagree about the winner. |
-| **Seventy-one hand repairs** (`repairs.csv`): counts that belong to another place, one question entered twice, a vote filed under a neighbour, a wrong label, a yes that lowers a tax. Each line gives its reason. | Found by checks on titles, counts, population and other lists, never on outcomes. |
+| **Seventy-one hand repairs** (`repairs.csv`): counts that belong to another place, one question entered twice, a vote filed under a neighbor, a wrong label, a yes that lowers a tax. Each line gives its reason. | Found by checks on titles, counts, population and other lists, never on outcomes. |
 | Votes in which yes lowers or ends a tax, or only swaps old debt for new, are left out of "new or increased taxes and bonds". Votes in a named zone of a place count only if at least six ballots were cast per hundred residents of the whole place. | A yes to those does not mean more money, and a few dozen landowners do not speak for a city. |
 | Special districts (fire, library, hospital and so on) are left out of the outcome analysis. They stay in the vote files. | They have no common id to link to outcomes. |
 | School districts' questions all count as "schools". | A stadium or an arts center built by a school district was being filed under parks. |
@@ -31,8 +31,8 @@ state. Townships are a kind of their own except in New England, where towns do w
 | Home values | Reason |
 |---|---|
 | Zillow's city index is used in a repaired form. | The published dollar series carries false jumps where Zillow changed its method or its set of cities. The repair uses the index alone and no votes. |
-| The FHFA index is used only where it covers at least half of a government's homes. | Below that it describes the neighbours. |
-| **A second version of the primary estimate also holds constant what the county's other places of the same kind did** over the same years. | It cuts the error bar by a fifth or more. It is not the headline: it is measured after the vote, so it would hide an effect that spills over to the neighbours. |
+| The FHFA index is used only where it covers at least half of a government's homes. | Below that it describes the neighbors. |
+| **A second version of the primary estimate also holds constant what the county's other places of the same kind did** over the same years. | It cuts the error bar by a fifth or more. It is not the headline: it is measured after the vote, so it would hide an effect that spills over to the neighbors. |
 | Rows were added for places where at least 80% of the homes in the index are the government's own, where they are fewer, and without votes from February 2009 to August 2012. | An index that covers a wider area pulls estimates towards zero. The last row avoids a seam in Zillow's data in spring 2012. |
 
 | Permits and population | Reason |
@@ -66,7 +66,7 @@ state. Townships are a kind of their own except in New England, where towns do w
 ## Words fixed in advance
 
 **Primary estimate.** If the 95% interval leaves out zero, there is an effect; if not, there is "no clear effect", and the interval says how
-large an effect remains possible. If the version adjusted for neighbours disagrees, the same sentence says so.
+large an effect remains possible. If the version adjusted for neighbors disagrees, the same sentence says so.
 
 **Secondary family.** A *finding* needs a false-discovery q-value under 0.10, a second version (with or without the adjustment) of the
 same sign with p < 0.10, and nothing before the vote (p ≥ 0.05). With only the first it is a *lead*. Otherwise there is *no sign of an effect*.
@@ -153,7 +153,7 @@ in them.
 |---|---|
 | Consumer prices come from the OECD's copy of the US index, and California's 1995 votes from the Secretary of State's own reports. | The first copies came from other people's repositories. They were replaced by the original sources and compared. |
 | New Mexico's votes start in November 2014. | An older table came from a site that asks automated readers to stay away, so it was removed. |
-| School taxes and test scores were not analysed. | The test-score files require accepting terms of use, which only a person can do. |
+| School taxes and test scores were not analyzed. | The test-score files require accepting terms of use, which only a person can do. |
 
 # Decided after unblinding
 

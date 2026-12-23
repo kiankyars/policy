@@ -4,7 +4,7 @@
 Fiscal year t runs from July of t-1 to June of t. Dollars are nominal; divide by `cpi_u` (1982-84 = 100) to compare years.
 
 **Source.** Public Excel exports of the state's Division of Local Services, https://dlsgateway.dor.state.ma.us/reports/, fetched
-22 December 2026. The pages state no licence. Prices: US city average CPI-U, in the OECD's copy, https://sdmx.oecd.org.
+22 December 2026. The pages state no license. Prices: US city average CPI-U, in the OECD's copy, https://sdmx.oecd.org.
 Rebuild with `python -m closecalls.outcomes.ma_finance fetch|build|check`; the code names every report.
 
 | Columns | Meaning | Fiscal years |

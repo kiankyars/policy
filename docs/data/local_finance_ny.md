@@ -5,7 +5,7 @@
 
 **Source.** The annual reports that governments file with the New York State Comptroller, by account code, from
 https://wwe1.osc.state.ny.us/localgov/findata/financial-data-for-local-governments.cfm, fetched 22 December 2026. The page states no
-licence. Rebuild with `python -m closecalls.outcomes.local_finance_ny fetch|build|check`, after `local_finance`.
+license. Rebuild with `python -m closecalls.outcomes.local_finance_ny fetch|build|check`, after `local_finance`.
 
 Column names and `fiscal_year` mean the same as in `local_finance`. Which account goes into which column is written out at the top of
 the module; where Census's own rule was unclear, I kept the choice that agreed best with Census. Extra columns:

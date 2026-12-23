@@ -4,7 +4,7 @@
 September 2002 to June 2025. Nominal dollars; divide by `cpi_u_fiscal_year` (1982-84 = 100). Counties are not included.
 
 **Source.** Annual reports that cities file with the State Controller, from [By the Numbers](https://bythenumbers.sco.ca.gov/), seven
-workbooks called "Cities Raw Data", fetched 22 December 2026. The catalogue marks them public domain. Rebuild with
+workbooks called "Cities Raw Data", fetched 22 December 2026. The catalog marks them public domain. Rebuild with
 `python -m closecalls.outcomes.local_finance_ca fetch|build|check`, after `local_finance`.
 
 **The state rewrote its form in 2017** (`form`). A column is filled only for the years in which it means the same thing. Names are

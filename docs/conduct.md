@@ -38,7 +38,7 @@ No bot check was defeated and no closed data was used. These are the lapses we k
 - The Ohio Secretary of State's older reports, some Ohio county reports and the Texas lists of alcohol votes are no longer online at
   their old addresses. They were read from public web archives.
 - Six lists of votes are used in the analysis but **not shared here**. LandVote, the two school boards associations (Ohio
-  and Oregon) and three associations in Colorado give no licence to pass their data on. The list of older North Dakota
+  and Oregon) and three associations in Colorado give no license to pass their data on. The list of older North Dakota
   school bonds comes from a published article. The Ohio Secretary of State's reports are official, but our copies come from
   Common Crawl, whose own terms apply. The code that reads them is here, and [each has a data card](data/) that says where
   to get it.

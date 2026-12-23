@@ -4,7 +4,7 @@
 
 **Where.** One workbook per election, with the votes by precinct, from the state's [results site](https://voterportal.sos.la.gov). Titles are a few words long. For 86% of the taxes and bonds since April 2011, the [State Bond Commission's agendas](https://wwwcfprd.doa.louisiana.gov/boardsandcommissions/viewMeetingNotices.cfm?board=422) add what the money is for.
 
-**Result and threshold.** Worked out from the counts: more than half of the votes, with no turnout rule ([constitution, article VI](https://senate.la.gov/Documents/Constitution/Article6.htm)). All 28 questions with 50 to 67% of the vote that newspapers reported on had passed. Ten votes needed two thirds or three quarters: moving a parish seat, and four New Orleans neighbourhood districts. The module cites the laws.
+**Result and threshold.** Worked out from the counts: more than half of the votes, with no turnout rule ([constitution, article VI](https://senate.la.gov/Documents/Constitution/Article6.htm)). All 28 questions with 50 to 67% of the vote that newspapers reported on had passed. Ten votes needed two thirds or three quarters: moving a parish seat, and four New Orleans neighborhood districts. The module cites the laws.
 
 **New or renewal.** Titles mark renewals reliably only from 1991 to May 1998 and since December 2016. In other years a question is a renewal if the same government has a tax at that rate running out. With the marks hidden, 4 to 9% of the taxes this rule called new had been marked as renewals. A quarter of all taxes stay "unknown", nearly half of them from June 1998 to 2004.
 

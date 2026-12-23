@@ -16,7 +16,7 @@ closes in December, survey year 2012 is calendar 2011.
 | Columns | Meaning |
 |---|---|
 | `rev_total`, `rev_own`, `rev_state_aid` | revenue with utilities, without pension funds; the part raised locally; aid from the state |
-| `taxes_total`, `property_tax`, `sales_tax` | taxes and licences; property tax; general sales tax |
+| `taxes_total`, `property_tax`, `sales_tax` | taxes and licenses; property tax; general sales tax |
 | `exp_total` and its parts | spending without debt repaid: `exp_current`, `exp_capital`, `exp_interest`, `exp_to_governments` |
 | `<function>_current`, `_capital` | running and capital costs of police, fire, highways, parks, libraries, sewerage, solid waste, water, health and hospitals, administration, education |
 | `debt_outstanding`, `debt_issued` | all debt at year end; long-term debt issued. Debt for private users is apart (`private_*`, 1982-2021) |
@@ -50,7 +50,7 @@ over 50,000 people and 5% of those under 2,500. For small places use the states'
   times if the other side of the budget disagrees); taxes ten times or a fifth of both, as in Harris County, Texas, in 2023; a fall
   below a fifth of both the place's own past and similar places (1,000 people or more); and 24 pairs of places with one and the same
   form. Building projects that the record accounts for are not marked, nor is a fivefold rise of revenue alone, often a real grant or
-  sale. A first or last record has one neighbour only, so a small place may be marked because that one was unusual. Sudden rises that
+  sale. A first or last record has one neighbor only, so a small place may be marked because that one was unusual. Sudden rises that
   last are not marked.
 - *Year-end months* were refreshed only in 1972, 1977, 1987, 1991-92, 2000-02 and 2012. 12% of rows have `fy_end_sure` false. 4,013
   rows, mostly 1986, have no `fiscal_year`. Books closed on 1-15 January count as December's.
@@ -63,7 +63,7 @@ over 50,000 people and 5% of those under 2,500. For small places use the states'
 **What could mislead: definitions**
 - *Merged city-counties* carry the city's id, so they jump from the old city's figures at the merger or some years later: Lexington
   (1975), Anchorage (1976), Terrebonne LA (1983), Athens GA (1992), Augusta (1996), Kansas City KS (2000), Hartsville TN (2002),
-  Louisville (2003), Macon (2014-18), a few small ones in Georgia. Towns that lost their centre to a new village drop: Weston (2000),
+  Louisville (2003), Macon (2014-18), a few small ones in Georgia. Towns that lost their center to a new village drop: Weston (2000),
   Hallie (2005) and Somers (2017) in Wisconsin. So do places whose hospital or utility leaves the books. Few of these are marked.
 - *Early totals:* in 1972 those of cities under 2,500 people leave out most utilities; in 1970-71 and 1973-76 town liquor stores
   (Minnesota, North Carolina, South Dakota) are mostly missing. Before 1982 debt for private users is included.
@@ -75,7 +75,7 @@ over 50,000 people and 5% of those under 2,500. For small places use the states'
 - *A state can change its reports in one step,* such as Montana counties' property tax in 1991 or Kentucky counties' police in 2007.
   Comparing places within a state removes steps that all share. These reach only some places: New Hampshire towns' property tax takes in
   school and county taxes in more and more places from 2014 (median per head, in 2022 dollars, $1,000 in 2012 and $2,600 in 2017), and
-  small Nebraska places' spending doubles in 2017 (neighbouring states: +3%).
+  small Nebraska places' spending doubles in 2017 (neighboring states: +3%).
 - *Pension bonds look like spending.* A city that borrows to pay off pension debt books it as police and fire costs that year. In
   California 60 cities have done so since 2019 (see `local_finance_ca`).
 - *New York interest is doubled* from survey year 2013 (and in 1995-98), which also inflates `exp_total` for its towns and villages.

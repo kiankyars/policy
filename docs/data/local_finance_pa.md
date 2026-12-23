@@ -5,7 +5,7 @@ Nominal dollars; divide by `cpi_u_fiscal_year` (1982-84 = 100). Counties are not
 
 **Source.** Annual reports that municipalities must file with the Pennsylvania Department of Community and Economic Development, from its
 [Municipal Statistics](https://apps.dced.pa.gov/Munstats-public/) site, "Statewide Municipal Annual Financial Reports", fetched 22
-December 2026. The site says the figures are self-reported and states no licence. It lists years back to 1986, but the files to 2004
+December 2026. The site says the figures are self-reported and states no license. It lists years back to 1986, but the files to 2004
 hold names and no amounts, and 2005 has only three reports. Rebuild with
 `python -m closecalls.outcomes.local_finance_pa fetch|build|check`, after `local_finance`.
 
