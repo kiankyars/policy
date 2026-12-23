@@ -53,7 +53,7 @@ def main(step: str) -> list[str]:
     if step == "outcomes":
         return [n for n in OUTCOMES if not run(f"closecalls.outcomes.{n}", "build")]
     if step == "results":
-        return [n for n in ("analysis", "method_test") if not run(f"closecalls.{n}", "--unblind")]
+        return [n for n in ("analysis", "method_test", "explore") if not run(f"closecalls.{n}", "--unblind")]
     raise SystemExit(__doc__)
 
 

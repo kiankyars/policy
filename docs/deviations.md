@@ -116,6 +116,19 @@ between states.
 *The same places* (`same_places`). Home values rest mostly on school districts, permits and population only on cities, towns and counties.
 This table repeats all three on the votes that have all three.
 
+*Exploratory questions* (`explore.py`). The plan lists alcohol votes and land-use votes as exploratory. Whatever this table shows is a
+lead, not a finding: it had no power calculation in advance, and it holds dozens of lines.
+
+- **Every line stands beside the same thing measured before the vote and beside the smallest effect it could have seen.**
+- Questions in which yes forbids something are turned around, so that a positive margin always means the freer choice.
+- What a yes does in a land-use question (more building or less) was read from the titles alone, by an agent that saw no counts and
+  no outcomes. The labels are in `land_use_labels.csv`.
+- Road deaths are counted per 100,000 residents and year, five years after against five before, with places weighted by residents
+  (100,000 at most). On scrambled data the smallest detectable effect on deaths in crashes with a drinker is 5.3, where 5.9 is
+  usual. So this study cannot answer the alcohol question with the votes it has, whatever the line says.
+- **Added:** the yearly votes on whole school budgets in New York and New Jersey. A no there means a second try or a cut, not a
+  missed tax, so these votes stay out of the main sample.
+
 ## The look-alike test (question 5)
 
 | Change | Reason |
