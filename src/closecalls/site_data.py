@@ -1,4 +1,4 @@
-"""Gather what the web page shows into site/: results.json, and close_votes.csv with every close vote from public lists.
+"""Gather what the web page shows into site/: results.json, and close_votes.csv with every close vote from the lists that may be shared.
 
     python -m closecalls.site_data [--blind]
 
@@ -12,13 +12,31 @@ import re
 
 import numpy as np
 import pandas as pd
+from rapidfuzz import fuzz
 
 from .analysis import RESULTS, sample_new_money
-from .geo import ROOT
+from .geo import ROOT, load_govs
 
 SITE = ROOT / "site"
 PUBLIC = {f.name.split(".")[0] for f in (ROOT / "data" / "votes").glob("*.csv.gz")}
 CLOSE = 2.0
+SHOWN = ["est", "lo", "hi"]
+# What the page draws from each table: the rows, and the columns beside the estimate. Everything else is in data/results/real.
+PICTURES = ["hv_3", "sch_capital_after", "permits_1to3", "pop_y5"]
+WANTED = {
+    "primary": (lambda t: t["y"].isin(PICTURES), ["y", "spec", *SHOWN]),
+    "first_stage": (lambda t: t["y"].isin(PICTURES) & t["measure"].eq("all"), ["y", "measure", *SHOWN]),
+    "bins": (lambda t: t["outcome"].isin(PICTURES) & (t["margin"].abs() <= 12), ["outcome", "margin", "mean", "se", "n"]),
+    "lines": (lambda t: t["outcome"].isin(PICTURES), ["outcome", "h", "at_zero_no", "at_zero_yes", "slope_no", "slope_yes"]),
+    "event_study": (lambda t: t["series"].eq("Home values"), ["series", "at", *SHOWN]),
+    "first_stage_by_year": (lambda t: t["who"].eq("School districts") & t["measure"].isin(["bonds", "taxes"]), ["who", "measure", "outcome", "at", *SHOWN]),
+    "value_per_dollar": (lambda t: t["what"].str.startswith("dollars per dollar"), ["bonds", "what", *SHOWN]),
+    "atlas": (lambda t: t["role"].eq("effect"), ["purpose", "outcome", "role", "reading", *SHOWN]),
+    "explore": (lambda t: t["est"].notna(), ["question", "outcome", "when", "smallest_detectable", *SHOWN]),
+    "method_test": (lambda t: t["outcome"].eq("Home values, 3 years"), ["outcome", "what", "towns", *SHOWN]),
+    "look_alike_schools": (lambda t: t["votes"].eq("every state"), ["what", "outcome", "words", *SHOWN]),
+    "after_a_loss": (lambda t: t["value"].notna(), ["places", "what", "value"]),
+}
 
 
 def records(t: pd.DataFrame, digits: int = 5) -> list[dict]:
@@ -31,12 +49,26 @@ def records(t: pd.DataFrame, digits: int = 5) -> list[dict]:
 def short_title(t: str, most: int = 170) -> str:
     """The question as a reader wants it: one line, no list codes, cut between words."""
     t = re.sub(r"\s+", " ", str(t)).strip()
+    start = " ".join(t.split()[:5])
+    again = t.find(start, len(start)) if len(start) >= 25 else -1       # some lists give the question twice, a short and a long version
+    t = t[:again].rstrip(" |:;,-") if again > 0 else t
     first = t.split(" | ")[0].strip()
     t = first if len(first) >= 25 else t.replace(" | ", ": ")
     t = re.sub(r"\s*\[[^\]]*\]", "", t)                          # the Texas list repeats its own code for the purpose in brackets
     if t.isupper():
         t = t[0] + t[1:].lower()
     return t if len(t) <= most else t[:most].rsplit(" ", 1)[0].rstrip(",;:- ") + " …"
+
+
+def county_name(county, counties) -> str:
+    """'Summit' for SUMMIT, Summit County and the like; the counties of a district that lies in several, joined by commas."""
+    out = []
+    for n in counties.split("|") if isinstance(counties, str) else [county] if isinstance(county, str) else []:
+        n = re.sub(r"(?i)\s+(county|parish)$", "", re.sub(r"\s+", " ", n)).strip().title()
+        n = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m[1].upper(), re.sub(r"^(St|Saint)\.? ", "St. ", n))
+        if n and not any(fuzz.ratio(n, o) >= 88 for o in out):                # the same county under two spellings
+            out.append(n)
+    return ", ".join(out)
 
 
 def close_votes(v: pd.DataFrame) -> pd.DataFrame:
@@ -53,8 +85,10 @@ def close_votes(v: pd.DataFrame) -> pd.DataFrame:
     s["away"] = s["margin"].abs()
     s["date"] = s["date"].dt.strftime("%Y-%m-%d")
     s["title"] = s["title"].map(short_title)
+    g = load_govs().drop_duplicates("gov_id").set_index("gov_id")
+    s["county"] = [county_name(a, b) for a, b in zip(s["gov_id"].map(g["county"]), s["gov_id"].map(g["counties"]))]
     out = s.sort_values(["by", "away", "date"], ascending=[True, True, False])
-    out = out[["state", "gov_name", "gov_type", "date", "purpose", "mechanism", "title", "yes", "no", "threshold", "passed", "by"]].copy()
+    out = out[["state", "county", "gov_name", "gov_type", "date", "purpose", "mechanism", "title", "yes", "no", "threshold", "passed", "by"]].copy()
     out["yes"], out["no"], out["passed"] = out["yes"].astype(int), out["no"].astype(int), out["passed"].astype(int)
     out["threshold"] = out["threshold"].round(2)
     return out
@@ -67,11 +101,9 @@ def main() -> None:
     folder = RESULTS / ("blind" if a.blind else "real")
     SITE.mkdir(exist_ok=True)
     data = {"blind": a.blind, "facts": json.loads((folder / "facts.json").read_text())}
-    for name in ("primary", "same_places", "measures_of_value", "event_study", "first_stage", "first_stage_by_year", "atlas", "balance", "checks", "credibility", "composition", "bins", "lines",
-                 "second_tries", "second_tries_jump", "per_lasting_yes", "value_per_dollar", "share_needed", "benchmarks", "published_recipe", "method_test", "explore", "after_a_loss"):
-        f = folder / f"{name}.csv"
-        if f.exists():
-            data[name] = records(pd.read_csv(f))
+    for name, (rows, columns) in WANTED.items():
+        got = pd.read_csv(folder / f"{name}.csv")
+        data[name] = records(got.loc[rows(got), columns])
     (SITE / "results.json").write_text(json.dumps(data, separators=(",", ":")))
     print((SITE / "results.json").stat().st_size // 1024, "KB of results")
     if not a.blind:

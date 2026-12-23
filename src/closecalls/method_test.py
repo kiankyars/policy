@@ -15,6 +15,9 @@ difference between towns that ask such questions and towns that do not.
 
 Two rows decide what we say, both on home values with basic matching: twins who voted no (every place) and twins who had not asked.
 The rest is support. `verdict` puts the words fixed in docs/deviations.md beside every row that has a gap.
+
+Added after the results were visible: the comparison without any matching, on the very votes that the matching can use, for both
+groups of twins, and the gap for every comparison without matching. They show whether matching earned its answer.
 """
 from __future__ import annotations
 
@@ -152,21 +155,36 @@ def compare(v: pd.DataFrame, pool: pd.DataFrame, y: str) -> pd.DataFrame:
         r = dict(what=what, towns=towns, **{k.replace(f"_{early}", "_early"): x for k, x in r.items()})
         rows.append(r | dict(verdict=verdict(r)))
     some, listed = "every place", "places where the list of votes is complete"
+
+    def unmatched(d, cell):
+        """Everybody who said yes against everybody who did not, in the same state, kind of place and period."""
+        r, score = naive_gap(d.dropna(subset=[y]), y, cell, share=True)
+        before = naive_gap(d.dropna(subset=[y, early]), early, cell)
+        r.update(dose=naive_gap(d.dropna(subset=[y]), "got", cell)["est"], **{f"{k}_early": before[k] for k in ("est", "se", "lo", "hi")})
+        return r, score
+
     for towns, d in [(some, s), (listed, s[inside])]:
-        add("close votes (the benchmark)", towns, close_votes(d, y, trend)[0])
-        add("naive: yes against no", towns, naive_gap(d.dropna(subset=[y]), y, same_year))
+        bench = close_votes(d, y, trend)
+        add("close votes (the benchmark)", towns, bench[0])
+        add("naive: yes against no", towns, *unmatched(d, same_year), bench)
         for name, covs in (("basic", [*BASIC, trend]), ("rich", [*RICH, trend])):
             u = d.dropna(subset=[y, early, *covs])
             bench = close_votes(u, y, trend)
             add(f"close votes, on the votes that {name} matching can use", towns, bench[0])
+            if name == "basic":
+                add("naive, on the votes that basic matching can use", towns, *unmatched(u, same_year), bench)
             for tag, z in (("", u), (", close votes only", u[u["near"]])):
                 add(f"twins who voted no, {name} matching{tag}", towns, *match_att(z[z["passed"]], z[~z["passed"]], y, covs, same_year, extra=(early,), dose="got"), bench)
     c = s[inside]
     for name, covs in (("basic", [*BASIC, trend]), ("rich", [*RICH, trend])):
-        bench = close_votes(c.dropna(subset=[y, early, *covs]), y, trend)
+        u = c.dropna(subset=[y, early, *covs])
+        bench = close_votes(u, y, trend)
+        if name == "basic":
+            everybody = pd.concat([u[u["passed"]], pool.dropna(subset=[y, early, *covs]).assign(passed=False, w=1.0)], ignore_index=True)
+            add("everybody who had not asked, no matching: yes-towns", listed, *unmatched(everybody, same_day), bench)
         for what, d in [("yes-towns", c[c["passed"]]), ("narrow yes-towns", c[c["passed"] & c["near"]]),
-                        ("narrow no-towns (right answer: `expected`, what their other wins bring)", c[~c["passed"] & c["near"]]),
-                        ("all no-towns (right answer: `expected`, what their other wins bring)", c[~c["passed"]])]:
+                        ("narrow no-towns (right answer: what their other wins bring)", c[~c["passed"] & c["near"]]),
+                        ("all no-towns (right answer: what their other wins bring)", c[~c["passed"]])]:
             add(f"twins who had not asked, {name} matching: {what}", listed, *match_att(d, pool, y, covs, same_day, extra=(early,), dose="got"), bench)
     return pd.DataFrame(rows).assign(outcome=label)
 

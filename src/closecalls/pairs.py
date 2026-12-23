@@ -1,6 +1,6 @@
 """The closest calls: pairs of similar places, one just past the line and one just short of it.
 
-    python -m closecalls.pairs           writes data/results/pairs.csv
+    python -m closecalls.pairs           writes data/results/pairs.csv (not in the repository: some rows come from lists that may not be passed on)
 
 Chosen on votes and on traits known before the vote. No outcome is read, so the pairs cannot have been picked for their
 endings. The rule, fixed before any result was seen:
@@ -9,8 +9,10 @@ endings. The rule, fixed before any result was seen:
 - both votes within half a point of the line, one on each side (one point for places other than school districts, which are fewer);
 - same state, kind of government, purpose and kind of measure (bond or tax), at most two years apart;
 - populations within a factor of 1.5 (2 for places other than school districts);
-- closest first, counting the votes that would have had to change; each government once; at most two pairs per state;
-- twelve pairs of school districts and twelve of cities, towns and counties.
+- closest first, counting the votes that would have had to change; each government once;
+- twelve pairs of school districts and twelve of cities, towns and counties, with at most two pairs per state in each twelve.
+
+The votes were repaired after the list was drawn up. On the final votes this program picks 18 of the 24 pairs on the page (docs/pairs.md says which).
 """
 from __future__ import annotations
 

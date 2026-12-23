@@ -1,10 +1,10 @@
 """Rebuild the study from the original sources.
 
-    python -m closecalls.rebuild fetch       download everything that a script may download (about 5 GB)
+    python -m closecalls.rebuild fetch       download everything that a script may download (about 11 GB on disk)
     python -m closecalls.rebuild govs        the list of governments and their ids
     python -m closecalls.rebuild votes       every vote file, into data/votes and data/interim/votes
     python -m closecalls.rebuild outcomes    home values, permits, population, budgets, traits, road deaths
-    python -m closecalls.rebuild results     the estimates, on the real margins
+    python -m closecalls.rebuild results     every table in data/results/real, docs/results.md and the data of the web page
 
 Downloads are skipped where the file is already there. A source that fails does not stop the others; failures are listed at
 the end, and the exit code is then 1.
@@ -22,6 +22,10 @@ HERE = Path(__file__).parent
 VOTES = sorted(f.stem for f in (HERE / "votes").glob("*.py") if 'if __name__ == "__main__":' in f.read_text() and "save(\"" in f.read_text())
 OUTCOMES = ["home_values", "permits_population", "schools", "ma_finance", "local_finance", "local_finance_ca", "local_finance_ny",
             "local_finance_pa", "baseline", "crashes"]        # the later ones read what the earlier ones wrote
+
+REAL = "--unblind"
+RESULTS = [("analysis", REAL), ("method_test", REAL), ("explore", REAL), ("after_a_loss", REAL), ("look_alike_schools", REAL), ("added", REAL),
+           ("published_recipe",), ("report",), ("site_data",)]                                   # `added` reads what `analysis` wrote; the last two read all
 
 
 def run(*args: str) -> bool:
@@ -53,7 +57,7 @@ def main(step: str) -> list[str]:
     if step == "outcomes":
         return [n for n in OUTCOMES if not run(f"closecalls.outcomes.{n}", "build")]
     if step == "results":
-        return [n for n in ("analysis", "method_test", "explore", "after_a_loss") if not run(f"closecalls.{n}", "--unblind")]
+        return [n for n, *flags in RESULTS if not run(f"closecalls.{n}", *flags)]
     raise SystemExit(__doc__)
 
 

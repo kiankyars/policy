@@ -2,34 +2,126 @@ what,value,unit,n,places
 share that ask again within 3 years,0.6330325403336068,share,3657,all
 share that ask again within one year,0.45802570412906757,share,3657,all
 share that win the next question within 3 years,0.3563029805851791,share,3657,all
+share that win any later question within 3 years,0.4522832923161061,share,3657,all
 "months until the next question, median",8.04862023653088,months,2315,all
-share of second tries that win,0.5628509719222462,share,2315,all
-"points gained at the second try, average",3.9008282447356057,points,2315,all
-request smaller: share of second tries,0.21727861771058316,share,503,all
+share of next tries that win,0.5628509719222462,share,2315,all
+"points gained at the next try, average",3.9008282447356057,points,2315,all
+request smaller: share of next tries,0.21727861771058316,share,503,all
 request smaller: share that win,0.6003976143141153,share,503,all
-request the same: share of second tries,0.3611231101511879,share,836,all
+request the same: share of next tries,0.3611231101511879,share,836,all
 request the same: share that win,0.49521531100478466,share,836,all
-request larger: share of second tries,0.18531317494600433,share,429,all
+request larger: share of next tries,0.18531317494600433,share,429,all
 request larger: share that win,0.6083916083916084,share,429,all
-request size not known: share of second tries,0.23628509719222462,share,547,all
+request size not known: share of next tries,0.23628509719222462,share,547,all
 request size not known: share that win,0.5959780621572212,share,547,all
-second try within 6 months: share that win,0.5166093928980527,share,873,all
-second try 6 to 12 months: share that win,0.5673316708229427,share,802,all
-second try later: share that win,0.6203125,share,640,all
+next try within 6 months: share that win,0.5166093928980527,share,873,all
+next try 6 to 12 months: share that win,0.5673316708229427,share,802,all
+next try later: share that win,0.6203125,share,640,all
 share that ask again within 3 years,0.7786492374727669,share,2295,school districts
 share that ask again within one year,0.5869281045751634,share,2295,school districts
 share that win the next question within 3 years,0.43137254901960786,share,2295,school districts
+share that win any later question within 3 years,0.5699346405228758,share,2295,school districts
 "months until the next question, median",6.898817345597897,months,1787,school districts
-share of second tries that win,0.5540011191941802,share,1787,school districts
-"points gained at the second try, average",3.476590336341035,points,1787,school districts
-request smaller: share of second tries,0.2395075545607163,share,428,school districts
+share of next tries that win,0.5540011191941802,share,1787,school districts
+"points gained at the next try, average",3.476590336341035,points,1787,school districts
+request smaller: share of next tries,0.2395075545607163,share,428,school districts
 request smaller: share that win,0.6074766355140186,share,428,school districts
-request the same: share of second tries,0.34862898712926693,share,623,school districts
+request the same: share of next tries,0.34862898712926693,share,623,school districts
 request the same: share that win,0.4751203852327448,share,623,school districts
-request larger: share of second tries,0.21152770005595972,share,378,school districts
+request larger: share of next tries,0.21152770005595972,share,378,school districts
 request larger: share that win,0.6216931216931217,share,378,school districts
-request size not known: share of second tries,0.20033575825405708,share,358,school districts
+request size not known: share of next tries,0.20033575825405708,share,358,school districts
 request size not known: share that win,0.5558659217877095,share,358,school districts
-second try within 6 months: share that win,0.5087014725568942,share,747,school districts
-second try 6 to 12 months: share that win,0.5666666666666667,share,600,school districts
-second try later: share that win,0.6136363636363636,share,440,school districts
+next try within 6 months: share that win,0.5087014725568942,share,747,school districts
+next try 6 to 12 months: share that win,0.5666666666666667,share,600,school districts
+next try later: share that win,0.6136363636363636,share,440,school districts
+share that ask again within 3 years,0.3876651982378855,share,1362,"cities, towns and counties"
+share that ask again within one year,0.24082232011747431,share,1362,"cities, towns and counties"
+share that win the next question within 3 years,0.22980910425844348,share,1362,"cities, towns and counties"
+share that win any later question within 3 years,0.2540381791483113,share,1362,"cities, towns and counties"
+"months until the next question, median",11.957950065703022,months,528,"cities, towns and counties"
+share of next tries that win,0.5928030303030303,share,528,"cities, towns and counties"
+"points gained at the next try, average",5.336648590002836,points,528,"cities, towns and counties"
+request smaller: share of next tries,0.14204545454545456,share,75,"cities, towns and counties"
+request smaller: share that win,0.56,share,75,"cities, towns and counties"
+request the same: share of next tries,0.4034090909090909,share,213,"cities, towns and counties"
+request the same: share that win,0.5539906103286385,share,213,"cities, towns and counties"
+request larger: share of next tries,0.09659090909090909,share,51,"cities, towns and counties"
+request larger: share that win,0.5098039215686274,share,51,"cities, towns and counties"
+request size not known: share of next tries,0.35795454545454547,share,189,"cities, towns and counties"
+request size not known: share that win,0.671957671957672,share,189,"cities, towns and counties"
+next try within 6 months: share that win,0.5634920634920635,share,126,"cities, towns and counties"
+next try 6 to 12 months: share that win,0.5693069306930693,share,202,"cities, towns and counties"
+next try later: share that win,0.635,share,200,"cities, towns and counties"
+share that ask again within 3 years,0.7014836795252225,share,1685,"all, bonds"
+share that ask again within one year,0.5002967359050445,share,1685,"all, bonds"
+share that win the next question within 3 years,0.39228486646884275,share,1685,"all, bonds"
+share that win any later question within 3 years,0.5109792284866469,share,1685,"all, bonds"
+"months until the next question, median",8.04862023653088,months,1182,"all, bonds"
+share of next tries that win,0.5592216582064298,share,1182,"all, bonds"
+"points gained at the next try, average",3.6910311428136624,points,1182,"all, bonds"
+request smaller: share of next tries,0.3020304568527919,share,357,"all, bonds"
+request smaller: share that win,0.6386554621848739,share,357,"all, bonds"
+request the same: share of next tries,0.3316412859560068,share,392,"all, bonds"
+request the same: share that win,0.44387755102040816,share,392,"all, bonds"
+request larger: share of next tries,0.2436548223350254,share,288,"all, bonds"
+request larger: share that win,0.625,share,288,"all, bonds"
+request size not known: share of next tries,0.12267343485617598,share,145,"all, bonds"
+request size not known: share that win,0.5448275862068965,share,145,"all, bonds"
+next try within 6 months: share that win,0.456359102244389,share,401,"all, bonds"
+next try 6 to 12 months: share that win,0.5656108597285068,share,442,"all, bonds"
+next try later: share that win,0.672566371681416,share,339,"all, bonds"
+share that ask again within 3 years,0.5745436105476673,share,1972,"all, taxes"
+share that ask again within one year,0.42190669371196754,share,1972,"all, taxes"
+share that win the next question within 3 years,0.3255578093306288,share,1972,"all, taxes"
+share that win any later question within 3 years,0.40212981744421905,share,1972,"all, taxes"
+"months until the next question, median",8.04862023653088,months,1133,"all, taxes"
+share of next tries that win,0.5666372462488968,share,1133,"all, taxes"
+"points gained at the next try, average",4.119698654684181,points,1133,"all, taxes"
+request smaller: share of next tries,0.12886142983230361,share,146,"all, taxes"
+request smaller: share that win,0.5068493150684932,share,146,"all, taxes"
+request the same: share of next tries,0.3918799646954987,share,444,"all, taxes"
+request the same: share that win,0.5405405405405406,share,444,"all, taxes"
+request larger: share of next tries,0.12444836716681378,share,141,"all, taxes"
+request larger: share that win,0.574468085106383,share,141,"all, taxes"
+request size not known: share of next tries,0.35481023830538394,share,402,"all, taxes"
+request size not known: share that win,0.6144278606965174,share,402,"all, taxes"
+next try within 6 months: share that win,0.5677966101694916,share,472,"all, taxes"
+next try 6 to 12 months: share that win,0.5694444444444444,share,360,"all, taxes"
+next try later: share that win,0.5614617940199336,share,301,"all, taxes"
+share that ask again within 3 years,0.6835871404399323,share,1182,Ohio
+share that ask again within one year,0.577834179357022,share,1182,Ohio
+share that win the next question within 3 years,0.33671742808798644,share,1182,Ohio
+share that win any later question within 3 years,0.4653130287648054,share,1182,Ohio
+"months until the next question, median",5.978975032851511,months,808,Ohio
+share of next tries that win,0.49257425742574257,share,808,Ohio
+"points gained at the next try, average",2.4580743704471395,points,808,Ohio
+request smaller: share of next tries,0.10767326732673267,share,87,Ohio
+request smaller: share that win,0.39080459770114945,share,87,Ohio
+request the same: share of next tries,0.4368811881188119,share,353,Ohio
+request the same: share that win,0.49008498583569404,share,353,Ohio
+request larger: share of next tries,0.12995049504950495,share,105,Ohio
+request larger: share that win,0.4857142857142857,share,105,Ohio
+request size not known: share of next tries,0.3254950495049505,share,263,Ohio
+request size not known: share that win,0.532319391634981,share,263,Ohio
+next try within 6 months: share that win,0.5182795698924731,share,465,Ohio
+next try 6 to 12 months: share that win,0.5,share,218,Ohio
+next try later: share that win,0.384,share,125,Ohio
+share that ask again within 3 years,0.6088888888888889,share,2475,all but Ohio
+share that ask again within one year,0.40080808080808084,share,2475,all but Ohio
+share that win the next question within 3 years,0.3656565656565657,share,2475,all but Ohio
+share that win any later question within 3 years,0.44606060606060605,share,2475,all but Ohio
+"months until the next question, median",11.038107752956636,months,1507,all but Ohio
+share of next tries that win,0.6005308560053085,share,1507,all but Ohio
+"points gained at the next try, average",4.674381748667311,points,1507,all but Ohio
+request smaller: share of next tries,0.27604512276045123,share,416,all but Ohio
+request smaller: share that win,0.6442307692307693,share,416,all but Ohio
+request the same: share of next tries,0.32050431320504313,share,483,all but Ohio
+request the same: share that win,0.4989648033126294,share,483,all but Ohio
+request larger: share of next tries,0.2149966821499668,share,324,all but Ohio
+request larger: share that win,0.6481481481481481,share,324,all but Ohio
+request size not known: share of next tries,0.18845388188453882,share,284,all but Ohio
+request size not known: share that win,0.6549295774647887,share,284,all but Ohio
+next try within 6 months: share that win,0.5147058823529411,share,408,all but Ohio
+next try 6 to 12 months: share that win,0.5924657534246576,share,584,all but Ohio
+next try later: share that win,0.6776699029126214,share,515,all but Ohio

@@ -4,6 +4,8 @@ import pytest
 
 from closecalls import repairs
 
+from conftest import needs_govs
+
 
 def votes(**over):
     base = dict(source="oh_osba", date=pd.Timestamp("2017-11-07"), gov_id="S3904678", gov_type="school_district", county=None, yes=1110.0, no=1122.0,
@@ -17,6 +19,7 @@ def write(tmp_path, *lines):
     return f
 
 
+@needs_govs
 def test_a_repair_that_finds_no_vote_stops_the_run(tmp_path):
     f = write(tmp_path, "oh_osba,2017-11-07,S3904678,1110,1123,drop,,typo")
     with pytest.raises(ValueError, match="do not match"):
@@ -25,6 +28,7 @@ def test_a_repair_that_finds_no_vote_stops_the_run(tmp_path):
     assert len(repairs.apply(votes(), f)) == 1
 
 
+@needs_govs
 def test_each_kind_of_repair(tmp_path):
     two = pd.concat([votes(), votes()], ignore_index=True)
     assert len(repairs.apply(two, write(tmp_path, "oh_osba,2017-11-07,S3904678,1110,1122,drop one,,twice"))) == 1

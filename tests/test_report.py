@@ -2,7 +2,7 @@
 import pandas as pd
 
 from closecalls.explore import flip
-from closecalls.report import credible, num, primary_words
+from closecalls.report import credible, every_check, num, primary_words
 
 row = lambda est, lo, hi: pd.Series(dict(est=est, lo=lo, hi=hi))
 
@@ -31,3 +31,14 @@ def test_one_failed_test_makes_a_number_not_credible_and_one_warning_is_named():
     assert credible(tests("passes", "warning", "passes")) == "passes, with a warning (b)"
     assert credible(tests("passes", "not tested", "passes")) == "passes; could not be tested: b"
     assert credible(tests("fails", "warning", "passes")).startswith("**not credible** (a)")
+
+
+def test_every_cut_that_stands_out_is_named():
+    cell = lambda check, detail, est, lo, hi: dict(headline="Home values", check=check, detail=detail, y="hv_3", est=est, lo=lo, hi=hi, p=0.5)
+    quiet = [cell("bandwidth", "1 x chosen", 0.002, -0.004, 0.011), cell("bandwidth", "2 x chosen", 0.001, -0.006, 0.006), cell("leave one state out", "LA", 0.001, -0.005, 0.010),
+             cell("one state alone", "TX", -0.017, -0.049, 0.013), cell("fake threshold", "+5 points", -0.024, -0.045, -0.009)]
+    text = "\n".join(every_check(pd.DataFrame(quiet + [cell("one state alone", "LA", 0.050, 0.016, 0.094), cell("kind of measure", "taxes", 0.011, 0.001, 0.024)])))
+    assert "Of 5 other windows, periods, states and kinds, the interval leaves out zero in 2: Louisiana alone +5.0% (+1.6% to +9.4%), taxes alone +1.1% (+0.1% to +2.4%)" in text
+    assert "depends on" not in text
+    text = "\n".join(every_check(pd.DataFrame(quiet[1:] + [cell("bandwidth", "1 x chosen", 0.010, 0.002, 0.020)])))
+    assert "**Home values depends on Louisiana.**" in text and "**Home values depends on the window.**" in text and "stand out" not in text

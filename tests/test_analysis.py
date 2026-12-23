@@ -5,6 +5,8 @@ import pytest
 
 from closecalls import analysis, panel
 
+from conftest import needs_outcomes
+
 
 @pytest.fixture
 def country(tmp_path, monkeypatch):
@@ -40,6 +42,7 @@ def country(tmp_path, monkeypatch):
     return make
 
 
+@needs_outcomes
 def test_planted_effect_is_recovered_after_but_not_before_the_vote(country):
     v = country(0.05)
     s = analysis.sample_new_money(v)
@@ -86,9 +89,13 @@ def test_wins_within_three_years_count_every_new_measure_once():
                      columns=["gov_id", "date", "margin", "purpose"])
     d = pd.concat([d] * 40, keys=range(40)).reset_index(level=0).rename(columns={"level_0": "copy"})
     d = d.assign(gov_id=d["gov_id"] + d["copy"].astype(str), date=pd.to_datetime(d["date"]), passed=d["margin"] > 0, usable=True, is_money=True, lowers=False,
-                 mechanism="bond", new_or_renewal="new", hv_3=0.0, hv_trend=np.random.default_rng(1).normal(size=len(d)))
+                 mechanism="bond", new_or_renewal="new", hv_3=0.0, hv_trend=np.random.default_rng(1).normal(size=len(d)),
+                 gov_type=np.where(d["gov_id"].eq("c"), "county", "school_district"))
     d["margin"] = d["margin"] * np.random.default_rng(2).uniform(0.05, 9, len(d))
-    s = analysis.second_tries(d)[2].drop_duplicates(["gov_id", "date"]).set_index(["gov_id", "date"])
+    table, _, s = analysis.second_tries(d)
+    n = table.groupby("places")["n"].sum()
+    assert n["all"] == n["school districts"] + n["cities, towns and counties"] and (n > 0).all()
+    s = s.drop_duplicates(["gov_id", "date"]).set_index(["gov_id", "date"])
     got = {(g[:1], str(t.date())): (int(s.loc[(g, t), "wins_3y"]), int(s.loc[(g, t), "won_within_3y"])) for g, t in s.index if g.endswith("0") and len(g) == 2}
     assert got == {("a", "2010-05-04"): (2, 1), ("a", "2011-05-03"): (2, 1), ("a", "2014-04-08"): (1, 1),
                    ("b", "2010-05-04"): (1, 1), ("b", "2010-11-02"): (1, 1), ("b", "2012-05-01"): (1, 1),

@@ -13,7 +13,7 @@ def test_the_next_question_for_the_same_purpose_is_compared_with_the_lost_one():
         q("D", "2010-05-04", -9.0, 10e6), q("Z", "2020-05-05", 9.0, 10e6)])                                           # not close; sets the end of the record
     v = v.assign(vote_id=v.index.astype(str), state="OH", gov_type="school_district", mechanism="bond", amount_kind="principal", usable=True, set_aside=False,
                  is_money=True, new_or_renewal="new", lowers=False)
-    t = second_try(v).merge(v[["vote_id", "gov_id"]], on="vote_id").set_index("gov_id")
+    t = second_try(v).set_index("gov_id")
     assert set(t.index) == {"A", "B"}
     assert t.loc["A", "asked"] and t.loc["A", "passed_next"] and t.loc["A", "request"] == "smaller" and round(t.loc["A", "months"]) == 6
     assert not t.loc["B", "asked"]

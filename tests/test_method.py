@@ -31,7 +31,7 @@ def test_the_look_alike_method_shows_its_bias_and_close_votes_do_not():
     assert naive["lo"] > TRUE + 0.03                              # support itself goes with growth
     twins = row("twins who voted no, basic matching")
     assert twins["lo"] > TRUE + 0.03 and twins["gap_lo"] > 0 and twins["verdict"].startswith("biased")
-    nothing = row("twins who had not asked, basic matching: narrow no-towns (right answer: `expected`, what their other wins bring)")
+    nothing = row("twins who had not asked, basic matching: narrow no-towns (right answer: what their other wins bring)")
     assert nothing["dose"] == nothing["expected"] == 0            # each town votes once here, so a loser gets nothing
     assert nothing["lo"] > 0 and abs(nothing["est"] - (ASKERS - HEAD_START * 2.5)) < 0.012       # the method "finds" an effect where no tax was passed
     assert nothing["lo_early"] < 0 < nothing["hi_early"]          # and its own test before the vote does not warn

@@ -53,8 +53,10 @@ def main() -> None:
 data the sign of every government's margin on every day was flipped by a coin, so there is no true effect in it. The distances from
 the line, the sample sizes and the noise are the real ones.*
 
-*Added after the unblinding: the figures for dollars per dollar are about three times too good. Scrambling also cut the link between
-losing and trying again. See the end of [`deviations.md`](deviations.md).*
+*Added after the unblinding: the figures for dollars per dollar are about three times too good for all bonds, school bonds and larger
+bonds, and up to 1.4 times too good for the rest. Scrambling also cut the link between losing and trying again. See the end of
+[`deviations.md`](deviations.md). We also took out one sentence. It said that a finding of "no effect" rules out effects larger than the
+smallest effect given here. That was wrong: the interval printed with each result shows what is ruled out.*
 
 **The sample.** {f['new_money']:,} votes on new or increased taxes and bonds, in {f['governments']:,} governments of {f['states']} states,
 from {f['first'][:4]} to {f['last'][:4]}. {f['within_5']:,} ended within 5 points of the line, {f['within_2']:,} within 2 points and
@@ -62,8 +64,7 @@ from {f['first'][:4]} to {f['last'][:4]}. {f['within_5']:,} ended within 5 point
 {f['with_budgets_within_5']:,}, population for {f['with_population_within_5']:,} and permits for {f['with_permits_within_5']:,}.
 
 **How to read the tables.** "Smallest effect" is the true effect that this study would find (at the 5% level) in four of five tries.
-A finding of "no effect" rules out effects larger than about this; it says nothing about smaller ones. Permits are homes per 1,000
-people and year.
+Permits are homes per 1,000 people and year.
 
 ## Main results
 

@@ -4,10 +4,10 @@ After an election the state used to post lists of the local questions in the who
 with taxes, other questions (income taxes, charters, zoning, energy buying groups) and liquor options. A district that spans
 counties stands once, with its total, under the county where most of its voters live. November 2018 is a workbook.
 
-Where the files come from; read this before publishing anything. The state's site turns programs away, so nothing was asked of
-it. The files are copies kept by the public web archive Common Crawl, already on disk from this project's access audit.
+Where the files come from. The state's site turns programs away, so nothing was asked of it. The files are copies kept by the public
+web archive Common Crawl, whose own terms apply.
 oh_sos_files.csv gives each file's original address, the day it was copied and its place in the archive. fetch() downloads
-nothing: it prints the addresses to save by hand. The output stays private until a person has approved this route.
+nothing: it prints the addresses to save by hand. The table is not in the public repository.
 
 Held, 25 elections: May 2003; March, August and November 2004; May, August and November 2005; February, May and November 2006;
 February, May, August and November 2007; March and August 2008; May 2009; February and November 2010; February, May and

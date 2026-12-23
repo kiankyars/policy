@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Natural experiments in American local government, from votes decided by a hair"
 requires-python = ">=3.11"
 dependencies = ["pandas", "numpy", "scipy", "statsmodels", "pyarrow", "duckdb", "openpyxl", "xlrd", "lxml",
-  "beautifulsoup4", "requests", "rapidfuzz", "rdrobust", "rddensity", "matplotlib"]
+  "beautifulsoup4", "requests", "rapidfuzz", "rdrobust", "rddensity", "matplotlib", "pdfplumber"]
+
+[project.optional-dependencies]
+test = ["pytest"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

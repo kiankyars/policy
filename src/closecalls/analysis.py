@@ -409,7 +409,8 @@ def bonds_with_dose(v):
     s["size"] = 100 * s["amount"] / s["homes_total"]
     s = s[s["size"] < 30]                                        # a bond worth a third of all homes is a wrong amount or a wrong place
     seen = s["hv_own"].fillna(s["hv_own"].mean()).clip(0, 1)
-    s["dose"], s["size_seen"], s["home_change"] = seen * (100 * s["approved"] / s["homes_total"]).clip(upper=30), seen * s["size"], 100 * s["hv_3"]
+    s["dose_own"] = (100 * s["approved"] / s["homes_total"]).clip(upper=30)
+    s["dose"], s["size_seen"], s["home_change"] = seen * s["dose_own"], seen * s["size"], 100 * s["hv_3"]
     s["near_100"] = 100 * s["near_3"]
     return s
 
@@ -432,7 +433,8 @@ def value_per_dollar(v):
     for who, g in [("all bonds", s), ("school bonds", s[school]), ("other bonds", s[~school]), ("larger bonds", s[big]), ("smaller bonds", s[~big])]:
         tag = dict(bonds=who, typical_size=float(g.loc[g["margin"].abs() < 5, "size"].median()), mean_size=float(g.loc[g["margin"].abs() < 5, "size"].mean()))
         jobs += [(g, dict(tag, what="home values, percent"), dict(y="home_change", covs=ADJ)),
-                 (g, dict(tag, what="money approved within 3 years, percent of the value of homes"), dict(y="dose")),
+                 (g, dict(tag, what="money approved within 3 years, percent of the value of homes"), dict(y="dose_own")),
+                 (g, dict(tag, what="the same money, percent of the value of the homes that the index covers"), dict(y="dose")),
                  (g, dict(tag, what="dollars of home value per dollar approved"), dict(y="home_change", covs=ADJ, dose="dose")),
                  (g, dict(tag, what="dollars per dollar, using the size of each bond"), dict(y="home_change", covs=ADJ, dose="dose", size="size_seen", h=h)),
                  (g, dict(tag, what="dollars per dollar, using size and also adjusted for neighboring places"),
@@ -506,8 +508,9 @@ def second_tries(v, days=1096):
     s = s.assign(asked_again=again.astype(float), won_later=won.astype(float), won_within_3y=(ok | won).astype(float), wins_3y=wins)
     s = s[s["date"] <= s["date"].max() - limit]
     names = ["asked_again", "won_later", "won_within_3y", "wins_3y"]
-    near = s[s["margin"].abs() < 2]
-    tab = near.groupby("passed")[names].mean().assign(n=near.groupby("passed").size())
+    near, school = s[s["margin"].abs() < 2], s["gov_type"].eq("school_district")
+    tab = pd.concat([g.groupby("passed")[names].mean().assign(n=g.groupby("passed").size(), places=who) for who, g in
+                     (("all", near), ("school districts", near[school]), ("cities, towns and counties", near[~school]))])
     has = s[s[["hv_3", *ADJ]].notna().all(axis=1)]                         # the votes behind the primary estimate
     return tab.reset_index(), run_jobs([(s, dict(outcome=c, sample="all"), dict(y=c)) for c in names]
                                        + [(has, dict(outcome=c, sample="votes with home values"), dict(y=c)) for c in names]), s

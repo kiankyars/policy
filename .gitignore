@@ -5,3 +5,9 @@ data/raw/
 data/interim/
 *.part
 .DS_Store
+
+# Written by closecalls.pairs; some rows come from lists that may not be passed on
+data/results/pairs.csv
+
+# Working files of the replication scripts, with rows from lists that may not be passed on
+out/

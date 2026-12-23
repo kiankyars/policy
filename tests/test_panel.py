@@ -5,6 +5,8 @@ import pandas as pd
 from closecalls import panel
 from closecalls.panel import Budget, Series, drop_repeats
 
+from conftest import needs_govs
+
 
 def world(monthly=True):
     # 30 places in one state growing 1% a month; place 0 also jumps 10% in the 5th month after its vote (June 2005).
@@ -21,6 +23,7 @@ def world(monthly=True):
 V = pd.DataFrame({"gov_id": ["M2500000", "M2500001", "M2599999"], "date": pd.to_datetime(["2005-06-14"] * 3)})
 
 
+@needs_govs
 def test_change_starts_and_ends_in_the_right_month():
     s = world()
     raw = s.change(V.gov_id, V.date, -3, 4, relative=False)
@@ -29,6 +32,7 @@ def test_change_starts_and_ends_in_the_right_month():
     assert np.isclose(raw[0], 0.18) and np.isclose(raw[1], 0.08)       # November: it has
 
 
+@needs_govs
 def test_peer_average_removes_the_common_trend_only():
     s = world()
     rel = s.change(V.gov_id, V.date, -3, 36)
@@ -36,11 +40,13 @@ def test_peer_average_removes_the_common_trend_only():
     assert np.isnan(rel[2])                                            # a place without data stays missing
 
 
+@needs_govs
 def test_before_the_vote_is_flat():
     s = world()
     assert np.allclose(s.change(V.gov_id, V.date, -3, -36)[:2], 0)
 
 
+@needs_govs
 def test_outside_the_data_is_missing_not_wrapped_around():
     s = world()
     late = pd.to_datetime(pd.Series(["2012-06-01"] * 3)); early = pd.to_datetime(pd.Series(["2000-01-15"] * 3))
@@ -48,6 +54,7 @@ def test_outside_the_data_is_missing_not_wrapped_around():
     assert np.isnan(s.change(V.gov_id, early, -3, 12)).all()
 
 
+@needs_govs
 def test_window_change_on_yearly_levels():
     y = range(1990, 2011)
     df = pd.concat([pd.DataFrame({"gov_id": f"M25{i:05d}", "year": y, "u": [5.0 + (3 if i == 0 and t > 2005 else 0) for t in y]})
@@ -57,6 +64,7 @@ def test_window_change_on_yearly_levels():
     assert np.isclose(got[0], 3 * 19 / 20) and np.isclose(got[1], -3 / 20) and np.isnan(got[2])
 
 
+@needs_govs
 def test_window_change_allows_one_missing_year_only_when_told():
     y = [t for t in range(1990, 2011) if t != 2006]
     df = pd.concat([pd.DataFrame({"gov_id": f"M25{i:05d}", "year": y, "u": 5.0}) for i in range(20)])
@@ -65,6 +73,7 @@ def test_window_change_allows_one_missing_year_only_when_told():
     assert np.allclose(s.window_change(V.gov_id, V.date, (-3, -1), (1, 3), need=2)[:2], 0)
 
 
+@needs_govs
 def test_budget_effect_is_a_percent_of_the_old_budget_net_of_the_state():
     # 20 towns spend 100 a year (in constant dollars) and raise 40 in tax; town 0 raises 10 more from 2006 on.
     rows = [dict(gov_id=f"M25{i:05d}", fy=t, cpi=100 + t - 1990, spend=100 * (100 + t - 1990) / 320,
@@ -128,6 +137,7 @@ def test_a_list_without_defeats_does_not_take_wins_from_a_sound_one():
     assert drop_repeats(v, sound=pd.Series([False, False]))["vote_id"].tolist() == ["a"]
 
 
+@needs_govs
 def test_neighbors_are_the_countys_other_places_of_that_kind(monkeypatch):
     """Eight cities in two counties grow at known rates; a ninth place of another kind in the first county must not count."""
     ids = [f"M39{i:05d}" for i in range(8)] + ["S3900099"]

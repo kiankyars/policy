@@ -1,0 +1,51 @@
+topic,sample,unit,est,lo,hi,p,se,votes
+"Home values, 3 years",school bonds alone,%,0.21318560750109541,-1.1217128637478584,1.692495093829267,0.6909817706007275,0.7179233852701475,4010.0
+"Home values, 3 years",everything but school bonds,%,0.6067282237379519,-0.40075620446124754,1.8774230256096944,0.2039398558863984,0.581178850234221,5345.0
+"Home values, 3 years","without the results pages of Virginia, South Carolina and Connecticut",%,0.38713153795727595,-0.3846421459227156,1.3971341683702836,0.26538777029172766,0.4545431263909499,9179.0
+"Home values, 3 years",nor the lists of LandVote and the Ohio School Boards Association,%,0.562830078606945,-0.28073533693549296,1.693724063543882,0.16073157926317905,0.5036978781379808,7805.0
+"Home values, 3 years, neighboring places held constant",taxes alone,%,-0.3851475702346834,-1.3970198697641425,0.3429327628564129,0.23508052765929477,0.443873623787243,3921.0
+"Home values, 3 years, neighboring places held constant",bonds alone,%,-0.2572836859772279,-0.9835664606394404,0.5716415848264954,0.6036688479717007,0.3967440365571047,5622.0
+"Home values, 3 years, neighboring places held constant",Louisiana alone,%,0.9193627865451656,-2.823520266880639,5.192553936580366,0.562428098562505,2.044954465156191,191.0
+"Budgets after a yes, without school bonds",local tax revenue,% of the budget,-1.0796757567643154,-2.9338503944757433,0.3317037700772165,0.11833719212778994,0.833064839535633,5603.0
+"Budgets after a yes, without school bonds",total spending,% of the budget,-1.5139670253233901,-5.772298546389781,2.6340286979831977,0.46435269630701204,2.1445106416957187,5709.0
+"Budgets after a yes, without school bonds",building and equipment,% of the budget,-1.1208373085951921,-3.282581030171266,1.0856301936926915,0.3242580204787169,1.1143600745523516,7900.0
+"Bonds of cities, towns and counties: local tax revenue",all,% of the budget,-1.6315184470077946,-6.817194734297196,2.2217740602277307,0.3190327014159229,2.3059017578443175,812.0
+"Bonds of cities, towns and counties: local tax revenue",half the window,% of the budget,-0.8099652736618032,-6.796201562721771,5.497963502392762,0.8360347806755618,3.1363242289372,419.0
+"Bonds of cities, towns and counties: local tax revenue",without the votes of 1980 to 2002,% of the budget,-1.7298374437560873,-6.981639167748144,2.6470008657252446,0.3775929316798199,2.456330858480787,659.0
+"Bonds of cities, towns and counties: local tax revenue",without the votes of 2003 to 2009,% of the budget,-0.9864204186860299,-7.33783150849055,4.024289467725812,0.5676028532128212,2.898553510635737,599.0
+"Bonds of cities, towns and counties: local tax revenue",without the votes of 2010 to 2016,% of the budget,-1.5253167143107405,-6.954068355436425,2.698132282576172,0.3874752079993983,2.4623413272253787,698.0
+"Bonds of cities, towns and counties: local tax revenue",without the votes of 2017 to 2023,% of the budget,-1.8042962612234033,-7.693180709457843,2.5334138017388304,0.3227179081374866,2.6088730690621733,645.0
+"Bonds of cities, towns and counties: local tax revenue",without TX,% of the budget,-2.469731960741535,-8.388368707370946,1.6669201262841877,0.19014978967271612,2.5651718380975286,619.0
+"Bonds of cities, towns and counties: local tax revenue",without CA,% of the budget,-1.5405986017255,-6.969851696628057,2.5942935892984735,0.3698920113674261,2.439877814431104,745.0
+"Bonds of cities, towns and counties: local tax revenue",without MA,% of the budget,-1.2325558909066894,-6.984653749113723,3.0887422504497257,0.4484383804962623,2.5697910979541234,714.0
+"Bonds of cities, towns and counties: local tax revenue",without CT,% of the budget,-1.193263968990099,-6.724484937922363,3.0376588537750164,0.4591719663416918,2.4903885654787343,747.0
+"Bonds of cities, towns and counties: local tax revenue",without RI,% of the budget,-1.595195437809069,-6.916890362659798,2.376288507292598,0.33824995089708554,2.3707524585287802,762.0
+"Bonds of cities, towns and counties: building and equipment",all,% of the budget,-1.786155528981165,-7.084042236727672,3.1222966792115567,0.44678262386577494,2.60370573042299,1392.0
+"Bonds of cities, towns and counties: building and equipment",half the window,% of the budget,-0.6460335326092612,-6.700679992744315,6.690250368899533,0.998782003956018,3.416116435625807,692.0
+"Bonds of cities, towns and counties: building and equipment",without the votes of 1980 to 2002,% of the budget,-0.8517708292063708,-6.157575926933855,4.846722918565066,0.8153928616370286,2.8072706774969913,1067.0
+"Bonds of cities, towns and counties: building and equipment",without the votes of 2003 to 2009,% of the budget,-0.26083377700757515,-5.984570685680273,6.738286639022711,0.9075650421965025,3.245686508797932,905.0
+"Bonds of cities, towns and counties: building and equipment",without the votes of 2010 to 2016,% of the budget,-2.3785156658685684,-10.352332287789011,4.497056419122577,0.43961993718121517,3.7881789726856394,745.0
+"Bonds of cities, towns and counties: building and equipment",without the votes of 2017 to 2023,% of the budget,-3.9916843594890485,-10.53821556632306,0.8863497521094219,0.09775321175831543,2.914483482489474,997.0
+"Bonds of cities, towns and counties: building and equipment",without TX,% of the budget,-1.6703756375343985,-7.30020744150608,3.5062993342263375,0.4913917952240725,2.7568125896630664,1041.0
+"Bonds of cities, towns and counties: building and equipment",without CT,% of the budget,-2.339833178813102,-8.427947418764036,3.2007823217713707,0.3783110976358789,2.966567200280552,1198.0
+"Bonds of cities, towns and counties: building and equipment",without MA,% of the budget,-1.4095223192838244,-7.307790456792892,4.169797008785144,0.5920568694443298,2.928009788983824,1185.0
+"Bonds of cities, towns and counties: building and equipment",without CA,% of the budget,-2.5004490064945424,-8.221851715459216,2.6858321683770447,0.31985874451763197,2.782623550706717,1320.0
+"Bonds of cities, towns and counties: building and equipment",without RI,% of the budget,-1.9560447927558502,-7.502899231487552,3.2027910284724395,0.43113539346299556,2.7310936181493926,1262.0
+"School bonds: local taxes, in percent of the district's own local taxes",year 0,%,-0.9916371313181539,-3.170103955424193,0.704613904553443,0.21235032465205006,0.9884665969734435,5186.0
+"School bonds: local taxes, in percent of the district's own local taxes",year 1,%,-0.7431415642321522,-3.5006663717226694,1.9730013207990886,0.5843696635239473,1.39636945772916,6814.0
+"School bonds: local taxes, in percent of the district's own local taxes",year 2,%,0.03123387029876845,-2.933400576715011,3.5801910608038043,0.8456891405822844,1.6616610531869962,6170.0
+"School bonds: local taxes, in percent of the district's own local taxes",year 3,%,-1.7749716864379455,-6.260478442187959,1.893619532595955,0.2938825993063625,2.0801652579084102,5061.0
+"School taxes: local taxes, in percent of the district's own local taxes",year 0,%,1.3068132667273586,-0.6310492278828663,3.6647611434154994,0.16631821879204822,1.0958901299164603,2312.0
+"School taxes: local taxes, in percent of the district's own local taxes",year 1,%,1.2916466340938637,-1.9503349439690725,4.863677562192911,0.40203860572340266,1.7383004381483653,2188.0
+"School taxes: local taxes, in percent of the district's own local taxes",year 2,%,1.777294185123755,-2.056757769032787,6.4445830835084355,0.311728041663054,2.168749252434921,2198.0
+"School taxes: local taxes, in percent of the district's own local taxes",year 3,%,0.5708732792784801,-4.099518003264241,5.917535770211832,0.7220515383392679,2.5554178169826884,2245.0
+School bonds: building and equipment,years 0 to 6 added up,% of a year's budget,-4.192192649260946,-19.956983433462717,9.85226010239257,0.5064422235490089,7.604538596368811,5046.0
+"Home values, 3 years",taxes less bonds,points,0.14431348750563994,-1.666285289999523,1.870969874667863,0.909700653597053,0.9023610113947413,
+The votes behind the home value estimate,votes,,9415.0,,,,,
+The votes behind the home value estimate,of them within 5 points,,7190.0,,,,,
+The votes behind the home value estimate,states,,39.0,,,,,
+The votes behind the home value estimate,"points from the line, at most",,6.624207553165214,,,,,
+The votes behind the home value estimate,"ballots from the line, middle vote",,94.49999999999994,,,,,
+The votes behind the home value estimate,percent within ten ballots of the line,,9.899097185342539,,,,,
+The votes behind the home value estimate,percent of the weight on school bonds,,39.353607583422054,,,,,
+"New homes a year per 1,000 people","usual level in the three years before, at the places behind the estimate",,4.966508314202767,,,,,
