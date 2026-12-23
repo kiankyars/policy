@@ -1,4 +1,4 @@
-"""Repairs must hit exactly the vote they name, and the word rules must not touch their neighbours."""
+"""Repairs must hit exactly the vote they name, and the word rules must not touch their neighbors."""
 import pandas as pd
 import pytest
 

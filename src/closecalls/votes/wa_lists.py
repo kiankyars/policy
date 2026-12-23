@@ -7,7 +7,7 @@ sheets of 2020 to 2022 leave the requirement out). King County prints it on its 
 These lists are the best evidence there is on the share a measure needed, so wa_sos and wa_counties use them ahead of their own rules,
 and they test those rules where the rules are used alone.
 
-  Pierce     https://www.piercecountywa.gov/337/Past-Elections (one page a year; the lists are PDFs in its document centre)
+  Pierce     https://www.piercecountywa.gov/337/Past-Elections (one page a year; the lists are PDFs in its document center)
   Snohomish  https://www.snohomishcountywa.gov/Archive.aspx?AMID=36 (one page per election)
 Both sites ask robots to wait ten seconds between requests, and the downloads in wa_fetch.py do.
 """

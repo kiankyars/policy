@@ -268,7 +268,7 @@ _NAMED = [(re.compile(p), n, k) for p, n, k in [
     (r"^Morehouse\|Parishwide -- \$17,000,000 Bond - BOC", "Morehouse Parish, district not named", "other"),
 ]]
 
-# Community centre districts and neighbourhood crime-prevention or improvement districts
+# Community center districts and neighborhood crime-prevention or improvement districts
 _CENTER = re.compile(r"C(?:om\w*)?\.? ?(?:C(?:n?t?e?r|enter|nt|)\w*\.?|&) ?(?:&|/|and)? ?P(?:l(?:a?y)\w*)?\.? ?(?:grnd|Ground)?|Playground Dist|^CC & P", re.I)
 _LOCAL = re.compile(r"Crime ?Prev|Crim\. Prev|CrmPrev|Cr\. Prev|Crime Prv|CrimPrv|CrimeImp|Security|\bSec\b\.? ?(?:&|and|Neigh|Dis|Enh|Tx)|Secur\.Dist|"
                     r"Neigh\w*\.? ?(?:&? ?Imp|Assoc)|Nbrhd|Impv|Improve?\w*\.? ?(?:Dist|Dis\b|Dst)|Imp\w*\.? ?(?:&|and) (?:Sec|Beaut)|Imprv?\. ?Dist|Imp\. ?(?:Dist|Dis\b|D\b|and|&)|"

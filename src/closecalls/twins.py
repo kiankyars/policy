@@ -1,6 +1,6 @@
 """The look-alike method: compare each yes-town with its most similar no-town, as an analyst without vote margins would.
 
-This is a fair version of what is normally done: exact match on state and year, nearest neighbours on size, home value and
+This is a fair version of what is normally done: exact match on state and year, nearest neighbors on size, home value and
 prior trend, a caliper that throws away poor matches, and a correction for what distance remains (Abadie and Imbens). One town
 can serve as the twin of many, so its noise counts as many times: the error bars allow for any two pairs that share a town.
 Its answers are then held against the close-vote estimate.

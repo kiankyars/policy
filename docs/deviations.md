@@ -20,7 +20,7 @@ data; most of the later changes come from them.
 | Votes in which yes lowers or ends a tax, or only swaps old debt for new, are left out of "new or increased taxes and bonds". Votes in a named zone of a place count only if at least six ballots were cast per hundred residents of the whole place. | A yes to those does not mean more money, and a few dozen landowners do not speak for a city. |
 | Special districts (fire, library, hospital and so on) are left out of the outcome analysis. They stay in the vote files. | They have no common id to link to outcomes. |
 | School districts' questions all count as "schools". | A stadium or an arts center built by a school district was being filed under parks. |
-| Every measure's purpose is read from its title by one rulebook, revised after checks on samples from all lists. Whether it renews an old tax comes from the source's own field, or from rules fitted to that state's wording. Votes whose label stays unknown count as new. | All revisions were made on titles alone. About half of the unknown county levies in Ohio are in fact renewals, which pulls estimates towards zero. A robustness row uses only measures known to be new. |
+| Every measure's purpose is read from its title by one rulebook, revised after checks on samples from all lists. Whether it renews an old tax comes from the source's own field, or from rules fitted to that state's wording. Votes whose label stays unknown count as new. | All revisions were made on titles alone. About half of the unknown county levies in Ohio are in fact renewals, which pulls estimates toward zero. A robustness row uses only measures known to be new. |
 | Every vote's id is computed from its own content. | Row numbers changed whenever a list was parsed again. |
 
 ## How outcomes are measured
@@ -33,7 +33,7 @@ state. Townships are a kind of their own except in New England, where towns do w
 | Zillow's city index is used in a repaired form. | The published dollar series carries false jumps where Zillow changed its method or its set of cities. The repair uses the index alone and no votes. |
 | The FHFA index is used only where it covers at least half of a government's homes. | Below that it describes the neighbors. |
 | **A second version of the primary estimate also holds constant what the county's other places of the same kind did** over the same years. | It cuts the error bar by a fifth or more. It is not the headline: it is measured after the vote, so it would hide an effect that spills over to the neighbors. |
-| Rows were added for places where at least 80% of the homes in the index are the government's own, where they are fewer, and without votes from February 2009 to August 2012. | An index that covers a wider area pulls estimates towards zero. The last row avoids a seam in Zillow's data in spring 2012. |
+| Rows were added for places where at least 80% of the homes in the index are the government's own, where they are fewer, and without votes from February 2009 to August 2012. | An index that covers a wider area pulls estimates toward zero. The last row avoids a seam in Zillow's data in spring 2012. |
 
 | Permits and population | Reason |
 |---|---|

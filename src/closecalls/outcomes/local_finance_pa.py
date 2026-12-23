@@ -36,7 +36,7 @@ KIND = {"City": "municipality", "Borough": "municipality", "Town": "municipality
         "Second Class Township": "township"}
 
 # Panel column: the state's columns, added or subtracted. Census counts Pennsylvania's flat tax per head as property tax,
-# and licences and cable fees as taxes, so both do so here. property_tax - per_capita_tax is the real estate tax alone.
+# and licenses and cable fees as taxes, so both do so here. property_tax - per_capita_tax is the real estate tax alone.
 COLUMNS = {
     "rev_total": "Total Revenues - Other Financing Sources Revenues",
     "rev_state_aid": "Intergovernmental Revenues-State Government",

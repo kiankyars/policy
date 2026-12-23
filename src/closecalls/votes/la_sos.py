@@ -12,9 +12,9 @@ Results. The workbooks give counts, not outcomes, so the result is worked out fr
   * Taxes, bonds, charters: a majority of those voting. Constitution art. VI, sections 5(C), 26, 27, 29, 32, 33 and 39,
     and art. VIII, section 13(C) (https://senate.la.gov/Documents/Constitution/Article6.htm and .../Article8.htm).
     There is no least turnout. The same for alcohol (R.S. 26:588), new municipalities (33:3), the sale of a utility
-    (33:4341), 911 charges (33:9106) and neighbourhood districts (33:9061 on), see https://www.legis.la.gov/legis/laws_toc.aspx.
+    (33:4341), 911 charges (33:9106) and neighborhood districts (33:9061 on), see https://www.legis.la.gov/legis/laws_toc.aspx.
   * Two thirds to move a parish seat (art. VI, section 1(C)).
-  * Five neighbourhood districts of New Orleans once needed more: Lake Willow (two thirds until Act 481 of 2010), Spring
+  * Five neighborhood districts of New Orleans once needed more: Lake Willow (two thirds until Act 481 of 2010), Spring
     Lake (two thirds until Act 1216 of 2003), Lake Oaks (two thirds until Act 199 of 2004), Lake Forest Estates (three
     quarters until Act 771 of 2003) and Huntington Park (two thirds until Act 773 of 2003, before its first vote). The
     state's own titles say "2/3 majority req." for the first two, and for no other question.
@@ -27,7 +27,7 @@ status() compares each question with the same government's earlier taxes: one at
 makes it a renewal. What neither the title nor the record settles is "unknown".
 
 Limits. The state has no local propositions on file for 1982-85, October 1986 to March 1987 and May 1987 to 1989. Titles
-of 1991-94 often say only "Tax" or "Proposition No. 1". Seven early questions with a clearly incomplete count, cancelled
+of 1991-94 often say only "Tax" or "Proposition No. 1". Seven early questions with a clearly incomplete count, canceled
 ones, one that a court voided and recalls are left out.
 """
 from __future__ import annotations
@@ -263,7 +263,7 @@ def _kind_of_tax(gov_type: str, district_kind: str | None, mark: str) -> str:
     """What a bare "Tax" is (nearly all from 1990-95).
 
     Property tax where that is what such a government asked for at least nine times in ten when the state did say (1995-2002),
-    or where its sales taxes were always labelled. Cities, sheriffs and school boards ask for both, so theirs is "other_tax".
+    or where its sales taxes were always labeled. Cities, sheriffs and school boards ask for both, so theirs is "other_tax".
     """
     if district_kind == "sales_tax":
         return "sales_tax"

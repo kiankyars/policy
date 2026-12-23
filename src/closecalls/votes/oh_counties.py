@@ -30,7 +30,7 @@ their own votes: two are refused, and one, Buckeye Valley schools in March 2008,
 
 Choices
   - A report shows one county's votes unless it says otherwise. Franklin's main reports, Stark's "overlap" reports and Lorain's
-    "most populous county" reports add the neighbouring counties; for all others a government with voters in a second county
+    "most populous county" reports add the neighboring counties; for all others a government with voters in a second county
     (CROSSING, from the Census lists below) is incomplete, and its counts are left out: the row is refused, with the partial
     votes in source_ref. Eight are kept although a list names a second county, because the other part is empty or tiny:
     Fairfield (Butler), Olentangy schools (Delaware; at most 34 votes in Franklin), Jackson and Osnaburg schools (Stark),

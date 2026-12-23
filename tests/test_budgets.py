@@ -16,7 +16,7 @@ def test_a_dip_needs_normal_years_on_both_sides():
     assert hit[["gov_id", "fiscal_year"]].values.tolist() == [["falls and returns", 2003]]
 
 
-def test_a_part_year_stands_far_below_its_neighbours_but_growth_does_not():
+def test_a_part_year_stands_far_below_its_neighbors_but_growth_does_not():
     d = pd.DataFrame([("grows", 1995 + k, 100.0 * 1.6 ** k) for k in range(8)] + [("opens", 1995 + k, 10.0 if k == 2 else 100.0) for k in range(5)],
                      columns=["gov_id", "year", "revenue"])
     assert d[part_year(d, "revenue")][["gov_id", "year"]].values.tolist() == [["opens", 1997]]

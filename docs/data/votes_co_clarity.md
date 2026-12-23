@@ -16,6 +16,6 @@
 - 86 school questions are called levy or bond by their order on the ballot, right in 24 of the 28 cases that could be checked. Their titles say so.
 - 74 town questions share words with another question of the same town and day.
 - Of 60 random titles one had a wrong label (an extension called new, since fixed).
-- The fairness screen drops nothing. Close bonds lean towards passing (35 of 57 days, p = 0.11), though every contest on the ballot is in the files.
+- The fairness screen drops nothing. Close bonds lean toward passing (35 of 57 days, p = 0.11), though every contest on the ballot is in the files.
 
 **Terms.** The counts are public records. The associations' lists state no license, so the output stays out of git (`data/interim/votes/`).

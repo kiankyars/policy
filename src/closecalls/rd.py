@@ -129,7 +129,7 @@ def scramble(df: pd.DataFrame, x: str = "margin", by=("gov_id", "date"), seed: i
 
 
 def fdr(p: pd.Series) -> pd.Series:
-    """Benjamini-Hochberg q-values; missing p-values stay missing and do not count towards the family."""
+    """Benjamini-Hochberg q-values; missing p-values stay missing and do not count toward the family."""
     q = pd.Series(np.nan, index=p.index)
     ok = p.dropna().sort_values()
     if len(ok):

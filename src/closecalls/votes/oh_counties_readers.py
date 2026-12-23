@@ -476,7 +476,7 @@ def issue_table(f):
     out = {}
     with pdfplumber.open(f) as pdf:
         for p in pdf.pages[:6]:
-            rows = [[_squash(c) for c in r if c is not None] for t in p.extract_tables() for r in t]      # None: a cell merged with its neighbour
+            rows = [[_squash(c) for c in r if c is not None] for t in p.extract_tables() for r in t]      # None: a cell merged with its neighbor
             if any("COMPARTIMENTADO" in c for r in rows for c in r):
                 break
             out.update({r[0].lower(): r[1:4] for r in rows if 3 <= len(r) <= 5 and re.fullmatch(r"\d{1,3}[A-D]?", r[0])})

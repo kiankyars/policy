@@ -63,7 +63,7 @@ KIND = {"new": "new", "additional": "new", "renewal": "renewal", "substitute": "
         "renew/increase": "renewal", "renew/decrease": "renewal"}
 
 
-# The federal school list files career centres under the legal name of their joint vocational school district (JVSD).
+# The federal school list files career centers under the legal name of their joint vocational school district (JVSD).
 NAMES = {
     "A-Tech JVSD": "Ashtabula County JVSD", "Auburn Vocational": "Auburn JVSD", "C-TEC of Licking County": "Licking County JVSD",
     "Collins Career Technical Center": "Lawrence County JVSD", "Coshocton County Career Center": "Coshocton County JVSD",

@@ -1,7 +1,7 @@
 """Minnesota: school, city, township and county ballot questions, August 2016 to now.
 
 Source: the Secretary of State's results files, one folder per election day, open to download:
-https://electionresultsfiles.sos.mn.gov/20241105/SchoolQuestions.txt and its neighbours. They cover the August and
+https://electionresultsfiles.sos.mn.gov/20241105/SchoolQuestions.txt and its neighbors. They cover the August and
 November elections. Not covered: votes held in February, April or May (many school bond votes), and anything before
 August 2016, which the state serves only through a site that turns automated visitors away.
 
@@ -308,7 +308,7 @@ def _purpose(mech: str, heading: str, text: str) -> str:
                    r"pavilion|gymnas\w+)\b", "recreation", s, flags=re.I)
         s = re.sub(r"justice center", "jail", s, flags=re.I)
         return s if re.search(r"early (learning|care)", s, re.I) else re.sub(r"\b(school|educat|student)\w*", " ", s, flags=re.I)
-    if mech in ("governance", "alcohol"):                                 # about who decides, or about licences
+    if mech in ("governance", "alcohol"):                                 # about who decides, or about licenses
         return "public_safety" if re.search(r"police", f"{heading} {text}", re.I) else "other"
     if re.search(r"child care|building code|\brents?\b", heading, re.I):
         return "other"

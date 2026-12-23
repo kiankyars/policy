@@ -59,7 +59,7 @@ def never_voted(v: pd.DataFrame, asked: pd.DataFrame) -> pd.DataFrame:
         p = pd.DataFrame({"gov_id": ids[r], "date": pd.to_datetime(dates[c]), "state": st, "gov_type": kind})
         for lo in range(0, len(p), 400_000):
             q = p.iloc[lo:lo + 400_000].reset_index(drop=True)
-            cols = {**home_values(q, neighbours=False), **growth(q), **traits(q)}
+            cols = {**home_values(q, neighbors=False), **growth(q), **traits(q)}
             q = pd.concat([q, pd.DataFrame(cols, index=q.index)], axis=1)
             parts.append(q[[c for c in KEEP if c in q]].dropna(subset=["hv_3", "hv_trend"], how="any"))
     return pd.concat(parts, ignore_index=True)

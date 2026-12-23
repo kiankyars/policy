@@ -95,7 +95,7 @@ is the typical one over all scramblings; the tables above show a single one.
 
 {table(rows, ["Outcome", "Scramblings", "False alarms", "Smallest effect", "Stated error / true spread"])}
 """
-    c = read("calibration_neighbours.csv")
+    c = read("calibration_neighbors.csv")
     if c is not None:
         rows = [[r.outcome, {"gov_id": "government", "county": "county"}[r.clustered_by], int(r.runs), f"{100 * r.false_alarms:.0f}%", f"{r.stated_over_true:.2f}"] for r in c.itertuples()]
         out += f"""

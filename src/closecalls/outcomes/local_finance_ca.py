@@ -54,7 +54,7 @@ def fetch():
         part = out.with_suffix(".part")
         _curl(f"{WEB}/download/{key}/application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "-o", str(part))
         if part.stat().st_size != size:
-            sys.exit(f"{name}: {part.stat().st_size} bytes, the catalogue says {size}")
+            sys.exit(f"{name}: {part.stat().st_size} bytes, the catalog says {size}")
         part.rename(out)
         print(out.name, size, "bytes", flush=True)
         time.sleep(1)
@@ -113,7 +113,7 @@ def columns(sheet: str, label: str) -> dict[str, int]:
         add = ["rev_total", "revenue_lines"]
         if sheet == "REV_TAXES":
             add += ["taxes_total", *_first(TAXES, line), *(c for c, p in PART_OF.items() if re.search(p, line))]
-        elif sheet == "REV_LICENSES_PERMITS":               # Census counts licences as taxes, so the total does too
+        elif sheet == "REV_LICENSES_PERMITS":               # Census counts licenses as taxes, so the total does too
             add += ["taxes_total"]
         elif sheet == "REV_STATE_AGENCIES":
             add += ["aid", "rev_state_aid"]
@@ -297,7 +297,7 @@ def check():
         sum(suspect::int) suspect, count(*) filter (months <> 12) not_12_months from STATE""").to_string(index=False))
     print("cities by the state's year", ca.groupby("year").size().to_dict())
     parts = ca[list(TAXES)].sum(axis=1)
-    print("taxes_total less its parts is licences: never negative beyond $5 in", f"{(ca['taxes_total'] - parts >= -5).mean():.2%}")
+    print("taxes_total less its parts is licenses: never negative beyond $5 in", f"{(ca['taxes_total'] - parts >= -5).mean():.2%}")
 
     print("\n2. Against Census, records it marks as reported: share within 1% (or $1,000) and total as a ratio, by form")
     m = q("select * from CENSUS where gov_id[1:3] = 'M06' and status = 'reported' and year >= 2003")

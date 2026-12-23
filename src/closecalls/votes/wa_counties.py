@@ -15,7 +15,7 @@ certified results fill these gaps:
 A measure with the same counts as one of that county and day in the state's file is left out here. Kitsap's few votes on measures of
 Mason County districts (North Mason schools, fire districts) are left out too, because Mason County's part is missing before 2007.
 
-One measure in two counties: only Auburn schools (King and Pierce, 2009), recognised by district, day and proposition number.
+One measure in two counties: only Auburn schools (King and Pierce, 2009), recognized by district, day and proposition number.
 The law, the rules that turn words into a share needed, the turnout condition and how renewals are told are those of wa_sos; see there.
 Before 6 November 2007 every school levy needed 60%. King and Pierce state the share needed for most of their measures.
 Kitsap prints PASSED or FAILED on some pages of 1999-2007, used as the official result; other results are computed, except those the state

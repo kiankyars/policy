@@ -26,7 +26,7 @@ in May 2003. Test: the 2018 workbook prints the outcome, and all 1,648 outcomes 
 The reports are official but typed by hand. Three tests found 63 wrong or doubtful counts (oh_sos_corrections.csv, each with
 its evidence): the same votes printed for two questions, too few or too many votes for the place and the day, and other votes or
 another winner in the school boards association's file (oh_osba) or in a county's own report (oh_counties). In 14, two printed
-numbers had changed places, mostly those of two neighbouring lines, and one question stood in a second list with its right
+numbers had changed places, mostly those of two neighboring lines, and one question stood in a second list with its right
 votes: these 15 are put right. The other 48 are refused. Before that about 1 count in 100 was wrong and 1 winner in 250.
 Misprints that no second source shows remain, mostly outside school questions.
 

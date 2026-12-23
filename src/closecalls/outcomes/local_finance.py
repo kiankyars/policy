@@ -373,7 +373,7 @@ def _month_day(fye: pd.Series, year: pd.Series) -> pd.Series:
 # years in the data (at each, 5 to 20% of governments get a new month; in other years almost none, and none after 2012).
 REFRESHED = [1972, 1977, 1987, 1991, 2000, 2012]
 # Dates that the state's own accounts show to be wrong: first and last survey year, and the month the books really close in.
-# In each case three or more records match the state's figures to 0.2% for the neighbouring year, and none for the same year.
+# In each case three or more records match the state's figures to 0.2% for the neighboring year, and none for the same year.
 CLOSES_IN = [
     ("M3673000", 1995, 2011, 6), ("M3680186", 1995, 2024, 5), ("M3600408", 2000, 2011, 12),     # Syracuse, West Hampton Dunes, Airmont
     ("M3635969", 2002, 2011, 12), ("M3639853", 2023, 2024, 12), ("M4214224", 2012, 2024, 12),   # Hudson, Kiryas Joel, Clifford PA
@@ -448,8 +448,8 @@ def suspect(d: pd.DataFrame, wrong: pd.Series | None = None) -> pd.Series:
     is missing. Or one of them is ten times, or a tenth of, both the record before and the one after; five times is enough
     if it is also five times, or a fifth of, the other one, except that a fivefold rise of revenue alone is often a real
     grant or sale. A building project is not an error: a village that builds a water plant does spend ten times its usual
-    budget. So a high record passes if, without capital outlay, it is within three times its neighbours, and the year's
-    revenue and the place's debt cover three quarters of the spending. Taxes of ten times or a fifth of both neighbours count
+    budget. So a high record passes if, without capital outlay, it is within three times its neighbors, and the year's
+    revenue and the place's debt cover three quarters of the spending. Taxes of ten times or a fifth of both neighbors count
     too, but only between two records, because a vote can change them for good. No record is judged by one that failed, or by
     those in `wrong`."""
     out = d["rev_total"].eq(0) & (d["exp_total"] > 1e5) | d["exp_total"].eq(0) & (d["rev_total"] > 1e5)
@@ -785,7 +785,7 @@ def check():
 
 
 def revenue_sharing():
-    print("""\n5. Which months does survey year Y cover? Federal revenue sharing paid its first cheque in December 1972 and its
+    print("""\n5. Which months does survey year Y cover? Federal revenue sharing paid its first check in December 1972 and its
 last in October 1986. If year Y holds the books that closed from July of Y-1 to June of Y, then in "1973" a place that closes
 in September shows none, in December one payment and in June several; in "1987" September and December show nearly a full year
 and June only the last payment.""")

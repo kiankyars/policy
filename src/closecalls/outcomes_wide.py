@@ -27,7 +27,7 @@ def read(name: str, columns=None):
 
 
 # ------------------------------------------------------------------ home values
-def home_values(v: pd.DataFrame, neighbours: bool = True) -> dict:
+def home_values(v: pd.DataFrame, neighbors: bool = True) -> dict:
     gid, date, cols = v["gov_id"], v["date"], {}
     d = read("zhvi_city")
     if d is not None:
@@ -56,7 +56,7 @@ def home_values(v: pd.DataFrame, neighbours: bool = True) -> dict:
         has = np.isfinite(cols["zc_m36"]) & np.isfinite(cols["zc_trend"])
         for m, k in [(-60, -5), (-48, -4), (-36, -3), (-24, -2), (12, 1), (24, 2), (36, 3), (48, 4), (60, 5), (72, 6), (84, 7), (96, 8)]:
             cols[f"hv_{k}"] = np.where(has, cols[f"zc_m{m}"], cols[f"fh_y{k}"])
-            if neighbours:      # the county's other places of that kind, same years, same index; `alone` marks places without any
+            if neighbors:      # the county's other places of that kind, same years, same index; `alone` marks places without any
                 z = np.where(has, city.nearby(gid, date, BASE_M, m), tract.nearby(gid, date, BASE_Y, k))
                 cols[f"near_{k}"], cols[f"alone_{k}"] = np.where(np.isfinite(z), z, 0.0), (~np.isfinite(z)).astype(float)
         cols["hv_trend"] = np.where(has, cols["zc_trend"], cols["fh_trend"])
@@ -318,7 +318,7 @@ def homes_total(v: pd.DataFrame) -> dict:
 def build(sources=None) -> tuple[pd.DataFrame, pd.DataFrame]:
     v, log = prepare_votes(sources)
     v = v[v["gov_type"] != "special_district"].reset_index(drop=True)
-    # Everything a school district asks for is for schools, whatever words it uses (a stadium, an arts centre).
+    # Everything a school district asks for is for schools, whatever words it uses (a stadium, an arts center).
     v.loc[v["gov_type"].eq("school_district"), "purpose"] = "schools"
     cols = {}
     for part in (home_values, growth, budgets, traits, homes_total):

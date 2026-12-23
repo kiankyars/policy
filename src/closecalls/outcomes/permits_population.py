@@ -130,7 +130,7 @@ TOWN_IS_TOWNSHIP = {"CT", "ME", "MA", "NH", "RI", "VT", "NY", "WI", "MN"}
 COUNTY_WORDS = re.compile(r"\b(COUNTY|PARISH|PARRISH|UNI\w*ATED?|UNINC|ININC|BAL OF C\w*|CENSUS DIV|\w+ ZON(ING)?( DISTRICT)?)\b")
 PLACES_NOT_COUNTIES = {"COUNTY LINE TOWN", "PARISH TOWN", "PARISH VILLAGE", "MADISON TOWNSHIP PICKAWAY COUNTY"}
 
-# Governments made by a merger: mostly a city with its county, a few pairs of neighbours. From the first year given, every
+# Governments made by a merger: mostly a city with its county, a few pairs of neighbors. From the first year given, every
 # office in the county with such a name reports for the merged government. Before it, the places had other borders, so
 # their own rows get no id. (Mergers before 1980 have 1980 here.)
 MERGED = [("02020", "ANCHORAGE", 1980, "M0203000"), ("02110", "JUNEAU", 1980, "M0236400"),
@@ -503,7 +503,7 @@ JOINED_COUNTY = {"51560": "51005", "51515": "51019"}                       # Cli
 WHOLE_COUNTY = {"M1303436": "C13059", "M1319000": "C13215", "M1321017": "C13053", "M1332528": "C13239", "M1349008": "C13021",
                 "M1381128": "C13307", "M1517000": "C15003", "M2148003": "C21111", "M3011390": "C30093", "M4732742": "C47169",
                 "M4744382": "C47127", "M4752004": "C47037"}
-# Neighbours that merged and got a new code: in files from before the merger, the parts added up.
+# Neighbors that merged and got a new code: in files from before the merger, the parts added up.
 PARTS = {"M0531190": ["M0531180", "M0574450"],                             # Helena, West Helena
          "M1349100": ["M1349084", "M1337816"],                             # McRae, Helena
          "M1710373": ["M1710370", "M1712203", "M1700958"],                 # Cahokia, Centreville, Alorton

@@ -196,7 +196,7 @@ def _title(g: pd.DataFrame) -> str:
 
 def load() -> pd.DataFrame:
     d = _read()
-    d = d[d["status"].notna()].copy()                   # drops cancelled and not-yet-held votes
+    d = d[d["status"].notna()].copy()                   # drops canceled and not-yet-held votes
     d["voted"] = d["yes"] + d["no"] > 0
 
     # One ballot question can hold two authorities (so much for good, plus so much for three years) or one per school

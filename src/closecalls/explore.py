@@ -24,7 +24,7 @@ from .outcomes_wide import read
 from .panel import Series, winsor
 from .rd import rd
 
-LABELS = Path(__file__).with_name("land_use_labels.csv")       # what a yes does, read from the title by a labeller who saw no counts
+LABELS = Path(__file__).with_name("land_use_labels.csv")       # what a yes does, read from the title by a labeler who saw no counts
 
 
 def flip(v: pd.DataFrame, yes_forbids) -> pd.DataFrame:

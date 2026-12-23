@@ -74,9 +74,9 @@ def primary_table(v):
     jobs = [
         (s, dict(what="PRIMARY: home values, 3 years", spec="adjusted for prior trend"), dict(y="hv_3", covs=ADJ)),
         (s, dict(what="PRIMARY: home values, 3 years", spec="unadjusted"), dict(y="hv_3")),
-        (s, dict(what="PRIMARY: home values, 3 years", spec="also adjusted for neighbouring places"), dict(y="hv_3", covs=near(3))),
+        (s, dict(what="PRIMARY: home values, 3 years", spec="also adjusted for neighboring places"), dict(y="hv_3", covs=near(3))),
         (s, dict(what="Home values, 3 years before", spec=zero), dict(y="hv_-3")),
-        (s, dict(what="Home values, 3 years before", spec=zero + ", adjusted for neighbouring places"), dict(y="hv_-3", covs=near(-3)[1:])),
+        (s, dict(what="Home values, 3 years before", spec=zero + ", adjusted for neighboring places"), dict(y="hv_-3", covs=near(-3)[1:])),
         (s, dict(what="Home values, 2 years before", spec=zero), dict(y="hv_-2")),
         (s, dict(what="Home values, 1 year", spec="adjusted for prior trend"), dict(y="hv_1", covs=ADJ)),
         (s, dict(what="Home values, 5 years", spec="adjusted for prior trend"), dict(y="hv_5", covs=ADJ)),
@@ -407,7 +407,7 @@ def value_per_dollar(v):
                  (g, dict(tag, what="money approved within 3 years, percent of the value of homes"), dict(y="dose")),
                  (g, dict(tag, what="dollars of home value per dollar approved"), dict(y="home_change", covs=ADJ, dose="dose")),
                  (g, dict(tag, what="dollars per dollar, using the size of each bond"), dict(y="home_change", covs=ADJ, dose="dose", size="size_seen", h=h)),
-                 (g, dict(tag, what="dollars per dollar, using size and also adjusted for neighbouring places"),
+                 (g, dict(tag, what="dollars per dollar, using size and also adjusted for neighboring places"),
                   dict(y="home_change", covs=[*ADJ, "near_100", "alone_3"], dose="dose", size="size_seen", h=h))]
     t = run_jobs(jobs)
     # The wording was fixed before the unblinding: burned money would show as -0.4 or less.

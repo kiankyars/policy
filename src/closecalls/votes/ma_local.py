@@ -1,7 +1,7 @@
 """Massachusetts: local ballot questions other than Proposition 2 1/2 votes, at state elections, 1970 to now.
 
 Sources
-  1972 to 2026  the state's election results site, https://electionstats.state.ma.us, every question labelled "Local
+  1972 to 2026  the state's election results site, https://electionstats.state.ma.us, every question labeled "Local
                 Question" or "County Question" (one page each, with yes, no and blank votes by town). It has none for
                 2016 and 2020 and lacks 1970 and 1974.
   1970, 1974    the state's printed "Election Statistics" (Public Document 43), scanned on archive.org:
@@ -15,7 +15,7 @@ What is kept is written question by question in ma_local_labels.csv, with a reas
 the state marks as not binding, opinion questions, Proposition 2 1/2 votes (see ma_dls), and two listed twice.
 
 Threshold: more yes than no votes, blanks not counted, for every kind of question here.
-  liquor licences      G.L. c.138 s.11: "a majority of the votes cast in a city or town in answer"
+  liquor licenses      G.L. c.138 s.11: "a majority of the votes cast in a city or town in answer"
   horse and dog races  G.L. c.128A s.14, the same, but the county decides
   fluoride             G.L. c.111 s.8C
   Community Preservation Act (surcharge on property tax bills), its changes and its repeal: G.L. c.44B s.3 and s.16

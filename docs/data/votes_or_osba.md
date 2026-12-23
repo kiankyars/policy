@@ -17,6 +17,6 @@
 **What to watch.**
 - The table is not complete. Two winners are known to be missing: Scappoose's $108.9 million bond of November 2026 and Linn-Benton Community College's bond of November 2000. No missing failure was found, but the check could only look where a list of winners or a county index existed.
 - Bonds are marked "new". Whether a levy renews an older one is not stated, so levies are "unknown".
-- The fairness screen drops nothing. Bonds in 2025-26 lean towards passing (6 of 6 close ones).
+- The fairness screen drops nothing. Bonds in 2025-26 lean toward passing (6 of 6 close ones).
 
 **Terms.** An association's data with no stated license, so the output stays out of git (`data/interim/votes/`).

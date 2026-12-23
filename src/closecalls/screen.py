@@ -2,7 +2,7 @@
 
 Some officials record a measure only when it passes. Near the line that leaves too few failures, and comparing the many
 recorded winners with the few recorded losers is no longer a coin toss. The screen looks at vote counts only, never at
-outcomes, so it cannot favour any result.
+outcomes, so it cannot favor any result.
 
 1. Lists that outside evidence shows to be missing defeats are set aside whole (INCOMPLETE).
 2. A cell is one source, one mechanism, school districts or other governments, new measures or renewals. Its years are cut

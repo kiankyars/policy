@@ -2,12 +2,12 @@
 
 Source: Trust for Public Land, LandVote database, https://tpl.quickbase.com/db/ba72nhu5n (public table; its CSV export
 includes the vote counts, which the web view hides). (c) Trust for Public Land, all rights reserved: we may use it and
-must cite it, but no licence lets us pass it on, so the cleaned file is private. Cite as: Trust for Public Land,
+must cite it, but no license lets us pass it on, so the cleaned file is private. Cite as: Trust for Public Land,
 LandVote, 2026, www.landvote.org.
 
 Result: the database's own Pass? field ("official" here means stated by the source, not certified by a county). Two
 entries are corrected because the law and the later history show they are wrong; see WRONG. Results that a court or a
-turnout rule cancelled are left without a result, so the validator sets them aside.
+turnout rule canceled are left without a result, so the validator sets them aside.
 
 Threshold: a simple majority, except as below. A note such as "60% req." agrees with these rules wherever there is one,
 save Santa Monica 2006 (the note says majority; the ordinance needed two-thirds, https://ecode360.com/42741001).

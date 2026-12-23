@@ -128,7 +128,7 @@ def test_a_list_without_defeats_does_not_take_wins_from_a_sound_one():
     assert drop_repeats(v, sound=pd.Series([False, False]))["vote_id"].tolist() == ["a"]
 
 
-def test_neighbours_are_the_countys_other_places_of_that_kind(monkeypatch):
+def test_neighbors_are_the_countys_other_places_of_that_kind(monkeypatch):
     """Eight cities in two counties grow at known rates; a ninth place of another kind in the first county must not count."""
     ids = [f"M39{i:05d}" for i in range(8)] + ["S3900099"]
     county = {g: "39-001" if i < 4 or i == 8 else "39-003" for i, g in enumerate(ids)}

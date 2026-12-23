@@ -18,7 +18,7 @@ Source: https://electionstats.state.ma.us (pages saved by ma_local). Threshold: 
 https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section21C ("a majority of the persons voting
 thereon"). Results are computed. A question to "assess an additional" sum is worded the same way for a lasting override
 and for a one-year capital purchase; only North Brookfield 2014 (two police cars) names a purchase, and it is the one
-labelled capital_exclusion.
+labeled capital_exclusion.
 """
 from __future__ import annotations
 
