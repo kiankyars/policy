@@ -23,4 +23,4 @@
 - "Replacement" and "substitute" levies are marked as renewals, though a replacement can raise the tax.
 - The list shows about 55 income taxes as plain levies (a per cent sign, a rate such as .0075, or the state's report gives them away); we put them right.
 
-**Terms.** The site says "Copyright, all rights reserved", so the file stays out of the public repository.
+**Terms.** The site says "Copyright, all rights reserved", so the file stays out of the public repository. The robots file of the association's main site turns away crawlers that collect text for AI training, Anthropic's among them, and lets others in. We have no copy of a robots file of the database's own address.

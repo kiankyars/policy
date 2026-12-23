@@ -18,4 +18,6 @@
 - Of 60 random titles one had a wrong label (an extension called new, since fixed).
 - The fairness screen drops nothing. Close bonds lean toward passing (35 of 57 days, p = 0.11), though every contest on the ballot is in the files.
 
+**Download.** `python -m closecalls.votes.co_fetch` gets the state's files.
+
 **Terms.** The counts are public records. The associations' lists state no license, so the output stays out of git (`data/interim/votes/`).

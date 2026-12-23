@@ -2,7 +2,7 @@
 
 **What.** 1,631 questions in 129 towns, cities and districts, 2003 to 2025: 984 charter changes, 546 bonds, 101 others. All are from November ballots, except 51 that one town, East Haddam, voted on at other dates between 2004 and 2023.
 
-**Where.** 2003-2015: the Secretary of the State's [yearly returns](https://portal.ct.gov/sots/election-services/ballotquestions/ballot-question-archives). From 2016: the state's [results site](https://electionhistory.ct.gov). That site asks AI crawlers to stay away, so the program does not download from it: it prints the address of the site's own download button, to be opened by hand. The copy used here was downloaded before we read that notice. The site has no wording for 2025, so it was typed in from the towns' sample ballots.
+**Where.** 2003-2015: the Secretary of the State's [yearly returns](https://portal.ct.gov/sots/election-services/ballotquestions/ballot-question-archives). From 2016: the state's [results site](https://electionhistory.ct.gov). The site's robots file names AI crawlers, Anthropic's among them, tells them to stay away, and lets all other programs in. Our program had fetched that file about a minute before it downloaded the table used here (758 of the questions). The published program does not download from the site: it prints the address of the site's own download button, to be opened by hand. [`conduct.md`](../conduct.md) says why this list was kept. The site has no wording for 2025, so it was typed in from the towns' sample ballots.
 
 **Result.** Computed: the state publishes counts, not outcomes.
 

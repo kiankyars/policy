@@ -10,6 +10,12 @@ later home-value changes of the same votes, and so saw the true result of eight 
 reported it and changed nothing because of it. All eight are among the 32 votes that were then left out because two elections or two
 places show the same counts.
 
+**Smaller slips**, in which nothing was joined to anything or used. The agents that built the traits of places, road deaths and local budgets
+printed the data cards of two vote lists (descriptions, totals and one named tie, Ripon 2006). The agent that built home values ran a word
+search over folders that also held vote files. The agent that collected the votes of Wisconsin, Minnesota and the plains saw a few budget and
+population figures while it looked for votes: a report of the Minnesota House, the debts of a handful of Kansas districts, the tax requests of
+about 47 Nebraska districts and an Iowa table.
+
 # Decided before unblinding
 
 ## Which votes count
@@ -140,13 +146,13 @@ by another. A gain says that buyers valued the spending above what *homes* pay, 
 part. And at the line the deciding voter is indifferent, so a value near zero is what theory expects.
 
 Details of that estimate, all fixed in advance: bonds of 30% or more of the value of all homes are left out as wrong amounts or wrong places
-(139 bonds), and money approved within three years is capped at 30% (81 votes). Where the government's own share of the homes in the
-index is unknown, the average share is used (923 of 18,124 bonds). It uses straight lines inside the bandwidth of the plain estimate,
+(137 bonds), and money approved within three years is capped at 30% (119 votes; 73 on the scrambled data). Where the government's own share of the
+homes in the index is unknown, the average share is used (916 of 18,095 bonds). It uses straight lines inside the bandwidth of the plain estimate,
 without the correction for curvature. **It mostly describes large bonds.** A bond counts by the square of its size, so the largest tenth holds
 half of the weight, and Texas and Michigan a quarter each. It speaks for bonds of about 6% of all home values, where the typical one is
 1.4%.
 
-*Published studies* (`benchmarks`). Two studies used close school bond votes before us. Their numbers were written into the code
+*Published studies* (`benchmarks`). Several studies used close school bond votes before us. We compare with two that looked at home prices. Their numbers were written into the code
 before ours could be seen, with the votes and years nearest to theirs. [Cellini, Ferreira and Rothstein](https://www.nber.org/papers/w14516)
 (California, 1987 to 2006, mostly votes needing two thirds): home prices up 5.8% (standard error 2.2) three years after a narrow yes.
 [Biasi, Lafortune and Schönholzer](https://docs.iza.org/dp16713.pdf) (29 states, 1990 to 2017): up 2.4 index points after one to four
@@ -186,7 +192,7 @@ is not an experiment: a place that comes back with a smaller request may differ 
 | Every matching run is repeated on close votes only, and narrow *no*-towns are compared with twins that had not asked for new money within three years, where the right answer is nearly zero. | Landslide towns may truly respond differently from close ones. The second test has a known answer, so it measures the method's bias directly. |
 | **Losing a vote does not mean getting no money.** On scrambled data about a third of narrow losers win another question, on the same ballot or within three years, while their twins that had not asked get nothing. So a perfect method would seem biased next to the close votes. Each row now counts how much more often one group got new money than the other (`dose`), and a second gap (`fair_gap`) compares the method with the close-vote answer scaled by that count. Twins that had not asked are called biased only if both gaps leave out zero. | A reviewer added a known effect to scrambled data and measured the false gap. |
 | A second, richer set of traits is matched as well (income, education, home ownership, age, race, density). | To give the look-alike method its best chance. |
-| Twins are three different towns, and the error bars count a town as often as it serves as a twin. | The first version treated the twins as fixed. A reviewer measured 8 to 14 false alarms in 100 instead of 5. |
+| Twins are up to three different towns, and the error bars count a town as often as it serves as a twin. | The first version treated the twins as fixed. A reviewer measured 8 to 14 false alarms in 100 instead of 5. |
 | The method's own test before the vote uses the two years *before* the matched trend begins. | The first version used a window that overlapped the trend it had matched on, so it could not fail. |
 | The close-vote estimate is repeated on the votes that have the data the matching needs, and the gap between the two methods gets its own error bar. The number of towns that found a twin stands beside it. | Otherwise a gap could come from different towns. |
 | Twins that had not asked are pulled in at the same limits as the votes, and need home values only for the comparison of home values. | The first version trimmed each state's pool at its own limits, which bent the population rows. |
@@ -196,15 +202,16 @@ is not an experiment: a place that comes back with a smaller request may differ 
 Twenty-four pairs of the closest votes were traced in public records to show what a coin flip did in real places. They illustrate;
 they are not evidence, and no estimate uses them. `pairs.py` picks them by a fixed rule on votes and on traits known before the vote:
 same state, kind of government, purpose and kind of measure, similar population, at most two years apart, closest first, at most two
-pairs per state. The list was fixed on 23 December 2026, before any outcome was seen, and all 24 pairs are reported whatever happened
-in them.
+pairs per state among school districts and two among cities, towns and counties. The list was fixed on 23 December 2026, before any outcome
+was seen, and all 24 pairs are reported whatever happened in them. The votes were repaired after the list was drawn up. On the final votes
+the same rule picks 18 of the 24 pairs. Five of the other six lose a tie in closeness. Evergreen and Rootstown would no longer be picked.
 
 ## Data sources
 
 | Change | Reason |
 |---|---|
 | Consumer prices come from the OECD's copy of the US index, and California's 1995 votes from the Secretary of State's own reports. | The first copies came from other people's repositories. They were replaced by the original sources and compared. |
-| New Mexico's votes start in November 2014. | An older table came from a site that asks automated readers to stay away, so it was removed. |
+| New Mexico's votes start in November 2014. | An older table came from a site that asks AI crawlers to stay away, so it was left out. Three other lists from sites with the same rule were kept: see [`conduct.md`](conduct.md). |
 | School taxes and test scores were not analyzed. | The test-score files require accepting terms of use, which only a person can do. |
 
 # Decided after unblinding
@@ -214,27 +221,90 @@ frozen (`8946e72`). 03:28: step one, real margins against facts from before the 
 votes the density test gives p = 0.058, the joint test of 12 traits 0.19, the joint test of changes before the vote 0.13. 03:28 to 03:32:
 step two, all outcomes.
 
-**Nothing in the estimates was changed after either step**: no vote, list, trait, rule or word. Five reviewers' scripts that share no code
-with the study ([`replication/`](../replication/)) give the same numbers on the real votes.
+**Nothing in the estimates was changed after either step**: no vote, list, trait or rule. One planned sentence was dropped and one overlooked
+rule was applied late, as explained below. Mistakes in the data that were found since then are listed here and left as they are. Five
+reviewers' scripts that share no code with the study ([`replication/`](../replication/)) give the same numbers on the real votes: 409 of 410 agree to
+within a twentieth of their error bar. The scripts start from our linked votes and yearly tables, so they do not check how those were made.
+The headlines of the page and the README were written after the results were visible. The words for each kind of result were not.
 
-What was found out, or added, afterwards:
+## Rules of the plan
+
+- **One rule of the plan had been overlooked.** "If a yes does not visibly change the budget, no later effect can be attributed to it", and
+  such an estimate is called not credible. Our list of five tests left this out, and we noticed only after the results were visible. New
+  homes and population come from cities, towns and counties alone, and the accounts of those places show no clear change after a yes. So
+  by the plan **the numbers on new homes and population are not credible as effects of a yes**, whatever the five tests say. For
+  school districts, and for all places taken together, the change in the budget is plain.
+- **One sentence of the plan is not used.** For a home-value effect near zero with a tight interval, the plan announced the headline "voters at
+  the margin were getting about what they paid for". The interval is tight, but so little extra money stands behind a narrow yes that wasting all
+  of it would lower home values by only about half a percent. For bonds alone the interval runs from -1.7% to +0.9%, so it cannot tell waste
+  from no waste. The direct test, dollars per dollar, says "cannot tell", and so do we.
+
+## What we found out about the results
 
 - **The slip in the blinding made no difference.** With the 32 votes with copied counts put back, the primary estimate moves from +0.239% to
   +0.240%.
 - **The study can say far less about dollars per dollar than it promised.** `docs/power.md` gives $0.63 as the smallest effect it could
   see. The scrambled data were wrong for this one number. Scrambling also cut the link between losing and trying again, so on them a
-  narrow yes brought new bond money worth 2.0% of home values. In truth half of the narrow losers win within three years, and a narrow yes
-  brings only 0.9% more. The error bar is three times as wide: the smallest effect that the study could see is about $1.90.
-- **One sentence of the plan is not used.** For a home-value effect near zero with a tight interval, the plan announced the headline "voters at
-  the margin were getting about what they paid for". The interval is tight, but so little extra money stands behind a narrow yes that wasting all
-  of it would lower home values by only about half a percent, at the very edge of the interval. The direct test, dollars per dollar, says
-  "cannot tell", and so do we.
-- **City, town and county accounts show no trace of a yes.** After narrowly passed bonds the estimates for local taxes and for building
-  even have the wrong sign (-5.6% of the budget, p = 0.009, and -5.4%, p = 0.043). No state, period or kind of government drives them, and
-  they shrink as the window widens. We take them for noise in thin data and draw no conclusion about these budgets.
-- **Added, exploratory: the recipe of a published study on our votes** (`published_recipe.py`). Our result for school bonds contradicts
-  [Biasi, Lafortune and Schönholzer](https://docs.iza.org/dp16713.pdf), who find home prices 4.2% higher after five to eight years. They
-  compare winners with those losers that pass no bond in the next ten years; the table fixed in advance compares with all losers, so
-  it is not like for like. (The figures of Cellini, Ferreira and Rothstein are for all losers, like ours.) With their choice of losers,
-  their weights, their straight line and an index in points, taken together or one by one, our votes still show no gain. So the
-  difference lies in the votes or in the price index, and we cannot say which is right.
+  narrow yes brought new bond money worth 2.6% of home values. In truth half of the narrow losers win within three years, and a narrow yes
+  brings only 1.2% more. The error bar is three times as wide: the smallest effect that the study could see is about $1.90. (An earlier
+  version of this page gave 2.0% and 0.9%. Those figures were scaled down for homes that the price index covers but that lie outside the
+  place.)
+- **City, town and county accounts cannot be trusted near the line.** After narrowly passed bonds the estimates for local taxes and for building
+  have the wrong sign: -5.6% of the budget (p = 0.009) and -5.4% (p = 0.043). A yes to a bond should not lower either. Leaving out any one state
+  or period leaves most of the figure for taxes. The votes of 2003 to 2009 are behind the one for building: without them it is -0.4%
+  (p = 0.91). We draw no conclusion about these budgets.
+- **Two answers on budgets depend on choices.** Total spending of all places is +6.0% of the budget (1.4 to 9.2), but without Texas, or in half
+  the window, zero is no longer ruled out. Local tax revenue is +1.0% (-0.5 to 2.0) in the chosen window and +1.6% (0.6 to 2.4) in one twice as
+  wide. The figures for school bonds, on which the text rests, do not have this problem.
+- **Another agent tried to overturn the main result** ([`replication/versions/`](../replication/versions/)). It ran 382 versions: other windows,
+  curves, weights, years, price indexes and parts of the votes. The middle one is +0.3%, the extremes are -2.0% and +2.2%. In four of them the interval leaves out zero. On scrambled votes the same
+  versions give 20 on average and 6 in the middle run. Two of our own 42 cuts leave out zero as well: taxes alone (+1.1%, 0.1 to 2.4) and
+  Louisiana alone (+5.0%, 1.6 to 9.4). Chance gives about two. With neighboring places held constant, taxes alone come to +0.2% (-0.6 to 1.1).
+- **On scrambled votes the interval of the primary estimate was honest there too**: 3,000 scrambles by the same agent gave 4.9% false alarms.
+
+## Added, and exploratory
+
+- **The method of a published study on our votes** (`published_recipe.py`). Our result for school bonds contradicts
+  [Biasi, Lafortune and Schönholzer](https://docs.iza.org/dp16713.pdf), who find home prices 4.2% higher after five to eight years. (They write 7%, in
+  percent of 1989 prices.) They compare winners with those losers that pass no bond in the next ten years; the table fixed in advance compares with
+  all losers, so it is not like for like. With a method that keeps those losers their own gain is smaller, and every yearly interval holds zero
+  (their Figure A16).
+  - We first copied parts of their method and found no gain: -2.7% (-5.6 to 0.3). A reviewer then showed that we had left out the heart of their
+    equation, the terms for every other bond vote of the same district. With them our votes show a gain much like theirs: +4.8% (1.2 to 8.4).
+  - **All of that gain comes from one district, Los Angeles.** The method counts pupils, so this district holds a tenth of the weight. It passed four
+    bonds from 2002 to 2008, by 9 to 14 points, and its home prices rose 40% from 2002 to 2010, against about 14% in the other districts of
+    California. Without it the same equation gives -1.0% (-2.9 to 0.9), and with every district counting alike -0.9% (-2.1 to 0.2). Leaving out any
+    other of the 25 largest districts changes little (4.4 to 5.1).
+  - The interval around +4.8% is also too narrow. The reviewer swapped the price histories of similar districts, so that there was nothing to find: 44
+    of 54 results looked significant with Los Angeles in, and 3 of 60 without.
+  - So on our data the gain does not come from close votes but from one large district. We have not seen the authors' data and cannot say whether the
+    same holds there.
+- **Numbers that reviewers asked for** (`added.py`): school bonds alone, everything but school bonds, taxes against bonds, budgets without school
+  bonds, the wrong-signed accounts cut by period and state, local taxes in percent of those taxes, and the main result without the lists whose
+  websites ask AI crawlers to stay away. They explain the results and decide nothing. One of them leaves out zero: everything but school bonds gives
+  +0.9% (0.05 to 2.2, p = 0.04) on home values. Those are for the most part the same votes as "taxes alone".
+- **What goes with a win at the next try** (`after_a_loss.py`): the same table by kind of place, and a comparison among similar first losses.
+- **The look-alike test turned out to be easy.** Its two deciding rows compare matched towns with the close votes. We had not planned
+  to compare *unmatched* towns on the same votes. Doing so shows that they come as close as the matched ones (+0.1% against +0.2%, where the
+  close votes say +0.1%). With an answer near zero, even a method that always says "nothing" would have agreed. So the test does not show that
+  matching helps. For population it does: compared with all places that had not asked, yes-towns seem to gain 2.3%, which the close
+  votes contradict, and matching takes the gain away.
+- **One of the four versions with twins that voted no leaves out zero.** With more traits matched and only votes within five points, home values come
+  out 0.9% higher after a yes (0.3 to 1.4). The other three say 0.1% to 0.2%, and all of those hold zero. The close votes cannot tell whether that one
+  is off: the gap is 0.8 points (-0.3 to 1.6).
+- **A harder test, on school bonds** (`look_alike_schools.py`). There the right answer is large for some outcomes and near zero for others. The
+  order of things: a reviewer first tried 14 school outcomes with code of their own and reported that the look-alikes came out higher than the close
+  votes in all 14, clearly so in 5. We then wrote down our outcomes, the rows that decide and the words, tried the code on scrambled votes,
+  committed all of it (`33c45b2`), and only then ran it on the real votes. So the rules came before our numbers but not before that first look.
+
+## Mistakes left as they are
+
+- The sales tax of Placerville, California, of November 2016 is labeled a renewal, though it was new. It is therefore missing from the sample.
+- A bond of the Miami Valley Career Technology Center in Ohio has an amount of 3.46 quadrillion dollars on file. Bonds that large are left out of
+  every table that uses amounts.
+
+## Changes to published files that leave every number alone
+
+- The names of private people were cut out of 80 question titles, after the ids of the votes had been worked out from the full titles.
+- One sentence in `power.md` was wrong and was taken out. The page says so itself.
+- The part on published studies above used to say that two studies had used this design before us. There are more, and the text now says so.

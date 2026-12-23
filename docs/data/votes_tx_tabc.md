@@ -16,4 +16,4 @@
 - 89 of 90 votes in 2019 to 2021 passed; the commission's petition files agree.
 - A city's own vote outranks its precinct's and its county's. Justice precincts are not governments and are never linked.
 
-**Terms.** Public state records; the commission's site sets no limit on reuse.
+**Terms.** Public state records; the commission's site sets no limit on reuse. The older lists (1,220 of the 1,345 votes) are copies from Common Crawl, whose own terms of use also apply.

@@ -1,15 +1,23 @@
-# Notes on the 24 pairs
+# Notes on the 24 pairs of places
 
-The page shows 24 pairs of places where one question just passed and a similar one just failed. [`deviations.md`](deviations.md) says how they were picked, before
+The page shows 24 pairs of places, one narrow yes and one narrow no in each. They were picked by a fixed rule before
 any result was seen. They illustrate; no estimate rests on them. AI agents traced them in public records and wrote the cards, and other agents reopened the sources on
 23 December 2026 and checked every statement. This page says where each count comes from, when the losing side got its yes after all, and what we could not confirm.
 
-In 16 of the 24 pairs the losing side won a vote for the same purpose within three years. In 4 it took six years or more. In 4 we found none.
+In 16 of the 24 pairs the losing side won a vote for the same purpose within three years. In 4 it took six years or more. In 4 we found none for the same project.
+
+**The rule.** New taxes and bonds from 2004 to 2019 with 300 votes or more, both within half a point of the line for school districts and within one point for other places. Same state, same kind of
+government, same purpose, same kind of measure, at most two years apart, and populations within a factor of 1.5 (2 for places other than school districts). The closest pairs come first, each place is
+used once, and there are twelve pairs of school districts and twelve of cities, towns and counties, with at most two pairs per state in each twelve.
+
+**What has changed since.** The votes were repaired after the list was drawn up. On the final votes the same rule picks 18 of these 24 pairs. For five of the other six (2, 4, 5, 14 and 15) another
+pair is just as close, and the order in the file decides. Pair 8, Evergreen and Rootstown, would no longer be picked. We kept the list as it was. The program is `src/closecalls/pairs.py`. The table
+it writes is not in this repository, because some of its rows come from lists that may not be passed on.
 
 | | Pair | Where the counts come from | When the losing side got its yes |
 |---|---|---|---|
 | 1 | Manchester, Michigan (schools) (748 to 747, 2014-08-05) and East Jordan, Michigan (schools) (525 to 526, 2016-08-02) | Michigan Treasury's bond list and, for Manchester, the [Washtenaw County canvass](https://electionresults.ewashtenaw.org/electionreporting/aug2014/canvassreport1245.html). | May 2017, for the same purposes. |
-| 2 | Manchester, Summit County, Ohio (schools) (1,302 to 1,301, 2013-11-05) and Brookville, Ohio (schools) (858 to 860, 2013-05-07) | The Ohio School Boards Association's database, which calls itself unofficial. A radio report confirms the two-vote loss. | May 2014, third try, 5.25 mills instead of 5.5. For November 2013 the database shows a gap of 51 votes, the radio station 44. |
+| 2 | Manchester, Summit County, Ohio (schools) (1,302 to 1,301, 2013-11-05) and Brookville, Ohio (schools) (858 to 860, 2013-05-07) | The Ohio School Boards Association's database, which calls itself unofficial. A radio report confirms the two-vote loss. | May 2014, third try, $5.25 per $1,000 instead of $5.50. For November 2013 the database shows a gap of 51 votes, the radio station 44. |
 | 3 | Hart, Michigan (schools) (997 to 992, 2015-05-05) and Dundee, Michigan (schools) (405 to 409, 2015-08-04) | Michigan Treasury's bond list. | November 2017, for a smaller and different list of works. |
 | 4 | Mount Vernon, Texas (schools) (689 to 681, 2014-05-10) and Clifton, Texas (schools) (380 to 380, 2014-05-10) | Texas Bond Review Board. Clifton's result was first announced as [a pass by one vote](https://hillcopartners.com/archive-old-system-articles/education-june-update/). | May 2016, third try. |
 | 5 | Holliday, Texas (schools) (433 to 425, 2013-05-11) and Somerville, Texas (schools) (485 to 493, 2014-11-04) | Texas Bond Review Board. For Holliday a local station reported 443 to 425 the next day, which would be 18 votes apart instead of 8. We found no county canvass. | May 2016, third try. The state table repeats the 2014 count in reverse for that vote; a radio station reported 327 to 312. The wrong row is left out of the study. |
@@ -20,7 +28,7 @@ In 16 of the 24 pairs the losing side won a vote for the same purpose within thr
 | 10 | Lakewood district, Snohomish County, Washington (schools) (1,995 to 1,325, 2014-04-22) and Pioneer district near Shelton, Washington (schools) (1,663 to 1,129, 2014-04-22) | Washington Secretary of State. The bonds needed 60%. | February 2015. |
 | 11 | Half Moon Bay area, California (Cabrillo schools) (4,864 to 3,969, 2018-06-05) and Wasco, California (high school district) (1,838 to 1,526, 2018-11-06) | California's election data archive. Published percentages fit both counts. The bonds needed 55%. | November 2024. A bond failed in March 2020. |
 | 12 | Pasco, Washington (schools) (6,270 to 4,167, 2017-11-07) and South Kitsap, Washington (schools) (11,049 to 7,392, 2016-02-09) | Washington Secretary of State. The bonds needed 60%. | Not found. Bonds with a second high school failed again in April 2016, 2017 and 2018, and a bond for other schools in 2023. A $21 million repair levy passed in 2018. |
-| 13 | Madison Township, Fairfield County, Ohio (318 to 314, 2018-11-06) and Orange Township, Meigs County, Ohio (220 to 221, 2018-11-06) | Ohio Secretary of State's results file only. The size and length of Orange Township's request also come from it. | Probably November 2019: the township's own rate rose by 2 mills between 2018 and 2019, and a five-year tax of that size was renewed in 2024. |
+| 13 | Madison Township, Fairfield County, Ohio (318 to 314, 2018-11-06) and Orange Township, Meigs County, Ohio (220 to 221, 2018-11-06) | Ohio Secretary of State's results file only. The size and length of Orange Township's request also come from it. | Probably November 2019: the township's own rate rose by $2 per $1,000 between 2018 and 2019, and a five-year tax of that size was renewed in 2024. |
 | 14 | Eden Township, Licking County, Ohio (204 to 198, 2008-03-04) and Morgan Township, Knox County, Ohio (163 to 164, 2006-05-02) | Ohio Secretary of State's results file only. The terms of both requests, Morgan Township's win in 2007 and Eden Township's loss in 2007 also come from it. | November 2007, the same tax. |
 | 15 | Tumwater, Washington (1,875 to 1,867, 2011-08-16) and Hoquiam, Washington (1,071 to 715, 2010-02-09) | Washington Secretary of State. Hoquiam's tax needed 60%. | April 2010. The question was worded as a renewal of the 50 cent levy then in force. |
 | 16 | Ocean Shores, Washington (1,069 to 1,066, 2010-08-17) and Castle Rock, Washington (480 to 326, 2008-11-04) | Washington Secretary of State. Castle Rock's one-year levy needed 60%. | August 2009, the same amount. |

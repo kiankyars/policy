@@ -2,7 +2,7 @@
 
 **What.** Local questions of all kinds in all 88 counties: levies, bonds, income taxes, charters, zoning, energy buying groups, liquor options. 16,571 questions, 6 May 2003 to 6 November 2018; 1,511 within 2 points of the threshold, 3,702 within 5 (without the 3,844 liquor options: 1,174 and 2,853). 75% passed.
 
-**Where.** The Secretary of State's own result lists. **How we got them needs a decision:** the state's site turns programs away, so we asked it for nothing. The files are copies in the public web archive Common Crawl, found by our access audit. The table stays out of the public repository until a person approves this. `oh_sos_files.csv` gives every original address.
+**Where.** The Secretary of State's own result lists. **How we got them.** The state's site turns programs away, so we asked it for nothing. The files are copies in the public web archive Common Crawl. The archive has its own terms, so the table is not shared here. `oh_sos_files.csv` gives every original address.
 
 **Result.** 2018: the state's own "passed" or "failed". Earlier years: worked out from the counts.
 

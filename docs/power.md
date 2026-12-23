@@ -4,8 +4,10 @@
 data the sign of every government's margin on every day was flipped by a coin, so there is no true effect in it. The distances from
 the line, the sample sizes and the noise are the real ones.*
 
-*Added after the unblinding: the figures for dollars per dollar are about three times too good. Scrambling also cut the link between
-losing and trying again. See the end of [`deviations.md`](deviations.md).*
+*Added after the unblinding: the figures for dollars per dollar are about three times too good for all bonds, school bonds and larger
+bonds, and up to 1.4 times too good for the rest. Scrambling also cut the link between losing and trying again. See the end of
+[`deviations.md`](deviations.md). We also took out one sentence. It said that a finding of "no effect" rules out effects larger than the
+smallest effect given here. That was wrong: the interval printed with each result shows what is ruled out.*
 
 **The sample.** 36,199 votes on new or increased taxes and bonds, in 9,347 governments of 44 states,
 from 1973 to 2026. 10,107 ended within 5 points of the line, 4,245 within 2 points and
@@ -13,8 +15,7 @@ from 1973 to 2026. 10,107 ended within 5 points of the line, 4,245 within 2 poin
 7,600, population for 2,866 and permits for 2,030.
 
 **How to read the tables.** "Smallest effect" is the true effect that this study would find (at the 5% level) in four of five tries.
-A finding of "no effect" rules out effects larger than about this; it says nothing about smaller ones. Permits are homes per 1,000
-people and year.
+Permits are homes per 1,000 people and year.
 
 ## Main results
 

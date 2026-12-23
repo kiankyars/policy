@@ -29,4 +29,6 @@ town and day), and the fairness screen drops nothing.
   opinion or had no clear legal effect, and tax-cap votes.
 - Carlisle 1996 (wine and beer, 1,267 to 1,265) was asked again in 2004, so a recount may have changed it.
 
+**Names.** One title named a private person. The name was cut after the ids were made, so the id no longer follows from the title there.
+
 **Terms.** Government election records. The books are in the public domain.

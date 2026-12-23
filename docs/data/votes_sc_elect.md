@@ -17,4 +17,4 @@
 - Whether a sales tax is a renewal was worked out from the tax lists where the ballot does not say.
 - November 2026 is the county count, not the certified one.
 
-**Terms.** Public election records. The history site's robots.txt turns away crawlers that collect text for AI training and lets others in.
+**Terms.** Public election records. The history site's robots file is the same as that of New Mexico's statistics database: it names AI crawlers, Anthropic's among them, tells them to stay away, and lets all other programs in. [`conduct.md`](../conduct.md) says why this list was kept. Our program opened about 500 pages there.

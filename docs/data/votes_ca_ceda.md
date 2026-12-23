@@ -15,3 +15,5 @@
 - Close renewals of parcel taxes mostly pass (44 of 58). Keep renewals apart from new taxes.
 - A pass is not always a tax. Some citizens' taxes were collected years late (Fresno P 2018, San Diego C 2020), and one was struck down (San Francisco M 2022).
 - Questions are often cut short, and per-parcel amounts are left blank.
+
+**Terms.** The university marks the archive "Open Access". The Secretary of State permits release of the 1995 reports.
