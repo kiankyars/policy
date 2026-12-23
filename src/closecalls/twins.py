@@ -65,8 +65,8 @@ def match_att(treated: pd.DataFrame, pool: pd.DataFrame, y: str, covs: list[str]
     return res, score
 
 
-def naive_gap(df: pd.DataFrame, y: str, exact: list[str]) -> dict:
-    """Passed minus failed within state and year, no other adjustment, clustered by town."""
+def naive_gap(df: pd.DataFrame, y: str, exact: list[str], share: bool = False):
+    """Passed minus failed within state and year, no other adjustment, clustered by town. With `share`, also each town's share in the error."""
     import statsmodels.api as sm
     d = df[["gov_id", "passed", "w", y, *exact]].replace([np.inf, -np.inf], np.nan).dropna()
     g = d.groupby(exact)
@@ -75,5 +75,9 @@ def naive_gap(df: pd.DataFrame, y: str, exact: list[str]) -> dict:
     x = dm(d["passed"].astype(float))
     m = sm.WLS(dm(d[y]), x, weights=d["w"]).fit(cov_type="cluster", cov_kwds={"groups": pd.factorize(d["gov_id"])[0]})
     lo, hi = m.conf_int().iloc[0]
-    return dict(y=y, est=float(m.params.iloc[0]), se=float(m.bse.iloc[0]), lo=float(lo), hi=float(hi),
-                n_treated=int(d["passed"].sum()), n_pool=int((~d["passed"]).sum()), n_matched=len(d))
+    out = dict(y=y, est=float(m.params.iloc[0]), se=float(m.bse.iloc[0]), lo=float(lo), hi=float(hi),
+               n_treated=int(d["passed"].sum()), n_pool=int((~d["passed"]).sum()), n_matched=len(d))
+    if not share:
+        return out
+    u = d["w"] * x * m.resid / (d["w"] * x ** 2).sum()
+    return out, u.groupby(d["gov_id"]).sum()
