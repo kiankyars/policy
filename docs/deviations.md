@@ -121,11 +121,13 @@ lead, not a finding: it had no power calculation in advance, and it holds dozens
 
 - **Every line stands beside the same thing measured before the vote and beside the smallest effect it could have seen.**
 - Questions in which yes forbids something are turned around, so that a positive margin always means the freer choice.
-- What a yes does in a land-use question (more building or less) was read from the titles alone, by an agent that saw no counts and
-  no outcomes. The labels are in `land_use_labels.csv`.
+- What a yes does in a land-use question (more homes or fewer) was read from the titles alone, by an agent that saw no counts and
+  no outcomes, for the 791 questions within 15 points of the line. The labels are in `land_use_labels.csv`: 202 more, 165 less, 278 not
+  about homes, 146 unclear. On scrambled data the smallest detectable effect is 5.5 homes per 1,000 residents a year, where 4.3 is
+  usual, and 22% for home values. So this study cannot answer the land-use question with the votes it has.
 - Road deaths are counted per 100,000 residents and year, five years after against five before, with places weighted by residents
   (100,000 at most). On scrambled data the smallest detectable effect on deaths in crashes with a drinker is 5.3, where 5.9 is
-  usual. So this study cannot answer the alcohol question with the votes it has, whatever the line says.
+  usual. So it cannot answer the alcohol question either, whatever the line says.
 - **Added:** the yearly votes on whole school budgets in New York and New Jersey. A no there means a second try or a cut, not a
   missed tax, so these votes stay out of the main sample.
 

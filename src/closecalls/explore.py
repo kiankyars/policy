@@ -79,7 +79,8 @@ def main(argv=None):
         lab = lab[lab["effect_of_yes"].isin(["more", "less"])]
         lab = flip(lab, lab["effect_of_yes"].eq("less"))
         groups += [("land use", lab, [homes, value, people]), ("land use, rules for the whole place", lab[lab["subject"].eq("whole place")], [homes, value, people])]
-    jobs = [(g, dict(question=q, outcome=o, when=when), dict(y=y, covs=covs)) for q, g, outcomes in groups for o, columns in outcomes for y, covs, when in columns]
+    jobs = [(g, dict(question=q, outcome=o, when=when, **(dict(usual=g["permits_level"].mean()) if o == homes[0] else {})), dict(y=y, covs=covs))
+            for q, g, outcomes in groups for o, columns in outcomes for y, covs, when in columns]
     t = pd.concat([run_jobs(jobs), pd.DataFrame(alcohol(v))], ignore_index=True)
     percent = t["outcome"].isin([value[0], people[0], "Pupils, percent"])
     for c in ("est", "se", "lo", "hi", "smallest_detectable"):

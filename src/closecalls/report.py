@@ -99,8 +99,9 @@ def main(argv=None) -> str:
     after = explore[~explore["when"].eq("before the vote") & explore["p"].notna()]
     out += ["## Exploratory", "", f"Leads at most, never findings. Of the {len(after)} lines about the years after the vote, {(after['p'] < 0.05).sum()} have p < 0.05; "
             f"luck alone would give about {0.05 * len(after):.0f}.", "",
-            table([[r.question, r.outcome, r.when, num(r.est, digits=2), interval(r, digits=2), f"{r.p:.3f}" if r.p == r.p else "", num(r.smallest_detectable, digits=1).strip("+")] for r in explore.itertuples()],
-                  ["Question", "Outcome", "When", "Effect", "95% interval", "p", "Smallest effect it could see"]), ""]
+            table([[r.question, r.outcome, r.when, num(r.est, digits=2), interval(r, digits=2), f"{r.p:.3f}" if r.p == r.p else "", num(r.smallest_detectable, digits=1).strip("+"),
+                    num(r.usual, digits=1).strip("+")] for r in explore[explore["est"].notna()].itertuples()],
+                  ["Question", "Outcome", "When", "Effect", "95% interval", "p", "Smallest effect it could see", "Usual level"]), ""]
     out += ["## Whose votes these are", "", "Share of the weight inside the primary estimate.", "",
             table([[r.by, r.group, f"{100 * r.share:.0f}%", f"{r.votes:,.0f}"] for r in places[places["share"] >= 0.01].itertuples()], ["By", "Group", "Share", "Votes"]), ""]
     text = "\n".join(out)
