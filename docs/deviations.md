@@ -129,6 +129,9 @@ lead, not a finding: it had no power calculation in advance, and it holds dozens
 - **Added:** the yearly votes on whole school budgets in New York and New Jersey. A no there means a second try or a cut, not a
   missed tax, so these votes stay out of the main sample.
 
+*After a narrow loss* (`after_a_loss.py`). How soon places ask again, for how much, and how the second try ends. This describes votes and
+is not an experiment: a place that comes back with a smaller request may differ from one that repeats the old one.
+
 ## The look-alike test (question 5)
 
 | Change | Reason |

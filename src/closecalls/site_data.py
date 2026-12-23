@@ -67,7 +67,7 @@ def main() -> None:
     SITE.mkdir(exist_ok=True)
     data = {"blind": a.blind, "facts": json.loads((folder / "facts.json").read_text())}
     for name in ("primary", "same_places", "measures_of_value", "event_study", "first_stage", "first_stage_by_year", "atlas", "balance", "checks", "credibility", "composition", "bins", "lines",
-                 "second_tries", "second_tries_jump", "per_lasting_yes", "value_per_dollar", "share_needed", "benchmarks", "method_test", "explore"):
+                 "second_tries", "second_tries_jump", "per_lasting_yes", "value_per_dollar", "share_needed", "benchmarks", "method_test", "explore", "after_a_loss"):
         f = folder / f"{name}.csv"
         if f.exists():
             data[name] = records(pd.read_csv(f))

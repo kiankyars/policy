@@ -126,16 +126,25 @@ td:last-child{min-width:9em}
 <section class="band stock" id="twins"><div class="in two top"><div><h2>H2 TWINS</h2><p>TEXT TWINS</p></div>
 <figure id="methods"><figcaption>METHODS CAPTION</figcaption><p class="sub">METHODS SUB</p><svg height="420" role="img"></svg><details><summary>Show the numbers</summary><div class="scroll"></div></details><div class="tip"></div></figure></div></section>
 
-<section class="band stock" id="pairs" style="padding-top:0"><div class="in"><h2>H2 PAIRS</h2><p>TEXT PAIRS</p><div class="nav"><button type="button" id="prev" aria-label="Previous pair">← Previous</button><button type="button" id="next" aria-label="Next pair">Next →</button></div><div class="cards" id="cards" tabindex="0" aria-label="Pairs of places"></div></div></section>
+<section class="band stock" id="pairs" style="padding-top:0"><div class="in"><h2>H2 PAIRS</h2><p>These are the 24 closest pairs that a fixed rule could find: same state, same kind of government, same purpose, similar size, at most two years apart, one just over the line and one just under. The list was drawn up before any result was seen, and every pair on it is here. They show what a coin flip looks like in a real place. The estimates above do not rest on them.</p><div class="nav"><button type="button" id="prev" aria-label="Previous pair">← Previous</button><button type="button" id="next" aria-label="Next pair">Next →</button></div><div class="cards" id="cards" tabindex="0" aria-label="Pairs of places"></div></div></section>
 
-<section class="band" id="find"><div class="in"><h2>H2 FIND</h2><p>TEXT FIND</p>
+<section class="band" id="find"><div class="in"><h2>Find a close vote</h2><p>Every new tax or bond that ended within two points of the line, closest first, from the lists that may be shared. Try a county, a state or a word like library.</p>
 <div class="filters"><label for="q">Place or words in the question<input id="q" type="search" autocomplete="off"></label><label for="fs">State<select id="fs"></select></label><label for="fp">Purpose<select id="fp"></select></label><label for="fr">Result<select id="fr"><option value="">Either</option><option value="1">Passed</option><option value="0">Failed</option></select></label></div>
 <p class="note" id="count" aria-live="polite"></p>
 <div class="scroll"><table class="stack"><thead><tr><th>Place</th><th>Date</th><th>Question</th><th class="n">Yes to no</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div><p><button class="more" id="more" type="button">Show more</button></p></div></section>
 
 <section class="band stock" id="trust"><div class="in"><h2>H2 TRUST</h2><p>TEXT TRUST</p><ul class="checks" id="checks"></ul></div></section>
 
-<section class="band"><div class="in two top"><div><h2>H2 LIMITS</h2><p>TEXT LIMITS</p></div><div><h2>How it was done</h2><p>TEXT METHOD</p></div></div></section>
+<section class="band"><div class="in two top"><div><h2>What this cannot tell you</h2>
+<p><b>Landslides.</b> The method speaks for votes that could have gone either way. A levy that wins by 40 points may do something else.</p>
+<p><b>Your state, perhaps.</b> LIMITS STATES Some states have no list that can be used.</p>
+<p><b>What a tax does for good.</b> A place that loses often asks again, and about a quarter win within three years. The numbers show what winning <i>this</i> vote did.</p>
+<p><b>What home prices leave out.</b> They show what buyers will pay. They do not show what children learned, or whether the ambulance came in time.</p></div><div><h2>How it was done</h2><p><b>Collect.</b> METHOD COLLECT Each vote has a place, a date, a question, a yes count, a no count and the share it needed.</p>
+<p><b>Screen.</b> Some lists quietly lose defeats, which would rig the coin. Lists and years with too few narrow losses were dropped, on the vote counts alone.</p>
+<p><b>Link.</b> Each place was matched to its home values (Zillow and the Federal Housing Finance Agency), building permits and population (Census Bureau) and its own budget.</p>
+<p><b>Compare.</b> Places just over the line against places just under it, by how much they changed after the vote, less the usual change for that kind of place in that state.</p>
+<p><b>Hide the answer.</b> Until the code was final, every result was computed with winners and losers shuffled by a coin. The rules, the wording of the conclusions and the smallest effect we could see were written down first.</p>
+<p>METHOD LINKS</p></div></div></section>
 </main>
 <script>
 {

@@ -1,0 +1,83 @@
+"""What places do after a narrow loss: how soon they ask again, for how much, and how the second try ends.
+
+    python -m closecalls.after_a_loss [--unblind]
+
+This describes votes; it is not an experiment. A place that comes back with a smaller request may differ from one that repeats
+the old one, so the win rates say what usually happens, not what a smaller request would do. Second tries that a list may have
+missed count as "did not ask", so the shares are floors.
+"""
+from __future__ import annotations
+
+import argparse
+
+import numpy as np
+import pandas as pd
+
+from .analysis import RESULTS, sample_new_money
+from .geo import ROOT
+
+YEARS, CLOSE = 3, 5.0
+SAME = 0.05                                                    # a request within five percent of the old one is "the same"
+
+
+def second_try(v: pd.DataFrame) -> pd.DataFrame:
+    """One row per government and day on which a new tax or bond narrowly lost, with the next question for the same purpose.
+
+    Where several questions lost that day, the closest one counts; where several were asked on the next day, the one closest in size.
+    """
+    s = sample_new_money(v)
+    s = s.assign(size=np.log(s["amount"].where(s["amount"] > 0).astype(float)))
+    lost = s[~s["passed"] & (s["margin"] > -CLOSE)].sort_values("margin", ascending=False).drop_duplicates(["gov_id", "date"])
+    won_that_day = s[s["passed"]].groupby(["gov_id", "date", "purpose"]).size().rename("won_too").reset_index()
+    lost = lost.merge(won_that_day, how="left", on=["gov_id", "date", "purpose"])
+    lost = lost[lost["won_too"].isna()]                         # another question for the same purpose won: nothing to try again
+    lost = lost[lost["date"] <= s["date"].max() - pd.DateOffset(years=YEARS)]
+    cols = ["gov_id", "purpose", "mechanism", "amount_kind", "date", "size", "passed", "margin"]
+    p = lost[["vote_id", "state", "gov_type", *cols]].merge(s[cols], on=["gov_id", "purpose"], suffixes=("", "_next"))
+    p = p[(p["date_next"] > p["date"]) & (p["date_next"] <= p["date"] + pd.DateOffset(years=YEARS))]
+    comparable = p["mechanism"].eq(p["mechanism_next"]) & p["amount_kind"].eq(p["amount_kind_next"])
+    p["change"] = np.where(comparable, np.expm1(p["size_next"] - p["size"]), np.nan)
+    p = p.assign(far=p["change"].abs().fillna(np.inf)).sort_values(["date_next", "far"]).drop_duplicates("vote_id")
+    out = lost[["vote_id", "state", "gov_type", "purpose", "mechanism", "date", "margin"]].merge(
+        p[["vote_id", "date_next", "passed_next", "margin_next", "change"]], how="left", on="vote_id")
+    out["asked"] = out["date_next"].notna()
+    out["months"] = (out["date_next"] - out["date"]).dt.days / 30.44
+    out["request"] = np.select([out["change"] < -SAME, out["change"] <= SAME, out["change"] > SAME], ["smaller", "the same", "larger"], "size not known")
+    return out
+
+
+def describe(t: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    add = lambda what, x, n: rows.append(dict(what=what, value=float(x), n=int(n)))
+    a = t[t["asked"]]
+    add(f"share that ask again within {YEARS} years", t["asked"].mean(), len(t))
+    add("share that ask again within one year", (t["months"] <= 12.5).mean(), len(t))
+    add(f"share that win the next question within {YEARS} years", (t["asked"] & t["passed_next"].eq(True)).mean(), len(t))
+    add("months until the next question, median", a["months"].median(), len(a))
+    add("share of second tries that win", a["passed_next"].astype(bool).mean(), len(a))
+    add("points gained at the second try, average", (a["margin_next"] - a["margin"]).mean(), len(a))
+    for k in ("smaller", "the same", "larger", "size not known"):
+        g = a[a["request"].eq(k)]
+        if len(g) >= 30:
+            add(f"request {k}: share of second tries", len(g) / len(a), len(g))
+            add(f"request {k}: share that win", g["passed_next"].astype(bool).mean(), len(g))
+    for name, g in (("within 6 months", a[a["months"] <= 6]), ("6 to 12 months", a[(a["months"] > 6) & (a["months"] <= 12.5)]), ("later", a[a["months"] > 12.5])):
+        if len(g) >= 30:
+            add(f"second try {name}: share that win", g["passed_next"].astype(bool).mean(), len(g))
+    return pd.DataFrame(rows)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--unblind", action="store_true")
+    a = ap.parse_args(argv)
+    v = pd.read_parquet(ROOT / "data" / "interim" / ("wide.parquet" if a.unblind else "wide_scrambled.parquet"))
+    everyone = describe(second_try(v)).assign(places="all")
+    schools = describe(second_try(v[v["gov_type"].eq("school_district")])).assign(places="school districts")
+    t = pd.concat([everyone, schools], ignore_index=True)
+    t.to_csv(RESULTS / ("real" if a.unblind else "blind") / "after_a_loss.csv", index=False)
+    print(t.round(3).to_string())
+
+
+if __name__ == "__main__":
+    main()
