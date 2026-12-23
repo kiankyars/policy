@@ -392,7 +392,7 @@ In percent of home values. The first study compares narrow winners with all narr
 | Biasi, Lafortune and Schoenholzer (2024), 29 states, 1990-2017 | years 1 to 4 | +1.4 | −0.5 | −1.9 to +0.8 | not like for like |
 | Biasi, Lafortune and Schoenholzer (2024), 29 states, 1990-2017 | years 5 to 8 | +4.2 | −1.0 | −3.0 to +0.8 | not like for like |
 
-The figure for years 1 to 6 is our average of the first study's six yearly figures. The second study gives 2.4 and 7.1 points of an index that is 100 in 1989 and averages 169. We turn them into percent of current value; the authors write 7%. Our California votes start in 1995, the first study's in 1987. Our votes come from 13 of the second study's 29 states.
+The figure for years 1 to 6 is our average of the first study's six yearly figures. The second study gives 2.4 and 7.1 points of an index that is 100 in 1989 and averages 169. We turn them into percent of current value; the authors write 7%. Our California votes start in 1995, the first study's in 1987. Our votes come from 13 of the second study's 29 states. 63 of them lie outside its states or years; without them the figure for years 5 to 8 is the same.
 
 Added after the results were visible: the second study's method on our votes. First parts of it, changed one step at a time, then its full equation, which also has terms for every other bond vote of the same district. Percent, unless index points are named.
 

@@ -508,7 +508,8 @@ def second_tries(v, days=1096):
     s = s.assign(asked_again=again.astype(float), won_later=won.astype(float), won_within_3y=(ok | won).astype(float), wins_3y=wins)
     s = s[s["date"] <= s["date"].max() - limit]
     names = ["asked_again", "won_later", "won_within_3y", "wins_3y"]
-    near, school = s[s["margin"].abs() < 2], s["gov_type"].eq("school_district")
+    near = s[s["margin"].abs() < 2]
+    school = near["gov_type"].eq("school_district")
     tab = pd.concat([g.groupby("passed")[names].mean().assign(n=g.groupby("passed").size(), places=who) for who, g in
                      (("all", near), ("school districts", near[school]), ("cities, towns and counties", near[~school]))])
     has = s[s[["hv_3", *ADJ]].notna().all(axis=1)]                         # the votes behind the primary estimate

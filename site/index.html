@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Close calls</title>
-<meta name="claude:search" content="A data story about natural experiments in US local government: more than ten thousand votes on local taxes and bonds, won or lost by a small margin, and what happened next to home values, school budgets, building and population. Two paper ballots open the page, followed by interactive charts, 24 pairs of towns that split by a few votes, and a searchable list of close votes. Also a plain explainer of regression discontinuity.">
+<meta name="claude:search" content="A data story about natural experiments in US local government: more than ten thousand votes on local taxes and bonds, won or lost by a small margin, and what happened next to home values, school budgets, building and population. Two paper ballots open the page, followed by interactive charts, 24 pairs of places where one narrowly said yes and the other narrowly said no, and a searchable list of close votes. Also a plain explainer of regression discontinuity.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap">
 <style>
@@ -202,7 +202,7 @@ if(D.blind)document.body.prepend(h("p",{style:"background:#c00;color:#fff;margin
 
 /* the main chart */
 const OUT=[["hv_3","Home values",100,"%",1,"Home values three years after the vote","Change since just before the vote, compared with the average place of the same kind in the state, after adjusting for the earlier trend. The start is three months before the vote where Zillow covers the city, and the calendar year before the vote elsewhere."],
-["sch_capital_after","School buildings",1,"%",1,"Spending on school buildings in the three years after the vote","School districts only. Change in percent of a normal year’s whole budget, compared with the state average."],
+["sch_capital_after","School buildings",1,"%",1,"Spending on school buildings in the three years after the vote","School districts only, taxes and bonds together. Change in percent of a normal year’s whole budget, compared with the state average."],
 ["permits_1to3","New homes",1,"",2,"New homes permitted in the three years after the vote","Cities, towns and counties only. Change in homes permitted per 1,000 people a year, compared with the state average."],
 ["pop_y5","Population",100,"%",1,"Population five years after the vote","Cities, towns and counties only. Change from the year before the vote, compared with the state average."]];
 const SPEC={hv_3:"adjusted for prior trend",permits_1to3:"change from years -3 to -1",pop_y5:"unadjusted"};
@@ -214,7 +214,7 @@ const vals=B.flatMap(r=>[r.mean-1.96*r.se,r.mean+1.96*r.se]).map(v=>v*k);let lo=
 const X=v=>m.l+(v+12)/24*(W-m.l-m.r),Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b),T=ticks(lo,hi,5),dd=dec(T);
 T.forEach(t=>{rsvg.append(el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:"var(--rule)","stroke-width":1}),el("text",{x:m.l-8,y:Y(t)+4,"text-anchor":"end"},sg(t,dd,u)))});
 (W<430?[-10,-5,0,5,10]:[-12,-8,-4,0,4,8,12]).forEach(t=>rsvg.append(el("text",{x:X(t),y:H-24,"text-anchor":"middle"},t===0?"0":sg(t,0))));
-rsvg.append(el("text",{x:X(-6),y:H-5,"text-anchor":"middle"},W<430?"← failed by (points)":"← failed by this many points"),el("text",{x:X(6),y:H-5,"text-anchor":"middle"},W<430?"passed by (points) →":"passed by this many points →"));
+rsvg.append(el("text",{x:X(-6),y:H-5,"text-anchor":"middle"},W<290?"← failed by":W<430?"← failed by (points)":"← failed by this many points"),el("text",{x:X(6),y:H-5,"text-anchor":"middle"},W<290?"passed by →":W<430?"passed by (points) →":"passed by this many points →"));
 rsvg.append(el("line",{x1:X(0),x2:X(0),y1:m.t-(W<520?0:14),y2:H-m.b+4,stroke:"var(--ink)","stroke-width":1.5}));
 B.forEach(r=>{const c=r.margin>0?"var(--yes)":"var(--no)",g=el("g");g.append(el("line",{x1:X(r.margin),x2:X(r.margin),y1:Y((r.mean-1.96*r.se)*k),y2:Y((r.mean+1.96*r.se)*k),stroke:c,"stroke-width":2,opacity:.45}),el("circle",{cx:X(r.margin),cy:Y(r.mean*k),r:5,fill:c,stroke:"var(--fig)","stroke-width":2}),el("rect",{x:X(r.margin)-12,y:Y(r.mean*k)-14,width:24,height:28,fill:"transparent"}));rsvg.append(g);hot(rd,g,sg(r.mean*k,d,u),`${r.margin>0?"Passed":"Failed"} by ${Math.abs(r.margin)-.5} to ${Math.abs(r.margin)+.5} points: average of ${Math.round(r.n).toLocaleString("en-US")} votes`)});
 if(L){const s=Math.min(L.h,12);[[-s,0,L.at_zero_no,L.slope_no,"var(--no)"],[0,s,L.at_zero_yes,L.slope_yes,"var(--yes)"]].forEach(([a,b,i,sl,c])=>rsvg.append(el("line",{x1:X(a),x2:X(b),y1:Y((i+sl*a)*k),y2:Y((i+sl*b)*k),stroke:c,"stroke-width":2.5,"stroke-linecap":"round"})))}
@@ -246,7 +246,7 @@ const s=el("svg",{height:200,role:"group","aria-label":n}),f=h("figure",{},h("fi
 
 /* rows of estimates with intervals */
 const forest=(fig,svg,rows,{k=1,u="%",d=1,marks=[],row=44,left,lo:L0,hi:H0})=>()=>{const W=svg.clientWidth,narrow=W<460,lw=left??(narrow?0:Math.min(250,W*.4)),m={l:lw+10,r:14,t:marks.length?54:12,b:30},rh=narrow&&left==null?row+20:row,H=m.t+m.b+rows.length*rh;svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.textContent="";
-let lo=L0??Math.min(0,...rows.map(r=>r.lo*k),...marks.map(x=>x.at)),hi=H0??Math.max(0,...rows.map(r=>r.hi*k),...marks.map(x=>x.at));const pad=(hi-lo)*.05;lo-=pad;hi+=pad;const X=v=>m.l+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(W-m.l-m.r),T=ticks(lo,hi,narrow?4:5),dd=dec(T);
+let lo=L0??Math.min(0,...rows.map(r=>r.lo*k),...marks.map(x=>x.at)),hi=H0??Math.max(0,...rows.map(r=>r.hi*k),...marks.map(x=>x.at));const pad=(hi-lo)*.05;lo-=pad;hi+=pad;const X=v=>m.l+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(W-m.l-m.r),T=ticks(lo,hi,narrow?4.5:5),dd=dec(T);
 T.forEach(t=>svg.append(el("line",{x1:X(t),x2:X(t),y1:m.t-4,y2:H-m.b,stroke:t===0?"var(--ink)":"var(--rule)","stroke-width":t===0?1.5:1}),el("text",{x:X(t),y:H-10,"text-anchor":"middle"},u==="$"?(t===0?"$0":(t<0?"−$":"+$")+Math.abs(t).toFixed(dd?2:0)):sg(t,dd,u)||"0")));
 marks.forEach((q,i)=>{svg.append(el("line",{x1:X(q.at),x2:X(q.at),y1:m.t-10-(i%2)*18,y2:H-m.b,stroke:"var(--soft)","stroke-width":1.5,"stroke-dasharray":"6 4"}),el("text",{x:q.end?Math.max(q.label.length*7.2,X(q.at)+10):Math.max(q.label.length*3.6,Math.min(W-q.label.length*3.6,X(q.at))),y:m.t-14-(i%2)*18,"text-anchor":q.end?"end":"middle"},q.label))});
 rows.forEach((r,i)=>{const y=m.t+i*rh+rh/2+(narrow&&left==null?10:0),c=r.color||"var(--yes)";const t=el("text",{x:0,y:narrow&&left==null?y-18:y+4,class:r.bold?"nm b":"nm"},r.name);svg.append(t);
@@ -273,7 +273,7 @@ draw("#m1","every",[["close votes, on the votes that basic matching can use","Cl
 if(D.look_alike_schools){const Q=[["#m2",["New borrowing, years 0 to 3","Building and equipment, years 1 to 3","Total spending, years 1 to 3","Debt outstanding, years 1 to 3"]],["#m3",["Local tax revenue, years 1 to 3","State aid, years 1 to 3","Running costs, years 1 to 3","Pupils, 3 years"]]];
 for(const [id,names] of Q){const f=$(id),s=$("svg",f),R=names.map(n=>["close votes","twins that voted no, votes within 5 points"].map(w=>D.look_alike_schools.find(r=>r.outcome===n&&r.what===w))),short=n=>n.split(",")[0];
 watch(s,()=>{const W=s.clientWidth,narrow=W<460,m={l:narrow?10:170,r:14,t:6,b:30},rh=narrow?66:54,H=m.t+m.b+R.length*rh;s.setAttribute("height",H);s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.textContent="";
-let lo=Math.min(0,...R.flat().map(r=>r.lo)),hi=Math.max(...R.flat().map(r=>r.hi));const pad=(hi-lo)*.05;lo-=pad;hi+=pad;const X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r),T=ticks(lo,hi,narrow?4:5),dd=dec(T);
+let lo=Math.min(0,...R.flat().map(r=>r.lo)),hi=Math.max(...R.flat().map(r=>r.hi));const pad=(hi-lo)*.05;lo-=pad;hi+=pad;const X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r),T=ticks(lo,hi,narrow?4.5:5),dd=dec(T);
 T.forEach(t=>s.append(el("line",{x1:X(t),x2:X(t),y1:m.t,y2:H-m.b,stroke:t===0?"var(--ink)":"var(--rule)","stroke-width":t===0?1.5:1}),el("text",{x:X(t),y:H-10,"text-anchor":"middle"},sg(t,dd,"%")||"0")));
 R.forEach((q,i)=>{const mid=m.t+i*rh+rh/2+(narrow?10:0);s.append(el("text",{x:0,y:narrow?mid-24:mid+4,class:"nm"},short(names[i])));
 q.forEach((r,j)=>{const y=mid+(j?9:-9),c=j?"var(--no)":"var(--yes)",g=el("g");g.append(el("line",{x1:X(r.lo),x2:X(r.hi),y1:y,y2:y,stroke:c,"stroke-width":3,"stroke-linecap":"round",opacity:.5}),el("circle",{cx:X(r.est),cy:y,r:6,fill:c,stroke:"var(--fig)","stroke-width":2}),el("rect",{x:X(r.lo)-8,y:y-9,width:Math.max(24,X(r.hi)-X(r.lo)+16),height:18,fill:"transparent"}));s.append(g);
@@ -301,7 +301,13 @@ const votes=k=>k.toLocaleString("en-US")+(k===1?" vote":" votes"),need=t=>Math.a
 const result=(v,by)=>{const won=v.passed==="1",t=+v.threshold;return t<50.01?(by?`${won?"Passed":"Failed"} by ${votes(by)}`:`${won?"Passed":"Failed"} on a tie`):won?(by?`Passed, ${votes(by)} above ${need(t)}`:`Passed with exactly ${need(t)}`):`Failed, ${votes(by)} short of ${need(t)}`};
 let n=12;const list=()=>{const q=$("#q").value.trim().toLowerCase().split(/\s+/).filter(Boolean),s=$("#fs").value,p=$("#fp").value,r=$("#fr").value,F=V.filter(v=>(!s||v.state===s)&&(!p||v.purpose===p)&&(!r||v.passed===r)&&q.every(w=>v.s.includes(w)));$("#count").textContent=F.length?`${votes(F.length)}, closest first`:"No match in the lists we can share.";const b=$("#rows");b.textContent="";
 F.slice(0,n).forEach(v=>{const c=(l,t,a={})=>h("td",{"data-l":l,...a},t),by=+v.by;b.append(h("tr",{},c("Place",h("span",{},`${v.gov_name}, ${STATES[v.state]||v.state}`,...(v.c?[h("br"),h("small",{},v.c)]:[]))),c("Date",v.date,{style:"white-space:nowrap"}),c("Question",v.title),c("Yes to no",`${(+v.yes).toLocaleString("en-US")}–${(+v.no).toLocaleString("en-US")}`,{class:"n"}),c("Result",result(v,by))))});$("#more").hidden=F.length<=n};
-for(const i of["q","fs","fp","fr"])$("#"+i).addEventListener("input",()=>{n=12;list()});$("#more").onclick=()=>{n+=25;list()};list()}
+for(const i of["q","fs","fp","fr"])$("#"+i).addEventListener("input",()=>{n=12;list()});$("#more").onclick=()=>{n+=25;list()};list();
+
+/* when a new version of this page arrives, keep what the reader had chosen */
+const live=window.claude?.hot,fields=["q","fs","fp","fr"],pressed=b=>$('[aria-pressed="true"]',b)?.textContent,press=(b,t)=>[...b.children].find(x=>x.textContent===t&&x.getAttribute("aria-pressed")!=="true")?.click();
+live?.snapshot?.(()=>({chart:pressed($(".seg",rd)),money:pressed($("#moneyseg")),cards:$("#cards").scrollLeft,shown:n,...Object.fromEntries(fields.map(i=>[i,$("#"+i).value]))}));
+const back=d=>{if(!d||typeof d!=="object")return;press($(".seg",rd),d.chart);press($("#moneyseg"),d.money);fields.forEach(i=>{const e=$("#"+i);if(d[i])e.value=d[i];if(d[i]&&e.value!==d[i])e.value=""});if(d.cards)$("#cards").scrollLeft=d.cards;n=Math.max(12,Math.min(d.shown|0,V.length));list()};
+live?.ready?live.ready(back):back(live?.data)}
 if(location.hash)requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView()));
 }).catch(e=>{document.querySelector("main").prepend(h("p",{style:"padding:12px 18px;font-weight:800"},"The data files did not load. Please reload the page."));console.error(e)});
 }
