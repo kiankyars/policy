@@ -108,7 +108,7 @@ def bonds(v):
     s = new_money(v); s = s[kind.loc[s.index] & (s.homes_total > 0)].copy()
     money = [A[(T >= t) & (T <= t + THREE_YEARS)].sum() if g in G else 0.0 for g, t in zip(s.gov_id, s.date.to_numpy()) for T, A in [G.get(g, (np.array([], "M8[ns]"), np.array([])))]]
     s["size"] = 100 * s.amount / s.homes_total; s["dose"] = np.minimum(30, 100 * np.array(money) / s.homes_total); s = s[s["size"] < 30].copy()
-    own = s.hv_own.fillna(s.hv_own.mean()).clip(0, 1); s["dose"] *= own; s["S"] = own * s["size"]
+    own = s.hv_own.fillna(s.hv_own.mean()).clip(0, 1); s["all_of_it"] = s["dose"]; s["dose"] *= own; s["S"] = own * s["size"]
     return s.assign(home_change=100 * s.hv_3, near_100=100 * s.near_3)
 
 
@@ -187,7 +187,8 @@ def results(v):
         add("per lasting yes", tag, n=r["n"], p=r["p"], h=r["h"], **{c: r[c] / k for c in ("est", "se", "lo", "hi")})
     b = bonds(v); big = b["size"] >= b.loc[b.margin.abs() < 5, "size"].median(); school = b.gov_type.eq("school_district"); T = ["hv_trend"]; h = rd(b, "home_change", T)["h"]
     for who, g in (("all bonds", b), ("school bonds", b[school]), ("other bonds", b[~school]), ("larger bonds", b[big]), ("smaller bonds", b[~big])):
-        add("dollars", "home values, percent", group=who, **rd(g, "home_change", T)); add("dollars", "money approved within 3 years, percent of the value of homes", group=who, **rd(g, "dose"))
+        add("dollars", "home values, percent", group=who, **rd(g, "home_change", T)); add("dollars", "money approved within 3 years, percent of the value of homes", group=who, **rd(g, "all_of_it"))
+        add("dollars", "the same money, percent of the value of the homes that the index covers", group=who, **rd(g, "dose"))
         for what, r in (("dollars of home value per dollar approved", rd(g, "home_change", T, dose="dose")), ("dollars per dollar, using the size of each bond", tsls(g, "home_change", "dose", "S", h, T)),
                         ("dollars per dollar, using size and also adjusted for neighboring places", tsls(g, "home_change", "dose", "S", h, [*T, "near_100", "alone_3"]))):
             add("dollars", what, group=who, words=words(r), **r)
@@ -206,7 +207,7 @@ def compare(t, folder):
     if (x := f("credibility.csv")) is not None:
         for q in x.itertuples(): keep("credibility", q.check, q.headline, q)
     if (x := f("second_tries.csv")) is not None:
-        for _, q in x.iterrows():
+        for _, q in (x[x.places == "all"] if "places" in x else x).iterrows():
             for c in ("asked_again", "won_later", "won_within_3y", "wins_3y"): keep("second tries", c, "won by under 2 points" if q.passed else "lost by under 2 points", pd.Series(dict(est=q[c])))
     if (x := f("second_tries_jump.csv")) is not None:
         for q in x.itertuples(): keep("second tries, jump", q.outcome, q.sample, q)
