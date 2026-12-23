@@ -112,24 +112,27 @@ def build_govs(gus_xlsx: Path, lea_csv: Path, popest_csv: Path, out: Path = GOVS
         "population": pd.to_numeric(p["POPESTIMATE2024"], errors="coerce"), "census_pid6": None, "first_year": 1970,
         "last_year": 2026})
     a = pd.concat([a, c[~c["gov_id"].isin(a["gov_id"])]], ignore_index=True)
+    # One row per district and spelling of its name. `county` is the latest on record; `counties` holds every one it was ever
+    # listed in, because a vote report may name any county of a district that spans two.
     d = duckdb.sql(f"""
-        select leaid, lea_name, any_value(fips::int) fips, any_value(county_name) county,
-               max_by(county_code, year::int) county_code, min(year::int) first_year, max(year::int) last_year,
-               max(try_cast(enrollment as double)) enrollment, max(agency_type) agency_type
-        from read_csv('{lea_csv}', all_varchar=true)
-        where agency_type in ('1','2','3') and lea_name is not null group by leaid, lea_name""").df()
-    d["county_code"] = pd.to_numeric(d["county_code"], errors="coerce")
-    d.loc[d["county_code"] <= 0, "county_code"] = np.nan
-    d["leaid"] = d["leaid"].str.zfill(7)
-    d["county_code"] = d.groupby("leaid")["county_code"].transform("first")
-    d["county"] = d.groupby("leaid")["county"].transform("first")
+        with a as (select lpad(leaid, 7, '0') leaid, lea_name, year::int y, fips::int fips, agency_type, try_cast(enrollment as double) enrollment,
+                          case when try_cast(county_code as int) > 0 then county_code::int end code,
+                          case when length(county_name) > 2 then county_name end county_name
+                   from read_csv('{lea_csv}', all_varchar=true) where agency_type in ('1', '2', '3') and lea_name is not null),
+             c as (select leaid, max_by(code, y) filter (code is not null) county_code,
+                          max_by(county_name, y) filter (county_name is not null) county,
+                          array_to_string(list_sort(list(distinct upper(county_name))), '|') counties from a group by leaid)
+        select leaid, lea_name, min(fips) fips, any_value(county) county, any_value(counties) counties,
+               any_value(county_code) county_code, min(y) first_year,
+               max(y) last_year, max(enrollment) enrollment, max(agency_type) agency_type
+        from a join c using (leaid) group by leaid, lea_name order by leaid, lea_name""").df()
     b = pd.DataFrame({
         "gov_id": "S" + d["leaid"], "kind": "school_district",
         "state": d["fips"].astype(int).astype(str).str.zfill(2).map(FIPS_STATE), "name": d["lea_name"],
-        "descriptor": "agency type " + d["agency_type"], "county": d["county"],
+        "descriptor": "agency type " + d["agency_type"], "county": d["county"], "counties": d["counties"],
         "county_fips": d["county_code"].map(lambda v: f"{int(v):05d}" if pd.notna(v) else None),
         "population": d["enrollment"], "census_pid6": None, "first_year": d["first_year"], "last_year": d["last_year"]})
-    govs = pd.concat([a, b], ignore_index=True).dropna(subset=["state"])
+    govs = pd.concat([a.sort_values(["gov_id", "name"]), b], ignore_index=True).dropna(subset=["state"])
     out.parent.mkdir(parents=True, exist_ok=True)
     govs.to_parquet(out, index=False)
     return govs
@@ -172,7 +175,8 @@ def _index(state: str, gov_type: str):
     lives = _lives()
     idx: dict[str, list[tuple]] = {}
     for r in g.itertuples(index=False):
-        cty = frozenset({own.get(r.county_fips), _county(r.county or "")} - {None, ""})
+        listed = next((x for x in (r.counties, r.county) if isinstance(x, str)), "")
+        cty = frozenset({own.get(r.county_fips), *map(_county, listed.split("|"))} - {None, ""})
         if gov_type == "school_district":
             core, kinds = school_key(r.name)
             entries = [(core, 0)]
@@ -284,3 +288,32 @@ def link(df: pd.DataFrame) -> pd.DataFrame:
     out["linked"] = ~miss
     out.loc[miss, "gov_id"] = made[miss]
     return out
+
+
+# --- building the list -------------------------------------------------------------------------------------------------
+SOURCES = {                                              # file under data/raw -> where it comes from
+    "geo/Govt_Units_2026_Final.xlsx": "https://www2.census.gov/programs-surveys/gus/datasets/2026/gov_units_2026.zip",
+    "edu/lea_directory.csv": "https://educationdata.urban.org/csv/ccd/school-districts_lea_directory.csv",
+    "popest/sub-est2025.csv": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+}
+
+
+def fetch():
+    import subprocess
+    import zipfile
+    for name, url in SOURCES.items():
+        out = RAW / name
+        if out.exists():
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        got = out.with_name(url.rsplit("/", 1)[1])
+        subprocess.run(["bash", str(Path(__file__).with_name("fetch.sh")), url, str(got)], check=True)
+        if got.suffix == ".zip":
+            with zipfile.ZipFile(got) as z:
+                out.write_bytes(z.read(next(n for n in z.namelist() if n.endswith(out.name))))
+            got.unlink()
+
+
+if __name__ == "__main__":                               # python -m closecalls.geo fetch|build
+    import sys
+    fetch() if sys.argv[1] == "fetch" else print(len(build_govs(*[RAW / n for n in SOURCES])), "rows")

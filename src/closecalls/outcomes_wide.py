@@ -31,7 +31,7 @@ def home_values(v: pd.DataFrame) -> dict:
     gid, date, cols = v["gov_id"], v["date"], {}
     d = read("zhvi_city")
     if d is not None:
-        s = Series(d, "log_index", "month", monthly=True, log=False)
+        s = city = Series(d, "log_index", "month", monthly=True, log=False)
         for m in MONTHS:
             cols[f"zc_m{m}"] = s.change(gid, date, BASE_M, m)
         cols["zc_trend"] = s.change(gid, date, -39, BASE_M)
@@ -48,7 +48,7 @@ def home_values(v: pd.DataFrame) -> dict:
     d = read("hpi_area")
     if d is not None:
         cols["fh_own"] = gid.map(d.groupby("gov_id")["own_share"].median()).to_numpy(float)
-        s = Series(d[d["coverage"] >= MIN_COVERAGE], "log_index", "year", monthly=False, log=False)
+        s = tract = Series(d[d["coverage"] >= MIN_COVERAGE], "log_index", "year", monthly=False, log=False)
         for k in YEARS:
             cols[f"fh_y{k}"] = s.change(gid, date, BASE_Y, k)
         cols["fh_trend"] = s.change(gid, date, -4, BASE_Y)
@@ -56,6 +56,9 @@ def home_values(v: pd.DataFrame) -> dict:
         has = np.isfinite(cols["zc_m36"]) & np.isfinite(cols["zc_trend"])
         for m, k in [(-60, -5), (-48, -4), (-36, -3), (-24, -2), (12, 1), (24, 2), (36, 3), (48, 4), (60, 5), (72, 6), (84, 7), (96, 8)]:
             cols[f"hv_{k}"] = np.where(has, cols[f"zc_m{m}"], cols[f"fh_y{k}"])
+            # The county's other places of that kind, over the same years and on the same index; `alone` marks places without any.
+            z = np.where(has, city.nearby(gid, date, BASE_M, m), tract.nearby(gid, date, BASE_Y, k))
+            cols[f"near_{k}"], cols[f"alone_{k}"] = np.where(np.isfinite(z), z, 0.0), (~np.isfinite(z)).astype(float)
         cols["hv_trend"] = np.where(has, cols["zc_trend"], cols["fh_trend"])
         cols["hv_source"] = np.where(has, "zillow city", np.where(np.isfinite(cols["fh_y3"]), "fhfa tract", None))
         # Does the index describe this government rather than a much wider area? 1 = exactly its own homes.
@@ -64,6 +67,29 @@ def home_values(v: pd.DataFrame) -> dict:
 
 
 # ------------------------------------------------------------------ people and building
+# Offices whose figure repeats another place's or cannot be true.
+_WRONG_OFFICE = "has the numbers of|have the numbers of|more homes than the place|reported for all of|one shared figure|the form went to"
+
+
+def county_permits() -> pd.DataFrame | None:
+    """Homes permitted by all offices of a county, by year.
+
+    The county's own row in the permit panel holds its own office only, often just the unincorporated land, while a county
+    vote binds everybody. Years in which offices holding a quarter of the homes did not answer are left out.
+    """
+    o = read("permits_offices", ["county", "year", "units_total", "units_reported", "months_reported", "link"])
+    if o is None:
+        return None
+    o = o[~o["link"].str.contains(_WRONG_OFFICE)]
+    t = o.groupby(["county", "year"], as_index=False).agg(units_total=("units_total", "sum"), units_reported=("units_reported", "sum"),
+                                                          months_reported=("months_reported", "max"))
+    t = t[(t["months_reported"] > 0) & (t["units_reported"] >= 0.75 * t["units_total"])].sort_values(["county", "year"])
+    zero = t["units_total"].eq(0)
+    run = (zero != zero.shift()).cumsum().astype(str) + t["county"]
+    t["zero_years"] = zero.groupby(run).transform("sum")
+    return t.assign(gov_id="C" + t["county"].astype(str), covers="whole county").drop(columns=["county", "units_reported"])
+
+
 def growth(v: pd.DataFrame) -> dict:
     gid, date, cols = v["gov_id"], v["date"], {}
     pop = read("population")
@@ -78,13 +104,26 @@ def growth(v: pd.DataFrame) -> dict:
         made_up = late.index[(late["size"] >= 3) & (late["sum"] / size.reindex(late.index) > 0.01)]
         pop = pop[~(pop["gov_id"].isin(made_up) & (pop["year"] > 2020))]
     s = Series(pop, "population_linked" if "population_linked" in pop else "population", "year", monthly=False, log=True)
+    # A town that burns down or floods would outweigh thousands of others, so extremes are pulled in, as for permits and budgets.
     for k in YEARS:
-        cols[f"pop_y{k}"] = s.change(gid, date, BASE_Y, k)
-    cols["pop_trend"] = s.change(gid, date, -4, BASE_Y)
+        cols[f"pop_y{k}"] = winsor(s.change(gid, date, BASE_Y, k))
+    cols["pop_trend"] = winsor(s.change(gid, date, -4, BASE_Y))
+    # From the last census before the vote to the first one at least five years after it. The yearly estimates in between are
+    # smoothed: what a census finds is spread over the whole decade before it, so part of an effect shows up before the vote.
+    y, cols["pop_census"] = date.dt.year, np.full(len(v), np.nan)
+    for year in range(1991, 2016):
+        i = np.flatnonzero(y == year)
+        if len(i):
+            before, after = (year - 1) // 10 * 10, -(-(year + 5) // 10) * 10
+            cols["pop_census"][i] = s.change(gid.iloc[i], date.iloc[i], before - year, after - year)
+    cols["pop_census"] = winsor(cols["pop_census"])
     lv = Series(pop, "population", "year", monthly=False, log=True)
     cols["log_pop"] = lv.at(lv.row(gid), lv.col(date) + BASE_Y)
     if per is None:
         return cols
+    whole = county_permits()
+    if whole is not None:
+        per = pd.concat([per[~per["gov_id"].str.startswith("C")], whole], ignore_index=True)
     p = per[per["months_reported"] > 0].merge(pop[["gov_id", "year", "population"]], on=["gov_id", "year"])
     p = p[(p["population"] >= 100) & ~((p["zero_years"] >= 3) & (p["population"] > 10_000))]
     p["rate"] = 1000 * p["units_total"] / p["population"]
@@ -134,7 +173,8 @@ def budgets(v: pd.DataFrame) -> dict:
     d = read("school_finance")
     if d is not None:
         d = d[~d["charter"].fillna(False).astype(bool)].copy()
-        d["tax"] = d[["rev_property_tax", "rev_local_or_state", "rev_parent_government"]].sum(axis=1, min_count=1)
+        taxes = ["rev_property_tax", "rev_local_or_state", "rev_parent_government", "rev_sales_tax", "rev_utility_tax", "rev_income_tax", "rev_other_tax"]
+        d["tax"] = d[[c for c in taxes if c in d]].sum(axis=1, min_count=1)
         b = Budget(d, "year", "exp_total", "cpi_u")
         event = y - (m <= 6)                                  # `year` is the autumn in which the school year starts
         add("sch", v["gov_type"].eq("school_district"), b, event,
@@ -210,12 +250,37 @@ def traits(v: pd.DataFrame) -> dict:
     return out
 
 
+def homes_total(v: pd.DataFrame) -> dict:
+    """Dollars that all homes of the place were worth in the year before the vote: homes times the typical home's value.
+
+    The survey nearest before the vote gives both figures, or the first one after it where there is none before (school
+    districts have none until 2010). The FHFA index moves the value to the year before the vote.
+    """
+    d = read("traits", ["gov_id", "vintage", "housing_units", "median_home_value"])
+    if d is None:
+        return {}
+    d = d.dropna().astype({"vintage": "int64"}).sort_values("vintage")
+    q = v[["gov_id"]].assign(i=range(len(v)), y=(v["date"].dt.year - 1).astype("int64")).sort_values("y")
+    back = pd.merge_asof(q, d, left_on="y", right_on="vintage", by="gov_id")
+    ahead = pd.merge_asof(q, d, left_on="y", right_on="vintage", by="gov_id", direction="forward")
+    m = back.where(back["vintage"].notna(), ahead).sort_values("i")
+    value = m["median_home_value"].to_numpy(float)
+    h = read("hpi_area")
+    if h is not None:
+        s = Series(h, "log_index", "year", monthly=False, log=False)
+        row = s.row(v["gov_id"])
+        middle = m["vintage"].replace({2010: 2008, 2016: 2014, 2023: 2021}).fillna(0).astype(int)          # surveys span five years
+        move = s.at(row, (m["y"].astype(int) - s.t0).to_numpy()) - s.at(row, (middle - s.t0).to_numpy())
+        value = value * np.exp(np.where(np.isfinite(move), move, 0))
+    return {"homes_total": m["housing_units"].to_numpy(float) * value}
+
+
 def build(sources=None) -> tuple[pd.DataFrame, pd.DataFrame]:
     v, log = prepare_votes(sources)
     v = v[v["gov_type"] != "special_district"].reset_index(drop=True)
     # Everything a school district asks for is for schools, whatever words it uses (a stadium, an arts centre).
     v.loc[v["gov_type"].eq("school_district"), "purpose"] = "schools"
     cols = {}
-    for part in (home_values, growth, budgets, traits):
+    for part in (home_values, growth, budgets, traits, homes_total):
         cols.update(part(v))
     return pd.concat([v, pd.DataFrame(cols, index=v.index)], axis=1), log

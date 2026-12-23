@@ -214,7 +214,7 @@ SETTLED = """
 2022-11-08|Cobb|Cityhood Question - Mab|city:Mableton||
 """
 # What the names leave out (date, county, start of the name -> dollars of a bond, or percent of a sales tax), from official
-# notices, the ballot text or news on the vote.
+# notices or news on the vote.
 AMOUNTS = {
     ("2012-11-06", "Fulton", "CITY OF ROSWELL"): 14.7e6,                 # patch.com/georgia/roswell, ajc.com
     ("2013-11-05", "Cobb", "Marietta Bond"): 68e6,                       # ajc.com
@@ -228,12 +228,8 @@ AMOUNTS = {
     ("2020-06-09", "Hall", "General Obligation Bonds Question - City"): 83e6,
     ("2024-11-05", "DeKalb", "Chamblee Bond"): 30e6,                     # ballotpedia.org
     ("2025-11-04", "Fulton", "General Obligation Bond"): 40e6,           # johnscreekga.gov
-    ("2025-11-04", "Laurens", "School Bonds"): 40e6,                     # ballot text
     ("2026-05-19", "Barrow", "General Obligation Bond"): 28e6,           # barrowga.org
-    ("2026-11-03", "Calhoun", "LHOST"): 1.0,                             # ballot text
     ("2026-11-03", "Fulton", "Special TSPLOST"): 0.75,                   # fultoncountyga.gov
-    ("2026-11-03", "Peach", "General Obligation Debt"): 18.2e6,          # ballot text
-    ("2026-11-03", "Tattnall", "General Obligation School Bonds"): 20e6,                     # ballot text
 }
 ONE_COUNTY_ONLY = re.compile(r"^(Atlanta|College Park|Lula|Austell|Meigs)\b")      # cities that reach into a second county
 

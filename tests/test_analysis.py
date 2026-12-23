@@ -18,7 +18,7 @@ def country(tmp_path, monkeypatch):
                 m = float(np.clip(4 * wealth[i] + r.normal(0, 9), -45, 45))
                 votes.append(dict(source="s", state="MA", gov_id=g, gov_type="municipality", mechanism="bond", purpose="schools",
                                   new_or_renewal="new", is_money=True, title="t", margin=m, yes_share=50 + m, passed=m > 0,
-                                  votes_cast=1000, date=pd.Timestamp(int(r.integers(2004, 2018)), int(r.integers(1, 13)), 5)))
+                                  yes=500 + 10 * m, no=500 - 10 * m, votes_cast=1000, date=pd.Timestamp(int(r.integers(2004, 2018)), int(r.integers(1, 13)), 5)))
         v = pd.DataFrame(votes)
         v.insert(0, "vote_id", [f"s-{i}" for i in range(len(v))])
         months = pd.date_range("2000-01-01", "2024-12-01", freq="MS")
@@ -48,3 +48,28 @@ def test_planted_effect_is_recovered_after_but_not_before_the_vote(country):
     assert before["lo"] < 0 < before["hi"]
     blind = analysis.rd(analysis.scramble(s), "hv_3", covs=["hv_trend"])
     assert blind["lo"] < 0 < blind["hi"]
+
+
+def test_value_per_dollar_finds_a_known_answer():
+    """Homes lose 0.6 dollars for each dollar approved, and half of the losing places win a second vote a year later."""
+    r = np.random.default_rng(3)
+    n = 4000
+    m = r.normal(3, 9, n)
+    size = r.uniform(1, 5, n)                                    # percent of the value of all homes
+    won, later = m > 0, r.random(n) < 0.5
+    first = pd.DataFrame({"gov_id": [f"S26{i:05d}" for i in range(n)], "date": pd.Timestamp("2010-05-04"), "margin": m, "passed": won})
+    again = first[~won & later].assign(date=pd.Timestamp("2011-05-03"), margin=25.0, passed=True)
+    v = pd.concat([first, again])
+    v = v.assign(usable=True, lowers=False, is_money=True, mechanism="bond", new_or_renewal="new", gov_type="school_district", amount_kind="principal",
+                 homes_total=1e9, hv_trend=r.normal(0, 0.05, len(v)))
+    size = np.concatenate([size, size[~won & later]])
+    v["amount"] = size * 1e7
+    got = won | later
+    noise = r.normal(0, 0.05, n)
+    y = noise - 0.006 * np.concatenate([size[:n]]) * got
+    v["hv_3"] = np.concatenate([y, np.full(len(again), np.nan)])
+    t = analysis.value_per_dollar(v.reset_index(drop=True)).set_index(["bonds", "what"])
+    money = t.loc[("school bonds", "money approved within 3 years, percent of the value of homes")]
+    each = t.loc[("school bonds", "dollars of home value per dollar approved")]
+    assert money["lo"] < 1.5 < money["hi"]                       # three percent on average, for half of the losers too
+    assert each["lo"] < -0.6 < each["hi"] and each["se"] < 0.5

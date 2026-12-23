@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from closecalls.rd import fdr, government_day_weights, rd, scramble
+from closecalls.rd import influence, joint, per_unit, fdr, government_day_weights, rd, scramble
 
 
 def towns(seed, effect, n_gov=1500, sort_on_wealth=0.0):
@@ -58,3 +58,45 @@ def test_fdr_matches_hand_calculation():
     q = fdr(pd.Series([0.01, 0.04, 0.03, np.nan]))
     assert q[:3].round(4).tolist() == [0.03, 0.04, 0.04]
     assert np.isnan(q[3])
+
+
+def _town_votes(rng, n=6000, towns=2500):
+    m = rng.normal(2, 10, n)
+    return pd.DataFrame(dict(margin=m, gov_id=rng.integers(0, towns, n), w=1.0))
+
+
+def test_the_joint_test_is_honest_and_notices_a_jump():
+    """Three facts that share noise. False alarms near 5%; a jump in one of them is found."""
+    p, found = [], []
+    for seed in range(150):
+        rng = np.random.default_rng(seed)
+        d = _town_votes(rng)
+        common = rng.normal(size=len(d))
+        for j in range(3):
+            d[f"y{j}"] = 0.02 * d["margin"] + common + rng.normal(size=len(d))
+        p.append(joint([influence(d, f"y{j}", 8) for j in range(3)])["p"])
+        d["y0"] += 0.8 * (d["margin"] >= 0)
+        found.append(joint([influence(d, f"y{j}", 8) for j in range(3)])["p"] < 0.05)
+    assert 0.01 <= np.mean(np.array(p) < 0.05) <= 0.11 and np.mean(found) > 0.8
+
+
+def test_influence_repeats_the_robust_estimate():
+    d = _town_votes(np.random.default_rng(5))
+    d["y"] = 0.3 * (d["margin"] >= 0) + 0.02 * d["margin"] + np.random.default_rng(6).normal(size=len(d))
+    r = rd(d, "y", h=9.0, b=9.0)
+    est, share = influence(d, "y", 9.0)
+    assert np.isclose(est, (r["lo"] + r["hi"]) / 2, atol=1e-6) and np.isclose(np.sqrt((share ** 2).sum()), r["se"], rtol=0.02)
+
+
+def test_per_unit_finds_what_one_dollar_does():
+    """Losers win a second vote half of the time, so the dose is not simply the size of the measure."""
+    rng = np.random.default_rng(8)
+    d = _town_votes(rng, 20000, 20000)
+    d["size"] = rng.uniform(0.2, 5, len(d))
+    won, later = d["margin"] >= 0, rng.random(len(d)) < 0.5
+    d["dose"] = d["size"] * (won | later)
+    d["y"] = -0.6 * d["dose"] + 0.3 * d["size"] + 0.02 * d["margin"] + rng.normal(size=len(d))
+    r = per_unit(d, "y", "size", 8, dose="dose")
+    assert r["lo"] < -0.6 < r["hi"] and r["se"] < 0.1
+    asked = per_unit(d, "y", "size", 8)
+    assert asked["lo"] < -0.3 < asked["hi"]                       # per dollar asked, half of it would have come anyway

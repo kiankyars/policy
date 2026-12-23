@@ -2,7 +2,8 @@
 import numpy as np
 import pandas as pd
 
-from closecalls.panel import Budget, Series
+from closecalls import panel
+from closecalls.panel import Budget, Series, drop_repeats
 
 
 def world(monthly=True):
@@ -88,3 +89,53 @@ def test_window_table_matches_a_plain_loop():
                 w = [x[i, e + k] for k in range(lo, hi + 1) if 0 <= e + k < 15 and np.isfinite(x[i, e + k])]
                 want = np.mean(w) if len(w) >= need else np.nan
                 assert np.isclose(got[i, e], want, equal_nan=True)
+
+
+def test_the_same_vote_in_two_lists_is_counted_once():
+    row = lambda i, src, yes, no, day="2012-11-06", gov="S1", **k: dict(
+        vote_id=i, source=src, gov_id=gov, date=pd.Timestamp(day), yes=yes, no=no, yes_share=100 * yes / (yes + no), is_money=True, title="",
+        new_or_renewal="unknown", purpose="unknown", **k)
+    v = pd.DataFrame([
+        row("a", "oh_sos", 510, 490), row("b", "oh_osba", 500, 485),                                  # one vote, typed on election night
+        row("c", "oh_sos", 600, 400, gov="S2"), row("d", "oh_sos", 590, 410, gov="S2"),               # two questions on one ballot ...
+        row("e", "oh_osba", 601, 400, gov="S2"), row("f", "oh_osba", 588, 411, gov="S2"),             # ... and their copies
+        row("g", "oh_osba", 700, 300, gov="S3"), row("h", "oh_osba", 700, 300, "2013-05-07", gov="S3"),   # one list, two elections
+        row("i", "landvote", 510, 490, "2012-11-20", gov="S1"),                                       # same counts, mistyped date
+        row("j", "wa_sos", 510, 490, gov="S9")])
+    assert drop_repeats(v)["vote_id"].tolist() == ["a", "c", "d", "g", "h", "j"]
+
+
+def _votes(rows):
+    base = dict(is_money=True, title="Levy", new_or_renewal="unknown", purpose="unknown", threshold=50.0, mechanism="property_tax")
+    v = pd.DataFrame([{**base, **r} for r in rows])
+    v["date"] = pd.to_datetime(v["date"])
+    v["yes_share"] = 100 * v["yes"] / (v["yes"] + v["no"])
+    return v
+
+
+def test_a_copy_lends_its_label_to_the_one_that_stays():
+    v = _votes([dict(vote_id="a", source="oh_counties", gov_id="M39", date="2015-11-03", yes=600, no=500),
+                dict(vote_id="b", source="oh_osba", gov_id="M39", date="2015-11-03", yes=590, no=495, new_or_renewal="renewal", purpose="schools")])
+    left = drop_repeats(v)
+    assert left["vote_id"].tolist() == ["a"] and left["new_or_renewal"].tolist() == ["renewal"] and left["purpose"].tolist() == ["schools"]
+
+
+def test_a_list_without_defeats_does_not_take_wins_from_a_sound_one():
+    v = _votes([dict(vote_id="a", source="ma_dls", gov_id="M25", date="2004-05-03", yes=600, no=500),
+                dict(vote_id="b", source="landvote", gov_id="M25", date="2004-05-03", yes=600, no=500)])
+    assert drop_repeats(v)["vote_id"].tolist() == ["a"]                                            # both sound: the state's list stays
+    assert drop_repeats(v, sound=pd.Series([False, True]))["vote_id"].tolist() == ["b"]           # the state's list lacks defeats
+    assert drop_repeats(v, sound=pd.Series([False, False]))["vote_id"].tolist() == ["a"]
+
+
+def test_neighbours_are_the_countys_other_places_of_that_kind(monkeypatch):
+    """Eight cities in two counties grow at known rates; a ninth place of another kind in the first county must not count."""
+    ids = [f"M39{i:05d}" for i in range(8)] + ["S3900099"]
+    county = {g: "39-001" if i < 4 or i == 8 else "39-003" for i, g in enumerate(ids)}
+    monkeypatch.setattr(panel, "county_of", lambda s: s.map(county))
+    rate = np.arange(1, 10) / 100
+    d = pd.DataFrame([dict(gov_id=g, year=2000 + t, x=r * t) for g, r in zip(ids, rate) for t in range(6)])
+    s = Series(d, "x", "year", monthly=False, log=False)
+    got = s.nearby(pd.Series([ids[0], ids[5], "S3900099"]), pd.Series([2001, 2002, 2001]), -1, 2)
+    mean = rate[:8].mean()
+    assert np.isclose(got[0], 3 * (rate[1:4].mean() - mean)) and np.isclose(got[1], 3 * (rate[[4, 6, 7]].mean() - mean)) and np.isnan(got[2])

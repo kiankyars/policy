@@ -50,6 +50,7 @@ ITEMS = dict(
     enrollment="V33", enrollment_in_schools="MEMBERSCH",
     rev_total="TOTALREV", rev_federal="TFEDREV", rev_state="TSTREV", rev_local="TLOCREV",
     rev_property_tax="T06", rev_parent_government="T02", rev_local_or_state="C24",
+    rev_sales_tax="T09", rev_utility_tax="T15", rev_income_tax="T40", rev_other_tax="T99",
     exp_total="TOTALEXP", exp_current="TCURELSC", exp_instruction="TCURINST",
     exp_capital="TCAPOUT", exp_construction="F12", exp_interest="I86", salaries_instruction="Z33",
     debt_start="_19H", debt_issued="_21F", debt_retired="_31F", debt_end="_41F")

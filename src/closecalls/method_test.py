@@ -81,7 +81,7 @@ def compare(v: pd.DataFrame, pool: pd.DataFrame, y: str) -> pd.DataFrame:
     s = s.assign(year=s["date"].dt.year)
     s["w"] = government_day_weights(s)
     inside = covered(s)
-    near = s["margin"].abs() < NEAR
+    s["near"] = s["margin"].abs() < NEAR
     same_year, same_month = ["state", "gov_type", "year"], ["state", "gov_type", "date"]
     rows = []
 
@@ -93,11 +93,11 @@ def compare(v: pd.DataFrame, pool: pd.DataFrame, y: str) -> pd.DataFrame:
         for name, covs in (("basic", BASIC), ("rich", RICH)):
             add(f"twins who voted no, {name} matching", towns, match_att(d[d["passed"]], d[~d["passed"]], y, covs, same_year, extra=("hv_early",)))
             add(f"twins who voted no, {name} matching, close votes only", towns,
-                match_att(d[d["passed"] & near], d[~d["passed"] & near], y, covs, same_year, extra=("hv_early",)))
+                match_att(d[d["passed"] & d["near"]], d[~d["passed"] & d["near"]], y, covs, same_year, extra=("hv_early",)))
     c = s[inside]
     for name, covs in (("basic", BASIC), ("rich", RICH)):
-        for what, d in [("yes-towns", c[c["passed"]]), ("narrow yes-towns", c[c["passed"] & near]),
-                        ("narrow no-towns (right answer: about zero)", c[~c["passed"] & near]), ("all no-towns (right answer: about zero)", c[~c["passed"]])]:
+        for what, d in [("yes-towns", c[c["passed"]]), ("narrow yes-towns", c[c["passed"] & c["near"]]),
+                        ("narrow no-towns (right answer: about zero)", c[~c["passed"] & c["near"]]), ("all no-towns (right answer: about zero)", c[~c["passed"]])]:
             add(f"twins who never voted, {name} matching: {what}", "places where the list of votes is complete",
                 match_att(d, pool, y, covs, same_month, extra=("hv_early",)))
     return pd.DataFrame(rows).assign(outcome=OUTCOMES[y])

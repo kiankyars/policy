@@ -1,4 +1,4 @@
-"""Readers for the result files of seven Ohio county boards of elections (used by oh_counties.py).
+"""Readers for the result files of twelve Ohio county boards of elections (used by oh_counties.py).
 
 Each reader returns one dict per yes/no question: title, ylab, yes, nlab, no and, where the report gives them, check
 figures: tv (its printed total votes), pct (its printed yes percentage) and note (anything that did not add up).
@@ -6,8 +6,13 @@ figures: tv (its printed total votes), pct (its printed yes percentage) and note
 from __future__ import annotations
 
 import collections
+import csv
+import html
+import io
+import itertools
 import re
 import subprocess
+import zipfile
 
 NUM = r"(\d{1,3}(?:,\d{3})+|\d+)"
 YES = re.compile(r"^\W*(for\b|yes\b|approve)", re.I)
@@ -28,7 +33,7 @@ BOILERPLATE = re.compile(
     r"^\W*(butler|stark|lake|clermont|franklin) county\W*$|\d\d:\d\d|board certified|official canvass|jurisdiction wide|"
     r"(special|general|primary)( election)?$|^\W*(january|february|march|april|may|june|july|august|september|october|"
     r"november|december)\b.{0,12}\d{4}|voters cast|cards cast|all counters|statement of votes|"
-    r"^\W*(nonpartisan|non-partisan|democratic|republican|issues?)\W*$", re.I)
+    r"^\W*(nonpartisan|non-partisan|democratic|republican|issues?|recount)\W*$", re.I)
 RESULT = re.compile(r"\d ?%|(\. ){3,}.*\d|\.{4,}.*\d|\s{3,}[\d,]+\s+\d+\.\d\d\b")
 COLUMN = re.compile(r"number of precincts|precincts reporting|total votes|vote for|times counted|with \d+ of \d+", re.I)
 
@@ -37,9 +42,9 @@ def _side(label):
     """('y' or 'n', the wording family), so that YES is only ever paired with NO and FOR with AGAINST"""
     if SKIP.search(label) or re.search(r"valid|candidate|petition|candidacy|declar|filed", label, re.I):
         return None
-    m = re.match(r"\W*(for|yes|approve|against|no|reject|disapprove)\b", label, re.I)
+    m = re.match(r"\W*(for|yes|approve|approval|against|agasint|no|reject|rejection|disapprove)\b", label, re.I)
     w = m[1].lower() if m else ""
-    return dict(yes=("y", 0), no=("n", 0), approve=("y", 2), reject=("n", 2), disapprove=("n", 2), against=("n", 1)).get(
+    return dict(yes=("y", 0), no=("n", 0), approve=("y", 2), approval=("y", 2), reject=("n", 2), rejection=("n", 2), disapprove=("n", 2), against=("n", 1), agasint=("n", 1)).get(
         w, ("y", 1) if w == "for" else None)
 
 
@@ -145,6 +150,66 @@ def lorain(lines):
     return [l if re.search(r"\d\s+\d{1,3}\.\d+ ?%", l) else l.replace("%", " PERCENT") for l in lines]
 
 
+def trumbull(f):
+    """web pages printed to PDF: page marks are dropped, a rate's % sign must not make a title look like a result, and where a
+    question is printed county by county ('Mahoning  Trumbull  Total') the total is kept and the question marked as whole"""
+    out, columns = [], False
+    for l in pdf_lines(f):
+        if re.search(r"file:///|Election Results\s+Page \d+ of|ELECTION BALLOT\s*$|^\s*Precincts (Complete|Partially)|^\s*LEVY\s*$", l, re.I):
+            continue
+        if re.search(r"\w.*Trumbull\s+(Grand )?Total\s*$", l):
+            columns = True
+            continue
+        columns = columns and not re.search("Number of Precincts", l)
+        n = [int(x.replace(",", "")) for x in re.findall(r"(?<=\s)" + NUM + r"(?=\s|$)", l)]
+        if columns and len(n) > 1:
+            if re.match(r"\s*[\d,]+\s", l):                             # a long label stands on the line above its votes
+                k = max(i for i, x in enumerate(out) if x.strip())
+                l = out.pop(k).strip() + "   " + l.strip() if re.match(r"\s*(for|against)\b\D*$", out[k], re.I) else l
+            if not re.match(r"\s*(for|against|yes|no)\b", l, re.I):
+                continue
+            assert n[-1] == sum(n[:-1]), l
+            l = re.split(r"\s{2,}", l.strip())[0] + f" (all counties)   {n[-1]}"
+        out.append(l.replace("%", " percent") if re.search("income tax", l, re.I) else l)
+    return [{**q, "ylab": q["ylab"].replace(" (all counties)", ""), **({"scope": "whole"} if "all counties" in q["ylab"] else {})} for q in text(out)]
+
+
+def mahoning(f):
+    """summary reports; offices nobody filed for stand between the party ballots and the questions"""
+    return text([l for l in pdf_lines(f) if not re.search(r"\*{5}|filed\b|precincts partially|^\s*(REP|DEM) For |^\s*(County Engineer|County Treasurer|Coroner|United States Senator)\s*$|\d{4} Special Election\s*$|County,? OH\s*$", l, re.I)])
+
+
+def clarity(f):
+    """summary.csv of the Clarity results site: one line per choice, in the order of the ballot"""
+    with zipfile.ZipFile(f) as z:
+        lines = csv.DictReader(io.StringIO(z.read("summary.csv").decode("utf-8-sig", "replace")))
+        contests = [(k, list(g)) for k, g in itertools.groupby(lines, key=lambda x: x["contest name"])]
+    out = []
+    for name, rows in contests:
+        side = {(_side(x["choice name"]) or "?")[0]: x for x in rows}
+        if set(side) == {"y", "n"} and len(rows) == 2:
+            y, n = side["y"], side["n"]
+            out.append(dict(title=re.sub(r"\s+", " ", re.sub(r"\(Vote For.*", "", name)).strip(), ylab=y["choice name"].strip(), yes=int(y["total votes"]),
+                            nlab=n["choice name"].strip(), no=int(n["total votes"]), tv=None, pct=float(y["percent of votes"])))
+    return out
+
+
+def live(f):
+    """the vendor's results site that Butler County links to for 2017-2020: one table per contest, one row per choice"""
+    out = []
+    for b in open(f, encoding="utf-8", errors="replace").read().split('class="race-title">')[1:]:
+        words, c = lambda x: _squash(html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r'(?s)<span[^>]*sr-only.*?</span>', "", x)))), []
+        for r in b.split('class="content-row"')[1:]:
+            w = [x for x in map(words, re.findall(r"(?s)<td[^>]*>(.*?)</td>", r)) if x]
+            if len(w) >= 3 and re.fullmatch(NUM, w[1]):
+                c.append((w[0], int(w[1].replace(",", "")), float(w[2].strip("%"))))
+        s = [_side(x[0]) for x in c]
+        if len(c) == 2 and all(s) and s[0][0] != s[1][0]:
+            y, n = c if s[0][0] == "y" else c[::-1]
+            out.append(dict(title=VOTE_FOR.sub("", words(b.split("</span>")[0])).strip(), ylab=y[0], yes=y[1], nlab=n[0], no=n[1], pct=y[2]))
+    return out
+
+
 def sovc(f):
     """Stark County's precinct 'Statement of Votes Cast': the last Total row of a contest is the county total"""
     num, rows, labels = lambda x: 0 if x == "-" else int(x.replace(",", "")), collections.OrderedDict(), {}
@@ -167,7 +232,7 @@ def sovc(f):
                 continue
             rows.setdefault(t, []).append((tv, a, b) if y.start() < n.start() else (tv, b, a))
         p, q = y.start(), n.start() if y.start() < n.start() else 999
-        labels[t] = _squash(L[i][p:q] + " " + (L[i + 1][p:q] if "Voters" in L[i + 1] else ""))
+        labels[t] = _squash(L[i][p:q] + " " + (L[i + 1][p:q] if re.search("Voters|Counted", L[i + 1]) else ""))
     out = []
     for t, r in rows.items():
         same = [sum(x[k] for x in r[:-1]) for k in range(3)] == list(r[-1])

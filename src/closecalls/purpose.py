@@ -6,7 +6,7 @@ import re
 import pandas as pd
 
 _RULES = {
-    "public_safety": r"\bpolic(e|ing)\b|fire ?(fight|truck|engine|station|dep|dist|prot|service|equip|apparatus|levy|house|"
+    "public_safety": r"\bpolic(e|ing)\b|\bfirem[ae]n|fire ?(fight|truck|engine|station|dep|dist|prot|service|equip|apparatus|levy|house|"
                      r"rescue|hall|chief|pumper|tanker|alarm|code|bond|vehicle|personnel|and|&|/|,)|\bfire\b|ambulance|\bems\b|\bemt|"
                      r"emergency (medical|service|response|communication|dispatch|operations|vehicle|management|equipment)|paramedic|\bjail|"
                      r"detention|correction(s|al)|\b911\b|e-?911|sheriff|public safety|\brescue|law enforcement|crime|justice (center|facility)|"
@@ -20,12 +20,13 @@ _RULES = {
                    r"treatment plant|\bwells?\b (and|or|house)",
     "roads": r"\broads?\b|roadway|roadwork|\bstreets?\b|street(light|scape)|highway|\bbridges?\b|sidewalk|\bpav(e|ing|ement)|"
              r"\btransport|transit\b|traffic|\bbus(es)?\b|\brail\b|\bparking|pothole|culvert|\bsnow|\bplow|\bplough|boulevard|\blanes?\b|"
-             r"\bavenue|arterial|intersection|dump truck|\bdpw\b|public works|sander\b|\bblack ?top|asphalt|curb",
+             r"\bavenue|arterial|intersection|thoroughfare|dump truck|\bdpw\b|public works|sander\b|\bblack ?top|asphalt|curb",
     "parks_culture": r"\bparks?\b|parkland|recreation|playground|\btrails?\b|open[- ]space|conservation|librar|museum|\barts?\b|cultur|"
                      r"swimming|\bpools?\b|aquatic|ball ?field|athletic (field|facilit)|sports (complex|field|facilit|park)|turf|soccer|golf|\bzoo\b|"
                      r"histori|(community|civic|activity|youth|nature) cent(er|re)|amphitheat|theat(er|re)\b|\barena\b|boathouse|farmland|"
                      r"agricultural (land|pres)|land bank|\bbeach(es)?\b|greenway|greenbelt|land (acqui|purchase|pres)|acqui\w+ (of )?land|habitat|"
-                     r"skating|ice rink|stadium|natural areas|\bband\b",
+                     r"skating|ice rink|stadium|\bband\b|green ?space|community preservation|(environmentally|ecologically) (sensitive|endangered)|"
+                     r"sensitive lands?|natural (areas?|lands?|resources?)|\beasements?\b|\bforest (preserve|land)|wildlife",
     "health": r"hospital|\bhealth(?! (insurance|benefit|care (cost|premium)))|\bnursing|\bnurse|\bmental|\bsenior|\belder|council on aging|\bcoa\b|"
               r"\baging\b|\baged\b|veteran|human service|social service|disabilit|children.?s? services|addiction|"
               r"drug (abuse|treatment)|\bclinic\b|child(ren)? (and|&) family|medical (center|service|facilit)|public welfare",
@@ -46,6 +47,9 @@ _MEANS = [(re.compile(a, re.I), b) for a, b in [
     (r"(?<![\d,.$])\b\d{1,5}[a-z]?(-\d+)? ((?!(for|the|of|to|and|in|on|through|years?|mills?|miles?|new|town|county|city|local|public|state)\b)[a-z][\w.]* ){1,3}?"
      r"(street|st|road|rd|avenue|ave|lane|ln|drive|dr|highway|hwy|boulevard|blvd)\b\.?", " site "),
     (r"\b(school|college|university|church|library|park|bridge|water) ?(house)? (street|st|road|rd|avenue|ave|lane|ln|hill road)\b\.?", " street "),
+    # a place name in front of a service: "Hargetts Cross Roads Fire District"
+    (r"\b(cross ?roads?|road|street|avenue|bridge|park|creek|lake|water) (?=(rural |volunteer |county )?(fire|rescue|ambulance|library) (dep|dist|station|comp|prot))", " "),
+    (r"\b(old|former) ([\w.']+ ){0,3}school ?(house|building|property|site|land)\b", " site "),
     (r"\bpolice jur(y|ies|ors?)\b|\bwaterproof(ing)?\b|\bparks? and wildlife\b", " "),
     (r"\b(tennis|basketball|pickle ?ball|volleyball|racquet\w*|handball|sports?) courts?\b|\b(water|splash|skate|dog) ?park\b", " recreation "),
     (r"\bpark (and|&|n) ride\b", " transit "),
@@ -54,9 +58,19 @@ _MEANS = [(re.compile(a, re.I), b) for a, b in [
     (r"\b(city|town|village|borough|township) of ((?!for|to|the|and|shall|in|be)[\w.'-]+ )?[\w.'-]+ (park|bridge|beach|college|water)\b", " the town "),
 ]]
 _LIST = re.compile(r"\b(including|include[sd]?|such as|consisting of|together with|along with|as well as|e\.g\.)\b", re.I)
-_RENEW = re.compile(r"\brenew(?!able)|\bcontinu(e|ing|ation|ed)\b(?! (education|providing))|\bextend(?! (librar|service|hour|the hours))|"
-                    r"\bextension of (the |an? )?(tax|levy|existing)|\breauthori[sz](?!ed by (the )?voters)|\bre-?enact|"
-                    r"\breplace(ment)? (levy|tax|of (the |an? )?(existing|expiring))|expiring", re.I)
+_TAX = r"(tax(es)?|surtax|lev(y|ies)|millage|mills?|override|assessment|surcharge)"
+_EXT = r"\bexten(d|ds|ding|sion of)\b"
+_NOW = r"(existing|current(ly)?|already|previously|voter.approved)"
+# "Extending streets" builds, "extending the tax" renews.
+_RENEW = re.compile(
+    r"\brenew(?!able)|\bcontinu(e|ing|ation|ed)\b(?! (education|providing))|\bre-?authori[sz](?!ed by (the )?voters)|\brededicat|"
+    r"\bre-?(enact|impos|establish|new)(?!able)|\breplace(ment)?\)? (levy|tax|of (the |an? )?(existing|expiring))|expiring|"
+    r"(scheduled|set|due|about) to (expire|end|sunset)|(expiration|termination) of (the |an? |its |such )?(existing|current|present)|"
+    + _EXT + r" ([\w.%/$'’()-]+ ){0,10}(" + _TAX + r"|measure)\b|" + _EXT + r"[^.;?]{0,60}\b" + _NOW + r"\b[^;?]{0,90}\b(" + _TAX + r"|measure)\b|"
+    + _EXT + r" (its |the )?voter.approved|" + _EXT + r",? (until|in perpetuity)|(extend\w*|eliminat\w+|remov\w+) the .?sunset|"
+    + _TAX + r" extension|(tax|levy|millage|ordinance)\b[^;?]{0,80}(?<!to )(?<!unless )\bbe extended\b", re.I)
+_REFUND = re.compile(r"\brefund(ing)? (bonds?|of |the |its |outstanding|existing|prior)|\brefinanc", re.I)
+_BUILD = re.compile(r"\b(construct|build|acqui|improv|renovat|equip|purchas|repair)", re.I)
 _MORE = re.compile(r"\bincrease|\badditional|\bnew\b|\bimpose|\braise", re.I)
 
 
@@ -106,6 +120,28 @@ def purpose_from_text(text, default: str = "unknown") -> str:
 
 def renewal_from_text(text, default: str = "unknown") -> str:
     s = "" if text is None or text is pd.NA else str(text)
-    if _RENEW.search(s):
+    if _RENEW.search(s) or (_REFUND.search(s) and not _BUILD.search(s)):      # refinancing old debt raises no new money
         return "renewal"
     return "new" if _MORE.search(s) else default
+
+
+_CUT = [re.compile(rx, re.I) for rx in (
+    r"\[yes ?= ?(lower|end|repeal|cut|reduc)",
+    r"^[\w\s,.#&'()/-]{0,60}\b(reduction|decrease|repeal) (of|in) (the )?([\w.%'-]+ ){0,3}(tax|levy|millage)",
+    r"\bbeing a (reduction|decrease) of\b",
+    r"\bshall (the )?(proposed )?(ordinance|initiative|measure|resolution)?[\w\s,.#'()&-]{0,60}?\b(to repeal|repealing|rescinding|to rescind|abolishing|to abolish|eliminating|to eliminate|eliminate) "
+    r"(the |a |an |its |all )?([\w.%'-]+ ){0,8}(tax(es)?|levy|assessment)\b(?! credit)",
+    r"\bproposing the repeal of\b|\brepealing ordinance [\w-]+ (establishing|levying|imposing)|\beliminate taxes\b",
+    r"\b(tax|levy|rate|millage)\b[\w\s,.'()%-]{0,90}\bbe (reduced|lowered|decreased|repealed|eliminated|abolished|rescinded)\b(?! (each|by any|as|if|when|so))",
+)]
+# "Repealing the old tax and replacing it" is a swap, "until repealed by the voters" is a standard clause.
+_SWAP = re.compile(r"replac|in its place|\badd(ing|s)? (a |an )?(new|\d)|\band (to )?(impos|lev|rais)|\bincreas|\braise|exclusion|exemption|\bextend|\badditional|\bnew tax|(until|unless|or) (\w+ ){0,5}repeal|"
+                   r"(existing|current) [\w\s,.()%-]{0,60} (would|will|shall) be (repealed|reduced|eliminated)", re.I)
+
+
+def lowers_tax(text) -> bool:
+    """True where a yes lowers or ends a tax, so that the vote must not be counted with new money."""
+    s = "" if text is None or text is pd.NA else str(text)
+    if _CUT[0].search(s) or _CUT[2].search(s):
+        return True
+    return any(rx.search(s) for rx in _CUT) and not _SWAP.search(s)

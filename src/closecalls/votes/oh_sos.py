@@ -12,7 +12,8 @@ nothing: it prints the addresses to save by hand. The output stays private until
 Held, 25 elections: May 2003; March, August and November 2004; May, August and November 2005; February, May and November 2006;
 February, May, August and November 2007; March and August 2008; May 2009; February and November 2010; February, May and
 November 2011; March and November 2012; November 2018.
-Missing: every other election, and in these 25 the tax lists of November 2004 and November 2005, the bond and other questions
+Missing: every other election (among them November 2008 and 2009, May 2010, all of 2013 to May 2018 and everything after
+November 2018), and in these 25 the tax lists of November 2004 and November 2005, the bond and other questions
 of May 2006, the taxes and other questions of February 2011 (10 in all), and the counties at the start of the alphabet in two
 tax lists that arrived cut off: up to part of Lake County in November 2006, up to part of Clark in November 2007. What is
 missing depends on the county and the election, never on the outcome. The state's index pages (ohio_sos_local_issue_file_index.csv
@@ -22,19 +23,21 @@ Law: more than half of the votes, for every kind of question (statutes in oh_cou
 required for passage unless otherwise noted" on every page, and note otherwise once: a two-thirds vote on park land in Barberton
 in May 2003. Test: the 2018 workbook prints the outcome, and all 1,648 outcomes agree with more than half.
 
-The reports are official but typed by hand. Three tests found 50 wrong or doubtful counts (oh_sos_corrections.csv, each with its evidence): the
-same votes printed for two questions, too few or too many votes for the place and the day, and the winner according to the
-school boards association (oh_osba) or a county's own report (oh_counties). In 8, two printed numbers were exchanged and are put
-back; the other 42 are refused. Before that about 1 count in 100 was wrong and 1 winner in 250. Misprints that no second source
-shows remain, mostly outside school questions.
+The reports are official but typed by hand. Three tests found 63 wrong or doubtful counts (oh_sos_corrections.csv, each with
+its evidence): the same votes printed for two questions, too few or too many votes for the place and the day, and other votes or
+another winner in the school boards association's file (oh_osba) or in a county's own report (oh_counties). In 14, two printed
+numbers had changed places, mostly those of two neighbouring lines, and one question stood in a second list with its right
+votes: these 15 are put right. The other 48 are refused. Before that about 1 count in 100 was wrong and 1 winner in 250.
+Misprints that no second source shows remain, mostly outside school questions.
 
 Choices
   - A question that joins a bond issue with a levy stands in two or three lists with the same votes; it is kept once, as a bond.
+    Six of May 2006 are known from the tax list only ("with a Bond Issue"); they are bonds too, without an amount.
   - Four county headings are missing in the reports (LOST_HEADING); the alphabet and the places show where the next county begins.
   - The levies of a county's boards (children, seniors, mental health, developmental disabilities) belong to the county, those of
     a township's own fire, police or road district to the township. A library that a school district votes for is a library.
   - A liquor option belongs to its precinct, so gov_name is the precinct and it is never linked to the city.
-  - A replacement or substitute levy counts as a renewal. A vote to lower or repeal a tax is "other".
+  - A replacement or substitute levy counts as a renewal. A vote to lower or repeal a tax, or to give residents a tax credit, is "other".
   - About 100 income tax questions of November 2004 ask whether a city may go on taxing the profits of S corporations. They are
     income_tax and renewal, but decide little money: leave them out by title ("S corporation") where the stakes matter.
   - Advisory questions and recalls are left out.
@@ -330,8 +333,8 @@ def sort_out(s: str, county: str) -> tuple[str, str, str | None]:
 # ---------------------------------------------------------------- 4. what is asked
 def mechanism(kind: str, head: str, text: str) -> str:
     """kind: which report; head: 'Proposed Zoning Amendment'; text: the question"""
-    if kind == "bond" or (kind == "combined" and re.search("bond", head + text, re.I)):
-        return "bond"
+    if kind == "bond" or (kind == "combined" and re.search(r"bond|^combo|\$ ?[\d,]{7,} ?\([\d.]+ mills?\) for [23]\d years", head + text, re.I)):
+        return "bond"                                      # only bonds run for 20 years and more
     if kind == "combined":
         return "income_tax" if re.search("income tax", head + text, re.I) else "property_tax"
     if kind == "tax":
@@ -354,7 +357,9 @@ def mechanism(kind: str, head: str, text: str) -> str:
             return "property_tax"                          # some cities levy a tax through their charter
         return "governance"
     t = text.lower()
-    for pat, m in [(r"aggregat", "other"), (r"marijuana|marihuana|cannabis", "cannabis"), (r"zon(e|ing)|rezon|planned unit|reclassif", "land_use"),
+    ends = (r"repeal(ing)? (of )?(a |the |ordinance [\d-]+ establishing a )?((existing|municipal|village|city|voter approved|income|[\d.]+(%| mill)) )*tax\b|"
+            r"(reinstat|re-establish|allow)\w* .{0,80}\bcredit|provide (a 100% resident income tax credit|an income tax rebate)")
+    for pat, m in [(r"aggregat|smok", "other"), (ends, "other"), (r"marijuana|marihuana|cannabis", "cannabis"), (r"zon(e|ing)|rezon|planned unit|reclassif", "land_use"),
                    (r"income tax|levy (up)?on income|tax on income|tax credit", "income_tax"), (r"sales (&|and) use|sales tax", "sales_tax"), (r"\bbonds\b", "bond"),
                    (r"motor vehicle license|excise|per year charge|9-1-1|monthly charge|lodging", "other_tax"),
                    (r"charter|surrender|merge|annex|form of government|council|corporate powers", "governance"), (r"\bmills?\b", "property_tax")]:
@@ -377,7 +382,7 @@ def new_or_renewal(mech: str, text: str) -> str:
     said = re.findall(r"\bmills?\b[ /s]*\(?(additional|renewal|replacement|substitute)", text, re.I)
     if said:                                               # '1.5 mills additional', '2 mills (replacement)'
         return "new" if {x.lower() for x in said} == {"additional"} else "renewal"
-    if re.search(r"\brenew|\breplacement|\breplaced by|\(extension\)|\breplac(e|ing) (the |an? |of )*(exist|current|present|expir|\d)|substitut|continuation|\bcontinued\b|continue (the|a|an|to)\b|expiring|"
+    if re.search(r"\brenew|\breplacement(?! schedule)|\breplaced (by|with)|\(extension\)|\breplac(e|ing) (the |an? |of )*(exist|current|present|expir|\d)|substitut|continuation|\bcontinued\b|continue (the|a|an|to)\b|expiring|"
                  r"extension of (the |an? )*(exist|current|present|additional|\d|tax|levy|income|municipal income)|extend(ed|ing)?\b.{0,20}(tax|levy|period)|conversion", text, re.I):
         return "renewal"
     return "new" if re.search(r"additional|increas|\bimpos|\blevied|\blevy\b|\bnew\b|for a|proposing", text, re.I) else "unknown"
@@ -470,14 +475,21 @@ def workbook(files: pd.DataFrame) -> pd.DataFrame:
         amount=np.select([report.isin(["bond", "combined"]), rate > 0, pct > 0], [dollars, rate, 100 * pct], np.nan)))
 
 
-FIXED = {  # lines printed on top of each other: (date, yes, no) -> heading, place, question
+FIXED = {  # lines printed on top of each other, or no subject: (date, yes, no) -> heading, place, question
     ("2008-03-04", 3591, 2086): ("Proposed Zoning Amendment", "Broadview Heights City", "Shall parcels 583-27-045, 583-27-046 & 583-27-047 presently zoned "
                                  "C-3 (Office Space) be rezoned to A-1 (Single Family Residential)?"),
     ("2011-11-08", 166, 286): ("Proposed Referendum on Ordinance 2011-05", "New Paris Village", "Shall the proposed ordinance #2011-05, levying an income tax on "
-                               "qualifying wages, commission & other compensation earned or received, & on net profits, be adopted?")}
+                               "qualifying wages, commission & other compensation earned or received, & on net profits, be adopted?"),
+    # the state's workbook has only "Charter amendment" for these; the subject is in Lake County's official report
+    ("2018-11-06", 1972, 711): ("Charter amendment", "Mentor-on-the-Lake City", "1.5 mills tax for police"),
+    ("2018-11-06", 2047, 636): ("Charter amendment", "Mentor-on-the-Lake City", "1.1 mills tax for fire protection"),
+    ("2018-11-06", 1957, 731): ("Charter amendment", "Mentor-on-the-Lake City", "1.2 mills tax for roads"),
+    ("2018-11-06", 2200, 3254): ("Charter amendment, municipal income tax", "Willowick City", "Article IX, Section 9.3")}
 MISNAMED = {  # printed under another name than the text or the county's own report gives: (date, yes, no) -> whose question it is
     ("2006-11-07", 12878, 4896): "Lorain City", ("2011-11-08", 7000, 8141): "Lorain City", ("2006-11-07", 1275, 837): "Tri-County Joint Fire District",
-    ("2006-11-07", 5963, 6833): "Fort Meigs Union Cemetery", ("2007-11-06", 477, 172): "Edon Union Cemetery", ("2018-11-06", 862, 391): "Athens Township"}
+    ("2006-11-07", 5963, 6833): "Fort Meigs Union Cemetery", ("2007-11-06", 477, 172): "Edon Union Cemetery", ("2018-11-06", 862, 391): "Athens Township",
+    ("2007-11-06", 394, 174): "Middlefield Village", ("2007-11-06", 196, 99): "Middlefield Township"}    # exchanged: see the rates of 2012
+KIND_2018 = {"property_tax": "rate_mills", "income_tax": "rate_percent", "sales_tax": "rate_percent", "bond": "principal"}       # the workbook's own columns
 TELLING = ["bond", "income_tax", "sales_tax", "property_tax", "other_tax", "cannabis", "land_use", "governance", "other"]
 
 
@@ -501,23 +513,30 @@ def merge(d: pd.DataFrame) -> pd.DataFrame:
                     if d.at[j, "what"] not in d.at[i, "what"]:
                         d.at[i, "what"] += " + " + squash(d.at[j, "head"] + " " + d.at[j, "what"])
                         d.at[i, "together"] = True
+    for i in d.index.difference(drop):                      # the levy of a question that is in the bond list with slightly other votes, or whose bond list is missing
+        if d.at[i, "kind"] == "tax" and re.search(r"with (an?|\d) bond issue", d.at[i, "raw"], re.I):
+            if ((d["kind"] == "bond") & (d["date"] == d.at[i, "date"]) & (d["gov_name"] == d.at[i, "gov_name"])).any():
+                drop.append(i)
+            else:
+                d.at[i, "mech"] = "bond"
     return d.drop(index=drop)
 
 
-def correct(out: pd.DataFrame) -> pd.DataFrame:
-    """misprinted counts: put right where two printed numbers were only exchanged, blank otherwise; the note goes into source_ref"""
+def correct(out: pd.DataFrame) -> tuple[pd.DataFrame, list]:
+    """misprinted counts: put right where the true ones are known, blank otherwise, with a note in source_ref; and which rows these are"""
     fix = pd.read_csv(CORRECTIONS)
     where = {k: i for i, k in enumerate(zip(fix["date"], fix["name"], fix["yes"], fix["no"]))}
-    used = set()
+    used, rows = set(), []
     for i, k in zip(out.index, zip(out["date"], out["gov_name"], out["yes"], out["no"])):
         if k in where and out.at[i, "mechanism"] != "alcohol":
             f = fix.iloc[where[k]]
             used.add(k)
+            rows.append(i)
             out.loc[i, ["yes", "no"]] = f["true_yes"], f["true_no"]
             out.at[i, "source_ref"] += f" (printed {f['yes']}-{f['no']}: {f['why']})"
     if len(used) < len(where):
         raise ValueError(f"corrections that fit no question: {set(where) - used}")
-    return out
+    return out, rows
 
 
 def load() -> pd.DataFrame:
@@ -553,19 +572,19 @@ def load() -> pd.DataFrame:
     text = [squash(f"{n} {h} {t}").upper() for n, h, t in zip(d["raw"], d["head"], d["what"])]
     title = [f"Local option: {r}" + (f" ({f})" if f else "") if w else squash(f"{h + ': ' if h and h not in t else ''}{t}") + f" [{r}]"
              for w, r, f, h, t in zip(wet, d["raw"], d["form"], d["head"], d["what"])]
-    asked = [amount(m, t) if y != "2018-11-06" else (a, "unknown") for m, t, y, a in zip(d["mech"], d["what"], d["date"], d["amount"])]
-    kind_2018 = {"property_tax": "rate_mills", "income_tax": "rate_percent", "sales_tax": "rate_percent", "bond": "principal"}
+    asked = [(a, KIND_2018.get(m, "unknown")) if a > 0 else amount(m, t) if m != "bond" or y != "2018-11-06" else (np.nan, "unknown")
+             for m, t, y, a in zip(d["mech"], d["what"], d["date"], d["amount"])]
     out = pd.DataFrame(dict(
         source="oh_sos", source_ref=d["file"].str.replace(".pdf", "", regex=False) + " p" + d["page"].astype(int).astype(str), state="OH", date=d["date"], gov_name=d["gov_name"],
         gov_type=d["gov_type"], district_kind=d["district_kind"], county=d["county"], title=title, mechanism=d["mech"],
         purpose=["general" if m == "governance" else purpose(t, m, g, n, k) for t, m, g, n, k in zip(text, d["mech"], d["gov_type"], d["gov_name"], d["district_kind"])],
         new_or_renewal=[n or new_or_renewal(m, t) if m not in ("alcohol", "bond") else {"bond": "new"}.get(m, "unknown") for n, m, t in zip(d["new"], d["mech"], d["what"])],
-        amount=[a for a, _ in asked],
-        amount_kind=[(kind_2018.get(m, "unknown") if a > 0 else "unknown") if y == "2018-11-06" else k for (a, k), m, y in zip(asked, d["mech"], d["date"])],
+        amount=[a for a, _ in asked], amount_kind=[k for _, k in asked],
         yes=d["yes"], no=d["no"], threshold=[200 / 3 if "2/3 majority affirmative vote" in t else 50.0 for t in title]))
-    out = correct(out)
-    out["passed"] = d["result"].where(d["result"].notna(), computed_result(out["yes"], out["no"], out["threshold"]))
-    out["passed_basis"] = np.where(d["result"].notna(), "official", "computed")
+    out, misprinted = correct(out)
+    said = d["result"].mask(d.index.isin(misprinted))                                       # an outcome printed beside wrong counts falls with them
+    out["passed"] = said.where(said.notna(), computed_result(out["yes"], out["no"], out["threshold"]))
+    out["passed_basis"] = np.where(said.notna(), "official", "computed")
     return out.reset_index(drop=True)
 
 

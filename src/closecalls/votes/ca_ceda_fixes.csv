@@ -1077,6 +1077,7 @@ key,year,place,letter,field,value,reason,source
 200800321,2008,San Ramon,P,swap,,yes and no were entered the wrong way round,"Smart Voter: 12,350-13,041"
 200800322,2008,San Ramon,Q,swap,,yes and no were entered the wrong way round,Ballotpedia and Smart Voter: failed Nov 2008
 200800323,2008,Kerman,T,swap,,yes and no were entered the wrong way round,State Treasurer 50.0% yes; city-finance report 50.0% yes
+200800323,2008,Kerman,T,no,1341,was 1340,"Fresno County official final report: 1,339 yes, 1,341 no"
 200800324,2008,Kingsburg,A,new_or_renewal,new,a new or higher tax,
 200800329,2008,Eureka,D,new_or_renewal,unknown,the question does not say whether the tax is new,
 200800341,2008,Inglewood,UUT,new_or_renewal,renewal,keeps an existing tax or bond going at no higher rate,

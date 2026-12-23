@@ -15,7 +15,7 @@ reasons). **Rebuild:** `python -m closecalls.outcomes.schools fetch|build|check`
 | Columns | Meaning |
 |---|---|
 | `enrollment`, `enrollment_in_schools` | pupils the district answers for (to 2016) or serves (from 2017); pupils in its own schools (from 2009) |
-| `rev_total` = `rev_federal` + `rev_state` + `rev_local` | revenue. Parts of local: `rev_property_tax`; `rev_parent_government`, from the town or county that runs the district; `rev_local_or_state`, local tax that the Census Bureau counts as state money |
+| `rev_total` = `rev_federal` + `rev_state` + `rev_local` | revenue. Parts of local: `rev_property_tax`; `rev_parent_government`, from the town or county that runs the district; `rev_local_or_state`, local tax that the Census Bureau counts as state money; `rev_sales_tax` (LA, GA, AL and others), `rev_income_tax` (OH, KY, PA, IA), `rev_utility_tax`, `rev_other_tax` (parcel taxes in CA). For all local tax add these six |
 | `exp_total`, `_current`, `_instruction`, `_capital`, `_construction`, `_interest` | spending. Current spending includes `payments_private_charter` (from 1996; known for 7 in 10 districts from 2010): subtract it for spending per pupil |
 | `salaries_instruction`, `salaries_teachers` | pay of all instruction staff; of teachers (from 2003) |
 | `debt_start` + `debt_issued` - `debt_retired` = `debt_end` | long-term debt |

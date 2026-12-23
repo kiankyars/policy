@@ -1,13 +1,14 @@
 import numpy as np
 import pandas as pd
 
-from closecalls.screen import screen
+from closecalls.screen import INCOMPLETE, screen
 
 
-def votes(seed, lose_failures_before=None, n=3000, middle=4, source="s", gov_type="school_district"):
+def votes(seed, lose_failures_before=None, n=3000, middle=4, source="s", gov_type="school_district", state="OH"):
     r = np.random.default_rng(seed)
     m = r.normal(middle, 10, n)
     d = pd.DataFrame({"vote_id": np.arange(n), "gov_id": r.integers(0, 600, n), "source": source, "mechanism": "bond", "gov_type": gov_type,
+                      "state": state,
                       "new_or_renewal": "new", "date": pd.to_datetime(dict(year=r.integers(1985, 2020, n), month=r.integers(1, 13, n), day=1)),
                       "margin": m, "passed": m > 0})
     if lose_failures_before:
@@ -39,4 +40,11 @@ def test_missing_failures_are_caught_even_with_few_close_votes():
 def test_lists_known_to_be_missing_defeats_are_set_aside():
     d, log = screen(votes(4, source="ma_dls", gov_type="municipality"))
     assert not d.usable.any() and d.set_aside.mean() > 0.95
-    assert log.verdict.str.startswith("set aside").sum() == 2
+    assert log.verdict.str.startswith("set aside").sum() == len(INCOMPLETE)
+
+
+def test_only_the_missouri_part_of_landvote_is_set_aside():
+    d, log = screen(pd.concat([votes(5, source="landvote", gov_type="municipality", state="MO", n=200),
+                               votes(6, source="landvote", gov_type="municipality", state="NJ")], ignore_index=True))
+    assert not d.usable[d.state == "MO"].any()
+    assert d.usable[d.state == "NJ"].mean() > 0.95

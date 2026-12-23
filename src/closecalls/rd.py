@@ -5,6 +5,7 @@ import warnings
 
 import numpy as np
 import pandas as pd
+from scipy.stats import chi2, norm
 
 with warnings.catch_warnings():
     warnings.simplefilter("ignore")
@@ -17,14 +18,15 @@ def government_day_weights(df: pd.DataFrame, by=("gov_id", "date")) -> pd.Series
 
 
 def rd(df: pd.DataFrame, y: str, x: str = "margin", covs=None, cluster: str | None = "gov_id",
-       weights: str | None = "w", h: float | None = None, window: float = 30.0, min_side: int = 40) -> dict:
+       weights: str | None = "w", h: float | None = None, b: float | None = None, window: float = 30.0, min_side: int = 40, dose: str | None = None) -> dict:
     """Local linear estimate with robust bias-corrected inference (Calonico, Cattaneo and Titiunik).
 
     Returns the conventional point estimate and the robust interval and p-value. Votes more than `window`
     points from the line never enter: they say nothing about close calls and slow the bandwidth search.
+    With `dose`, the result is the jump in y per unit of the jump in the dose (a fuzzy design).
     """
     covs = list(covs or [])
-    cols = [c for c in dict.fromkeys([y, x, *covs, cluster, weights]) if c]
+    cols = [c for c in dict.fromkeys([y, x, *covs, cluster, weights, dose]) if c]
     d = df[cols].replace([np.inf, -np.inf], np.nan).dropna()
     d = d[d[x].abs() <= window]
     left, right = int((d[x] < 0).sum()), int((d[x] >= 0).sum())
@@ -41,7 +43,9 @@ def rd(df: pd.DataFrame, y: str, x: str = "margin", covs=None, cluster: str | No
     if weights:
         kw["weights"] = d[weights].to_numpy(float)
     if h:
-        kw["h"] = h
+        kw["h"], kw["b"] = h, b or h
+    if dose:
+        kw["fuzzy"] = d[dose].to_numpy(float)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         r = rdrobust(d[y].to_numpy(float), d[x].to_numpy(float), **kw)
@@ -49,6 +53,64 @@ def rd(df: pd.DataFrame, y: str, x: str = "margin", covs=None, cluster: str | No
     out.update(est=float(r.coef.iloc[0, 0]), se=float(r.se.iloc[2, 0]), lo=float(r.ci.iloc[2, 0]),
                hi=float(r.ci.iloc[2, 1]), p=float(r.pv.iloc[2, 0]), h=hh, b=float(np.ravel(r.bws.loc["b"])[0]),
                eff_left=int(((d[x] < 0) & (d[x] >= -hh)).sum()), eff_right=int(((d[x] >= 0) & (d[x] <= hh)).sum()))
+    return out
+
+
+def _wls(y, exog, instruments, k, groups):
+    """First coefficient of a weighted (instrumented) regression and what each cluster adds to its error."""
+    a = np.linalg.inv((instruments * k[:, None]).T @ exog)
+    b = a @ ((instruments * k[:, None]).T @ y)
+    share = ((instruments * k[:, None]) @ a[0]) * (y - exog @ b)
+    return float(b[0]), pd.Series(share).groupby(np.asarray(groups)).sum()
+
+
+def influence(df: pd.DataFrame, y: str, h: float, x: str = "margin", covs=None, cluster: str = "gov_id", weights: str = "w", degree: int = 2):
+    """The jump in y by least squares within h, with each cluster's share of its error.
+
+    A curve on each side inside the bandwidth chosen for straight lines gives the same robust test as `rd` does with b = h.
+    Because the shares are kept, jumps in several outcomes can be tested together (`joint`).
+    """
+    covs = list(covs or [])
+    d = df[list(dict.fromkeys([y, x, *covs, cluster, weights]))].replace([np.inf, -np.inf], np.nan).dropna()
+    d = d[d[x].abs() < h]
+    m = d[x].to_numpy(float) / h
+    yes = (m >= 0).astype(float)
+    curve = [c for j in range(1, degree + 1) for c in (m ** j, m ** j * yes)]
+    e = np.column_stack([yes, np.ones(len(d)), *curve, *[d[c].to_numpy(float) for c in covs]])
+    return _wls(d[y].to_numpy(float), e, e, d[weights].to_numpy(float) * (1 - np.abs(m)), d[cluster])
+
+
+def joint(parts) -> dict:
+    """One test of whether all these jumps are zero, allowing for everything they have in common. `parts` come from `influence`."""
+    est = np.array([e for e, _ in parts])
+    s = pd.concat([i for _, i in parts], axis=1).fillna(0).to_numpy()
+    cov = s.T @ s * len(s) / (len(s) - 1)
+    stat = float(est @ np.linalg.solve(cov, est))
+    return dict(chi2=stat, df=len(est), p=float(chi2.sf(stat, len(est))))
+
+
+def per_unit(df: pd.DataFrame, y: str, size: str, h: float, dose: str | None = None, x: str = "margin", covs=None,
+             cluster: str = "gov_id", weights: str = "w") -> dict:
+    """What one more unit of dose does to y, using that a narrow yes to a large measure is a larger dose than one to a small measure.
+
+    Straight lines within h, all free to vary with the size of the measure, and nothing at size zero: a bond of no money does
+    nothing. That is what makes it sharper than a plain jump. With `dose`, size times narrow yes is the instrument for the dose.
+    """
+    covs = list(covs or [])
+    d = df[list(dict.fromkeys([c for c in [y, x, size, dose, *covs, cluster, weights] if c]))].replace([np.inf, -np.inf], np.nan).dropna()
+    d = d[d[x].abs() < h]
+    out = dict(y=y, n=len(d), n_left=int((d[x] < 0).sum()), n_right=int((d[x] >= 0).sum()), est=np.nan, se=np.nan, lo=np.nan, hi=np.nan, p=np.nan,
+               h=h, b=np.nan, eff_left=int((d[x] < 0).sum()), eff_right=int((d[x] >= 0).sum()))
+    if min(out["n_left"], out["n_right"]) < 40:
+        return out
+    m, c = d[x].to_numpy(float) / h, d[size].to_numpy(float)
+    yes = (m >= 0).astype(float)
+    rest = [np.ones(len(d)), m, m * yes, c, c * m, c * m * yes, *[d[z].to_numpy(float) for z in covs]]
+    push = c * yes
+    e, z = np.column_stack([d[dose].to_numpy(float) if dose else push, *rest]), np.column_stack([push, *rest])
+    est, shares = _wls(d[y].to_numpy(float), e, z, d[weights].to_numpy(float) * (1 - np.abs(m)), d[cluster])
+    se = float(np.sqrt((shares ** 2).sum() * len(shares) / (len(shares) - 1)))
+    out.update(est=est, se=se, lo=est - 1.96 * se, hi=est + 1.96 * se, p=float(2 * norm.sf(abs(est) / se)))
     return out
 
 

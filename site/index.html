@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close calls</title>
+<meta name="claude:search" content="A data story about natural experiments in US local government: thousands of tax and bond votes decided by a handful of ballots, and what happened next to home values, budgets, building and population. Two paper ballots open the page, followed by interactive charts, pairs of towns that split by a few votes, and a searchable list of close votes. Also a regression discontinuity explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--stock:light-dark(#ffd84a,#332b00);--on-stock:light-dark(#17150c,#fff1bd);--bg:light-dark(#ffffff,#1b190f);--ink:light-dark(#17150c,#f3eedc);
+--soft:light-dark(#5e5a4a,#b5ae96);--rule:light-dark(#dedacb,#3b3727);--yes:light-dark(#257de0,#338ced);--no:light-dark(#f47230,#e76624);--panel:light-dark(#fbf9f1,#242116);--mark:light-dark(#17150c,#fff1bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.58 "Libre Franklin","Franklin Gothic Medium","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,76px);padding-inline:max(5vw,18px)}
+.in{max-width:1180px;margin:0 auto}
+.stock{background:var(--stock);color:var(--on-stock)}
+h1{font-size:clamp(33px,4.6vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,35px);line-height:1.12;font-weight:800;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;font-weight:800;margin:0 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+small,.note{font-size:14px;line-height:1.5;color:var(--soft)}
+.stock .note{color:inherit;opacity:.85}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center}
+.top{align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.ballots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ballot{background:#fffdf5;color:#17150c;padding:0 16px 18px 34px;position:relative;box-shadow:0 1px 0 #0003,0 14px 30px -16px #0008;min-height:330px;display:flex;flex-direction:column}
+.ballot::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:11px;background:repeating-linear-gradient(#17150c 0 6px,#0000 6px 22px)}
+.ballot header{border-bottom:3px solid #17150c;padding:14px 0 8px;font-weight:800;line-height:1.2}
+.ballot header span{display:block;font-weight:500;font-size:13.5px}
+.ballot .q{font-size:14px;line-height:1.42;margin:12px 0;flex:1}
+.opt{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;border-top:1px solid #17150c;padding:9px 0;font-weight:800}
+.opt i{width:28px;height:15px;border:2px solid #17150c;border-radius:50%}
+.opt.on i{background:#17150c}
+.opt b{font-size:23px;line-height:1}
+.verdict{border-top:3px solid #17150c;padding-top:10px;font-size:14px;font-weight:600}
+@media(max-width:480px){.ballots{gap:10px}.ballot{padding:0 10px 14px 27px;min-height:300px}.ballot::before{left:8px;width:9px}.opt{grid-template-columns:24px 1fr auto;gap:5px}.opt i{width:22px;height:13px}.opt b{font-size:19px}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px;margin:26px 0 0;padding:0;list-style:none}
+.figs b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.figs span{font-size:14px;line-height:1.4;display:block;margin-top:5px}
+figure{--fig:var(--panel);margin:0;background:var(--fig);padding:18px clamp(12px,2vw,24px) 14px;position:relative}
+.stock figure{--fig:var(--bg);color:var(--ink)}
+figcaption{font-weight:800;line-height:1.3;margin-bottom:3px}
+figure .sub{font-size:14px;color:var(--soft);margin:0 0 10px;line-height:1.45}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:500 13px "Libre Franklin",Arial,sans-serif;fill:var(--soft)}
+svg .v,svg .nm{fill:var(--ink);font-weight:800;paint-order:stroke;stroke:var(--fig);stroke-width:5px;stroke-linejoin:round}
+svg .nm{font-size:13.5px;font-weight:500}svg .nm.b{font-weight:800}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+button,select,input{font:600 16px/1.2 "Libre Franklin",Arial,sans-serif;color:inherit}
+.seg button,.nav button,.more{min-height:44px;padding:8px 14px;background:none;border:2px solid currentColor;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--yes);outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:8px 0 0}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:var(--c)}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer;min-height:32px;color:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4}
+th{text-align:left;font-weight:800;border-bottom:2px solid var(--ink);padding:8px 14px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 14px 9px 0;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 11px;font-size:13.5px;line-height:1.4;max-width:240px;z-index:5;opacity:0;transition:opacity .1s}
+.tip b{display:block;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.cards{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;margin-top:20px}
+.card{flex:0 0 min(440px,86vw);scroll-snap-align:start;background:var(--bg);color:var(--ink);padding:20px;display:flex;flex-direction:column;gap:12px}
+.tally{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;border-top:3px solid var(--c);padding-top:8px;font-size:14px;line-height:1.35}
+.tally b{font-size:16px;line-height:1.25}.tally strong{font-size:21px;line-height:1.1;white-space:nowrap;font-weight:800}
+.nav{display:flex;gap:8px;margin-top:4px}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+@media(max-width:760px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.filters label{font-size:14px;font-weight:600}
+.filters input,.filters select{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 36px;margin:20px 0 0;padding:0;list-style:none}
+.checks li{border-top:2px solid var(--ink);padding:12px 0 18px}
+.checks b{display:block}.checks em{font-style:normal;font-weight:800;display:inline-flex;gap:7px;align-items:center}
+.checks p{font-size:14.5px;line-height:1.5;margin:4px 0 0}
+td:last-child{min-width:9em}
+.toc{display:flex;gap:4px 22px;overflow-x:auto;font-size:15px;font-weight:600;padding-block:12px}.toc a{flex:none;padding:6px 0;text-decoration:none;border-bottom:2px solid #0000}.toc a:hover{border-color:currentColor}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.4em;text-align:start!important;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.4em;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="band stock"><div class="in two">
+<div>
+<h1>TITLE</h1>
+<p>LEAD</p>
+<ul class="figs" id="figs"></ul>
+</div>
+<div class="ballots" aria-label="Two ballots: one passed by a single vote, the other failed by a single vote">
+<div class="ballot"><header>Manchester Community Schools<span>Michigan, 5 August 2014</span></header><p class="q">Shall the school district borrow $3,635,000 to remodel and equip schools, improve technology and security, and buy buses?</p>
+<div class="opt on"><i></i>Yes<b>748</b></div><div class="opt"><i></i>No<b>747</b></div><div class="verdict">Passed by one vote</div></div>
+<div class="ballot"><header>East Jordan Public Schools<span>Michigan, 2 August 2016</span></header><p class="q">Shall the school district borrow $11,460,000 to add to and remodel its schools, equip them with technology and buy buses?</p>
+<div class="opt"><i></i>Yes<b>525</b></div><div class="opt on"><i></i>No<b>526</b></div><div class="verdict">Failed by one vote</div></div>
+</div>
+</div></section>
+
+<nav class="band" style="padding-block:0;border-bottom:1px solid var(--rule)" aria-label="Sections"><div class="in toc"><a href="#value">Home values</a><a href="#money">Budgets</a><a href="#worth">Worth the money?</a><a href="#purpose">By purpose</a><a href="#twins">Look-alike towns</a><a href="#pairs">24 pairs</a><a href="#find">Find a vote</a><a href="#trust">How far to trust this</a></div></nav>
+
+<section class="band" id="value"><div class="in two top">
+<div><h2>H2 VALUE</h2><p>TEXT VALUE</p></div>
+<figure id="rd"><figcaption></figcaption><p class="sub"></p><div class="seg" role="group" aria-label="Outcome"></div><svg height="330" role="img"></svg>
+<div class="key"><span style="--c:var(--no)">Voters said no</span><span style="--c:var(--yes)">Voters said yes</span></div><details><summary>Show the numbers</summary><div class="scroll"></div></details><div class="tip"></div></figure>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in"><figure id="years"><figcaption>YEARS CAPTION</figcaption><p class="sub">Difference in home values between places that narrowly said yes and places that narrowly said no, by years since the vote. Shaded: 95% interval.</p><svg height="260" role="img"></svg><details><summary>Show the numbers</summary><div class="scroll"></div></details><div class="tip"></div></figure></div></section>
+
+<section class="band stock" id="money"><div class="in"><h2>H2 MONEY</h2><p>TEXT MONEY</p>
+<div class="seg" role="group" aria-label="Kind of vote" id="moneyseg"></div>
+<div class="grid3" id="budgets"></div></div></section>
+
+<section class="band" id="worth"><div class="in two top"><div><h2>H2 WORTH</h2><p>TEXT WORTH</p></div>
+<figure id="dollar"><figcaption>What homes gain or lose for each dollar of bonds approved</figcaption><p class="sub">Dots: estimates. Lines: 95% intervals.</p><svg height="300" role="img"></svg><details><summary>Show the numbers</summary><div class="scroll"></div></details><div class="tip"></div></figure></div></section>
+
+<section class="band" id="purpose" style="padding-top:0"><div class="in"><h2>H2 PURPOSE</h2><p>TEXT PURPOSE</p><div class="grid3" id="atlas"></div></div></section>
+
+<section class="band stock" id="twins"><div class="in two top"><div><h2>H2 TWINS</h2><p>TEXT TWINS</p></div>
+<figure id="methods"><figcaption>METHODS CAPTION</figcaption><p class="sub">METHODS SUB</p><svg height="420" role="img"></svg><details><summary>Show the numbers</summary><div class="scroll"></div></details><div class="tip"></div></figure></div></section>
+
+<section class="band stock" id="pairs" style="padding-top:0"><div class="in"><h2>H2 PAIRS</h2><p>TEXT PAIRS</p><div class="nav"><button type="button" id="prev" aria-label="Previous pair">← Previous</button><button type="button" id="next" aria-label="Next pair">Next →</button></div><div class="cards" id="cards" tabindex="0" aria-label="Pairs of places"></div></div></section>
+
+<section class="band" id="find"><div class="in"><h2>H2 FIND</h2><p>TEXT FIND</p>
+<div class="filters"><label for="q">Place or words in the question<input id="q" type="search" autocomplete="off"></label><label for="fs">State<select id="fs"></select></label><label for="fp">Purpose<select id="fp"></select></label><label for="fr">Result<select id="fr"><option value="">Either</option><option value="1">Passed</option><option value="0">Failed</option></select></label></div>
+<p class="note" id="count" aria-live="polite"></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Place</th><th>Date</th><th>Question</th><th class="n">Yes to no</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div><p><button class="more" id="more" type="button">Show more</button></p></div></section>
+
+<section class="band stock" id="trust"><div class="in"><h2>H2 TRUST</h2><p>TEXT TRUST</p><ul class="checks" id="checks"></ul></div></section>
+
+<section class="band"><div class="in two top"><div><h2>H2 LIMITS</h2><p>TEXT LIMITS</p></div><div><h2>How it was done</h2><p>TEXT METHOD</p></div></div></section>
+</main>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), NS="http://www.w3.org/2000/svg";
+const el=(n,a={},t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+const h=(n,a={},...c)=>{const e=document.createElement(n);for(const k in a)k==="class"?e.className=a[k]:e.setAttribute(k,a[k]);e.append(...c.filter(x=>x!=null));return e};
+const STATES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+const PURPOSE={schools:"Schools",roads:"Roads",public_safety:"Police, fire, courts",parks_culture:"Parks, libraries, culture",water_sewer:"Water and sewers",general:"General budget",health:"Health",other:"Other",unknown:"Not stated"};
+const sg=(x,d=1,u="")=>(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(d)+u;
+const ticks=(lo,hi,n=5)=>{const s=(hi-lo)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(k=>k*p>=s)*p,o=[];for(let v=Math.ceil(lo/m-1e-9)*m;v<=hi+1e-9;v+=m)o.push(+v.toFixed(10));return o};
+const dec=t=>{const s=Math.abs((t[1]??1)-(t[0]??0));return s>=1?0:s>=.1?(Math.abs(s*10%1)>1e-6?2:1):2};
+const tipOf=(fig,e,big,txt)=>{const t=$(".tip",fig);t.textContent="";t.append(h("b",{},big),txt);const f=fig.getBoundingClientRect(),r=e.getBoundingClientRect(),w=Math.min(240,f.width-20);t.style.opacity=1;t.style.left=Math.max(6,Math.min(f.width-w-6,r.left-f.left+r.width/2-w/2))+"px";t.style.top=(r.top-f.top-t.offsetHeight-10)+"px"};
+const hide=fig=>{$(".tip",fig).style.opacity=0};
+const hot=(fig,g,big,txt)=>{g.setAttribute("tabindex","0");g.style.outlineOffset="4px";for(const ev of["pointerenter","focus"])g.addEventListener(ev,()=>tipOf(fig,g,big,txt));for(const ev of["pointerleave","blur"])g.addEventListener(ev,()=>hide(fig))};
+const table=(box,head,rows)=>{box.textContent="";const t=h("table",{},h("thead",{},h("tr",{},...head.map((x,i)=>h("th",i?{class:"n"}:{},x)))),h("tbody",{},...rows.map(r=>h("tr",{},...r.map((x,i)=>h("td",i?{class:"n"}:{},String(x)))))));box.append(t)};
+const redraw=[];const watch=(svg,f)=>{redraw.push(f);const ro=new ResizeObserver(f);ro.observe(svg)};
+
+Promise.all([fetch("results.json").then(r=>r.json()),fetch("close_votes.csv").then(r=>r.text()),fetch("pairs.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([D,csv,pairs])=>{
+if(D.blind)document.body.prepend(h("p",{style:"background:#c00;color:#fff;margin:0;padding:8px 18px;max-width:none;font-weight:800"},"Test version: every number on this page is scrambled."));
+
+/* the main chart */
+const OUT=[["hv_3","Home values",100,"%",1,"Home values three years after the vote","Change from three months before the vote, compared with the average place of the same kind in the state, after adjusting for the earlier trend."],
+["any_spend_after","Spending",1,"%",1,"Total spending in the three years after the vote","Change in percent of the budget before the vote, compared with the state average."],
+["any_tax_after","Local taxes",1,"%",1,"Local tax revenue in the three years after the vote","Change in percent of the budget before the vote, compared with the state average."],
+["permits_1to3","New homes",1,"",2,"New homes permitted in the three years after the vote","Change in homes permitted per 1,000 people a year, compared with the state average."],
+["pop_y5","Population",100,"%",1,"Population five years after the vote","Change from the year before the vote, compared with the state average."]];
+const HEAD={hv_3:"PRIMARY: home values, 3 years",permits_1to3:"Housing permits per 1,000 people, years 1-3",pop_y5:"Population, 5 years"};
+const effect=y=>{const p=D.primary.find(r=>r.y===y&&r.what===HEAD[y]&&!/unadj/.test(r.spec));return p||D.first_stage.find(r=>r.y===y&&r.measure==="all")};
+const rd=$("#rd"),rsvg=$("svg",rd);let cur=OUT[0];
+const drawRD=()=>{const [y,,k,u,d,cap,sub]=cur,W=rsvg.clientWidth,H=330,m={l:46,r:12,t:26,b:46};rsvg.textContent="";rsvg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+const B=D.bins.filter(r=>r.outcome===y&&Math.abs(r.margin)<=12),L=D.lines.find(r=>r.outcome===y),E=effect(y);$("figcaption",rd).textContent=cap;$(".sub",rd).textContent=sub;
+const vals=B.flatMap(r=>[r.mean-1*r.se,r.mean+1*r.se]).map(v=>v*k);let lo=Math.min(0,...vals),hi=Math.max(0,...vals);const pad=(hi-lo)*.12;lo-=pad;hi+=pad;
+const X=v=>m.l+(v+12)/24*(W-m.l-m.r),Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b),T=ticks(lo,hi,5),dd=dec(T);
+T.forEach(t=>{rsvg.append(el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:"var(--rule)","stroke-width":1}),el("text",{x:m.l-8,y:Y(t)+4,"text-anchor":"end"},sg(t,dd,u)))});
+(W<430?[-10,-5,0,5,10]:[-12,-8,-4,0,4,8,12]).forEach(t=>rsvg.append(el("text",{x:X(t),y:H-24,"text-anchor":"middle"},t===0?"0":sg(t,0))));
+rsvg.append(el("text",{x:X(-6),y:H-5,"text-anchor":"middle"},W<430?"← lost by (points)":"← lost by this many points"),el("text",{x:X(6),y:H-5,"text-anchor":"middle"},W<430?"won by (points) →":"won by this many points →"));
+rsvg.append(el("line",{x1:X(0),x2:X(0),y1:m.t-(W<520?0:14),y2:H-m.b+4,stroke:"var(--ink)","stroke-width":1.5}));
+B.forEach(r=>{const c=r.margin>0?"var(--yes)":"var(--no)",g=el("g");g.append(el("line",{x1:X(r.margin),x2:X(r.margin),y1:Y((r.mean-r.se)*k),y2:Y((r.mean+r.se)*k),stroke:c,"stroke-width":2,opacity:.45}),el("circle",{cx:X(r.margin),cy:Y(r.mean*k),r:5,fill:c,stroke:"var(--fig)","stroke-width":2}),el("rect",{x:X(r.margin)-12,y:Y(r.mean*k)-14,width:24,height:28,fill:"transparent"}));rsvg.append(g);hot(rd,g,sg(r.mean*k,d,u),`${r.margin>0?"Won":"Lost"} by ${Math.abs(r.margin)-.5} to ${Math.abs(r.margin)+.5} points: average of ${Math.round(r.n).toLocaleString("en-US")} votes`)});
+if(L){const s=Math.min(L.h,12);[[-s,0,L.at_zero_no,L.slope_no,"var(--no)"],[0,s,L.at_zero_yes,L.slope_yes,"var(--yes)"]].forEach(([a,b,i,sl,c])=>rsvg.append(el("line",{x1:X(a),x2:X(b),y1:Y((i+sl*a)*k),y2:Y((i+sl*b)*k),stroke:c,"stroke-width":2.5,"stroke-linecap":"round"})))}
+if(E)rsvg.append(el("text",{x:W<520?W-m.r:X(0)+8,y:m.t-6,class:"v","text-anchor":W<520?"end":"start"},`Jump at the line: ${sg(E.est*k,d,u)} (${sg(E.lo*k,d)} to ${sg(E.hi*k,d)})`));
+rsvg.setAttribute("aria-label",cap);
+table($(".scroll",rd),["Margin, points","Average","Votes"],B.map(r=>[`${sg(r.margin-.5,0)} to ${sg(r.margin+.5,0)}`,sg(r.mean*k,d,u),Math.round(r.n).toLocaleString("en-US")]))};
+OUT.filter(o=>D.bins.some(b=>b.outcome===o[0])).forEach(o=>{const b=h("button",{type:"button","aria-pressed":o===cur},o[1]);b.onclick=()=>{cur=o;for(const x of rd.querySelectorAll(".seg button"))x.setAttribute("aria-pressed",x===b);drawRD()};$(".seg",rd).append(b)});
+watch(rsvg,drawRD);
+
+/* a line over years with its interval; used for home values and budgets */
+const yearly=(fig,svg,rows,{k=1,u="%",d=1,H=260,zero=true,xt="Years since the vote",range})=>()=>{const W=svg.clientWidth,m={l:44,r:14,t:14,b:40};svg.textContent="";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+const R=rows.slice().sort((a,b)=>a.at-b.at),x0=R[0].at,x1=R[R.length-1].at;let [lo,hi]=range||[Math.min(0,...R.map(r=>r.lo*k)),Math.max(0,...R.map(r=>r.hi*k))];const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b),T=ticks(lo,hi,4),dd=dec(T);
+T.forEach(t=>svg.append(el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:t===0?"var(--soft)":"var(--rule)","stroke-width":1}),el("text",{x:m.l-7,y:Y(t)+4,"text-anchor":"end"},sg(t,dd,u))));
+for(let t=Math.ceil(x0);t<=x1;t++)if(W>560||t%2===0||x1-x0<9&&W>300)svg.append(el("text",{x:X(t),y:H-20,"text-anchor":"middle"},t===0?"0":sg(t,0)));
+svg.append(el("text",{x:(m.l+W-m.r)/2,y:H-3,"text-anchor":"middle"},xt),el("line",{x1:X(0),x2:X(0),y1:m.t,y2:H-m.b,stroke:"var(--ink)","stroke-width":1.5}));
+const P=(a,b)=>a.map((r,i)=>(i?"L":"M")+X(r.at)+" "+Y(r[b]*k)).join("");
+svg.append(el("path",{d:P(R,"hi")+P(R.slice().reverse(),"lo").replace("M","L")+"Z",fill:"var(--yes)",opacity:.14}),el("path",{d:P(R,"est"),fill:"none",stroke:"var(--yes)","stroke-width":2.5,"stroke-linejoin":"round"}));
+R.forEach(r=>{const g=el("g");g.append(el("circle",{cx:X(r.at),cy:Y(r.est*k),r:4.5,fill:"var(--yes)",stroke:"var(--fig)","stroke-width":2}),el("rect",{x:X(r.at)-12,y:m.t,width:24,height:H-m.t-m.b,fill:"transparent"}));svg.append(g);if(!r.fixed)hot(fig,g,sg(r.est*k,d,u),`${r.at<0?Math.abs(r.at)+" years before":r.at===0?"Year of the vote":r.at+(r.at===1?" year after":" years after")}; 95% interval ${sg(r.lo*k,d)} to ${sg(r.hi*k,d)}`)});
+const box=$(".scroll",fig);if(box)table(box,["Years since the vote","Difference","95% interval"],R.map(r=>[sg(r.at,0)||"0",sg(r.est*k,d,u),r.fixed?"base":`${sg(r.lo*k,d)} to ${sg(r.hi*k,d)}`]))};
+const base={est:0,lo:0,hi:0,fixed:1};
+{const f=$("#years"),s=$("svg",f),R=D.event_study.filter(r=>r.series==="Home values"&&r.est!=null);watch(s,yearly(f,s,[...R,{...base,at:0}],{k:100}))}
+
+/* budgets */
+{const box=$("#budgets"),names=["Local tax revenue","New borrowing","Building and equipment","Running costs","Total spending","Debt outstanding"];
+const show=kind=>{box.textContent="";names.forEach(n=>{const R=D.first_stage_by_year.filter(r=>r.who==="School districts"&&r.measure===kind&&r.outcome===n&&r.est!=null);if(!R.length)return;
+const s=el("svg",{height:200,role:"img","aria-label":n}),f=h("figure",{},h("figcaption",{},n),s,h("details",{},h("summary",{},"Show the numbers"),h("div",{class:"scroll"})),h("div",{class:"tip"}));box.append(f);watch(s,yearly(f,s,R,{H:200,xt:"School years since the vote"}))})};
+["bonds","taxes"].forEach((k,i)=>{const b=h("button",{type:"button","aria-pressed":!i},k==="bonds"?"Bonds":"Taxes");b.onclick=()=>{for(const x of $("#moneyseg").children)x.setAttribute("aria-pressed",x===b);show(k)};$("#moneyseg").append(b)});show("bonds")}
+
+/* rows of estimates with intervals */
+const forest=(fig,svg,rows,{k=1,u="%",d=1,marks=[],row=44,left,lo:L0,hi:H0})=>()=>{const W=svg.clientWidth,narrow=W<460,lw=left??(narrow?0:Math.min(250,W*.4)),m={l:lw+10,r:14,t:marks.length?54:12,b:30},rh=narrow&&left==null?row+20:row,H=m.t+m.b+rows.length*rh;svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.textContent="";
+let lo=L0??Math.min(0,...rows.map(r=>r.lo*k),...marks.map(x=>x.at)),hi=H0??Math.max(0,...rows.map(r=>r.hi*k),...marks.map(x=>x.at));const pad=(hi-lo)*.05;lo-=pad;hi+=pad;const X=v=>m.l+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(W-m.l-m.r),T=ticks(lo,hi,narrow?4:5),dd=dec(T);
+T.forEach(t=>svg.append(el("line",{x1:X(t),x2:X(t),y1:m.t-4,y2:H-m.b,stroke:t===0?"var(--ink)":"var(--rule)","stroke-width":t===0?1.5:1}),el("text",{x:X(t),y:H-10,"text-anchor":"middle"},u==="$"?(t===0?"$0":(t<0?"−$":"+$")+Math.abs(t).toFixed(dd?2:0)):sg(t,dd,u)||"0")));
+marks.forEach((q,i)=>{svg.append(el("line",{x1:X(q.at),x2:X(q.at),y1:m.t-10-(i%2)*18,y2:H-m.b,stroke:"var(--soft)","stroke-width":1.5,"stroke-dasharray":"6 4"}),el("text",{x:Math.max(q.label.length*3.6,Math.min(W-q.label.length*3.6,X(q.at))),y:m.t-14-(i%2)*18,"text-anchor":"middle"},q.label))});
+rows.forEach((r,i)=>{const y=m.t+i*rh+rh/2+(narrow&&left==null?10:0),c=r.color||"var(--yes)";const t=el("text",{x:0,y:narrow&&left==null?y-18:y+4,class:r.bold?"nm b":"nm"},r.name);svg.append(t);
+const g=el("g");g.append(el("line",{x1:X(r.lo*k),x2:X(r.hi*k),y1:y,y2:y,stroke:c,"stroke-width":3,"stroke-linecap":"round",opacity:.5}),el("circle",{cx:X(r.est*k),cy:y,r:6,fill:c,stroke:"var(--fig)","stroke-width":2}),el("rect",{x:X(r.lo*k)-8,y:y-14,width:Math.max(24,X(r.hi*k)-X(r.lo*k)+16),height:28,fill:"transparent"}));svg.append(g);
+const f=v=>u==="$"?(v<0?"−$":v>0?"+$":"$")+Math.abs(v).toFixed(2):sg(v,d,u);hot(fig,g,f(r.est*k),`${r.name}; 95% interval ${f(r.lo*k)} to ${f(r.hi*k)}${r.more?". "+r.more:""}`)});
+const f=v=>u==="$"?(v<0?"−$":v>0?"+$":"$")+Math.abs(v).toFixed(2):sg(v,d,u),box=$(".scroll",fig);if(box)table(box,["","Estimate","95% interval"],rows.map(r=>[r.name,f(r.est*k),`${f(r.lo*k)} to ${f(r.hi*k)}`]))};
+
+if(D.value_per_dollar){const f=$("#dollar"),s=$("svg",f),N={"all bonds":"All bonds","school bonds":"School bonds","larger bonds":"Larger half of bonds"};
+const R=D.value_per_dollar.filter(r=>/^dollars/.test(r.what)&&N[r.bonds]).map(r=>({...r,name:N[r.bonds],bold:r.bonds==="all bonds"}));watch(s,forest(f,s,R,{u:"$",row:50,marks:[{at:-.5,label:"money wasted"},{at:0,label:"worth its cost"}]}))}
+
+{const box=$("#atlas");[["Home values, 3 years",100,"%",1,"Home values, 3 years"],["New homes permitted per 1,000 people, years 1-3",1,"",1,"New homes per 1,000 people"],["Population, 5 years",100,"%",1,"Population, 5 years"]].forEach(([o,k,u,d,cap])=>{
+const R=D.atlas.filter(r=>r.outcome===o&&r.role==="effect"&&r.est!=null).map(r=>({...r,name:PURPOSE[r.purpose],more:`q = ${r.q?.toFixed(2)}`}));if(!R.length)return;const s=el("svg",{role:"img","aria-label":cap,height:200}),f=h("figure",{},h("figcaption",{},cap),s,h("details",{},h("summary",{},"Show the numbers"),h("div",{class:"scroll"})),h("div",{class:"tip"}));box.append(f);watch(s,forest(f,s,R,{k,u,d,row:40}))})}
+
+if(D.method_test){const f=$("#methods"),s=$("svg",f),pick=(w,t)=>D.method_test.find(r=>r.outcome==="Home values, 3 years"&&r.what===w&&r.towns.startsWith(t));
+const R=[["close votes (the benchmark)","places","Close votes (the coin flip)",1],["naive: yes against no","places","All yes-towns against all no-towns"],["twins who voted no, basic matching","places","Twins that voted no"],["twins who voted no, rich matching","places","Twins that voted no, more traits matched"],["twins who never voted, basic matching: yes-towns","places","Twins that never voted"],["twins who never voted, rich matching: yes-towns","places","Twins that never voted, more traits matched"]].map(([w,t,n,b])=>{const r=pick(w,t);return r&&r.est!=null?{...r,name:n,bold:b,color:b?"var(--yes)":"var(--no)"}:null}).filter(Boolean);if(R.length)watch(s,forest(f,s,R,{k:100,u:"%",d:1,row:46}))}
+
+/* pairs */
+{const box=$("#cards"),day=s=>new Date(s+"T12:00").toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+pairs.forEach(p=>{const side=(v,c,w)=>h("div",{class:"tally",style:`--c:var(--${c})`},h("b",{},v.place),h("strong",{},`${v.yes.toLocaleString("en-US")}–${v.no.toLocaleString("en-US")}`),h("span",{},day(v.date)),h("span",{},w));box.append(h("article",{class:"card"},h("h3",{},p.title),side(p.narrow_yes,"yes",p.won),side(p.narrow_no,"no",p.lost),h("p",{style:"margin:0"},p.story),p.links?.length?h("small",{},"Sources: ",...p.links.flatMap((l,i)=>[i?", ":"",h("a",{href:l[1]},l[0])])):null))});
+const go=d=>{const c=[...box.children],w=c[0]?.offsetWidth+18;if(c.length)box.scrollBy({left:d*w,behavior:"smooth"})};$("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);box.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(e.key==="ArrowRight"?1:-1)}});if(!pairs.length)$("#pairs").hidden=true}
+
+/* find a vote */
+{const parse=t=>{const o=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===","){r.push(c);c=""}else if(x==="\n"){r.push(c);o.push(r);r=[];c=""}else if(x!=="\r")c+=x}if(c||r.length){r.push(c);o.push(r)}return o};
+const [head,...raw]=parse(csv),V=raw.filter(r=>r.length===head.length).map(r=>Object.fromEntries(head.map((k,i)=>[k,r[i]])));V.forEach(v=>v.s=(v.gov_name+" "+v.title+" "+(STATES[v.state]||"")).toLowerCase());
+const opt=(s,l,a)=>{s.append(h("option",{value:""},l));a.forEach(([v,t])=>s.append(h("option",{value:v},t)))};opt($("#fs"),"All",[...new Set(V.map(v=>v.state))].map(s=>[s,STATES[s]||s]).sort((a,b)=>a[1].localeCompare(b[1])));opt($("#fp"),"All",Object.entries(PURPOSE).filter(([k])=>V.some(v=>v.purpose===k)));
+const votes=k=>k.toLocaleString("en-US")+(k===1?" vote":" votes"),need=t=>Math.abs(t-200/3)<.1?"two thirds":Math.abs(t-60)<.1?"60%":Math.abs(t-55)<.1?"55%":t.toFixed(t%1?1:0)+"%";
+const result=(v,by)=>{const won=v.passed==="1",t=+v.threshold;return t<50.01?(by?`${won?"Passed":"Failed"} by ${votes(by)}`:`${won?"Passed":"Failed"} on a tie`):won?(by?`Passed, ${votes(by)} above ${need(t)}`:`Passed with exactly ${need(t)}`):`Failed, ${votes(by)} short of ${need(t)}`};
+let n=12;const list=()=>{const q=$("#q").value.trim().toLowerCase().split(/\s+/).filter(Boolean),s=$("#fs").value,p=$("#fp").value,r=$("#fr").value,F=V.filter(v=>(!s||v.state===s)&&(!p||v.purpose===p)&&(!r||v.passed===r)&&q.every(w=>v.s.includes(w)));$("#count").textContent=`${F.length.toLocaleString("en-US")} votes, closest first`;const b=$("#rows");b.textContent="";
+F.slice(0,n).forEach(v=>{const c=(l,t,a={})=>h("td",{"data-l":l,...a},t),by=+v.by;b.append(h("tr",{},c("Place",`${v.gov_name}, ${STATES[v.state]||v.state}`),c("Date",v.date,{style:"white-space:nowrap"}),c("Question",v.title),c("Yes to no",`${(+v.yes).toLocaleString("en-US")}–${(+v.no).toLocaleString("en-US")}`,{class:"n"}),c("Result",result(v,by))))});$("#more").hidden=F.length<=n};
+for(const i of["q","fs","fp","fr"])$("#"+i).addEventListener("input",()=>{n=12;list()});$("#more").onclick=()=>{n+=25;list()};list()}
+}).catch(e=>{document.querySelector("main").prepend(h("p",{style:"padding:12px 18px;font-weight:800"},"The data files did not load. Please reload the page."));console.error(e)});
+}
+</script>
+</body>
+</html>

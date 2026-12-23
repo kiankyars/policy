@@ -46,6 +46,9 @@ INCOMPLETE = {
     "Texas Bond Review Board, cities and counties before September 2002": (
         lambda d: d["source"].eq("tx_brb") & d["gov_type"].ne("school_district") & (d["date"] < "2002-09-01"),
         "Two failures in the first hundred bonds, against about one in five afterwards."),
+    "LandVote, Missouri": (
+        lambda d: d["source"].eq("landvote") & d["state"].eq("MO"),
+        "All 25 measures on file passed, eight of them by less than five points; elsewhere LandVote has one defeat in four."),
 }
 
 
@@ -59,6 +62,23 @@ def density_p(margin: pd.Series) -> float:
             return float(rddensity(x).test["p_jk"])
         except Exception:
             return np.nan
+
+
+def density_jump(margin: pd.Series) -> dict:
+    """How many more narrow wins than narrow losses there are at the line, as a log ratio, with its standard error and the test's p-value."""
+    x = margin[margin.abs() < 40].dropna().to_numpy(float)
+    out = dict(est=np.nan, se=np.nan, p=np.nan, n=len(x), eff_left=int(((x < 0) & (x > -1)).sum()), eff_right=int(((x >= 0) & (x < 1)).sum()))
+    if min((x < 0).sum(), (x >= 0).sum()) < 30:
+        return out
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        try:
+            r = rddensity(x)
+        except Exception:
+            return out
+    out.update(est=float(np.log(r.hat["right"] / r.hat["left"])), p=float(r.test["p_jk"]),
+               se=float(np.hypot(r.sd_jk["right"] / r.hat["right"], r.sd_jk["left"] / r.hat["left"])))
+    return out
 
 
 def one_per_day(df: pd.DataFrame) -> pd.DataFrame:

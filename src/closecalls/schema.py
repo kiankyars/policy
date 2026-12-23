@@ -6,6 +6,7 @@ its reason.
 """
 from __future__ import annotations
 
+import hashlib
 import numpy as np
 import pandas as pd
 
@@ -60,6 +61,15 @@ def computed_result(yes, no, threshold):
     """Pass or fail from the counts, for sources that do not state the result."""
     total = yes + no
     return pd.Series(_required_share_met(yes, total.where(total > 0, 1), threshold), index=yes.index)
+
+
+def content_ids(df: pd.DataFrame, key: list[str]) -> list[str]:
+    """An id made from what the vote is (place, day, question, counts), so that it survives a rebuild of its list."""
+    text = df[["source", *key]].astype({"date": str, "yes": float, "no": float}).astype(str).agg("|".join, axis=1)
+    ids = [f"{s}-{hashlib.sha256(t.encode()).hexdigest()[:10]}" for s, t in zip(df["source"], text)]
+    if len(set(ids)) < len(ids):
+        raise ValueError("two votes got the same id")
+    return ids
 
 
 def finish(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -123,7 +133,7 @@ def finish(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     clean = df[reason == ""].copy()
     clean["passed"] = clean["passed"].astype(bool)
     clean = clean.sort_values(["state", "date", "gov_type", "gov_name", "title", "yes", "no"]).reset_index(drop=True)
-    clean.insert(0, "vote_id", [f"{s}-{i:06d}" for i, s in enumerate(clean["source"], 1)])
+    clean.insert(0, "vote_id", content_ids(clean, key))
     return clean, rejected
 
 

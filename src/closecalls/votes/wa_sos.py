@@ -327,7 +327,7 @@ def district(name: str, kind: str, county: str) -> tuple[str, str]:
 
 # ---------------------------------------------------------------- what the measure is and what share it needed
 _ = re.IGNORECASE
-TENTHS = (r"(one|two|three|four|five|1|2|3|4|5)[ -]?/?[ -]?(tenths?|10(ths?)?)\b(?!\d)|\b0?\.[1-9]\d* ?(%|of (one|1) percent)|"
+TENTHS = (r"(?<![\d-])(one|two|three|four|five|1|2|3|4|5)[ -]?/?[ -]?(tenths?|10(ths?)?)\b(?!\d)|\b0?\.[1-9]\d* ?(%|of (one|1) percent)|"
           r"one[- ]quarter of (one|1) ?(%|percent)")
 SALES = re.compile(r"sales ?(and|&|/|or)? ?/?(retail )?use|sales tax|" + TENTHS, _)
 BOND = re.compile(r"\bbonds?\b|\bbond(ed)? (issue|debt)|\bindebtedness\b|general obligation", _)
@@ -448,7 +448,9 @@ def classify(t: str, body: str, gov: str, kind: str | None, day: str, school_kin
         return "other_tax", 50.0, "other tax or fee"
     if re.match(r"for .*\bdistrict|yes for the fo", label, _) and not LEVY.search(both):            # answers "For ... District", "YES for the Formation"
         return "governance", 60.0 if kind == "fire" else 50.0, "new district"
-    if GOVERN.search(t) and not (LEVY.search(t) and not JOIN.search(t)):
+    if has(r"benefit assessment") and not JOIN.search(t.split("Proposition")[-1]):
+        return "other_tax", 50.0, "other tax or fee"
+    if GOVERN.search(t) and not (LEVY.search(t) and (not JOIN.search(t) or has(r"\blevy (for|to)\b"))):
         if has(r"regional fire|fire (protection )?(service )?authority|\brfa\b", both) and has(r"\bcreat|\bform"):
             charge = bool(BENEFIT.search(both)) and not has(r"benefit charges.{0,60}only upon future", body)
             return "governance", 60.0 if charge else 50.0, "fire authority" + (" with benefit charge" if charge else "")
@@ -1210,6 +1212,7 @@ def settle(m: pd.DataFrame) -> pd.DataFrame:
     stated = m["need"].gt(0) & ~m["rule"].isin(["advisory", "recall"])
     m.loc[stated & (m["threshold"] != m["need"]), "rule"] = m["need_from"]
     m.loc[stated, "threshold"] = m.loc[stated, "need"]
+    m.loc[stated & m["need"].eq(60) & m["mechanism"].eq("levy_limit_override"), "mechanism"] = "property_tax"      # no lid lift needs 60%
     lids = stated & m["need"].eq(50) & m["mechanism"].eq("property_tax") & m["gov_type"].isin(["municipality", "county"]) & ~(m["short"] + " " + m["body"]).str.contains(EMS)
     m.loc[lids, "mechanism"] = "levy_limit_override"                                             # what a city or county can add by a majority
     m["how"] = np.where(m["threshold"].notna(), "words", "")

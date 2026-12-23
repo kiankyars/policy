@@ -6,7 +6,9 @@ import warnings
 import numpy as np
 import pandas as pd
 
-from .geo import ROOT
+from . import repairs
+from .geo import ROOT, load_govs
+from .purpose import lowers_tax
 from .rd import government_day_weights
 from .screen import screen
 
@@ -24,18 +26,69 @@ def load_votes(sources: list[str] | None = None) -> pd.DataFrame:
     v = pd.concat(parts, ignore_index=True)
     v["title"] = v["title"].fillna("")
     v["year"] = v["date"].dt.year
-    return v
+    v["lowers"] = False
+    money = v["is_money"].astype(bool)
+    v.loc[money, "lowers"] = v.loc[money, "title"].map(lowers_tax).astype(bool)
+    return repairs.apply(repairs.relabel(v)).reset_index(drop=True)
 
 
-def drop_repeats(v: pd.DataFrame, national=("landvote",)) -> pd.DataFrame:
-    """The national file overlaps the state files. Drop its copy when the same place voted the same share that week."""
-    nat = v["source"].isin(national)
-    a, b = v[nat], v[~nat][["gov_id", "date", "yes_share"]]
-    if a.empty:
-        return v
-    m = a[["vote_id", "gov_id", "date", "yes_share"]].merge(b, on="gov_id", suffixes=("", "_s"))
-    same = ((m["date"] - m["date_s"]).dt.days.abs() <= 7) & ((m["yes_share"] - m["yes_share_s"]).abs() < 0.6)
-    return v[~v["vote_id"].isin(m.loc[same, "vote_id"])]
+# Lists that overlap, best first. Where two hold the same vote, the better one's copy stays.
+OHIO = ("oh_sos", "oh_counties", "oh_osba")                 # state results, county reports, the school boards' typed list
+NATIONAL = "landvote"
+
+
+def drop_repeats(v: pd.DataFrame, sound: pd.Series | None = None, gap: float = 3.0, days: int = 7) -> pd.DataFrame:
+    """Leave one copy of a vote that two lists hold.
+
+    A copy is a question of the same place and kind in the same week whose yes share is within three points, or one with
+    identical counts within 45 days (a mistyped date). Copies are paired one to one, closest shares first, so two questions on
+    one ballot stay two. Where each Ohio list has a single question, 99 in 100 copies are within 2.2 points and none disagrees
+    about the winner.
+
+    `sound` marks votes from lists that passed the fairness screen. Where only one copy is sound, that one stays: a list that
+    lacks defeats must not take the wins out of a list that has both. What the kept copy does not know (new or renewed, what
+    for) is taken from the one that goes.
+    """
+    x = v.loc[v["gov_id"].notna(), ["vote_id", "source", "gov_id", "date", "yes", "no", "yes_share", "is_money", "title"]]
+    rank = {**{s: 0 for s in x["source"].unique()}, **{s: i for i, s in enumerate(OHIO)}, NATIONAL: 9}
+    x = x.assign(rank=x["source"].map(rank))
+    if sound is not None:
+        x["rank"] += np.where(sound.reindex(x.index), 0, 100)
+    many = x[x["source"].isin([*OHIO, NATIONAL])]
+    m = pd.concat([many.merge(x, on=["gov_id", "is_money"], suffixes=("", "_s")), x.merge(many, on=["gov_id", "is_money"], suffixes=("", "_s"))])
+    m = m.drop_duplicates(["vote_id", "vote_id_s"])
+    # The Massachusetts revenue list has no preservation surcharges: a like share there is another question.
+    cpa = "Community Preservation Act"
+    other = ((m["source_s"] == "ma_dls") & m["title"].str.contains(cpa)) | ((m["source"] == "ma_dls") & m["title_s"].str.contains(cpa))
+    ohio = m["source"].isin(OHIO) & m["source_s"].isin(OHIO)
+    national = m["source"].eq(NATIONAL) != m["source_s"].eq(NATIONAL)
+    m = m[(m["rank_s"] < m["rank"]) & (m["source"] != m["source_s"]) & (ohio | national) & ~other]
+    m["gap"] = (m["yes_share"] - m["yes_share_s"]).abs()
+    apart = (m["date"] - m["date_s"]).dt.days.abs()
+    m["exact"] = (m["yes"] == m["yes_s"]) & (m["no"] == m["no_s"])
+    m = m[((apart <= days) & (m["gap"] < gap)) | ((apart <= 45) & m["exact"])]
+    gone, taken, fill = set(), set(), []
+    for r in m.sort_values(["exact", "gap", "vote_id", "vote_id_s"], ascending=[False, True, True, True]).itertuples():
+        if r.vote_id in gone or r.vote_id_s in gone or (r.vote_id_s, r.source) in taken:
+            continue
+        gone.add(r.vote_id)
+        taken.add((r.vote_id_s, r.source))
+        fill.append((r.vote_id_s, r.vote_id))
+    if fill:
+        v, at = v.copy(), pd.Series(v.index, index=v["vote_id"])
+        keep, lost = (at[[p[i] for p in fill]].to_numpy() for i in (0, 1))
+        for col in ("new_or_renewal", "purpose"):
+            known = v.loc[lost, col].to_numpy()
+            take = v.loc[keep, col].eq("unknown").to_numpy() & (known != "unknown")
+            v.loc[keep[take], col] = known[take]
+    return v[~v["vote_id"].isin(gone)]
+
+
+def county_of(gov_id: pd.Series) -> pd.Series:
+    """State and county of a government; the government itself where the county is unknown."""
+    g = load_govs().dropna(subset=["county"]).drop_duplicates("gov_id").set_index("gov_id")["county"].astype(str)
+    c = gov_id.map(g)
+    return (gov_id.str[1:3] + "-" + c).where(c.notna(), gov_id)
 
 
 def _mean(stack: np.ndarray, need: int) -> np.ndarray:
@@ -111,6 +164,29 @@ class Series:
             return d
         return self._less_peers(d, row, c, ("change", start, end),
                                 lambda r, a: self._cols(r, a, end) - self._cols(r, a, start))
+
+    def nearby(self, gov_id: pd.Series, date: pd.Series, start: int, end: int, least: int = 2) -> np.ndarray:
+        """The same number as `change`, averaged over the county's other places of that kind; missing where fewer than `least` have it."""
+        if not hasattr(self, "near"):
+            self.near = pd.factorize(self.govs.str[0] + county_of(pd.Series(self.govs)).to_numpy())[0]
+        row, c = self.row(gov_id), self.col(date)
+        out = np.full(len(row), np.nan)
+        kinds, places, everyone = self.code.max() + 1, self.near.max() + 1, np.arange(len(self.govs))
+        for a in np.unique(c[row >= 0]):
+            d = self._cols(everyone, a, end) - self._cols(everyone, a, start)
+            ok = np.isfinite(d)
+            if not ok.any():
+                continue
+            with np.errstate(invalid="ignore", divide="ignore"):
+                n = np.bincount(self.code[ok], minlength=kinds)
+                d = d - np.where(n >= self.min_peers, np.bincount(self.code[ok], d[ok], minlength=kinds) / n, np.nan)[self.code]
+                ok = np.isfinite(d)
+                total, count = np.bincount(self.near[ok], d[ok], minlength=places), np.bincount(self.near[ok], minlength=places)
+                i = np.flatnonzero((c == a) & (row >= 0))
+                r = row[i]
+                others = count[self.near[r]] - ok[r]
+                out[i] = np.where(others >= least, (total[self.near[r]] - np.where(ok[r], d[r], 0)) / others, np.nan)
+        return out
 
     def window_mean(self, gov_id, date, first: int, last: int, need: int | None = None) -> np.ndarray:
         row, c = self.row(gov_id), self.col(date)
@@ -198,6 +274,9 @@ def winsor(x: np.ndarray, pct: float = 1.0) -> np.ndarray:
 
 def prepare_votes(sources=None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """All votes, screened for fairness, de-duplicated across sources, weighted by government-day."""
-    v, log = screen(drop_repeats(load_votes(sources)))
+    v = load_votes(sources)
+    first, _ = screen(v)
+    v, log = screen(drop_repeats(v, sound=first["usable"]))
+    v = v[v["gov_id"].notna() & ~v["gov_id"].astype(str).str.startswith("X") & ~repairs.zone_only(v)].copy()
     v["w"] = government_day_weights(v)
     return v, log

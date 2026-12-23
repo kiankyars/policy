@@ -1,0 +1,71 @@
+source,date,gov_id,yes,no,fix,value,why
+or_osba,2004-11-02,C41051,153749,167378,lowers,,Multnomah County: yes repeals the income tax
+oh_sos,2005-11-08,M3961000,10790,11084,lowers,,Parma: yes gives residents a full income-tax credit
+oh_sos,2010-11-02,M3944856,9040,7602,lowers,,Lorain: yes gives a full credit for income tax paid elsewhere
+oh_counties,2010-11-02,M3944856,9040,7602,lowers,,Lorain: the county's copy of the same question
+oh_sos,2007-11-06,M3956154,533,318,lowers,,North Baltimore: yes restores the full income-tax credit
+oh_sos,2007-11-06,M3956154,507,341,lowers,,North Baltimore: yes gives an income-tax rebate
+oh_sos,2004-03-02,M3967356,382,574,lowers,,Rittman: yes gives an income-tax credit
+oh_sos,2006-11-07,M3918840,122,79,lowers,,Corwin: petition for income-tax credits
+oh_sos,2010-11-02,M3969834,2523,1372,lowers,,Salem: yes gives a full credit for income tax paid elsewhere
+oh_sos,2004-11-02,M3954908,652,284,lowers,,New London: yes restores the income-tax credit
+oh_sos,2004-11-02,M3976778,4398,2974,label,renewal,Tiffin: moves income-tax money between funds; the tax does not change
+oh_sos,2009-05-05,M3979562,841,246,label,renewal,Van Wert: moves income-tax money between funds; the tax does not change
+oh_sos,2012-11-06,M3925970,10664,8084,label,renewal,Fairfield: moves income-tax money between funds; the tax does not change
+oh_counties,2012-11-06,M3925970,10664,8084,label,renewal,Fairfield: the county's copy of the same question
+ca_ceda,2020-11-03,M0655856,1866,954,label,renewal,Parlier: removes the end date of the existing police parcel tax
+ca_ceda,2021-06-08,M0655856,341,155,label,renewal,Parlier: removes the end date of the existing police parcel tax
+ca_ceda,2010-11-02,M0616462,2689,1458,label,renewal,Corte Madera: continues the paramedic tax for four years
+ca_ceda,1999-11-02,M0655254,3592,4131,label,renewal,Palm Springs: continues the utility tax at 5%
+ca_ceda,1998-11-03,M0638520,642,682,label,renewal,King City: keeps an increase made in 1995
+ca_ceda,2023-11-07,M0654008,239,133,label,renewal,Orange Cove: continues the police and fire tax
+ca_ceda,1998-04-14,M0659500,1088,476,label,renewal,Rancho Mirage: replacement tax for park upkeep
+ca_ceda,2016-06-07,M0656938,3591,1541,label,renewal,Piedmont: continues the parcel tax
+ca_ceda,2005-03-08,S0606060,929,401,label,renewal,Brisbane schools: replaces the current parcel tax
+ca_ceda,2013-06-04,S0605520,367,167,label,renewal,Bolinas-Stinson schools: continues the parcel tax
+ca_ceda,2008-06-03,S0615840,1223,697,label,renewal,Gravenstein schools: follows the parcel tax that expires
+ca_ceda,2012-06-05,S0636805,1924,1856,label,renewal,Sierra Unified: bonds only to retire old debt
+mn_sos,2021-11-02,S2723490,1143,1231,label,renewal,New Ulm schools: replaces two levies with one of the same size
+mn_sos,2019-11-05,S2744160,1760,1662,label,renewal,Worthington schools: refinances the 2017 debt
+mn_sos,2023-11-07,S2711040,15879,13219,label,renewal,Duluth schools: refinances certificates of 2019
+wi_dpi,2010-11-02,S5514250,1954,1939,label,renewal,River Valley schools: continues the existing referendum
+wi_dpi,2003-10-14,S5504380,407,350,label,renewal,Royall schools: refinances building debt
+la_sos,2015-10-24,C22113,6915,6152,label,renewal,Vermilion Parish: tax rededication
+la_sos,2002-11-05,C22061,4863,4287,label,renewal,Lincoln Parish: rededication of library money
+tx_brb,2021-05-01,S4837140,841,752,label,renewal,Rio Grande City schools: refunding
+tx_brb,2021-05-01,S4837140,844,738,label,renewal,Rio Grande City schools: refunding
+oh_sos,2010-11-02,M3979716,1680,2037,drop,,Vermilion: the state's list gives the income tax the count of the electricity question; the county's report has 1075 to 2827
+ma_dls,1998-11-03,M2516425,2817,3555,drop,,Dartmouth: one question entered twice with opposite results
+ma_dls,1998-11-03,M2516425,4815,3555,drop,,Dartmouth: one question entered twice with opposite results
+ma_dls,2008-11-04,M2551440,2588,1566,drop one,,Orleans: one question entered twice
+ny_nysed,2023-06-20,S3602370,243,141,drop,,Addison library: the June list repeats the vote of May
+oh_osba,2019-11-05,S3904504,8403,6834,drop,,Westerville schools: partial count; the county's report has 12140 to 11180
+landvote,2020-11-03,C06075,294100,122308,drop,,San Francisco: the state list has the same bond under the city
+oh_counties,2003-11-04,M3964486,1394,2708,drop,,Powell: joint question also entered under Liberty Township
+ma_dls,2012-11-06,M2535285,1437,1601,drop,,Leyden (735 people) holds Dalton's vote
+ma_dls,2012-11-06,M2535285,1453,1613,drop,,Leyden (735 people) holds Dalton's vote
+ma_dls,2012-11-06,M2535285,1482,1560,drop,,Leyden (735 people) holds Dalton's vote
+ma_dls,1996-11-05,M2560015,4265,2885,drop,,Saugus holds Easthampton's vote
+wi_dpi,1996-09-10,S5514580,2105,1893,drop,,Stratford holds Reedsburg's vote (81 ballots per 100 people)
+ny_nysed,2024-05-21,S3610200,645,671,drop,,Edgemont and Harrison show the same two counts; the true owner is unknown
+ny_nysed,2024-05-21,S3613740,645,671,drop,,Edgemont and Harrison show the same two counts; the true owner is unknown
+tx_brb,2008-05-10,S4830640,2187,1443,drop,,Midway and Waco show the same count; the true owner is unknown
+tx_brb,2008-05-10,S4844280,2187,1443,drop,,Midway and Waco show the same count; the true owner is unknown
+ca_ceda,2012-11-06,M0687056,9843,10997,drop,,Yucca Valley: more votes than the town has adults
+landvote,1995-05-23,M0465000,164813,96338,drop,,Scottsdale: eight times the votes cast at other town elections
+tx_brb,2018-11-06,S4820010,221493,99767,drop,,Frisco schools: more votes than the district has residents
+or_osba,2023-11-07,S4111450,141,358,drop,,Silver Falls schools: part of the count only
+mi_treasury,2012-05-08,S2614250,72,115,drop,,Fenton schools: part of the count only
+tx_brb,2006-11-07,M4827420,8359,15889,drop,,Freeport: the bond of the port district
+landvote,1988-11-08,M0934180,7619,2639,gov,M0934250,Groton: the source's place code is the town
+landvote,1994-11-08,M0934180,4153,4406,gov,M0934250,Groton: the source's place code is the town
+landvote,2010-11-02,M5003175,1910,1086,gov,M5003250,Barre: the source's place code is the town
+landvote,2002-12-17,M3608213,2335,587,gov,M3608246,Brighton: Monroe County by the source's notes
+landvote,2000-11-07,M3931668,10950,19265,gov,M3931752,Green Township: Hamilton County by the source's notes
+landvote,2000-11-07,M3901294,254,488,gov,M3901336,Allen Township: Union County by the source's notes
+landvote,1996-03-19,M3904206,2381,810,gov,M3904248,Bath Township: Summit County
+oh_counties,2008-11-04,M3925970,15362,16508,gov,S3904610,Fairfield: a school levy
+oh_counties,2026-11-03,M3923618,13502,15612,gov,S3904510,Eastlake: the income tax of Willoughby-Eastlake schools
+or_osba,1998-11-03,S4108430,1419,3172,gov,S4108310,Monroe 1J: county and bond size fit Molalla River
+or_osba,2006-11-07,S4108430,2530,4061,gov,S4108310,Monroe 1J: county and bond size fit Molalla River
+or_osba,2010-11-02,S4108430,2986,4024,gov,S4108310,Monroe 1J: county and bond size fit Molalla River

@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+import requests
 
 from ..geo import RAW
 from ..purpose import purpose_from_text
@@ -36,6 +37,20 @@ DEPARTMENT = {
     "GENERAL OPERATING": "general", "GENERAL GOVERNMENT": "general", "EMPLOYEE BENEFITS": "general", "FUNDS": "general",
     "PRE-PROPOSITION 2 1/2 DEBT": "general",
 }
+
+
+def fetch() -> None:
+    DIR.mkdir(parents=True, exist_ok=True)
+    for name in FILES:
+        out = DIR / f"{name}.xlsx"
+        if out.exists():
+            continue
+        r = requests.get(URL.format(report=f"Votes.Prop2_5.{name}", table="tblProp2_5Votes", file=name), timeout=120,
+                         headers={"User-Agent": "natural-experiments-research/0.1"})
+        r.raise_for_status()
+        if r.content[:2] != b"PK":                       # an error page instead of a workbook
+            raise RuntimeError(f"{name}: not a workbook")
+        out.write_bytes(r.content)
 
 
 def load() -> pd.DataFrame:
@@ -62,4 +77,6 @@ def load() -> pd.DataFrame:
 
 
 if __name__ == "__main__":
+    if "fetch" in sys.argv:
+        fetch()
     save("ma_dls", load(), public=True)
