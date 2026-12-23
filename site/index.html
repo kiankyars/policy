@@ -71,7 +71,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cards{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;margin-top:20px}
 .card{flex:0 0 min(440px,86vw);scroll-snap-align:start;background:var(--bg);color:var(--ink);padding:20px;display:flex;flex-direction:column;gap:12px}
 .tally{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;border-top:3px solid var(--c);padding-top:8px;font-size:14px;line-height:1.35}
-.tally b{font-size:16px;line-height:1.25}.tally strong{font-size:21px;line-height:1.1;white-space:nowrap;font-weight:800}
+.tally b{font-size:16px;line-height:1.25}.tally span{grid-column:1/-1}.tally small{align-self:end}.tally strong{font-size:21px;line-height:1.1;white-space:nowrap;font-weight:800}
 .nav{display:flex;gap:8px;margin-top:4px}
 .filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
 @media(max-width:760px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -120,7 +120,8 @@ td:last-child{min-width:9em}
 <section class="band" id="worth"><div class="in two top"><div><h2>H2 WORTH</h2><p>TEXT WORTH</p></div>
 <figure id="dollar"><figcaption>What homes gain or lose for each dollar of bonds approved</figcaption><p class="sub">Dots: estimates. Lines: 95% intervals.</p><svg height="300" role="img"></svg><details><summary>Show the numbers</summary><div class="scroll"></div></details><div class="tip"></div></figure></div></section>
 
-<section class="band" id="purpose" style="padding-top:0"><div class="in"><h2>H2 PURPOSE</h2><p>TEXT PURPOSE</p><div class="grid3" id="atlas"></div></div></section>
+<section class="band" id="purpose" style="padding-top:0"><div class="in"><h2>H2 PURPOSE</h2><p>TEXT PURPOSE</p><div class="grid3" id="atlas"></div>
+<div id="side"><h3 style="margin-top:34px">Side questions</h3><p>TEXT SIDE</p><div class="scroll"><table class="stack"><thead><tr><th>What voters allowed</th><th>What was measured</th><th class="n">Effect of a yes</th><th class="n">95% interval</th><th class="n">Smallest effect we could see</th></tr></thead><tbody></tbody></table></div></div></div></section>
 
 <section class="band stock" id="twins"><div class="in two top"><div><h2>H2 TWINS</h2><p>TEXT TWINS</p></div>
 <figure id="methods"><figcaption>METHODS CAPTION</figcaption><p class="sub">METHODS SUB</p><svg height="420" role="img"></svg><details><summary>Show the numbers</summary><div class="scroll"></div></details><div class="tip"></div></figure></div></section>
@@ -143,7 +144,7 @@ const el=(n,a={},t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.
 const h=(n,a={},...c)=>{const e=document.createElement(n);for(const k in a)k==="class"?e.className=a[k]:e.setAttribute(k,a[k]);e.append(...c.filter(x=>x!=null));return e};
 const STATES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
 const PURPOSE={all:"All purposes",schools:"Schools",roads:"Roads",public_safety:"Police, fire, courts",parks_culture:"Parks, libraries, culture",water_sewer:"Water and sewers",general:"General budget",health:"Health",other:"Other",unknown:"Not stated"};
-const sg=(x,d=1,u="")=>(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(d)+u;
+const sg=(x,d=1,u="")=>{const r=+x.toFixed(d);return(r>0?"+":r<0?"−":"")+Math.abs(r).toFixed(d)+u};
 const ticks=(lo,hi,n=5)=>{const s=(hi-lo)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(k=>k*p>=s)*p,o=[];for(let v=Math.ceil(lo/m-1e-9)*m;v<=hi+1e-9;v+=m)o.push(+v.toFixed(10));return o};
 const dec=t=>{const s=Math.abs((t[1]??1)-(t[0]??0));return s>=1?0:s>=.1?(Math.abs(s*10%1)>1e-6?2:1):2};
 const tipOf=(fig,e,big,txt)=>{const t=$(".tip",fig);t.textContent="";t.append(h("b",{},big),txt);const f=fig.getBoundingClientRect(),r=e.getBoundingClientRect(),w=Math.min(240,f.width-20);t.style.opacity=1;t.style.left=Math.max(6,Math.min(f.width-w-6,r.left-f.left+r.width/2-w/2))+"px";t.style.top=(r.top-f.top-t.offsetHeight-10)+"px"};
@@ -214,14 +215,21 @@ if(D.value_per_dollar){const f=$("#dollar"),s=$("svg",f),size="dollars per dolla
 const R=[["all bonds",size,"All bonds",1],["all bonds",near,"All bonds, next to their neighbors"],["school bonds",size,"School bonds"],["larger bonds",size,"Larger half of the bonds"]].map(([b,w,n,x])=>({...D.value_per_dollar.find(r=>r.bonds===b&&r.what===w),name:n,bold:x})).filter(r=>r.est!=null);watch(s,forest(f,s,R,{u:"$",row:50,marks:[{at:-.5,label:"money wasted"},{at:0,label:"worth its cost"}]}))}
 
 {const box=$("#atlas");[["Home values, 3 years",100,"%",1,"Home values, 3 years"],["New homes permitted per 1,000 people, years 1-3",1,"",1,"New homes per 1,000 people"],["Population, 5 years",100,"%",1,"Population, 5 years"]].forEach(([o,k,u,d,cap])=>{
-const R=D.atlas.filter(r=>r.outcome===o&&r.role==="effect"&&r.est!=null).map(r=>({...r,name:PURPOSE[r.purpose],bold:r.purpose==="all",more:r.reading}));if(!R.length)return;const s=el("svg",{role:"img","aria-label":cap,height:200}),f=h("figure",{},h("figcaption",{},cap),s,h("details",{},h("summary",{},"Show the numbers"),h("div",{class:"scroll"})),h("div",{class:"tip"}));box.append(f);watch(s,forest(f,s,R,{k,u,d,row:40}))})}
+const P=/^Home/.test(o)?[{...effect("hv_3"),purpose:"all",reading:"the main result"}]:[],R=[...P,...D.atlas.filter(r=>r.outcome===o&&r.role==="effect"&&r.est!=null)].map(r=>({...r,name:PURPOSE[r.purpose],bold:r.purpose==="all",more:r.reading}));if(!R.length)return;const s=el("svg",{role:"img","aria-label":cap,height:200}),f=h("figure",{},h("figcaption",{},cap),s,h("details",{},h("summary",{},"Show the numbers"),h("div",{class:"scroll"})),h("div",{class:"tip"}));box.append(f);watch(s,forest(f,s,R,{k,u,d,row:40}))})}
+
+/* exploratory questions */
+{const T=$("#side tbody"),Q={"land use":"More homes, or looser building rules","open space":"Money for open space","school budget":"The yearly school budget (New York, New Jersey)","alcohol":"Alcohol sales"},
+W=[["land use","Homes permitted per 1,000 people a year","years 1 to 3",2,""],["land use","Home values, percent","year 3",1,"%"],["open space","Home values, percent","year 3",1,"%"],["open space","Homes permitted per 1,000 people a year","years 1 to 3",2,""],["open space","Population, percent","year 5",1,"%"],
+["school budget","Home values, percent","year 3",1,"%"],["school budget","School spending, percent of the budget","years 1 to 3",1,"%"],["school budget","Pupils per teacher","years 1 to 3",2,""],["alcohol","Deaths in crashes with a drinker, per 100,000 people a year","years 1 to 5",1,""]];
+const R=W.map(w=>[w,(D.explore||[]).find(r=>r.question===w[0]&&r.outcome===w[1]&&r.when===w[2])]).filter(([,r])=>r&&r.est!=null);if(!R.length)$("#side").hidden=true;
+R.forEach(([w,r])=>{const c=(l,t,n)=>h("td",{"data-l":l,...(n?{class:"n"}:{})},t),d=w[3],u=w[4];T.append(h("tr",{},c("Question",Q[w[0]]),c("Measured",`${w[1].replace(", percent","").replace(" of the budget","")}, ${w[2]}`),c("Effect",sg(r.est,d,u),1),c("Interval",`${sg(r.lo,d)} to ${sg(r.hi,d)}`,1),c("Could see",r.smallest_detectable.toFixed(d)+u,1)))})}
 
 if(D.method_test){const f=$("#methods"),s=$("svg",f),pick=(w,t)=>D.method_test.find(r=>r.outcome==="Home values, 3 years"&&r.what===w&&r.towns.startsWith(t));
 const R=[["close votes, on the votes that basic matching can use","Close votes (the coin flip)",1],["naive: yes against no","All yes-towns against all no-towns"],["twins who voted no, basic matching","Twins that voted no"],["twins who voted no, rich matching","Twins that voted no, more traits matched"],["twins who never voted, basic matching: yes-towns","Twins that never voted"],["twins who never voted, rich matching: yes-towns","Twins that never voted, more traits matched"]].map(([w,n,b])=>{const r=pick(w,"places");return r&&r.est!=null?{...r,name:n,bold:b,color:b?"var(--yes)":"var(--no)"}:null}).filter(Boolean);if(R.length)watch(s,forest(f,s,R,{k:100,u:"%",d:1,row:46}))}
 
 /* pairs */
 {const box=$("#cards"),day=s=>new Date(s+"T12:00").toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
-pairs.forEach(p=>{const side=(v,c,w)=>h("div",{class:"tally",style:`--c:var(--${c})`},h("b",{},v.place),h("strong",{},`${v.yes.toLocaleString("en-US")}–${v.no.toLocaleString("en-US")}`),h("span",{},day(v.date)),h("span",{},w));box.append(h("article",{class:"card"},h("h3",{},p.title),side(p.narrow_yes,"yes",p.won),side(p.narrow_no,"no",p.lost),h("p",{style:"margin:0"},p.story),p.links?.length?h("small",{},"Sources: ",...p.links.flatMap((l,i)=>[i?", ":"",h("a",{href:l[1]},l[0])])):null))});
+pairs.forEach(p=>{const side=(v,c,w)=>h("div",{class:"tally",style:`--c:var(--${c})`},h("b",{},v.place),h("strong",{},`${v.yes.toLocaleString("en-US")}–${v.no.toLocaleString("en-US")}`),h("span",{},w),h("small",{style:"grid-column:1/-1"},day(v.date)));box.append(h("article",{class:"card"},h("h3",{},p.title),side(p.narrow_yes,"yes",p.won),side(p.narrow_no,"no",p.lost),h("p",{style:"margin:0"},p.story),p.links?.length?h("small",{},"Sources: ",...p.links.flatMap((l,i)=>[i?", ":"",h("a",{href:l[1]},l[0])])):null))});
 const go=d=>{const c=[...box.children],w=c[0]?.offsetWidth+18;if(c.length)box.scrollBy({left:d*w,behavior:"smooth"})};$("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);box.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(e.key==="ArrowRight"?1:-1)}});if(!pairs.length)$("#pairs").hidden=true}
 
 /* find a vote */
