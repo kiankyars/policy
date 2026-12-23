@@ -70,7 +70,7 @@ def home_values(v: pd.DataFrame, neighbors: bool = True) -> dict:
 
 # ------------------------------------------------------------------ people and building
 # Offices whose figure repeats another place's or cannot be true.
-_WRONG_OFFICE = "has the numbers of|have the numbers of|more homes than the place|reported for all of|one shared figure|the form went to"
+_WRONG_OFFICE = "has the numbers of|have the numbers of|more homes than the place|one shared figure|the form went to"
 
 
 def county_permits() -> pd.DataFrame | None:
@@ -90,6 +90,14 @@ def county_permits() -> pd.DataFrame | None:
     run = (zero != zero.shift()).cumsum().astype(str) + t["county"]
     t["zero_years"] = zero.groupby(run).transform("sum")
     return t.assign(gov_id="C" + t["county"].astype(str), covers="whole county").drop(columns=["county", "units_reported"])
+
+
+def censuses(date: pd.Series) -> tuple[pd.Series, pd.Series]:
+    """The last census before a vote and the first one at least five years after it. Census day is the first of April."""
+    census_day = lambda decade: pd.to_datetime(decade.astype(str) + "-04-01")
+    decade, later = date.dt.year // 10 * 10, date + pd.DateOffset(years=5)
+    then = later.dt.year // 10 * 10
+    return decade - 10 * (date < census_day(decade)), then + 10 * (later > census_day(then))
 
 
 def growth(v: pd.DataFrame) -> dict:
@@ -113,32 +121,33 @@ def growth(v: pd.DataFrame) -> dict:
     cols["pop_early"] = winsor(s.change(gid, date, -6, -4))
     # From the last census before the vote to the first one at least five years after it. The yearly estimates in between are
     # smoothed: what a census finds is spread over the whole decade before it, so part of an effect shows up before the vote.
-    y, cols["pop_census"] = date.dt.year, np.full(len(v), np.nan)
-    for year in range(1991, 2016):
-        i = np.flatnonzero(y == year)
-        if len(i):
-            before, after = (year - 1) // 10 * 10, -(-(year + 5) // 10) * 10
-            cols["pop_census"][i] = s.change(gid.iloc[i], date.iloc[i], before - year, after - year)
+    (before, after), cols["pop_census"] = censuses(date), np.full(len(v), np.nan)
+    for (t, b, a), i in v.reset_index(drop=True).groupby([date.dt.year.to_numpy(), before.to_numpy(), after.to_numpy()]).indices.items():
+        if b >= 1990 and a <= 2020:
+            cols["pop_census"][i] = s.change(gid.iloc[i], date.iloc[i], b - t, a - t)
     cols["pop_census"] = winsor(cols["pop_census"])
     lv = Series(pop, "population", "year", monthly=False, log=True)
     cols["log_pop"] = lv.at(lv.row(gid), lv.col(date) + BASE_Y)
     if per is None:
         return cols
-    whole = county_permits()
+    own, whole = per[per["gov_id"].str.startswith("C")], county_permits()
     if whole is not None:
         per = pd.concat([per[~per["gov_id"].str.startswith("C")], whole], ignore_index=True)
     p = per[per["months_reported"] > 0].merge(pop[["gov_id", "year", "population"]], on=["gov_id", "year"])
     p = p[(p["population"] >= 100) & ~((p["zero_years"] >= 3) & (p["population"] > 10_000))]
     p["rate"] = 1000 * p["units_total"] / p["population"]
     s = Series(p, "rate", "year", monthly=False, log=False)
-    p["code"] = pd.factorize(p["covers"].fillna(""))[0]
-    c = Series(p, "code", "year", monthly=False, log=False)
+    # What each office covers, year by year. A county's total is judged by the county's own office, whose area is the one that changes.
+    area = pd.concat([p[~p["gov_id"].str.startswith("C")], own[own["months_reported"] > 0]], ignore_index=True)
+    area["code"] = pd.factorize(area["covers"].fillna(""))[0]
+    c = Series(area, "code", "year", monthly=False, log=False)
     row, col = c.row(gid), c.col(date)
     codes = np.stack([c.at(row, col + k) for k in range(-6, 7)])
 
     def same_office(lo, hi):
         w = codes[lo + 6:hi + 7]
-        return np.nanmax(np.where(np.isfinite(w), w, -1), axis=0) == np.nanmin(np.where(np.isfinite(w), w, 1e9), axis=0)
+        high, low = np.where(np.isfinite(w), w, -1).max(axis=0), np.where(np.isfinite(w), w, 1e9).min(axis=0)
+        return (high == low) | (high == -1)                      # -1: a county without an office of its own
     for name, before, after, span in [("permits_1to3", (-3, -1), (1, 3), (-3, 3)), ("permits_4to6", (-3, -1), (4, 6), (-3, 6)),
                                       ("permits_before", (-3, -1), (-6, -4), (-6, -1))]:
         x = s.window_change(gid, date, before, after, need=2)
@@ -157,21 +166,35 @@ def last_month(d: pd.DataFrame, v: pd.DataFrame) -> pd.Series:
     return pd.Series(m["month"].fillna(12).astype(int).to_numpy(), index=v.index)
 
 
-def dip(d: pd.DataFrame, part: str, whole: str, least: float = 0.1, years: int = 6) -> pd.Series:
-    """Records in which `part` as a share of `whole` falls under `least` of what it was within a few years before *and* after.
+def dip(d: pd.DataFrame, part: str, whole: str, price: str, years: int = 6) -> pd.Series:
+    """Records in which `part` falls under a tenth of its usual share of `whole`, and under a quarter of its usual amount in constant
+    dollars, compared with the years before *and* the years after.
 
-    Both sides are needed: a town without a tax before a vote and with one afterwards is the very thing we are looking for.
+    Both sides are needed: a town without a tax before a vote and with one afterwards is the very thing we are looking for. The amount
+    is needed too: a building year makes the share of a steady tax fall.
     """
-    x = d.assign(x=d[part] / d[whole].where(d[whole] > 0)).pivot(index="gov_id", columns="fiscal_year", values="x")
-    x = x.reindex(columns=range(int(x.columns.min()), int(x.columns.max()) + 1))
-    before = pd.concat([x.shift(k, axis=1) for k in range(1, years + 1)]).groupby(level=0).max()
-    after = pd.concat([x.shift(-k, axis=1) for k in range(1, years + 1)]).groupby(level=0).max()
-    low = (x < least * before) & (x < least * after)
-    return pd.Series(low.to_numpy()[x.index.get_indexer(d["gov_id"]), x.columns.get_indexer(d["fiscal_year"].astype(int))], index=d.index)
+    def low(value, least):
+        x = d.assign(x=value).pivot(index="gov_id", columns="fiscal_year", values="x")
+        x = x.reindex(columns=range(int(x.columns.min()), int(x.columns.max()) + 1))
+        before = pd.concat([x.shift(k, axis=1) for k in range(1, years + 1)]).groupby(level=0).max()
+        after = pd.concat([x.shift(-k, axis=1) for k in range(1, years + 1)]).groupby(level=0).max()
+        low = (x < least * before) & (x < least * after)
+        return low.to_numpy()[x.index.get_indexer(d["gov_id"]), x.columns.get_indexer(d["fiscal_year"].astype(int))]
+    return pd.Series(low(d[part] / d[whole].where(d[whole] > 0), 0.1) & low(d[part] / d[price], 0.25), index=d.index)
+
+
+def item_missing(d: pd.DataFrame, items: list[str], total: str = "tax") -> pd.Series:
+    """School years in which an empty item was worth over a tenth of the total in the years beside it, and the total falls a tenth short."""
+    x = d.sort_values(["gov_id", "year"])
+    real = x[[*items, total]].div(x["cpi_u"], axis=0)
+    beside = lambda c: pd.concat([real[c].groupby(x["gov_id"]).shift(k) for k in (-1, 1)], axis=1).mean(axis=1)
+    usual, lost = beside(total), sum(beside(c).where(x[c].isna(), 0).fillna(0) for c in items)
+    return (real[total].notna() & (lost > 0.1 * usual) & (real[total] < 0.9 * usual)).reindex(d.index)
 
 
 def part_year(d: pd.DataFrame, col: str, least: float = 0.25) -> pd.Series:
-    """Records far below the years on either side: a district's first or last months, not a small district that grew."""
+    """Records far below the years on either side: a district's first or last months, not a small district that grew.
+    A district's first or last record is judged by its one neighbor."""
     x = d.sort_values(["gov_id", "year"])[["gov_id", col]]
     beside = pd.concat([x.groupby("gov_id")[col].shift(1), x.groupby("gov_id")[col].shift(-1)], axis=1).min(axis=1)
     return (x[col] < least * beside).reindex(d.index)
@@ -207,7 +230,8 @@ def budgets(v: pd.DataFrame) -> dict:
     if d is not None:
         d = d[~d["charter"].fillna(False).astype(bool) & ~part_year(d, "exp_current")].copy()
         taxes = ["rev_property_tax", "rev_local_or_state", "rev_parent_government", "rev_sales_tax", "rev_utility_tax", "rev_income_tax", "rev_other_tax"]
-        d["tax"] = d[[c for c in taxes if c in d]].sum(axis=1, min_count=1)
+        d["tax"] = d[taxes].sum(axis=1, min_count=1)
+        d["tax"] = d["tax"].mask(item_missing(d, taxes))
         b = Budget(d, "year", "exp_total", "cpi_u")
         event = y - (m <= 6)                                  # `year` is the autumn in which the school year starts
         add("sch", v["gov_type"].eq("school_district"), b, event,
@@ -245,7 +269,7 @@ def budgets(v: pd.DataFrame) -> dict:
     if d is not None:
         ok = d["fiscal_year"].notna() & d["fy_end_sure"].fillna(False).astype(bool) & ~d["suspect"].fillna(False).astype(bool)
         d = d[ok & d["exp_total"].notna()].drop_duplicates(["gov_id", "fiscal_year"])
-        d["taxes_total"] = d["taxes_total"].mask(dip(d, "taxes_total", "exp_total"))
+        d["taxes_total"] = d["taxes_total"].mask(dip(d, "taxes_total", "exp_total", "cpi_u_fiscal_year"))
         end = last_month(d, v)
         # Full counts come every five years, so one figure in the five years before and one in the five after will do.
         b = Budget(d, "fiscal_year", "exp_total", "cpi_u_fiscal_year", before=(-5, -1), need=1)
