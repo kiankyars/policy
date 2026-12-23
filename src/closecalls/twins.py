@@ -1,8 +1,9 @@
 """The look-alike method: compare each yes-town with its most similar no-town, as an analyst without vote margins would.
 
-This is a fair version of what is normally done: exact match on state and year, nearest neighbours on size, home
-value and prior trend, a caliper that throws away poor matches, and bias correction for what distance remains
-(Abadie and Imbens). Its answers are then held against the close-vote estimate.
+This is a fair version of what is normally done: exact match on state and year, nearest neighbours on size, home value and
+prior trend, a caliper that throws away poor matches, and a correction for what distance remains (Abadie and Imbens). One town
+can serve as the twin of many, so its noise counts as many times: the error bars allow for any two pairs that share a town.
+Its answers are then held against the close-vote estimate.
 """
 from __future__ import annotations
 
@@ -11,62 +12,54 @@ import pandas as pd
 
 
 def match_att(treated: pd.DataFrame, pool: pd.DataFrame, y: str, covs: list[str], exact: list[str], k: int = 3,
-              caliper: float = 0.5, extra: tuple[str, ...] = (), n_boot: int = 200, seed: int = 1) -> dict:
-    """Average effect on the treated. `extra` outcomes (such as the pre-vote change) use the same matched pairs."""
+              caliper: float = 0.5, extra: tuple[str, ...] = ()) -> tuple[dict, pd.Series | None]:
+    """Average effect on the treated, and each town's share in its error. `extra` outcomes (the change before the vote) use the same pairs."""
     ys = [y, *extra]
     need = ["gov_id", *exact, *covs, *ys]
-    a = treated[need + ["w"]].replace([np.inf, -np.inf], np.nan).dropna().reset_index(drop=True)
+    a = treated[[*need, "w"]].replace([np.inf, -np.inf], np.nan).dropna().reset_index(drop=True)
     b = pool[need].replace([np.inf, -np.inf], np.nan).dropna().reset_index(drop=True)
     res = dict(y=y, n_treated=len(a), n_pool=len(b), n_matched=0)
     if len(a) < 30 or len(b) < 30:
-        return res
-    both = pd.concat([a[covs], b[covs]])
-    mu, sd = both.mean(), both.std().replace(0, 1)
-    A, B = ((a[covs] - mu) / sd).to_numpy(), ((b[covs] - mu) / sd).to_numpy()
-    # slope of the outcome on the traits among the untreated, for the bias correction
-    X = np.column_stack([np.ones(len(b)), B])
-    beta = {v: np.linalg.lstsq(X, b[v].to_numpy(), rcond=None)[0][1:] for v in ys}
-    cells = b.groupby(exact).indices
-    out = {v: np.full(len(a), np.nan) for v in ys}
-    gap = np.full(len(a), np.nan)
-    ga, gb = a["gov_id"].to_numpy(), b["gov_id"].to_numpy()
-    akeys = list(a[exact].itertuples(index=False, name=None))
-    for i, key in enumerate(akeys):
-        idx = cells.get(key if len(exact) > 1 else (key[0],), cells.get(key[0]) if len(exact) == 1 else None)
-        if idx is None:
-            continue
-        idx = idx[gb[idx] != ga[i]]                      # a town is never its own twin
-        if not len(idx):
-            continue
-        dist = np.sqrt(((B[idx] - A[i]) ** 2).mean(axis=1))
-        near = np.argsort(dist, kind="stable")[:k]
-        near = near[dist[near] <= caliper]
-        if not len(near):
-            continue
-        j = idx[near]
-        gap[i] = dist[near].mean()
-        for v in ys:
-            adj = b[v].to_numpy()[j] + (A[i] - B[j]) @ beta[v]
-            out[v][i] = a[v].to_numpy()[i] - adj.mean()
-    ok = np.isfinite(out[y])
-    res["n_matched"] = int(ok.sum())
-    if ok.sum() < 30:
-        return res
-    w = a["w"].to_numpy()[ok]
-    codes = pd.factorize(ga[ok])[0]
-    rng = np.random.default_rng(seed)
-    G = codes.max() + 1
-    draws = rng.multinomial(G, np.full(G, 1 / G), size=n_boot)      # resample towns, not rows
+        return res, None
+    sd = pd.concat([a[covs], b[covs]]).std().replace(0, 1)
+    A, B = (a[covs] / sd).to_numpy(float), (b[covs] / sd).to_numpy(float)
+    code, names = pd.factorize(np.concatenate([a["gov_id"], b["gov_id"]]))
+    me, other = code[:len(a)], code[len(a):]
+    cells, pairs = b.groupby(exact).indices, []
+    for key, rows in a.groupby(exact).indices.items():
+        inside = cells.get(key, np.array([], int))
+        for i in rows:
+            j = inside[other[inside] != me[i]]                                    # a town is never its own twin
+            gap = np.sqrt(((B[j] - A[i]) ** 2).mean(axis=1))
+            j, gap = j[gap <= caliper], gap[gap <= caliper]
+            order = np.argsort(gap, kind="stable")
+            order = order[np.sort(np.unique(other[j[order]], return_index=True)[1])][:k]      # three different towns, not three rows
+            pairs += [(i, j[o], gap[o], 1 / len(order)) for o in order]
+    if not pairs:
+        return res, None
+    i, j, gap, share = (np.array(z) for z in zip(*pairs))
+    res.update(n_matched=len(np.unique(i)), n_twins=len(np.unique(other[j])))
+    if res["n_matched"] < 30:
+        return res, None
+    w = a["w"].to_numpy(float)[i] * share
+    w = w / w.sum()
+    used = np.bincount(j, w, len(b))
+    at, root = used > 0, np.sqrt(used[used > 0])[:, None]
+    score = None
     for v in ys:
-        d = out[v][ok]
-        est = float(np.average(d, weights=w))
-        num, den = np.bincount(codes, w * d, G), np.bincount(codes, w, G)
-        boot = (draws @ num) / (draws @ den)
-        se = float(boot.std(ddof=1))
+        # slope of the outcome on the traits among the twins, to take out the distance that remains
+        slope = np.linalg.lstsq(np.column_stack([np.ones(at.sum()), B[at]]) * root, b[v].to_numpy(float)[at] * root[:, 0], rcond=None)[0][1:]
+        d = a[v].to_numpy(float)[i] - b[v].to_numpy(float)[j] - (A[i] - B[j]) @ slope
+        est = float((w * d).sum())
+        u = w * (d - est)
+        by_town = np.bincount(me[i], u, len(names)) + np.bincount(other[j], u, len(names))
+        same_pair = pd.Series(u).groupby(np.minimum(me[i], other[j]) * len(names) + np.maximum(me[i], other[j])).sum()
+        se = float(np.sqrt(max((by_town ** 2).sum() - (same_pair ** 2).sum(), 0)))
         tag = "" if v == y else f"_{v}"
         res.update({f"est{tag}": est, f"se{tag}": se, f"lo{tag}": est - 1.96 * se, f"hi{tag}": est + 1.96 * se})
-    res["mean_gap"] = float(np.nanmean(gap))
-    return res
+        score = pd.Series(by_town, index=names) if score is None else score
+    res["mean_gap"] = float(np.average(gap, weights=w))
+    return res, score
 
 
 def naive_gap(df: pd.DataFrame, y: str, exact: list[str]) -> dict:

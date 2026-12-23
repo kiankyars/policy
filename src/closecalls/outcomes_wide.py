@@ -27,7 +27,7 @@ def read(name: str, columns=None):
 
 
 # ------------------------------------------------------------------ home values
-def home_values(v: pd.DataFrame) -> dict:
+def home_values(v: pd.DataFrame, neighbours: bool = True) -> dict:
     gid, date, cols = v["gov_id"], v["date"], {}
     d = read("zhvi_city")
     if d is not None:
@@ -56,10 +56,12 @@ def home_values(v: pd.DataFrame) -> dict:
         has = np.isfinite(cols["zc_m36"]) & np.isfinite(cols["zc_trend"])
         for m, k in [(-60, -5), (-48, -4), (-36, -3), (-24, -2), (12, 1), (24, 2), (36, 3), (48, 4), (60, 5), (72, 6), (84, 7), (96, 8)]:
             cols[f"hv_{k}"] = np.where(has, cols[f"zc_m{m}"], cols[f"fh_y{k}"])
-            # The county's other places of that kind, over the same years and on the same index; `alone` marks places without any.
-            z = np.where(has, city.nearby(gid, date, BASE_M, m), tract.nearby(gid, date, BASE_Y, k))
-            cols[f"near_{k}"], cols[f"alone_{k}"] = np.where(np.isfinite(z), z, 0.0), (~np.isfinite(z)).astype(float)
+            if neighbours:      # the county's other places of that kind, same years, same index; `alone` marks places without any
+                z = np.where(has, city.nearby(gid, date, BASE_M, m), tract.nearby(gid, date, BASE_Y, k))
+                cols[f"near_{k}"], cols[f"alone_{k}"] = np.where(np.isfinite(z), z, 0.0), (~np.isfinite(z)).astype(float)
         cols["hv_trend"] = np.where(has, cols["zc_trend"], cols["fh_trend"])
+        # The two years before the trend begins: what the look-alike method can be tested on, since it does not match on it.
+        cols["hv_early"] = np.where(has, city.change(gid, date, -63, -39), tract.change(gid, date, -6, -4))
         cols["hv_source"] = np.where(has, "zillow city", np.where(np.isfinite(cols["fh_y3"]), "fhfa tract", None))
         # Does the index describe this government rather than a much wider area? 1 = exactly its own homes.
         cols["hv_own"] = np.where(has, np.minimum(1, 1 / cols["area_ratio"]), cols["fh_own"])
@@ -108,6 +110,7 @@ def growth(v: pd.DataFrame) -> dict:
     for k in YEARS:
         cols[f"pop_y{k}"] = winsor(s.change(gid, date, BASE_Y, k))
     cols["pop_trend"] = winsor(s.change(gid, date, -4, BASE_Y))
+    cols["pop_early"] = winsor(s.change(gid, date, -6, -4))
     # From the last census before the vote to the first one at least five years after it. The yearly estimates in between are
     # smoothed: what a census finds is spread over the whole decade before it, so part of an effect shows up before the vote.
     y, cols["pop_census"] = date.dt.year, np.full(len(v), np.nan)
@@ -145,11 +148,41 @@ def growth(v: pd.DataFrame) -> dict:
 
 
 # ------------------------------------------------------------------ public money
-def last_month(d: pd.DataFrame, gid: pd.Series) -> pd.Series:
-    """The month in which each place's budget year usually ends; December where unknown."""
-    n = d.assign(mon=d["fy_end"].dt.month).groupby(["gov_id", "mon"]).size().rename("n").reset_index()
-    usual = n.sort_values(["gov_id", "n"]).drop_duplicates("gov_id", keep="last").set_index("gov_id")["mon"]
-    return gid.map(usual).fillna(12).astype(int)
+def last_month(d: pd.DataFrame, v: pd.DataFrame) -> pd.Series:
+    """The month in which the place's budget year ended in its record nearest to the vote; December where there is none."""
+    r = d[["gov_id", "fy_end"]].dropna().sort_values("fy_end").rename(columns={"fy_end": "date"})
+    r["date"], r["month"] = r["date"].astype("datetime64[ns]"), r["date"].dt.month
+    q = v[["gov_id", "date"]].assign(i=range(len(v)), date=v["date"].astype("datetime64[ns]")).sort_values("date")
+    m = pd.merge_asof(q, r, on="date", by="gov_id", direction="nearest").sort_values("i")
+    return pd.Series(m["month"].fillna(12).astype(int).to_numpy(), index=v.index)
+
+
+def dip(d: pd.DataFrame, part: str, whole: str, least: float = 0.1, years: int = 6) -> pd.Series:
+    """Records in which `part` as a share of `whole` falls under `least` of what it was within a few years before *and* after.
+
+    Both sides are needed: a town without a tax before a vote and with one afterwards is the very thing we are looking for.
+    """
+    x = d.assign(x=d[part] / d[whole].where(d[whole] > 0)).pivot(index="gov_id", columns="fiscal_year", values="x")
+    x = x.reindex(columns=range(int(x.columns.min()), int(x.columns.max()) + 1))
+    before = pd.concat([x.shift(k, axis=1) for k in range(1, years + 1)]).groupby(level=0).max()
+    after = pd.concat([x.shift(-k, axis=1) for k in range(1, years + 1)]).groupby(level=0).max()
+    low = (x < least * before) & (x < least * after)
+    return pd.Series(low.to_numpy()[x.index.get_indexer(d["gov_id"]), x.columns.get_indexer(d["fiscal_year"].astype(int))], index=d.index)
+
+
+def part_year(d: pd.DataFrame, col: str, least: float = 0.25) -> pd.Series:
+    """Records far below the years on either side: a district's first or last months, not a small district that grew."""
+    x = d.sort_values(["gov_id", "year"])[["gov_id", col]]
+    beside = pd.concat([x.groupby("gov_id")[col].shift(1), x.groupby("gov_id")[col].shift(-1)], axis=1).min(axis=1)
+    return (x[col] < least * beside).reindex(d.index)
+
+
+def money_elsewhere(v: pd.DataFrame) -> pd.Series:
+    """Votes that raise money for a body other than the one that held them, so that its budget cannot show the result:
+    Iowa's sales taxes for schools, voted on county by county, and New York's public libraries, voted on by school district."""
+    title = v["title"].fillna("")
+    return (v["source"].eq("ia_doe") & v["gov_type"].eq("county")
+            | v["state"].eq("NY") & v["gov_type"].eq("school_district") & title.str.contains("librar", case=False))
 
 
 def budgets(v: pd.DataFrame) -> dict:
@@ -172,14 +205,15 @@ def budgets(v: pd.DataFrame) -> dict:
 
     d = read("school_finance")
     if d is not None:
-        d = d[~d["charter"].fillna(False).astype(bool)].copy()
+        d = d[~d["charter"].fillna(False).astype(bool) & ~part_year(d, "exp_current")].copy()
         taxes = ["rev_property_tax", "rev_local_or_state", "rev_parent_government", "rev_sales_tax", "rev_utility_tax", "rev_income_tax", "rev_other_tax"]
         d["tax"] = d[[c for c in taxes if c in d]].sum(axis=1, min_count=1)
         b = Budget(d, "year", "exp_total", "cpi_u")
         event = y - (m <= 6)                                  # `year` is the autumn in which the school year starts
         add("sch", v["gov_type"].eq("school_district"), b, event,
-            dict(tax="tax", spend="exp_total", current="exp_current", capital="exp_capital", borrowed="debt_issued", debt="debt_end",
-                 state_aid="rev_state"))
+            dict(tax="tax", spend="exp_total", current="exp_current", capital="exp_capital", debt="debt_end", state_aid="rev_state"))
+        # Most bonds are sold in the budget year of the vote, so new borrowing is averaged from that year on.
+        add("sch", v["gov_type"].eq("school_district"), b, event, dict(borrowed="debt_issued"), window=(0, 3), need=3)
         e = read("school_enrollment")
         e = e[~e["charter"].fillna(False).astype(bool) & (e["enrollment"] > 0)].copy()
         s = Series(e, "enrollment", "year", monthly=False, log=True)
@@ -203,7 +237,7 @@ def budgets(v: pd.DataFrame) -> dict:
         if d is None:
             continue
         d = d[d["fiscal_year"].notna() & ~d["suspect"].fillna(False).astype(bool)].drop_duplicates(["gov_id", "fiscal_year"])
-        end = last_month(d, gid)
+        end = last_month(d, v)
         b = Budget(d, "fiscal_year", "exp_total", "cpi_u_fiscal_year")
         have = {k: c for k, c in dict(tax="taxes_total", spend="exp_total", capital="exp_capital", debt="debt_outstanding").items() if c in d}
         add(st, town & v["state"].eq(st.upper()), b, y + (m > end), have, by_year=False)
@@ -211,11 +245,16 @@ def budgets(v: pd.DataFrame) -> dict:
     if d is not None:
         ok = d["fiscal_year"].notna() & d["fy_end_sure"].fillna(False).astype(bool) & ~d["suspect"].fillna(False).astype(bool)
         d = d[ok & d["exp_total"].notna()].drop_duplicates(["gov_id", "fiscal_year"])
-        end = last_month(d, gid)
+        d["taxes_total"] = d["taxes_total"].mask(dip(d, "taxes_total", "exp_total"))
+        end = last_month(d, v)
         # Full counts come every five years, so one figure in the five years before and one in the five after will do.
         b = Budget(d, "fiscal_year", "exp_total", "cpi_u_fiscal_year", before=(-5, -1), need=1)
         add("cog", town, b, y + (m > end), dict(tax="taxes_total", spend="exp_total", capital="exp_capital", debt="debt_outstanding"),
             window=(1, 5), need=1, by_year=False)
+    # Massachusetts bills the Community Preservation surcharge outside the levy and spends it outside the general fund.
+    preservation = v["title"].fillna("").str.contains("community preservation", case=False).to_numpy() & v["state"].eq("MA").to_numpy()
+    for c in [c for c in cols if c.startswith("ma_")]:
+        cols[c] = np.where(preservation, np.nan, cols[c])
     # The best single series for towns: the state's own yearly accounts where there are any, the federal count elsewhere.
     for name in ("tax", "spend", "capital", "debt"):
         x = cols.get(f"cog_{name}_after", np.full(len(v), np.nan)).copy()
@@ -226,7 +265,8 @@ def budgets(v: pd.DataFrame) -> dict:
         cols[f"town_{name}_after"] = x
         if f"sch_{name}_after" in cols:
             cols[f"any_{name}_after"] = np.where(v["gov_type"].eq("school_district"), cols[f"sch_{name}_after"], x)
-    return cols
+    away = money_elsewhere(v).to_numpy()
+    return {c: np.where(away, np.nan, x) if x.dtype.kind == "f" else x for c, x in cols.items()}
 
 
 # ------------------------------------------------------------------ who lives there

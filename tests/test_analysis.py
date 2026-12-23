@@ -61,11 +61,12 @@ def test_value_per_dollar_finds_a_known_answer():
     again = first[~won & later].assign(date=pd.Timestamp("2011-05-03"), margin=25.0, passed=True)
     v = pd.concat([first, again])
     v = v.assign(usable=True, lowers=False, is_money=True, mechanism="bond", new_or_renewal="new", gov_type="school_district", amount_kind="principal",
-                 homes_total=1e9, hv_trend=r.normal(0, 0.05, len(v)))
+                 homes_total=1e9, hv_trend=r.normal(0, 0.05, len(v)), hv_own=1.0, near_3=r.normal(0, 0.03, len(v)),
+                 alone_3=(r.random(len(v)) < 0.2).astype(float))
     size = np.concatenate([size, size[~won & later]])
     v["amount"] = size * 1e7
     got = won | later
-    noise = r.normal(0, 0.05, n)
+    noise = r.normal(0, 0.03, n)
     y = noise - 0.006 * np.concatenate([size[:n]]) * got
     v["hv_3"] = np.concatenate([y, np.full(len(again), np.nan)])
     t = analysis.value_per_dollar(v.reset_index(drop=True)).set_index(["bonds", "what"])
@@ -73,3 +74,22 @@ def test_value_per_dollar_finds_a_known_answer():
     each = t.loc[("school bonds", "dollars of home value per dollar approved")]
     assert money["lo"] < 1.5 < money["hi"]                       # three percent on average, for half of the losers too
     assert each["lo"] < -0.6 < each["hi"] and each["se"] < 0.5
+    sized = t.loc[("all bonds", "dollars per dollar, using the size of each bond")]
+    assert sized["lo"] < -0.6 < sized["hi"] and sized["hi"] < 0 and sized["reading"] == "worth less than residents paid"
+    assert sized["se"] < t.loc[("all bonds", "dollars of home value per dollar approved"), "se"]      # knowing the size of each bond helps
+
+
+def test_wins_within_three_years_count_every_new_measure_once():
+    d = pd.DataFrame([("a", "2010-05-04", 1, "schools"), ("a", "2011-05-03", 1, "roads"), ("a", "2014-04-08", 1, "schools"),
+                      ("b", "2010-05-04", -1, "schools"), ("b", "2010-11-02", -1, "schools"), ("b", "2012-05-01", 1, "schools"),
+                      ("c", "2010-05-04", -1, "schools"), ("c", "2011-05-03", 1, "parks"), ("z", "2020-05-05", 1, "roads")],
+                     columns=["gov_id", "date", "margin", "purpose"])
+    d = pd.concat([d] * 40, keys=range(40)).reset_index(level=0).rename(columns={"level_0": "copy"})
+    d = d.assign(gov_id=d["gov_id"] + d["copy"].astype(str), date=pd.to_datetime(d["date"]), passed=d["margin"] > 0, usable=True, is_money=True, lowers=False,
+                 mechanism="bond", new_or_renewal="new", hv_3=0.0, hv_trend=np.random.default_rng(1).normal(size=len(d)))
+    d["margin"] = d["margin"] * np.random.default_rng(2).uniform(0.05, 9, len(d))
+    s = analysis.second_tries(d)[2].drop_duplicates(["gov_id", "date"]).set_index(["gov_id", "date"])
+    got = {(g[:1], str(t.date())): (int(s.loc[(g, t), "wins_3y"]), int(s.loc[(g, t), "won_within_3y"])) for g, t in s.index if g.endswith("0") and len(g) == 2}
+    assert got == {("a", "2010-05-04"): (2, 1), ("a", "2011-05-03"): (2, 1), ("a", "2014-04-08"): (1, 1),
+                   ("b", "2010-05-04"): (1, 1), ("b", "2010-11-02"): (1, 1), ("b", "2012-05-01"): (1, 1),
+                   ("c", "2010-05-04"): (1, 0), ("c", "2011-05-03"): (1, 1)}

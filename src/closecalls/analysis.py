@@ -150,10 +150,9 @@ def first_stage(v):
              (s, dict(who="School districts", measure="all", outcome="Pupils per teacher"), dict(y="pupils_per_teacher_after"))]
     table = run_jobs(jobs)
     jobs = []
-    for tag, who in (("sch", "School districts"), ("ma", "Massachusetts towns")):
-        for kind, g in [("bonds", s[bond]), ("taxes", s[~bond])]:
-            for k, name in MONEY_NAMES.items():
-                jobs += [(g, dict(who=who, measure=kind, outcome=name, at=j), dict(y=f"{tag}_{k}_y{j}")) for j in BUDGET_YEARS]
+    for kind, g in [("bonds", s[bond]), ("taxes", s[~bond])]:             # only school districts have yearly accounts for enough votes
+        for k, name in MONEY_NAMES.items():
+            jobs += [(g, dict(who="School districts", measure=kind, outcome=name, at=j), dict(y=f"sch_{k}_y{j}")) for j in BUDGET_YEARS]
     return table, run_jobs(jobs)
 
 
@@ -219,7 +218,7 @@ def first_asks(s, days=1096):
     d, first = s["date"].to_numpy(), np.ones(len(s), bool)
     for idx in s.groupby("gov_id").indices.values():
         gap = d[idx][None, :] - d[idx][:, None]
-        first[idx] = ~((gap < np.timedelta64(0)) & (gap >= -np.timedelta64(days, "D"))).any(axis=1)
+        first[idx] = ~((gap < np.timedelta64(0, "D")) & (gap >= -np.timedelta64(days, "D"))).any(axis=1)
     return first
 
 
@@ -307,7 +306,7 @@ def composition(v, by=("state", "gov_type", "hv_source", "purpose", "mechanism",
     """Whose votes the primary estimate rests on: shares of its weight, and of the governments that ask often."""
     s = sample_new_money(v)
     s = s[s[["hv_3", *ADJ]].notna().all(axis=1) & (s["margin"].abs() <= 30)]
-    s = s.assign(w=government_day_weights(s), first=first_asks(s))
+    s = s.assign(w=government_day_weights(s), first=first_asks(s), threshold=s["threshold"].round(1))
     h = rd(s, "hv_3", covs=ADJ)["h"]
     s = s[s["margin"].abs() < h]
     s["k"] = s["w"] * (1 - s["margin"].abs() / h)
@@ -470,7 +469,7 @@ def second_tries(v, days=1096):
     limit = np.timedelta64(days, "D")
     for idx in s.groupby("gov_id", sort=False).indices.values():
         gap = dt[idx][None, :] - dt[idx][:, None]                          # row: this vote, column: another of the same government
-        later = (gap > np.timedelta64(0)) & (gap <= limit)
+        later = (gap > np.timedelta64(0, "D")) & (gap <= limit)
         wins[idx] = ok[idx] + later @ ok[idx].astype(float)
         same = later & (purpose[idx][None, :] == purpose[idx][:, None])
         again[idx], won[idx] = same.any(axis=1), (same & ok[idx][None, :]).any(axis=1)

@@ -91,6 +91,20 @@ def county_of(gov_id: pd.Series) -> pd.Series:
     return (gov_id.str[1:3] + "-" + c).where(c.notna(), gov_id)
 
 
+NEW_ENGLAND = ("09", "23", "25", "33", "44", "50")
+
+
+def peer_group(gov_id: pd.Index) -> np.ndarray:
+    """A code for the state and kind of each government: the places whose average change is taken off.
+
+    Townships are apart from cities, as they pay for different things, except in New England, where a town does what a city does.
+    """
+    gov_id = pd.Index(gov_id).astype(str)
+    g = load_govs().drop_duplicates("gov_id").set_index("gov_id")["kind"]
+    town = pd.Series(gov_id.map(g)).eq("township").to_numpy() & ~gov_id.str[1:3].isin(NEW_ENGLAND)
+    return pd.factorize(gov_id.str[:3] + np.where(town, "t", ""))[0]
+
+
 def _mean(stack: np.ndarray, need: int) -> np.ndarray:
     """Average over the first axis where at least `need` values exist, else missing."""
     with warnings.catch_warnings():
@@ -115,8 +129,7 @@ class Series:
         self.x = np.full((len(self.govs), self.n), np.nan, dtype=np.float64)
         v = d[value].to_numpy(float)
         self.x[self.govs.get_indexer(d["gov_id"]), (t - self.t0).to_numpy(int)] = np.log(v) if log else v
-        # Peers: the same kind of government (first letter of the id) in the same state (next two digits).
-        self.code, _ = pd.factorize(self.govs.str[:3])
+        self.code = peer_group(self.govs)
         self.rows = {g: np.flatnonzero(self.code == g) for g in range(self.code.max() + 1)}
         self.min_peers, self._cache = min_peers, {}
 
@@ -233,8 +246,8 @@ class Budget:
         self.t0, self.n = int(self.year.min()), int(self.year.max() - self.year.min() + 1)
         if pd.DataFrame({"r": self.row, "y": self.year}).duplicated().any():
             raise ValueError("more than one row per government and budget year")
-        kind = self.govs.str[:3]
-        self.groups = [np.flatnonzero(kind == g) for g in pd.unique(kind)]
+        kind = peer_group(self.govs)
+        self.groups = [np.flatnonzero(kind == g) for g in range(kind.max() + 1)]
         self._tables: dict[str, np.ndarray] = {}
         den = window_table(self.table(base), *before, need)
         self.den = np.where(den > 0, den, np.nan)

@@ -18,7 +18,7 @@ def towns(seed, effect, hidden):
 
 
 def run(d):
-    return match_att(d[d.passed], d[~d.passed], "y", ["size", "trend"], ["state", "year"], extra=("pre",), n_boot=100)
+    return match_att(d[d.passed], d[~d.passed], "y", ["size", "trend"], ["state", "year"], extra=("pre",))[0]
 
 
 def test_recovers_the_effect_when_differences_are_visible():
@@ -38,4 +38,17 @@ def test_is_fooled_by_what_nobody_recorded_and_its_own_check_does_not_notice():
 def test_a_town_is_never_its_own_twin():
     d = towns(3, 0.0, hidden=0.0).head(200)
     d["gov_id"] = "same"
-    assert match_att(d[d.passed], d[~d.passed], "y", ["size"], ["state", "year"])["n_matched"] == 0
+    assert match_att(d[d.passed], d[~d.passed], "y", ["size"], ["state", "year"])[0]["n_matched"] == 0
+
+
+def test_error_bars_allow_for_towns_that_serve_as_twins_many_times():
+    """400 yes-towns share 60 possible twins. Counting only the noise of the yes-towns would raise far too many false alarms."""
+    z = []
+    for seed in range(200):
+        r = np.random.default_rng(seed)
+        d = pd.DataFrame({"gov_id": [f"g{i}" for i in range(460)], "state": "MA", "year": 2005, "size": r.uniform(-1, 1, 460),
+                          "w": 1.0, "passed": np.arange(460) < 400, "y": r.normal(size=460)})
+        m, score = match_att(d[d.passed], d[~d.passed], "y", ["size"], ["state", "year"])
+        z.append(m["est"] / m["se"])
+    assert np.mean(np.abs(z) > 1.96) < 0.12 and 0.8 < np.std(z) < 1.25
+    assert m["n_twins"] <= 60 and np.isclose(score.sum(), 0, atol=1e-9)

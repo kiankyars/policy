@@ -18,12 +18,13 @@ def government_day_weights(df: pd.DataFrame, by=("gov_id", "date")) -> pd.Series
 
 
 def rd(df: pd.DataFrame, y: str, x: str = "margin", covs=None, cluster: str | None = "gov_id",
-       weights: str | None = "w", h: float | None = None, b: float | None = None, window: float = 30.0, min_side: int = 40, dose: str | None = None) -> dict:
+       weights: str | None = "w", h: float | None = None, b: float | None = None, window: float = 30.0, min_side: int = 40, min_inside: int = 30, dose: str | None = None) -> dict:
     """Local linear estimate with robust bias-corrected inference (Calonico, Cattaneo and Titiunik).
 
     Returns the conventional point estimate and the robust interval and p-value. Votes more than `window`
     points from the line never enter: they say nothing about close calls and slow the bandwidth search.
     With `dose`, the result is the jump in y per unit of the jump in the dose (a fuzzy design).
+    No estimate is given with fewer than `min_side` votes on a side or `min_inside` inside the bandwidth: the error bars would be too short.
     """
     covs = list(covs or [])
     cols = [c for c in dict.fromkeys([y, x, *covs, cluster, weights, dose]) if c]
@@ -53,6 +54,8 @@ def rd(df: pd.DataFrame, y: str, x: str = "margin", covs=None, cluster: str | No
     out.update(est=float(r.coef.iloc[0, 0]), se=float(r.se.iloc[2, 0]), lo=float(r.ci.iloc[2, 0]),
                hi=float(r.ci.iloc[2, 1]), p=float(r.pv.iloc[2, 0]), h=hh, b=float(np.ravel(r.bws.loc["b"])[0]),
                eff_left=int(((d[x] < 0) & (d[x] >= -hh)).sum()), eff_right=int(((d[x] >= 0) & (d[x] <= hh)).sum()))
+    if min(out["eff_left"], out["eff_right"]) < min_inside:
+        out.update(est=np.nan, se=np.nan, lo=np.nan, hi=np.nan, p=np.nan)
     return out
 
 
