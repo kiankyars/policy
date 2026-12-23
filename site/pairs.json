@@ -43,15 +43,15 @@
    "no": 1301,
    "date": "2013-11-05"
   },
-  "won": "A new 5.99-mill property tax for school operating costs, five years",
+  "won": "A new property tax for school operating costs, $5.99 per $1,000 of taxable value, five years",
   "narrow_no": {
    "place": "Brookville, Ohio (schools)",
    "yes": 858,
    "no": 860,
    "date": "2013-05-07"
   },
-  "lost": "A new 5.5-mill property tax for school operating costs, five years",
-  "story": "Brookville asked for a lower rate, 4.8 mills, in November 2013 and lost by 44 votes. The superintendent said that without a new tax the schools would probably drop elementary music. In May 2014, on the third try, a 5.25-mill tax passed with 55 percent of the vote. Manchester voters renewed their 5.99-mill tax in November 2017 and again in May 2023.",
+  "lost": "A new property tax for school operating costs, $5.50 per $1,000 of taxable value, five years",
+  "story": "Brookville asked for a lower rate, $4.80, in November 2013 and lost by 44 votes. The superintendent said that without a new tax the schools would probably drop elementary music. In May 2014, on the third try, a rate of $5.25 passed with 55 percent of the vote. Manchester voters renewed their tax in November 2017 and again in May 2023.",
   "links": [
    [
     "Ohio School Boards Association, levy results",
@@ -266,8 +266,8 @@
    "no": 1265,
    "date": "2011-05-03"
   },
-  "lost": "A new 5.96-mill emergency property tax for the schools, five years",
-  "story": "The May 2011 loss was the fourth new school tax Rootstown had turned down in twelve months. On August 2, 2011, three months later, voters approved the same 5.96-mill tax, set to raise $1,045,000 a year. In May 2021 they renewed it for ten more years. Evergreen voters renewed their 2012 tax in November 2017 at half the rate, 0.25 percent, and again in November 2022. They turned it down in May 2026 and approved it in November 2026.",
+  "lost": "A new emergency property tax for the schools, $5.96 per $1,000 of taxable value, five years",
+  "story": "The May 2011 loss was the fourth new school tax Rootstown had turned down in twelve months. On August 2, 2011, three months later, voters approved the same tax, set to raise $1,045,000 a year. In May 2021 they renewed it for ten more years. Evergreen voters renewed their 2012 tax in November 2017 at half the rate, 0.25 percent, and again in November 2022. They turned it down in May 2026 and approved it in November 2026.",
   "links": [
    [
     "Ohio School Boards Association, levy results",
