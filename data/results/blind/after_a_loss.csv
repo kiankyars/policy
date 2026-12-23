@@ -1,0 +1,35 @@
+what,value,unit,n,places
+share that ask again within 3 years,0.3660081053698075,share,3948,all
+share that ask again within one year,0.23986828774062816,share,3948,all
+share that win the next question within 3 years,0.18034447821681865,share,3948,all
+"months until the next question, median",9.888304862023652,months,1445,all
+share of second tries that win,0.49273356401384083,share,1445,all
+"points gained at the second try, average",2.0824740632229797,points,1445,all
+request smaller: share of second tries,0.1972318339100346,share,285,all
+request smaller: share that win,0.4807017543859649,share,285,all
+request the same: share of second tries,0.3176470588235294,share,459,all
+request the same: share that win,0.5228758169934641,share,459,all
+request larger: share of second tries,0.18269896193771626,share,264,all
+request larger: share that win,0.45075757575757575,share,264,all
+request size not known: share of second tries,0.30242214532871975,share,437,all
+request size not known: share that win,0.494279176201373,share,437,all
+second try within 6 months: share that win,0.5072463768115942,share,483,all
+second try 6 to 12 months: share that win,0.4849137931034483,share,464,all
+second try later: share that win,0.4859437751004016,share,498,all
+share that ask again within 3 years,0.45100401606425705,share,2490,school districts
+share that ask again within one year,0.306425702811245,share,2490,school districts
+share that win the next question within 3 years,0.221285140562249,share,2490,school districts
+"months until the next question, median",8.508541392904073,months,1123,school districts
+share of second tries that win,0.4906500445235975,share,1123,school districts
+"points gained at the second try, average",2.1726215079679565,points,1123,school districts
+request smaller: share of second tries,0.20480854853072128,share,230,school districts
+request smaller: share that win,0.5,share,230,school districts
+request the same: share of second tries,0.30632235084594833,share,344,school districts
+request the same: share that win,0.5058139534883721,share,344,school districts
+request larger: share of second tries,0.20213713268032057,share,227,school districts
+request larger: share that win,0.4669603524229075,share,227,school districts
+request size not known: share of second tries,0.2867319679430098,share,322,school districts
+request size not known: share that win,0.484472049689441,share,322,school districts
+second try within 6 months: share that win,0.4939467312348668,share,413,school districts
+second try 6 to 12 months: share that win,0.48,share,350,school districts
+second try later: share that win,0.49722222222222223,share,360,school districts

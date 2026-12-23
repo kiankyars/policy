@@ -23,7 +23,7 @@ def size(y: str, x: float) -> str:
     k, unit = UNITS.get(y.split("_")[0], (1, "% of the budget"))
     if y.startswith("pupils_per"):
         k, unit = 1, " pupils"
-    return f"{k * x:.2g}{unit}" if k * x < 10 else f"{k * x:.0f}{unit}"
+    return f"{k * x:#.2g}{unit}" if k * x < 9.95 else f"{k * x:.0f}{unit}"
 
 
 def table(rows: list[list], head: list[str]) -> str:

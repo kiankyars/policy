@@ -48,6 +48,13 @@ def primary_words(main, near) -> str:
     return out + "."
 
 
+def credible(g) -> str:
+    """The overall verdict on one headline number, from its five tests."""
+    bad, warn, missing = (g[g["verdict"].eq(v)]["check"].tolist() for v in ("fails", "warning", "not tested"))
+    out = f"**not credible** ({', '.join(bad)})" if bad else f"passes, with a warning ({', '.join(warn)})" if warn else "passes" if missing else "passes all five"
+    return out + (f"; could not be tested: {', '.join(missing)}" if missing else "")
+
+
 def main(argv=None) -> str:
     ap = argparse.ArgumentParser()
     ap.add_argument("--blind", action="store_true")
@@ -71,11 +78,13 @@ def main(argv=None) -> str:
            "Permits are homes per 1,000 people and year.", "", "On other home-value data and samples:", "",
            table([[r.index_, num(r.est, r.y), interval(r, r.y), inside(r)] for r in value.rename(columns={"index": "index_"}).itertuples()], ["Home values, 3 years", "Effect", "95% interval", "Votes used"]), ""]
     out += ["## Can the headline numbers be believed?", "", "Five tests each. A p-value under 0.01 makes a number \"not credible\"; 0.01 to 0.05 is a warning.", "",
+            *[f"- {name}: {credible(g)}" for name, g in cred.groupby("headline", sort=False)], "",
             table([[r.headline, r.check, "" if r.p != r.p else f"{r.p:.3f}", r.verdict] for r in cred.itertuples()], ["Number", "Test", "p", "Verdict"]), ""]
     out += ["## What a yes did to the budget", "", "In percent of the government's yearly spending before the vote.", "",
             table([[r.who, r.measure, r.outcome.replace(" (log)", ""), num(r.est, r.y), interval(r, r.y), inside(r)] for r in first[first["est"].notna()].itertuples()], ["Governments", "Votes", "Outcome", "Effect", "95% interval", "Votes used"]), ""]
     d = dollars[dollars["what"].str.startswith("dollars")]
-    out += ["## Dollars of home value per dollar of bonds", "", "Zero: buyers think the projects are worth their taxes and no more. Money that was burned would show as −0.4 to −0.6.", "",
+    out += ["## Dollars of home value per dollar of bonds", "", "Zero: buyers think the projects are worth their taxes and no more. Money that was burned would show as −0.4 to −0.6. "
+            "The row for all bonds that uses the size of each decides; it speaks mostly for large bonds. \"Cannot tell\" is no sign of waste.", "",
             table([[r.bonds, r.what.replace("dollars per dollar, ", ""), num(r.est, digits=2), interval(r, digits=2), r.reading] for r in d.itertuples()], ["Bonds", "Version", "Dollars", "95% interval", "In words"]), ""]
     e = atlas[atlas["role"].eq("effect")]
     second = atlas[atlas["role"].eq("second version")].set_index(["purpose", "outcome"])["est"]
@@ -92,10 +101,14 @@ def main(argv=None) -> str:
     out += ["## Against two published studies", "", "In percent of home values.", "",
             table([[r.study, r.when, num(r.published, digits=1), num(r.est, digits=1), interval(r, digits=1), f"{r.p_gap:.2f}"] for r in bench.itertuples()],
                   ["Study", "When", "Published", "Here", "95% interval", "p of the gap"]), ""]
-    out += ["## Can look-alike towns replace close votes?", "", "The same question answered without vote counts. The gap is the method's answer less the close-vote answer on the same votes.", "",
-            table([[r.outcome, r.what, r.towns, num(r.est, "hv") if "share" not in r.what else f"{100 * r.est:.0f}%", interval(r, "hv") if r.lo == r.lo else "",
-                    interval(r_early(r), "hv") if r.lo_early == r.lo_early else "", num(r.gap, "hv"), "" if r.gap_se != r.gap_se else f"{100 * r.gap_se:.1f}%"] for r in method.itertuples()],
-                  ["Outcome", "Method", "Votes", "Answer", "95% interval", "Its own test before the vote", "Gap", "Error of the gap"]), ""]
+    gap = lambda r, tag: "" if getattr(r, tag) != getattr(r, tag) else f"{num(getattr(r, tag), 'hv')} ({num(getattr(r, tag + '_lo'), 'hv')} to {num(getattr(r, tag + '_hi'), 'hv')})"
+    out += ["## Can look-alike towns replace close votes?", "",
+            "The same question answered without vote counts. The gap is the method's answer less the close-vote answer on the same votes. The fair gap allows for the "
+            "money that losing towns get from other votes. Two rows decide: on home values with basic matching, the twins who voted no (every place) and the twins who "
+            "had not asked (yes-towns).", "",
+            table([[r.outcome, r.what, r.towns, num(r.est, "hv"), interval(r, "hv") if r.lo == r.lo else "", interval(r_early(r), "hv") if r.lo_early == r.lo_early else "",
+                    gap(r, "gap"), gap(r, "fair_gap"), "" if r.verdict != r.verdict else r.verdict, "" if r.n_matched != r.n_matched else f"{r.n_matched:,.0f}"] for r in method.itertuples()],
+                  ["Outcome", "Method", "Votes", "Answer", "95% interval", "Its own test before the vote", "Gap", "Fair gap", "In words", "Towns used"]), ""]
     after = explore[~explore["when"].eq("before the vote") & explore["p"].notna()]
     out += ["## Exploratory", "", f"Leads at most, never findings. Of the {len(after)} lines about the years after the vote, {(after['p'] < 0.05).sum()} have p < 0.05; "
             f"luck alone would give about {0.05 * len(after):.0f}.", "",

@@ -1,0 +1,13 @@
+outcome,clustered_by,runs,false_alarms,at_1_percent,true_spread,stated_error,average,stated_over_true
+"traits together: Home values, 3 years",gov_id,400,0.0625,0.01,,,,
+"mirrored fake thresholds: Home values, 3 years",gov_id,400,0.0375,0.005,,,,
+"traits together: Housing permits per 1,000 people, years 1-3",gov_id,400,0.055,0.0125,,,,
+"mirrored fake thresholds: Housing permits per 1,000 people, years 1-3",gov_id,400,0.0625,0.005,,,,
+"traits together: Population, 5 years",gov_id,400,0.065,0.01,,,,
+"mirrored fake thresholds: Population, 5 years",gov_id,400,0.0525,0.0125,,,,
+"traits together: Total spending, years 1-3",gov_id,400,0.0725,0.0075,,,,
+"mirrored fake thresholds: Total spending, years 1-3",gov_id,400,0.0725,0.0175,,,,
+"traits together: Local tax revenue, years 1-3",gov_id,400,0.0775,0.01,,,,
+"mirrored fake thresholds: Local tax revenue, years 1-3",gov_id,400,0.0325,0.01,,,,
+"dollars asked, by size",gov_id,400,0.075,0.0125,0.2555617457216876,0.2501761046688787,0.00802859560338671,0.9789262628583153
+"dollars asked, by size, neighbors too",gov_id,400,0.055,0.01,0.18073678522074602,0.18303234708708305,0.014636211024483816,1.0127011325532502

@@ -2,7 +2,7 @@
 import pandas as pd
 
 from closecalls.explore import flip
-from closecalls.report import num, primary_words
+from closecalls.report import credible, num, primary_words
 
 row = lambda est, lo, hi: pd.Series(dict(est=est, lo=lo, hi=hi))
 
@@ -23,3 +23,11 @@ def test_numbers_keep_their_unit_and_a_rounded_zero_has_no_sign():
 def test_a_question_that_forbids_is_turned_around():
     v = pd.DataFrame({"margin": [2.0, -3.0], "vote_id": ["a", "b"]})
     assert flip(v, pd.Series([True, False]))["margin"].tolist() == [-2.0, -3.0]
+
+
+def test_one_failed_test_makes_a_number_not_credible_and_one_warning_is_named():
+    tests = lambda *v: pd.DataFrame({"check": ["a", "b", "c"], "verdict": v})
+    assert credible(tests("passes", "passes", "not judged")) == "passes all five"
+    assert credible(tests("passes", "warning", "passes")) == "passes, with a warning (b)"
+    assert credible(tests("passes", "not tested", "passes")) == "passes; could not be tested: b"
+    assert credible(tests("fails", "warning", "passes")).startswith("**not credible** (a)")

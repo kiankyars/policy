@@ -1,0 +1,18 @@
+{
+ "measures": 106751,
+ "usable": 86180,
+ "set_aside": 6466,
+ "new_money": 36199,
+ "within_1": 2103,
+ "within_2": 4245,
+ "within_5": 10107,
+ "governments": 9347,
+ "states": 44,
+ "first": "1973-12-18",
+ "last": "2026-11-03",
+ "with_home_values": 25657,
+ "with_home_values_within_5": 7414,
+ "with_permits_within_5": 2030,
+ "with_population_within_5": 2866,
+ "with_budgets_within_5": 7600
+}
