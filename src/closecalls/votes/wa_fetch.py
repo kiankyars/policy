@@ -38,7 +38,7 @@ FAILED = []                                              # addresses that gave n
 
 
 def get(url: str, out: Path, wait: float = 1.0) -> bool:
-    """Download to `out` unless it is there. A refusal (401, 403) stops the run; a missing page is reported and skipped."""
+    """Download to `out` unless it is there. A refusal (401, 403, 429) stops the run; a missing page is reported and skipped."""
     if out.exists() and out.stat().st_size > 0:
         return True
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -46,13 +46,15 @@ def get(url: str, out: Path, wait: float = 1.0) -> bool:
     r = subprocess.run(["curl", "-sS", "-L", "--max-time", "120", "-A", UA, "-o", str(part), "-w", "%{http_code}", url], capture_output=True, text=True)
     code = r.stdout
     time.sleep(wait)
-    if r.returncode or code >= "500":
+    gone = code == "500" and "MeasureDetail" in url          # so the old guide answers for 23 pages that it lists but does not have
+    empty = code == "200" and not (part.exists() and part.stat().st_size)
+    if r.returncode or empty or code >= "500" and not gone:
         FAILED.append(url)
     elif code == "200":
         part.rename(out)
         return True
     part.unlink(missing_ok=True)
-    if code in ("401", "403"):
+    if code in ("401", "403", "429"):
         raise SystemExit(f"refused: {url}")
     print("not there", code, url, flush=True)
     return False
@@ -68,6 +70,7 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 def state() -> None:
     from .wa_sos import CODES, COUNTIES, GUIDE_DAYS, OLD_DAYS, slug
+    FAILED.clear()
     for day in DAYS:
         if day < "20120807":
             for c in COUNTIES:                                                           # one file per county until 2012
@@ -126,6 +129,7 @@ def _king_page(s: str) -> tuple[str, str]:
 
 def counties() -> None:
     from .wa_counties import KING_FILES, PIERCE_RESULTS
+    FAILED.clear()
     get(KING_LIST, KING / "past_measures.html")
     day = ""
     index = []

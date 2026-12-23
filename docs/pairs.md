@@ -5,7 +5,8 @@ any result was seen. They are examples; the estimates use all votes. AI agents t
 23 December 2026 and checked every statement. This page says where each count comes from, when the losing side got its yes after all, and what we could not confirm.
 
 In 16 of the 24 pairs the losing side won a vote for the same purpose within three years. One of these 16 wins, in Orange Township, is inferred from a later tax rate. In 4 pairs it took
-six years or more. In 4 we found none for the same project.
+six years or more. In 4 we found none for the same project. One of these 4, South Kitsap, did pass a smaller school tax for repairs within three years. The study's shares of places that win later
+count that as a win, because for a school district they count every new school tax or bond.
 
 **The rule.** New taxes and bonds from 2004 to 2019 with 300 votes or more, both within half a point of the line for school districts and within one point for other places. Same state, same kind of
 government, same purpose, same kind of measure, at most two years apart, and populations within a factor of 1.5 (2 for places other than school districts). The closest pairs come first, each place is

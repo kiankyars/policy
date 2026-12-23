@@ -372,7 +372,7 @@ The secondary family. q is the false-discovery rate over all lines.
 
 ## After a narrow no
 
-Of the 1,771 votes lost by less than 2 points, 66% were followed within three years by another question about new money for the same purpose, and 50% by a win: 61% in school districts, 30% in cities, towns and counties. For a school district, every new school tax or bond counts as the same purpose. Some later votes are missing from our lists or are filed as renewals, which makes these shares too low. Some votes of unknown kind are renewals, which makes them too high.
+Of the 1,771 votes lost by less than 2 points, 66% were followed within three years by another question about new money for the same purpose, and 50% by a win: 61% in school districts, 30% in cities, towns and counties. For a school district, every new school tax or bond counts as the same purpose. Some later votes are missing from our lists or are filed as renewals, which makes these shares too low. Some that we count as new may be renewals, which makes the shares too high.
 
 Winning a vote rather than losing it adds 0.47 measures won within three years. The table below describes what places do after they lose by less than 5 points. One case is one day on which a place lost. The next try is the next question about new money for the same purpose. Of the same kind means a bond after a bond or a tax after a tax.
 

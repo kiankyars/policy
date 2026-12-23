@@ -119,6 +119,8 @@ def _curl(url: str, dest=None) -> str:
         return ""
     r = subprocess.run(["curl", "-fsSL", "-m", "300", "-A", AGENT, url], capture_output=True, check=True)
     time.sleep(1.2)
+    if not r.stdout:
+        raise ValueError(f"the site sent an empty file: {url}")
     text = r.stdout.decode("utf-8-sig", "replace")
     if dest:
         dest.write_text(text, encoding="utf-8")

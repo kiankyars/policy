@@ -216,7 +216,7 @@ def main(argv=None) -> str:
     out += ["## After a narrow no", "", f"Of the {lost.loc['all', 'n']:,} votes lost by less than 2 points, {pc(lost.loc['all', 'asked_again'])} were followed within three years by another question "
             f"about new money for the same purpose, and {pc(lost.loc['all', 'won_later'])} by a win: {pc(lost.loc['school districts', 'won_later'])} in school districts, "
             f"{pc(lost.loc['cities, towns and counties', 'won_later'])} in cities, towns and counties. For a school district, every new school tax or bond counts as the same purpose. Some later "
-            "votes are missing from our lists or are filed as renewals, which makes these shares too low. Some votes of unknown kind are renewals, which makes them too high.", "",
+            "votes are missing from our lists or are filed as renewals, which makes these shares too low. Some that we count as new may be renewals, which makes the shares too high.", "",
             f"Winning a vote rather than losing it adds {wins['all']:.2f} measures won within three years. The table below describes what places do after they lose by less than 5 points. "
             "One case is one day on which a place lost. The next try is the next question about new money for the same purpose. "
             "Of the same kind means a bond after a bond or a tax after a tax.", ""]

@@ -237,7 +237,11 @@ ONE_COUNTY_ONLY = re.compile(r"^(Atlanta|College Park|Lula|Austell|Meigs)\b")   
 # ---------------------------------------------------------------- download
 def _get(url: str) -> bytes:
     time.sleep(1)
-    return subprocess.run(["curl", "-sSf", "-L", "-m", "300", "-A", AGENT, url], capture_output=True, check=True).stdout
+    r = subprocess.run(["curl", "-sSf", "-L", "-m", "300", "-A", AGENT, url], capture_output=True)
+    none_yet = url.endswith("current_ver.txt") and (not r.returncode or b"error: 404" in r.stderr)       # an election without results
+    if not none_yet and (r.returncode or not r.stdout):
+        raise RuntimeError(f"download failed: {url}")
+    return r.stdout
 
 
 def fetch() -> None:

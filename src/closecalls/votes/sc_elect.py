@@ -381,7 +381,8 @@ NUMBERS = {"two": 2.0, "four": 4.0}
 def _curl(url: str) -> bytes:
     r = subprocess.run(["curl", "-fsSL", "--compressed", "-m", "180", "-A", AGENT, url], capture_output=True)
     time.sleep(1.2)
-    if r.returncode and b"error: 4" not in r.stderr:                              # 404 and the like: the site does not have the page
+    gone = re.search(rb"error: 4(04|10)", r.stderr)                               # the site does not have the page
+    if not gone and (r.returncode or not r.stdout):
         raise RuntimeError(f"download failed: {url}")
     return r.stdout
 

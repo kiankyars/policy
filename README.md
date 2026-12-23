@@ -32,17 +32,17 @@ All estimates compare places that narrowly said yes with places that narrowly sa
 [`docs/results.md`](docs/results.md), and all of them in [`data/results/real/`](data/results/real/).
 
 **What did it buy?** In the year of the vote, a school district that narrowly passes a bond borrows 46% of a normal year's whole budget more than
-one that narrowly fails (38 to 53). Then it builds: 23% of a budget more in the first year, 19% in the second. Local taxes are higher by 3% of
-the budget in the first year, which is about 12% of the district's own taxes. Running costs, pupil numbers and pupils per teacher show no clear
-change. A new school tax raises the district's own taxes by about 6% in the year after the vote (3% to 10%). Then the gap fades, because many
-losers get one later too. For cities, towns and counties we can say nothing: near the line their accounts even show taxes falling after a bond,
-which makes no sense.
+one that narrowly fails (38 to 53). Then it builds: 23% of a budget more in the first year, 19% in the second. The 23% failed one of our own
+tests. [Below](#how-far-to-trust-it) we say why we keep it. Local taxes are higher by 3% of the budget in the first year, which is about 12% of
+the district's own taxes. Running costs, pupil numbers and pupils per teacher show no clear change. A new school tax raises the district's own
+taxes by about 6% in the year after the vote (3% to 10%). Then the gap fades, because many losers get one later too. For cities, towns and
+counties we can say nothing: near the line their accounts even show taxes falling after a bond, which makes no sense.
 
 **Did home values change?** There is no clear effect of narrowly passing a new tax or bond on home values three years later: +0.2% (−0.4% to
 +1.1%). No year from five before the vote to eight after it shows a clear gap. School bonds alone give −0.6% (−2.0% to +0.8%), votes in cities,
-villages and New England towns alone +0.3% (−1.3% to +2.0%). With all votes together the study would have found a true effect of about 1.1% in
-four of five tries (we had expected 1.3%), with school bonds alone one of about 2%. Many losers win a later vote, so a narrow yes adds only about
-half a measure. Per extra measure won, the effect is +0.7% (−0.8% to +2.6%).
+towns and villages alone +0.3% (−1.3% to +2.0%). With all votes together the study would have found a true effect of about 1.1% in four of five
+tries (we had expected 1.3%), with school bonds alone one of about 2%. Many losers win a later vote, so a narrow yes adds only about half a
+measure. Per extra measure won, the effect is +0.7% (−0.8% to +2.6%).
 
 Of 42 other cuts of the data, two leave out zero, about as many as when a coin picks the winners: taxes alone (+1.1%, 0.1% to 2.4%) and Louisiana
 alone (+5.0%, 1.6% to 9.4%). We count neither as a finding. Measured against places of the same kind in the same county, taxes alone give +0.2%

@@ -63,8 +63,8 @@ def test_the_main_result(says):
     school = f"{signed(added('school bonds alone').est)}% ({rng(added('school bonds alone'))})"
     says(f"School bonds alone give {school}", README), says(f"school bonds {school}", PAGE)
     c = T("checks").query("y == 'hv_3' and check == 'kind of government'").set_index("detail").loc["municipality"]
-    says(f"Votes in cities, villages and New England towns alone give {signed(100 * c.est)}% on home values ({rng(c, 100)})", PAGE)
-    says(f"votes in cities, villages and New England towns alone {signed(100 * c.est)}% ({rng(c, 100)})", README)
+    says(f"Votes in cities, towns and villages alone give {signed(100 * c.est)}% on home values ({rng(c, 100)})", PAGE)
+    says(f"votes in cities, towns and villages alone {signed(100 * c.est)}% ({rng(c, 100)})", README)
     per = T("per_lasting_yes").iloc[1]
     says(f"the effect is {signed(100 * per.est)}% ({rng(per, 100)})", README)
     says(f"Per extra tax or bond won within three years, home values change by {signed(100 * per.est)}% ({rng(per, 100)})", PAGE)
@@ -122,6 +122,9 @@ def test_the_five_tests_for_the_school_building_figure(says):
     some = next(k for k in first.index if k.startswith("chance of having data, votes of"))
     years, figure = some.split(", ")[1], first.loc["the figure itself" + some[len("chance of having data"):]]
     assert first.loc[some, "verdict"] == "passes" and round(figure.est) == round(first.loc["the figure itself", "est"])
+    for path in (PAGE, README):                                          # the notice stands beside the number
+        says(f"The {first.loc['the figure itself', 'est']:.0f}% failed one of our own tests", path)
+    assert 'href="#building"' in (ROOT / PAGE).read_text() and 'id="building"' in (ROOT / PAGE).read_text()
     says(f"It passes three and gets a warning on the traits (p = {five.iloc[1].p:.2f}). It fails the one on missing data (p = {five.iloc[4].p:.3f}), and by our rule that")
     says(f"For the {years}, {100 * first.loc[some, 'share_with_data']:.1f}% have their accounts. There the test passes, and the figure is the same, +{figure.est:.0f}%")
 
@@ -313,7 +316,8 @@ def test_the_pairs(says):
             assert f"{q[side]['yes']:,} to {q[side]['no']:,}" in notes
     notes = re.sub(r"\s+", " ", notes)
     assert "In 16 of the 24 pairs" in notes and "In 4 pairs it took six years or more. In 4 we found none for the same project." in notes
-    says("In 16 pairs, one of them only probably, the losing side won a vote for the same purpose within three years. In 4 it took six years or more. In 4 we found none for the same project.", PAGE)
+    says("In 16 pairs, one of them only probably, the losing side won a vote for the same purpose within three years. In 4 it took six years or more. In 4 we found none for the same project. "
+         "One of these 4, South Kitsap, did pass a smaller school tax for repairs within three years. The shares above count that as a win.", PAGE)
     listed = {(r["gov_name"], r["date"]): (int(r["yes"]), int(r["no"])) for r in csv.DictReader((ROOT / "site" / "close_votes.csv").open())}
     other = {q[side]["place"].split(",")[0] for q in p for side in ("narrow_yes", "narrow_no")
              if listed.get((q[side]["place"].split(",")[0], q[side]["date"]), (q[side]["yes"], q[side]["no"])) != (q[side]["yes"], q[side]["no"])}
@@ -322,6 +326,7 @@ def test_the_pairs(says):
 
 @needs_outcomes
 def test_shares_that_need_the_linked_votes(says):
+    from closecalls.after_a_loss import second_try
     from closecalls.analysis import sample_new_money
     from closecalls.panel import drop_repeats, load_votes
     wide = pd.read_parquet(ROOT / "data" / "interim" / "wide.parquet")
@@ -342,6 +347,8 @@ def test_shares_that_need_the_linked_votes(says):
     two = s[s["margin"].abs() <= 2]
     hidden = two["source"].isin(["co_clarity", "landvote", "nd_leg", "oh_osba", "oh_sos", "or_osba"]).groupby(two["state"]).mean()
     assert (hidden == 1).sum() == 12 and {"CO", "OR", "PA", "FL"} <= set(hidden.index[hidden == 1]) and hidden["OH"] > 0.5 and hidden["NJ"] > 0.5
+    tries = second_try(wide).merge(wide[["vote_id", "gov_name"]], on="vote_id")
+    assert tries[tries["gov_name"].str.startswith("South Kitsap") & tries["date"].eq("2016-02-09")]["won_later"].tolist() == [True]
     v = drop_repeats(load_votes())
     says(f"We gathered {len(v):,} local votes in {v['state'].nunique()} states from {v['source'].nunique()} lists", PAGE)
 
@@ -364,3 +371,10 @@ def test_links_inside_the_repository_lead_somewhere():
     for path in [ROOT / README, ROOT / "replication" / "README.md", *(ROOT / "docs").rglob("*.md")]:
         for link in re.findall(r"\]\((?!https?:|#|mailto:)([^)#\s]+)", path.read_text()):
             assert (path.parent / link).exists(), f"{path.relative_to(ROOT)}: {link}"
+
+
+def test_the_page_links_to_one_version_of_this_repository():
+    text = (ROOT / PAGE).read_text() + (ROOT / "site" / "pairs.json").read_text()
+    links = re.findall(r"https://github\.com/kiankyars/policy/(?:blob|tree)/(\w+)/?([^\"#]*)", text)
+    assert len(links) == 8 and len({version for version, _ in links}) == 1 and len(links[0][0]) == 40
+    assert all((ROOT / path).exists() for _, path in links)
