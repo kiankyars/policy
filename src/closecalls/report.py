@@ -1,0 +1,115 @@
+"""Write docs/results.md: every headline number with its interval, in the words that were fixed before the results were seen.
+
+    python -m closecalls.report             from data/results/real
+    python -m closecalls.report --blind     from the scrambled results, printed only, to test it
+"""
+from __future__ import annotations
+
+import argparse
+import json
+
+import numpy as np
+import pandas as pd
+
+from .analysis import RESULTS
+from .geo import ROOT
+from .power_note import PURPOSE, table
+
+PERCENT = ("hv", "zc", "za", "fh", "pop")                      # outcomes kept as logs; everything else is in the unit its name says
+
+
+def num(x: float, y: str = "", digits: int | None = None) -> str:
+    if x is None or not np.isfinite(x):
+        return ""
+    k = 100 if str(y).split("_")[0] in PERCENT or str(y).startswith("pupils_y") else 1
+    x = x * k
+    digits = digits if digits is not None else (1 if k == 100 or abs(x) >= 1 else 2)
+    r = round(x, digits)
+    return f"{'+' if r > 0 else '−' if r < 0 else ''}{abs(r):.{digits}f}{'%' if k == 100 else ''}"
+
+
+def interval(r, y: str = "", digits: int | None = None) -> str:
+    return f"{num(r.lo, y, digits)} to {num(r.hi, y, digits)}"
+
+
+def clear(r) -> int:
+    """1 if the interval lies above zero, -1 if below, 0 if it holds zero."""
+    return int(r.lo > 0) - int(r.hi < 0)
+
+
+def primary_words(main, near) -> str:
+    say = lambda r: f"{num(r.est, 'hv')} (95% interval {interval(r, 'hv')})"
+    if clear(main):
+        out = f"Narrowly passing a new tax or bond changed home values three years later by {say(main)}"
+    else:
+        out = f"There is no clear effect of narrowly passing a new tax or bond on home values three years later: {say(main)}"
+    if clear(main) != clear(near):
+        out += f"; the version that also holds the neighbors constant {'finds an effect of' if clear(near) else 'finds no clear effect,'} {say(near)}"
+    return out + "."
+
+
+def main(argv=None) -> str:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--blind", action="store_true")
+    a = ap.parse_args(argv)
+    folder = RESULTS / ("blind" if a.blind else "real")
+    read = lambda n: pd.read_csv(folder / f"{n}.csv")
+    f = json.loads((folder / "facts.json").read_text())
+    p, atlas, first, dollars, cred, tries, jump, method, explore, bench, places, value = (read(n) for n in (
+        "primary", "atlas", "first_stage", "value_per_dollar", "credibility", "second_tries", "second_tries_jump", "method_test", "explore",
+        "benchmarks", "composition", "measures_of_value"))
+    prim = p[p["what"].str.startswith("PRIMARY")].set_index("spec")
+    main_row, near_row = prim.loc["adjusted for prior trend"], prim[prim.index.str.contains("neighb")].iloc[0]
+    inside = lambda r: f"{r.eff_left + r.eff_right:,.0f}" if r.eff_left == r.eff_left else ""
+    out = ["# Results", "", "*Written by `python -m closecalls.report` from the tables in `data/results/" + folder.name + "`. The rules and the words were fixed "
+           "in [`deviations.md`](deviations.md) before any result was seen. An effect is the jump at the line between places that narrowly said yes and "
+           "places that narrowly said no; intervals are 95%.*", "", "## The one primary number", "", primary_words(main_row, near_row), "",
+           f"The sample is {f['new_money']:,} votes on new or increased taxes and bonds in {f['governments']:,} governments of {f['states']} states; "
+           f"{f['within_5']:,} of them ended within 5 points of the line.", "",
+           table([[r.what.replace("PRIMARY: home", "**Home"), r.spec, num(r.est, r.y), interval(r, r.y), f"{r.p:.3f}", inside(r)] for r in p.itertuples()],
+                 ["Outcome", "Version", "Effect", "95% interval", "p", "Votes used"]).replace("**Home values, 3 years", "**Home values, 3 years**"), "",
+           "Permits are homes per 1,000 people and year.", "", "On other home-value data and samples:", "",
+           table([[r.index_, num(r.est, r.y), interval(r, r.y), inside(r)] for r in value.rename(columns={"index": "index_"}).itertuples()], ["Home values, 3 years", "Effect", "95% interval", "Votes used"]), ""]
+    out += ["## Can the headline numbers be believed?", "", "Five tests each. A p-value under 0.01 makes a number \"not credible\"; 0.01 to 0.05 is a warning.", "",
+            table([[r.headline, r.check, "" if r.p != r.p else f"{r.p:.3f}", r.verdict] for r in cred.itertuples()], ["Number", "Test", "p", "Verdict"]), ""]
+    out += ["## What a yes did to the budget", "", "In percent of the government's yearly spending before the vote.", "",
+            table([[r.who, r.measure, r.outcome.replace(" (log)", ""), num(r.est, r.y), interval(r, r.y), inside(r)] for r in first[first["est"].notna()].itertuples()], ["Governments", "Votes", "Outcome", "Effect", "95% interval", "Votes used"]), ""]
+    d = dollars[dollars["what"].str.startswith("dollars")]
+    out += ["## Dollars of home value per dollar of bonds", "", "Zero: buyers think the projects are worth their taxes and no more. Money that was burned would show as −0.4 to −0.6.", "",
+            table([[r.bonds, r.what.replace("dollars per dollar, ", ""), num(r.est, digits=2), interval(r, digits=2), r.reading] for r in d.itertuples()], ["Bonds", "Version", "Dollars", "95% interval", "In words"]), ""]
+    e = atlas[atlas["role"].eq("effect")]
+    second = atlas[atlas["role"].eq("second version")].set_index(["purpose", "outcome"])["est"]
+    out += ["## By purpose", "", "The secondary family. q is the false-discovery rate over all lines.", "",
+            table([[PURPOSE[r.purpose].strip("*"), r.outcome, num(r.est, r.y), interval(r, r.y), num(second.get((r.purpose, r.outcome), np.nan), r.y), "" if r.q != r.q else f"{r.q:.2f}", r.reading]
+                   for r in e.itertuples()], ["Purpose", "Outcome", "Effect", "95% interval", "Second version", "q", "In words"]), ""]
+    t = tries.set_index("passed")
+    out += ["## Second tries", "", f"Of places that lost by less than 2 points, {100 * t.loc[False, 'asked_again']:.0f}% asked for new money again within three years and "
+            f"{100 * t.loc[False, 'won_later']:.0f}% won. Winning this vote rather than losing it adds "
+            f"{jump[jump['outcome'].eq('wins_3y') & jump['sample'].eq('all')]['est'].iloc[0]:.2f} measures won within three years.", ""]
+    out += ["## Against two published studies", "", "In percent of home values.", "",
+            table([[r.study, r.when, num(r.published, digits=1), num(r.est, digits=1), interval(r, digits=1), f"{r.p_gap:.2f}"] for r in bench.itertuples()],
+                  ["Study", "When", "Published", "Here", "95% interval", "p of the gap"]), ""]
+    out += ["## Can look-alike towns replace close votes?", "", "The same question answered without vote counts. The gap is the method's answer less the close-vote answer on the same votes.", "",
+            table([[r.outcome, r.what, r.towns, num(r.est, "hv") if "share" not in r.what else f"{100 * r.est:.0f}%", interval(r, "hv") if r.lo == r.lo else "",
+                    interval(r_early(r), "hv") if r.lo_early == r.lo_early else "", num(r.gap, "hv"), "" if r.gap_se != r.gap_se else f"{100 * r.gap_se:.1f}%"] for r in method.itertuples()],
+                  ["Outcome", "Method", "Votes", "Answer", "95% interval", "Its own test before the vote", "Gap", "Error of the gap"]), ""]
+    out += ["## Exploratory", "", "Leads at most, never findings.", "",
+            table([[r.question, r.outcome, r.when, num(r.est, digits=2), interval(r, digits=2), f"{r.p:.3f}" if r.p == r.p else "", num(r.smallest_detectable, digits=1).strip("+")] for r in explore.itertuples()],
+                  ["Question", "Outcome", "When", "Effect", "95% interval", "p", "Smallest effect it could see"]), ""]
+    out += ["## Whose votes these are", "", "Share of the weight inside the primary estimate.", "",
+            table([[r.by, r.group, f"{100 * r.share:.0f}%", f"{r.votes:,.0f}"] for r in places[places["share"] >= 0.01].itertuples()], ["By", "Group", "Share", "Votes"]), ""]
+    text = "\n".join(out)
+    if a.blind:
+        print(text)
+    else:
+        (ROOT / "docs" / "results.md").write_text(text)
+        print(primary_words(main_row, near_row))
+    return text
+
+
+def r_early(r):
+    return pd.Series({"lo": r.lo_early, "hi": r.hi_early})
+
+
+if __name__ == "__main__":
+    main()
