@@ -48,7 +48,8 @@ def close_votes(v: pd.DataFrame) -> pd.DataFrame:
     s = s[(s["margin"].abs() <= CLOSE) & s["source"].isin(PUBLIC) & s["yes"].notna() & s["no"].notna()].copy()
     cast = s["yes"] + s["no"]
     half = s["threshold"].sub(50).abs() < 0.01
-    s["by"] = np.where(half, (s["yes"] - s["no"]).abs(), np.ceil((s["yes"] - s["threshold"] / 100 * cast).abs() - 1e-9)).astype(int)
+    needed = s["threshold"].where((s["threshold"] - 200 / 3).abs() > 0.01, 200 / 3)               # two thirds is stored as 66.6667
+    s["by"] = np.where(half, (s["yes"] - s["no"]).abs(), np.ceil((s["yes"] - needed / 100 * cast).abs() - 1e-9)).astype(int)
     s["away"] = s["margin"].abs()
     s["date"] = s["date"].dt.strftime("%Y-%m-%d")
     s["title"] = s["title"].map(short_title)

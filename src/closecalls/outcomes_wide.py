@@ -100,8 +100,10 @@ def censuses(date: pd.Series) -> tuple[pd.Series, pd.Series]:
     return decade - 10 * (date < census_day(decade)), then + 10 * (later > census_day(then))
 
 
-def growth(v: pd.DataFrame) -> dict:
+def growth(v: pd.DataFrame, limits: dict | None = None) -> dict:
+    """`limits` holds the values to which changes in population are pulled in; without it, the 1st and 99th percentile of the rows given."""
     gid, date, cols = v["gov_id"], v["date"], {}
+    pull = lambda name, x: np.clip(x, *limits[name]) if limits and name in limits else winsor(x)
     pop = read("population")
     if pop is None:
         return cols
@@ -116,9 +118,9 @@ def growth(v: pd.DataFrame) -> dict:
     s = Series(pop, "population_linked" if "population_linked" in pop else "population", "year", monthly=False, log=True)
     # A town that burns down or floods would outweigh thousands of others, so extremes are pulled in, as for permits and budgets.
     for k in YEARS:
-        cols[f"pop_y{k}"] = winsor(s.change(gid, date, BASE_Y, k))
-    cols["pop_trend"] = winsor(s.change(gid, date, -4, BASE_Y))
-    cols["pop_early"] = winsor(s.change(gid, date, -6, -4))
+        cols[f"pop_y{k}"] = pull(f"pop_y{k}", s.change(gid, date, BASE_Y, k))
+    cols["pop_trend"] = pull("pop_trend", s.change(gid, date, -4, BASE_Y))
+    cols["pop_early"] = pull("pop_early", s.change(gid, date, -6, -4))
     # From the last census before the vote to the first one at least five years after it. The yearly estimates in between are
     # smoothed: what a census finds is spread over the whole decade before it, so part of an effect shows up before the vote.
     (before, after), cols["pop_census"] = censuses(date), np.full(len(v), np.nan)

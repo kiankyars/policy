@@ -12,10 +12,11 @@ import pandas as pd
 
 
 def match_att(treated: pd.DataFrame, pool: pd.DataFrame, y: str, covs: list[str], exact: list[str], k: int = 3,
-              caliper: float = 0.5, extra: tuple[str, ...] = ()) -> tuple[dict, pd.Series | None]:
-    """Average effect on the treated, and each town's share in its error. `extra` outcomes (the change before the vote) use the same pairs."""
+              caliper: float = 0.5, extra: tuple[str, ...] = (), dose: str | None = None) -> tuple[dict, pd.Series | None]:
+    """Average effect on the treated, and each town's share in its error. `extra` outcomes (the change before the vote) use the same pairs,
+    and so does `dose`: how much more often the treated got what the outcome responds to."""
     ys = [y, *extra]
-    need = ["gov_id", *exact, *covs, *ys]
+    need = ["gov_id", *exact, *covs, *ys, *([dose] if dose else [])]
     a = treated[[*need, "w"]].replace([np.inf, -np.inf], np.nan).dropna().reset_index(drop=True)
     b = pool[need].replace([np.inf, -np.inf], np.nan).dropna().reset_index(drop=True)
     res = dict(y=y, n_treated=len(a), n_pool=len(b), n_matched=0)
@@ -46,6 +47,8 @@ def match_att(treated: pd.DataFrame, pool: pd.DataFrame, y: str, covs: list[str]
     used = np.bincount(j, w, len(b))
     at, root = used > 0, np.sqrt(used[used > 0])[:, None]
     score = None
+    if dose:
+        res["dose"] = float((w * (a[dose].to_numpy(float)[i] - b[dose].to_numpy(float)[j])).sum())
     for v in ys:
         # slope of the outcome on the traits among the twins, to take out the distance that remains
         slope = np.linalg.lstsq(np.column_stack([np.ones(at.sum()), B[at]]) * root, b[v].to_numpy(float)[at] * root[:, 0], rcond=None)[0][1:]

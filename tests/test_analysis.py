@@ -93,3 +93,29 @@ def test_wins_within_three_years_count_every_new_measure_once():
     assert got == {("a", "2010-05-04"): (2, 1), ("a", "2011-05-03"): (2, 1), ("a", "2014-04-08"): (1, 1),
                    ("b", "2010-05-04"): (1, 1), ("b", "2010-11-02"): (1, 1), ("b", "2012-05-01"): (1, 1),
                    ("c", "2010-05-04"): (1, 0), ("c", "2011-05-03"): (1, 1)}
+
+
+def test_a_bump_that_both_sides_share_cancels_in_mirrored_fake_thresholds():
+    r = np.random.default_rng(5)
+    n = 12_000
+    m = r.uniform(-20, 20, n)
+    d = pd.DataFrame({"gov_id": [f"g{i}" for i in range(n)], "date": pd.Timestamp("2010-05-04"), "margin": m, "w": 1.0})
+
+    def p_value(y):
+        parts = []
+        for c in analysis.FAKE_LINES:
+            side = d.assign(y=y)[(m >= 0) == (c > 0)]
+            parts.append(analysis.influence(side.assign(margin=side["margin"] - c), "y", 4.0))
+        return analysis.joint(parts)["p"], analysis.joint(analysis.mirrored(parts))["p"]
+    noise = r.normal(0, 1, n)
+    single, mirrored = p_value(noise - 1.0 * (np.abs(m) > 5))             # a drop at 5 points, whoever won
+    assert single < 1e-4 and mirrored > 0.01
+    single, mirrored = p_value(noise - 1.0 * (m > 5))                     # a drop among winners only
+    assert single < 1e-4 and mirrored < 1e-4
+
+
+def test_the_pass_mark_is_strict_for_all_votes_and_lenient_for_parts():
+    dens = pd.DataFrame({"by": ["all", "state", "source"], "group": ["all", "OH", "x"], "p_density": [0.02, 0.004, np.nan]})
+    j = pd.DataFrame({"sample": ["all", "school districts"], "test": ["all traits together"] * 2, "p": [0.30, 0.004]})
+    assert analysis.pass_mark(dens, j) == []
+    assert len(analysis.pass_mark(dens.assign(p_density=[0.009, 0.0009, 0.5]), j.assign(p=[0.009, 0.0009]))) == 4

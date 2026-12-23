@@ -193,18 +193,22 @@ def atlas(v, least=200):
     return t, small
 
 
-BALANCE = {"log_pop": "log population", "log_price": "log home value", "hv_trend": "home-value trend, 3 years before",
-           "pop_trend": "population trend, 3 years before", "permits_level": "homes permitted per 1,000 people",
+BALANCE = {"t_log_pop": "log population at the last census before", "log_price": "log home value", "hv_trend": "home-value trend, 3 years before",
+           "permits_level": "homes permitted per 1,000 people",
            "t_median_household_income": "log household income", "t_share_bachelors": "share with a college degree",
            "t_share_owner_occupied": "share of homes owner-occupied", "t_share_65plus": "share aged 65 and over",
            "t_share_white_nonhispanic": "share white, not Hispanic", "t_density": "log people per square mile",
            "t_vacancy_rate": "share of homes vacant"}
+# The yearly population estimates spread what a census finds over the decade before it, so a real effect shows up in them before the
+# vote. These are printed, but they enter no joint test.
+LEAKY = {"pop_trend": "population, change over years -4 to -1", "pop_y-5": "population, change over years -5 to -1",
+         "pop_y-3": "population, change over years -3 to -1"}
 
 
 def balance(v):
     s = sample_new_money(v)
     s = s.assign(log_votes=np.log(s["votes_cast"].astype(float)))
-    names = {**BALANCE, "log_votes": "log votes cast"}
+    names = {**BALANCE, "log_votes": "log votes cast", **LEAKY}
     t = run_jobs([(s, dict(trait=lab, sd=float(s[c].std())), dict(y=c)) for c, lab in names.items() if c in s])
     t["est_in_sd"], t["se_in_sd"] = t["est"] / t["sd"], t["se"] / t["sd"]
     return t
@@ -245,9 +249,9 @@ def checks(v, y="hv_3", cov=("hv_trend",)):
     jobs += [(s[bond], dict(check="kind of measure", detail="bonds"), kw), (s[~bond], dict(check="kind of measure", detail="taxes"), kw)]
     for lo, hi in ((1980, 2002), (2003, 2009), (2010, 2016), (2017, 2023)):
         jobs.append((s[s["year"].between(lo, hi)], dict(check="period", detail=f"{lo}-{hi}"), kw))
-    every = sample_new_money(v.assign(usable=~v["set_aside"]))
+    every = sample_new_money(v.assign(usable=True))
     jobs += [(s[first_asks(s)], dict(check="sample", detail="no new-money vote in the three years before"), kw),
-             (every, dict(check="sample", detail="with the lists and years that failed the fairness screen"), kw)]
+             (every, dict(check="sample", detail="with every list and year on file, whether or not it passed the fairness screen"), kw)]
     jobs.append((s.assign(has=s[y].notna().astype(float)), dict(check="linking", detail="chance of having data on this outcome"), dict(y="has")))
     t = run_jobs(jobs)
     dens = [dict(check="density", detail=label, **density_jump(one_per_day(g)["margin"])) for label, g in
@@ -262,7 +266,16 @@ def _joint_job(a):
         h = h or rd(d, y, covs=covs)["h"]
         if np.isfinite(h):
             done.append(influence(d, y, h, covs=covs))
-    return {**tag, **joint(done)}
+    return {**tag, **joint(mirrored(done) if tag.get("check") == MIRRORED else done)}
+
+
+FAKE_LINES = (-3, 3, -5, 5, -8, 8)                                         # each fake line stands next to its mirror image
+MIRRORED = "fake thresholds"
+
+
+def mirrored(parts):
+    """Adds up the jumps at -c and +c. A bump that winners and losers share, whoever won, cancels: it cannot be the work of a yes."""
+    return [(a + b, s.add(t, fill_value=0)) for (a, s), (b, t) in zip(parts[::2], parts[1::2])]
 
 
 def run_joint(jobs, workers=WORKERS):
@@ -284,24 +297,29 @@ def credibility(v):
     """The plan's sinking checks, one line each per headline number, with the bar fixed before the unblinding: p < 0.01 sinks it.
 
     Two dozen separate checks at the 5% level fail somewhere two times in three on pure noise, so traits are tested together,
-    and so are the fake thresholds.
+    and so are the fake thresholds. Those are judged by the sums of mirrored lines; the six single lines are printed without a verdict.
     """
     s = sample_new_money(v)
     s = s.assign(log_votes=np.log(s["votes_cast"].astype(float)))
-    single, several, rows = [], [], []
+    single, several, rows, side_of = [], [], [], {}
     for name, y, cov in HEADLINES:
-        has, h = s[s[y].notna()], rd(ready(s, y, cov), y, covs=cov)["h"]
+        r = rd(ready(s, y, cov), y, covs=cov)
+        has, h, side_of[name] = s[s[y].notna()], r["h"], np.sign(r["est"])
         single.append((s, dict(headline=name, check="nothing before the vote"), dict(y=PRE[y])))
         single.append((s.assign(has=s[y].notna().astype(float)), dict(headline=name, check="chance of having data"), dict(y="has")))
         several.append(same_towns_job(has, dict(headline=name, check="same kind of places on both sides")))
         fake = []
-        for c in (-8, -5, -3, 3, 5, 8):
+        for c in FAKE_LINES:
             side = has[has["margin"] >= 0] if c > 0 else has[has["margin"] < 0]
             fake.append((ready(side.assign(margin=side["margin"] - c), y, cov), y, cov, h))
-        several.append((dict(headline=name, check="fake thresholds"), fake))
+        several += [(dict(headline=name, check=MIRRORED), fake), (dict(headline=name, check="fake thresholds, one by one"), fake)]
         rows.append(dict(headline=name, check="no pile-up at the line", **density_jump(one_per_day(has)["margin"])))
     t = pd.concat([run_jobs(single), run_joint(several), pd.DataFrame(rows)], ignore_index=True)
-    t["verdict"] = np.select([t["p"] < 0.01, t["p"] < 0.05], ["fails", "warning"], "passes")
+    t["verdict"] = np.select([t["check"].eq("fake thresholds, one by one"), t["p"].isna(), t["p"] < 0.01, t["p"] < 0.05],
+                             ["not judged", "not tested", "fails", "warning"], "passes")
+    # A real change in population shows up before the vote (see LEAKY), so an early jump the same way as the effect is a warning at most.
+    leak = t["y"].isin(LEAKY) & (np.sign(t["est"]) == t["headline"].map(side_of)) & t["verdict"].eq("fails")
+    t.loc[leak, "verdict"] = "warning"
     return t.sort_values(["headline", "check"], ignore_index=True)
 
 
@@ -324,8 +342,7 @@ def composition(v, by=("state", "gov_type", "hv_source", "purpose", "mechanism",
 
 # Facts from before the vote: the only columns that the first unblinding step may touch, apart from the votes themselves.
 BEFORE = {"hv_-5": "home values, change over years -5 to 0", "hv_-3": "home values, change over years -3 to 0",
-          "hv_-2": "home values, change over years -2 to 0", "pop_y-5": "population, change over years -5 to -1",
-          "pop_y-3": "population, change over years -3 to -1", "permits_before": "permits, years -6 to -4 against -3 to -1",
+          "hv_-2": "home values, change over years -2 to 0", "permits_before": "permits, years -6 to -4 against -3 to -1",
           "pupils_y-3": "pupils, change over years -3 to -1"}
 VOTE_COLUMNS = ["vote_id", "source", "state", "date", "year", "gov_id", "gov_type", "mechanism", "purpose", "new_or_renewal", "is_money", "lowers",
                 "usable", "set_aside", "passed", "passed_basis", "margin", "votes_cast"]
@@ -333,7 +350,7 @@ VOTE_COLUMNS = ["vote_id", "source", "state", "date", "year", "gov_id", "gov_typ
 
 def design(v):
     """Step one of the unblinding: is the coin fair? Real margins against facts from before the vote only."""
-    v = v[VOTE_COLUMNS + [c for c in dict.fromkeys([*BALANCE, *BEFORE]) if c in v]]
+    v = v[VOTE_COLUMNS + [c for c in dict.fromkeys([*BALANCE, *BEFORE, *LEAKY]) if c in v]]
     s = sample_new_money(v)
     s = s.assign(log_votes=np.log(s["votes_cast"].astype(float)))
     bond = s["mechanism"].isin(["bond", "debt_exclusion"])
@@ -350,7 +367,7 @@ def design(v):
         rows.append(dict(by=by, group=k, ballots=len(d), close=int((d["margin"].abs() < 5).sum()), lost_by_under_1=left, won_by_under_1=right,
                          jump=j["est"], se_jump=j["se"], p_density=j["p"]))
     dens = pd.DataFrame(rows)
-    names = {**BALANCE, **BEFORE, "log_votes": "log votes cast"}
+    names = {**BALANCE, **BEFORE, "log_votes": "log votes cast", **LEAKY}
     jobs = [(g, dict(sample=label, trait=lab, sd=float(s[c].std())), dict(y=c)) for c, lab in names.items() if c in s
             for label, g in (("all", s), ("school districts", s[s["gov_type"].eq("school_district")]), ("other governments", s[~s["gov_type"].eq("school_district")]))]
     t = run_jobs(jobs)
@@ -361,6 +378,13 @@ def design(v):
                    (("all", s), ("school districts", s[s["gov_type"].eq("school_district")]), ("other governments", s[~s["gov_type"].eq("school_district")]))
                    for test, cols in (("all traits together", traits), ("all changes before the vote together", [c for c in before if g[c].notna().sum() > 2000]))])
     return dens, t, j
+
+
+def pass_mark(dens, j) -> list[str]:
+    """What stops the study after step one, fixed before step one was run: for all votes a density test or a joint test with p < 0.01,
+    for a single part of them p < 0.001 (some fifty parts are looked at). An empty list means: go on."""
+    stop = [f"number of votes jumps at the line, {r.by} {r.group}: p = {r.p_density:.2g}" for r in dens.itertuples() if r.p_density < (0.01 if r.by == "all" else 0.001)]
+    return stop + [f"{r.test}, {r.sample}: p = {r.p:.2g}" for r in j.itertuples() if r.p < (0.01 if r.sample == "all" else 0.001)]
 
 
 def money_approved(v, days=1096):
@@ -493,6 +517,7 @@ def per_lasting_yes(s, jump):
     """The primary effect per measure that would not have passed anyway: the jump in home values over the jump in measures won within three years.
 
     The plan divided by the jump in ever passing. That overstates: a place that would have won later still gets one more win from this vote.
+    Only votes that lie three years or more before the end of the lists count, so the first row differs a little from the primary estimate.
     """
     r = run_jobs([(s, dict(what="Home values, 3 years, effect of winning this vote"), dict(y="hv_3", covs=ADJ))]).iloc[0].to_dict()
     j = jump[jump["sample"].eq("votes with home values")].set_index("outcome")["est"]
@@ -558,6 +583,9 @@ def main(argv=None):
         t.to_csv(folder / "before_the_vote.csv", index=False)
         print(dens.round(4).to_string(), "\n")
         print(t[["sample", "trait", "n", "est", "se", "p", "q", "est_in_sd"]].round(4).to_string())
+        stop = pass_mark(dens, j)
+        (folder / "verdict.json").write_text(json.dumps(dict(go_on=not stop, reasons=stop), indent=1))
+        print("\nSTEP ONE:", "go on" if not stop else "STOP. " + "; ".join(stop))
         return
     folder = RESULTS / ("real" if a.unblind else "blind")
     folder.mkdir(parents=True, exist_ok=True)

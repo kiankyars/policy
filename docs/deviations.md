@@ -2,8 +2,8 @@
 
 Anything done differently from [`analysis_plan.md`](analysis_plan.md), with the reason, and every rule that the plan left open.
 Everything in the first part was decided **before** the real results were visible: until then, the sign of every vote margin was
-scrambled in anything that touched an outcome. Four independent reviewers, each with their own code, rebuilt the study on scrambled
-data; most of the later changes come from them.
+scrambled in anything that touched an outcome. Independent reviewers (AI agents, each with their own code) rebuilt the study twice on
+scrambled data; most of the later changes come from them.
 
 **One slip in the blinding.** While looking for copied counts, one reviewer printed the real counts of 26 votes after having printed the
 later home-value changes of the same votes, and so saw the true result of eight votes together with their outcome. The reviewer stopped,
@@ -21,7 +21,7 @@ places show the same counts.
 | **Massachusetts town-election votes are left out** and appear only in a robustness row. State-election-day votes stay. | The state revenue department's list loses defeats. On state election days, where the state's own results site is complete, it holds 131 of 150 wins but only 56 of 131 defeats. Nothing completes it for spring town elections. |
 | Texas city and county bonds before September 2002, and LandVote's Missouri measures, are left out. | Two failures in the first hundred Texas bonds on file, about one in five afterwards. All 25 Missouri measures on file passed. |
 | **A vote that two lists hold counts once**: Ohio's three lists against each other, and LandVote against every other list. A copy is a question of the same place and kind in the same week whose yes share is within three points, or one with identical counts within 45 days; copies are paired one to one. The better list's copy stays, unless its years failed the screen. What it does not know (new or renewed, for what purpose) is taken from the other copy. | About 2,800 Ohio votes and 434 LandVote votes were on file twice. Where each Ohio list has a single question, the lists never disagree about the winner. |
-| **A hundred and three hand repairs** (`repairs.csv`): counts that belong to another place, one question entered twice, a vote filed under a neighbor, a wrong label, a yes that lowers a tax. Each line gives its reason. | Found by checks on titles, counts, population and other lists, never on outcomes. |
+| **A hundred and two hand repairs** (`repairs.csv`): counts that belong to another place, one question entered twice, a vote filed under a neighbor, a wrong label, a yes that lowers a tax. Each line gives its reason. | Found by checks on titles, counts, population and other lists, never on outcomes. |
 | Where a place shows the same two counts at two elections, or two places show the same two counts on one day, both votes are left out (32 votes, among the repairs). | One of the two is a copying error in the list, and nothing on file says which. |
 | Votes in which yes lowers or ends a tax, or only swaps old debt for new, are left out of "new or increased taxes and bonds". Votes in a named zone of a place count only if at least six ballots were cast per hundred residents of the whole place. | A yes to those does not mean more money, and a few dozen landowners do not speak for a city. |
 | Special districts (fire, library, hospital and so on) are left out of the outcome analysis. They stay in the vote files. | They have no common id to link to outcomes. |
@@ -61,12 +61,14 @@ state. Townships are a kind of their own except in New England, where towns do w
 
 | Rule | Reason |
 |---|---|
-| The real margins are switched on in two steps. Step one (`analysis --design`) compares them only with facts from before the vote: density at the line, 13 traits, earlier trends. Step two adds the outcomes. | If the coin is not fair somewhere, the sample can still be repaired while nobody has seen a result. |
+| The real margins are switched on in two steps. Step one (`analysis --design`) compares them only with facts from before the vote: density at the line, 12 traits, earlier changes. Step two adds the outcomes. | If the coin is not fair somewhere, the sample can still be repaired while nobody has seen a result. |
+| **Pass mark for step one.** The study goes on unless, for all votes, the density test or a joint test of the traits or of the earlier changes gives p < 0.01, or one of some fifty parts of the sample (a list, a state, a purpose, a period, school districts) gives p < 0.001. If one does, we look for a wrong record or a list that loses defeats, set that aside, say so, and run step one again. If nothing of the kind explains it, step two goes ahead and every result is called "not credible". | The rule must exist before the numbers do. The density figures on real votes were known when it was written, because the screen uses them (all votes: p = 0.18 at the last count). The comparisons of traits were not. |
 | After step one only three things may still change: a wrong record, a list or years that turn out to lose defeats, and a trait that was measured wrongly. Each such change is listed at the end of this page with what it did to the tests of step one. | Otherwise step one would be a second chance to pick the sample. |
 | Weights are worked out inside each sample. An estimate needs 40 votes on each side within 30 points of the line, and 30 on each side inside its bandwidth. | A renewal on the same ballot was halving the weight of the new tax beside it. Below 30, error bars were too small. |
 | Error bars were tested on many scrambled versions of the real data (`calibration*.csv`): the plain scramble, and one in which all votes in a county on one day share the same coin. Error bars clustered by county are reported too. | To know that the 95% intervals are honest on data this lumpy, and that shared housing markets do not spoil them. |
 | In the bandwidth check, the bandwidth for the bias correction moves with the main one. | Otherwise half and double the bandwidth test something else. |
-| Three robustness rows were added: only votes of governments that had not asked for new money in three years, all lists including those that failed the screen, and the density test before the screen. | 40% of the votes near the line come from places that had asked recently. The other two show what the screen does. |
+| **Population estimates enter no test of the time before the vote**, except as printed rows. The trait is the population at the last census before the vote. | The yearly estimates spread what a census finds over the decade before it, so a real effect shows up in them before the vote. In a reviewer's simulation, a true gain of 4% would have failed or warned about itself half the time. |
+| Three robustness rows were added: only votes of governments that had not asked for new money in three years, every list and year on file whether or not it passed the screen, and the density test before the screen. | 40% of the votes near the line come from places that had asked recently. The other two show what the screen does. |
 | **Secondary family**: permits and population over all purposes, and each purpose on the three outcomes, wherever at least 200 votes within 5 points have that outcome. | The plan's 200-vote rule did not say that the votes must have the outcome. |
 | **Per extra measure won**: the primary effect divided by the jump in the *number* of new-money measures won within three years. The plan's divisor (ever passing) is shown beside it. | Winning once does not stop a place from winning again, so the planned divisor overstates the effect. |
 | All checks are run for each headline number: home values, permits, population, spending and local tax revenue. | As the plan says; the code first ran them for home values only. |
@@ -79,9 +81,20 @@ large an effect remains possible. If the version adjusted for neighbors disagree
 **Secondary family.** A *finding* needs a false-discovery q-value under 0.10, a second version (with or without the adjustment) of the
 same sign with p < 0.10, and nothing before the vote (p ≥ 0.05). With only the first it is a *lead*. Otherwise there is *no sign of an effect*.
 
-**Credible or not.** Each headline number faces five tests: nothing before the vote; the same chance of having data; 13 traits tested
-jointly; six fake thresholds tested jointly; no pile-up at the line. Any p < 0.01 makes the number "not credible"; 0.01 to 0.05 is a
+**Credible or not.** Each headline number faces five tests: nothing before the vote; the same chance of having data; 12 traits tested
+jointly; fake thresholds tested jointly; no pile-up at the line. Any p < 0.01 makes the number "not credible"; 0.01 to 0.05 is a
 "warning" that is printed beside it. Two dozen single tests at the 5% level would fail somewhere two times in three on pure noise.
+Four details:
+
+- *Fake thresholds* (3, 5 and 8 points either side of the line) are judged by the sums of mirrored pairs: the jump at -5 plus the jump at
+  +5, and so on. What winners and losers share cancels out in them, since it cannot be the work of a yes. This matters: in the data
+  without the direction of the result, home values already drop by 1.15% (p = 0.007) at 5 points from the line. By chance, winners and
+  losers alike. The six thresholds one by one would have raised a false warning about half the time. They are printed without a verdict.
+- *Population before the vote*: an early jump in the same direction as the effect is a warning at most, for the reason given above. The
+  change from census to census is then the figure to trust. In the secondary family such a result stays a *lead*.
+- *Spending and local tax before the vote* are tested on school districts only, because only they have yearly accounts for enough votes.
+- On scrambled data the joint test of traits gives slightly too many alarms (about 1 to 3 in 100 at p < 0.01). A verdict that hangs on it
+  alone is compared with the scrambles before it is worded.
 
 **Value for money** (dollars of home value per dollar of bonds, all bonds, using the size of each; see below).
 
@@ -93,7 +106,24 @@ jointly; six fake thresholds tested jointly; no pile-up at the line. Any p < 0.0
 | above -0.4, zero inside, upper end above 0.4 | not wasted, perhaps worth more than residents paid |
 | anything else | cannot tell |
 
-Money that was simply burned would show as -0.4 to -0.6. Rows for single groups of bonds are exploratory.
+Money that was simply burned would show as -0.4 to -0.6. Rows for single groups of bonds are exploratory. The interval is always printed
+next to the words, because the words are blunt: in 250 scrambled runs, where the truth is zero, they came out as "cannot tell" 62 times in
+100, "not wasted, perhaps worth more" 34 times, "worth more" and "worth less" twice each, and "about what residents paid" never. So
+"cannot tell" is no sign of waste. The row that also adjusts for neighbors is sharper; its words are quoted after those of the deciding row.
+
+**Look-alike towns** (question 5; see below). Two rows decide, both on home values with basic matching: twins that voted no (all margins,
+every place), and twins that had not asked. The rest is support. The words follow from the interval of the gap between the method and the
+close votes, and from the method's own test on the two years before the matched trend.
+
+| The gap | The method's own test | Words |
+|---|---|---|
+| holds zero, and all of it lies within 1.2 points (the smallest effect the close votes can see) | either | agrees with the close votes |
+| holds zero, but reaches further | either | too imprecise to tell |
+| leaves out zero | leaves out zero | biased, and its own check gave it away |
+| leaves out zero | holds zero, though a steady drift of that size would have shown | biased, and its own check did not notice |
+| leaves out zero | holds zero, and could not have seen such a drift | biased, and its own check was too weak to tell |
+
+Whatever comes out holds for one outcome, in places that hold such votes. It does not show that look-alikes work, or fail, in general.
 
 ## Analyses added, with what theory predicts
 
@@ -108,6 +138,13 @@ for them. The middle figure is the share of property tax that falls on homes:
 by one count, [52 to 64% between 1981 and 2004](https://www.brookings.edu/articles/residential-property-taxes-in-the-united-states)
 by another. A gain says that buyers valued the spending above what *homes* pay, not above its full cost: businesses and the state pay a
 part. And at the line the deciding voter is indifferent, so a value near zero is what theory expects.
+
+Details of that estimate, all fixed in advance: bonds of 30% or more of the value of all homes are left out as wrong amounts or wrong places
+(139 bonds), and money approved within three years is capped at 30% (81 votes). Where the government's own share of the homes in the
+index is unknown, the average share is used (923 of 18,124 bonds). It uses straight lines inside the bandwidth of the plain estimate,
+without the correction for curvature. **It mostly describes large bonds.** A bond counts by the square of its size, so the largest tenth holds
+half of the weight, and Texas and Michigan a quarter each. It speaks for bonds of about 6% of all home values, where the typical one is
+1.4%.
 
 *Published studies* (`benchmarks`). Two studies used close school bond votes before us. Their numbers were written into the code
 before ours could be seen, with the votes and years nearest to theirs. [Cellini, Ferreira and Rothstein](https://www.nber.org/papers/w14516)
@@ -146,11 +183,13 @@ is not an experiment: a place that comes back with a smaller request may differ 
 
 | Change | Reason |
 |---|---|
-| Every matching run is repeated on close votes only, and narrow *no*-towns are compared with twins that never voted, where the right answer is about zero. | Landslide towns may truly respond differently from close ones. The second test has a known answer, so it measures the method's bias directly. No-towns that win a later vote do get money; a row says how much that can add. |
+| Every matching run is repeated on close votes only, and narrow *no*-towns are compared with twins that had not asked for new money within three years, where the right answer is nearly zero. | Landslide towns may truly respond differently from close ones. The second test has a known answer, so it measures the method's bias directly. |
+| **Losing a vote does not mean getting no money.** On scrambled data about a third of narrow losers win another question, on the same ballot or within three years, while their twins that had not asked get nothing. So a perfect method would seem biased next to the close votes. Each row now counts how much more often one group got new money than the other (`dose`), and a second gap (`fair_gap`) compares the method with the close-vote answer scaled by that count. Twins that had not asked are called biased only if both gaps leave out zero. | A reviewer added a known effect to scrambled data and measured the false gap. |
 | A second, richer set of traits is matched as well (income, education, home ownership, age, race, density). | To give the look-alike method its best chance. |
 | Twins are three different towns, and the error bars count a town as often as it serves as a twin. | The first version treated the twins as fixed. A reviewer measured 8 to 14 false alarms in 100 instead of 5. |
 | The method's own test before the vote uses the two years *before* the matched trend begins. | The first version used a window that overlapped the trend it had matched on, so it could not fail. |
-| The close-vote estimate is repeated on exactly the votes that the matching can use, and the gap between the two methods gets its own error bar. | Otherwise a gap could come from different towns. |
+| The close-vote estimate is repeated on the votes that have the data the matching needs, and the gap between the two methods gets its own error bar. The number of towns that found a twin stands beside it. | Otherwise a gap could come from different towns. |
+| Twins that had not asked are pulled in at the same limits as the votes, and need home values only for the comparison of home values. | The first version trimmed each state's pool at its own limits, which bent the population rows. |
 
 ## Pairs of places, for the reader
 

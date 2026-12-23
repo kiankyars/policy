@@ -8,7 +8,7 @@ With honest 95% intervals about 5% of the scrambled runs "find" something. Write
 The usual scrambling tosses one coin per government and day. `--neighbors` is a harsher test: every vote in a county on
 one day gets the same coin, as if neighbors always chose alike, while they share a housing market. It writes
 calibration_neighbors.csv, with error bars clustered by government and by county. `--joint` does the same for the tests that
-look at many facts at once and for the dollars-per-dollar estimate (calibration_joint.csv).
+decide whether a headline number is credible and for the dollars-per-dollar estimate (calibration_joint.csv).
 Reads the scrambled file only, so it says nothing about real results.
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
-from .analysis import ADJ, BALANCE, RESULTS, near, ready, sample_new_money
+from .analysis import ADJ, BALANCE, HEADLINES, RESULTS, near, ready, sample_new_money
 from .geo import ROOT
 from .panel import county_of
 from .rd import influence, joint, per_unit, rd
@@ -77,29 +77,43 @@ def main(n=200, only=None, neighbors=False):
     print(s.round(4).to_string())
 
 
+def _joint_run(seeds):
+    """The checks that decide whether a headline number is credible, and the dollars per dollar, for some of the scrambles."""
+    from .analysis import FAKE_LINES, bonds_with_dose, mirrored
+    v = pd.read_parquet(ROOT / "data" / "interim" / "wide_scrambled.parquet")
+    s, b = sample_new_money(v), bonds_with_dose(v)
+    s = s.assign(log_votes=np.log(s["votes_cast"].astype(float)))
+    day, rows = s.groupby(["gov_id", "date"]).ngroup().to_numpy(), []
+    for seed in seeds:
+        x = s.assign(margin=s["margin"] * _coins(s, seed, day))
+        for name, y, cov in HEADLINES:
+            has = x[x[y].notna()]
+            rows.append(dict(outcome=f"traits together: {name}", seed=seed, **joint([influence(ready(has, c), c, JOINT_H[name, c]) for c in TRAITS if np.isfinite(JOINT_H[name, c])])))
+            fake = []
+            for c in FAKE_LINES:
+                side = has[has["margin"] >= 0] if c > 0 else has[has["margin"] < 0]
+                fake.append(influence(ready(side.assign(margin=side["margin"] - c), y, cov), y, JOINT_H[name, y], covs=cov))
+            rows.append(dict(outcome=f"mirrored fake thresholds: {name}", seed=seed, **joint(mirrored(fake))))
+        z = b.assign(margin=x["margin"].reindex(b.index))
+        for label, covs in (("dollars asked, by size", ADJ), ("dollars asked, by size, neighbors too", [*ADJ, "near_100", "alone_3"])):
+            rows.append(dict(outcome=label, seed=seed, **per_unit(ready(z, "home_change", [*covs, "size_seen"]), "home_change", "size_seen", JOINT_H["dollars", "h"], covs=covs)))
+    return rows
+
+
+TRAITS, JOINT_H = [*BALANCE, "log_votes"], {}
+
+
 def joint_main(n=400):
     """All of this at the bandwidths chosen on the scrambled file, so each run takes a second rather than minutes."""
-    from .analysis import bonds_with_dose
     v = pd.read_parquet(ROOT / "data" / "interim" / "wide_scrambled.parquet")
     s = sample_new_money(v)
     s = s.assign(log_votes=np.log(s["votes_cast"].astype(float)))
-    h0 = rd(ready(s, "hv_3", ADJ), "hv_3", covs=ADJ)["h"]
-    traits = [(c, rd(ready(s, c), c)["h"]) for c in [*BALANCE, "log_votes"] if c in s]
-    b = bonds_with_dose(v)
-    day = s.groupby(["gov_id", "date"]).ngroup()
-    rows = []
-    for seed in range(1, n + 1):
-        x = s.assign(margin=s["margin"] * _coins(s, seed, day.to_numpy()))
-        rows.append(dict(outcome="thirteen traits together", seed=seed, **joint([influence(ready(x, c), c, h) for c, h in traits])))
-        fake = []
-        for c in (-8, -5, -3, 3, 5, 8):
-            side = x[x["margin"] >= 0] if c > 0 else x[x["margin"] < 0]
-            fake.append(influence(ready(side.assign(margin=side["margin"] - c), "hv_3", ADJ), "hv_3", h0, covs=ADJ))
-        rows.append(dict(outcome="six fake thresholds together", seed=seed, **joint(fake)))
-        z = b.assign(margin=x["margin"].reindex(b.index))
-        for label, covs in (("dollars asked, by size", ADJ), ("dollars asked, by size, neighbors too", [*ADJ, "near_100", "alone_3"])):
-            rows.append(dict(outcome=label, seed=seed, **per_unit(ready(z, "home_change", [*covs, "size_seen"]), "home_change", "size_seen", h0, covs=covs)))
-    t = pd.DataFrame(rows).assign(clustered_by="gov_id")
+    for name, y, cov in HEADLINES:
+        has = s[s[y].notna()]
+        JOINT_H.update({(name, y): rd(ready(s, y, cov), y, covs=cov)["h"], **{(name, c): rd(ready(has, c), c)["h"] for c in TRAITS}})
+    JOINT_H["dollars", "h"] = JOINT_H[HEADLINES[0][0], "hv_3"]
+    with ProcessPoolExecutor(3) as ex:                                     # the workers are forked, so they know the bandwidths
+        t = pd.DataFrame([r for part in ex.map(_joint_run, np.array_split(np.arange(1, n + 1), 24)) for r in part]).assign(clustered_by="gov_id")
     s = summary(t, list(dict.fromkeys(t["outcome"])))
     s.to_csv(RESULTS / "calibration_joint.csv", index=False)
     print(s.round(4).to_string())

@@ -29,6 +29,8 @@ No bot check was defeated and no closed data was used. These are the lapses we k
 | Three exports of New Mexico's election statistics database were downloaded before anyone noticed that its robots file asks AI crawlers, Anthropic's among them, to stay away. | Used once to check the state's results files. The 83 older votes found only there were left out, and nothing more was requested. |
 | In tracing the 24 pairs, about 30 pages on 14 sites were opened before their robots files had been read, and those files turned out to close them to AI crawlers or to every automated reader: ecode360.com, northwestsignal.net, newschannel6now.com, kbtx.com, archercountynews.com, a Yahoo News story, a Substack newsletter, bakersfieldnow.com, smcacre.gov, ceqanet.lci.ca.gov, mojave.k12.ca.us, edl.io, constantcontact.com (rules unreadable) and Washtenaw County's election archive. Another half dozen requests to channel3000.com, cleveland.com, nj.com and the Ohio Auditor's site were refused. | Stopped when noticed. Nothing on the page rests on any of them. |
 | Also in tracing the pairs, about a dozen sites got two or three requests closer together than their robots files ask (5 to 30 seconds). | Slowed down when noticed. |
+| Three slips when the pairs were written up: one page of ballotpedia.org was requested after a bot check had been misread as "no rules" (the answer was empty), one page of nealisengineering.com was opened behind such a check, and one page on wiscnews.com turned out to be scrambled for non-subscribers. | Not used, not decoded. |
+| The first draft of one card cited BallotReady, whose terms do not allow it. | Taken out. The fact comes from the state's list. |
 | Three files were first taken from other people's GitHub repositories (California's 1995 votes and two copies of a price index). | Replaced by the original sources, compared, and deleted. |
 
 One rule about the analysis was also broken: a reviewer saw the real result of eight votes next to their later home values before the
@@ -45,4 +47,7 @@ analysis was frozen. [`deviations.md`](deviations.md) says how and what followed
   school bonds comes from a published article. The Ohio Secretary of State's reports are official, but our copies come from
   Common Crawl, whose own terms apply. The code that reads them is here, and [each has a data card](data/) that says where
   to get it.
+- A few servers answer a request for their robots file with an error message instead of a file: the California Secretary of State's
+  file server and Washington's online voters' guide, among others. That was read as "no robots file".
+- The Ohio School Boards Association's results database only works in a browser, so an automated browser opened it three times.
 - No personal information was collected. Vote totals are the finest detail used.
