@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from closecalls.panel import Series
+from closecalls.panel import Budget, Series
 
 
 def world(monthly=True):
@@ -54,3 +54,37 @@ def test_window_change_on_yearly_levels():
     s = Series(df, "u", "year", monthly=False, log=False)
     got = s.window_change(V.gov_id, V.date, (-3, -1), (1, 3))
     assert np.isclose(got[0], 3 * 19 / 20) and np.isclose(got[1], -3 / 20) and np.isnan(got[2])
+
+
+def test_window_change_allows_one_missing_year_only_when_told():
+    y = [t for t in range(1990, 2011) if t != 2006]
+    df = pd.concat([pd.DataFrame({"gov_id": f"M25{i:05d}", "year": y, "u": 5.0}) for i in range(20)])
+    s = Series(df, "u", "year", monthly=False, log=False)
+    assert np.isnan(s.window_change(V.gov_id, V.date, (-3, -1), (1, 3))).all()
+    assert np.allclose(s.window_change(V.gov_id, V.date, (-3, -1), (1, 3), need=2)[:2], 0)
+
+
+def test_budget_effect_is_a_percent_of_the_old_budget_net_of_the_state():
+    # 20 towns spend 100 a year (in constant dollars) and raise 40 in tax; town 0 raises 10 more from 2006 on.
+    rows = [dict(gov_id=f"M25{i:05d}", fy=t, cpi=100 + t - 1990, spend=100 * (100 + t - 1990) / 320,
+                 tax=(40 + (10 if i == 0 and t > 2005 else 0)) * (100 + t - 1990) / 320)
+            for i in range(20) for t in range(1990, 2012)]
+    b = Budget(pd.DataFrame(rows), "fy", "spend", "cpi")
+    ev = pd.Series([2005, 2005, 2005])
+    got = b.effect("tax", V.gov_id, ev, (1, 3), winsor_pct=0)
+    assert np.isclose(got[0], 10 * 19 / 20) and np.isclose(got[1], -10 / 20) and np.isnan(got[2])
+    assert np.allclose(b.effect("tax", V.gov_id, ev, (-1, -1), winsor_pct=0)[:2], 0)     # nothing before the vote
+    assert np.isclose(b.effect("tax", V.gov_id, ev, (1, 1), winsor_pct=0)[0], 9.5)       # and from the first year after
+
+
+def test_window_table_matches_a_plain_loop():
+    from closecalls.panel import window_table
+    r = np.random.default_rng(0)
+    x = np.where(r.random((6, 15)) < 0.25, np.nan, r.normal(size=(6, 15)))
+    for lo, hi, need in [(-3, -1, 2), (1, 3, 1), (0, 0, 1), (2, 5, 4)]:
+        got = window_table(x, lo, hi, need)
+        for i in range(6):
+            for e in range(15):
+                w = [x[i, e + k] for k in range(lo, hi + 1) if 0 <= e + k < 15 and np.isfinite(x[i, e + k])]
+                want = np.mean(w) if len(w) >= need else np.nan
+                assert np.isclose(got[i, e], want, equal_nan=True)

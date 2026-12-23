@@ -25,6 +25,7 @@ def test_two_thirds_threshold():
     clean, rej = finish(pd.DataFrame([row(yes=200, no=100, threshold=66.6667),
                                       row(source_ref="r2", yes=199, no=101, threshold=66.6667, passed=False)]))
     assert len(clean) == 2 and rej.empty
+    assert clean.set_index("source_ref").margin["r1"] > 0            # exactly two thirds is a win, though 2/3 is stored rounded
 
 
 def test_contradictions_are_rejected_with_a_reason():

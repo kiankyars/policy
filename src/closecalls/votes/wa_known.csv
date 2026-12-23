@@ -1,0 +1,82 @@
+day,county,government,words,mechanism,needed,what,source,basis
+20071106,Cowlitz,^Castle Rock$,,property_tax,60,one-year library levy,"the city asked for the same one-year library levy in 2011 to 2019, https://www.sos.wa.gov/node/2102",inferred
+20071106,Whitman,^Palouse$,,property_tax,60,one-year levy,the same government's later ballots ask for the same levy for one year at a time,inferred
+20080219,Skagit,Hospital District 1$,,governance,50,number of hospital commissioners,"https://www.skagitcounty.net/Departments/Home/press/012208.htm (nine school levies, one school bond, one hospital board question); https://www.heraldnet.com/news/snohomish-county-tallies-final-primary-election-ballots",read
+20080219,Skagit,^Burlington-Edison School,,property_tax,50,school levy,"https://www.skagitcounty.net/Departments/Home/press/012208.htm (nine school levies, one school bond, one hospital board question); https://www.heraldnet.com/news/snohomish-county-tallies-final-primary-election-ballots",read
+20080219,Skagit,^Conway School,,property_tax,50,school levy,"https://www.skagitcounty.net/Departments/Home/press/012208.htm (nine school levies, one school bond, one hospital board question); https://www.heraldnet.com/news/snohomish-county-tallies-final-primary-election-ballots",read
+20080219,Skagit,^La Conner School,,property_tax,50,school levy,"https://www.skagitcounty.net/Departments/Home/press/012208.htm (nine school levies, one school bond, one hospital board question); https://www.heraldnet.com/news/snohomish-county-tallies-final-primary-election-ballots",read
+20080219,Skagit,^Mount Vernon School,,property_tax,50,school levy,"https://www.skagitcounty.net/Departments/Home/press/012208.htm (nine school levies, one school bond, one hospital board question); https://www.heraldnet.com/news/snohomish-county-tallies-final-primary-election-ballots",read
+20080219,Skagit,^Sedro-Woolley School,,property_tax,50,school levy,"https://www.skagitcounty.net/Departments/Home/press/012208.htm (nine school levies, one school bond, one hospital board question); https://www.heraldnet.com/news/snohomish-county-tallies-final-primary-election-ballots",read
+20080219,Snohomish,^Darrington School,,property_tax,50,school levy,https://www.heraldnet.com/news/snohomish-county-tallies-final-primary-election-ballots,read
+20080219,Snohomish,^Lakewood School,,property_tax,50,school levy,https://www.heraldnet.com/news/snohomish-county-tallies-final-primary-election-ballots,read
+20080219,Snohomish,^Monroe School,,property_tax,50,school levy,https://www.heraldnet.com/news/snohomish-county-tallies-final-primary-election-ballots,read
+20080219,Snohomish,^Mukilteo School,\b2\b,property_tax,50,school levy,https://www.heraldnet.com/news/snohomish-county-tallies-final-primary-election-ballots,read
+20080219,Snohomish,^Stanwood-Camano School,,property_tax,50,school levy,https://www.heraldnet.com/news/snohomish-county-tallies-final-primary-election-ballots,read
+20080219,Whitman,Cemetery District 4$,,property_tax,60,one-year cemetery levy,the same government's later ballots ask for the same levy for one year at a time,inferred
+20080219,Whitman,^Pullman School,,property_tax,50,school levy,87 of the 88 school measures of known kind that Whitman County answers with a plain Yes are levies,inferred
+20080219,Whitman,^Tekoa School,,property_tax,50,school levy,87 of the 88 school measures of known kind that Whitman County answers with a plain Yes are levies,inferred
+20080422,Spokane,Fire District 8$,,levy_limit_override,50,levy lid lift,https://www.spokesman.com/stories/2008/mar/06/fire-district-8-requests-funds/,read
+20080422,Spokane,^Liberty Lake$,,bond,60,library and community center bonds,https://www.spokesman.com/stories/2008/apr/26/library-measure-needed-60-percent-to-pass,read
+20080520,Mason,^Hartstene Pointe,No\. 2,property_tax,60,levy to pay for forming the district,RCW 57.04.050; Proposition No. 1 of the same day forms the district,inferred
+20080520,Spokane,^Spokane County$,,sales_tax,50,sales tax for emergency communications,https://www.spokesman.com/stories/2008/may/21/tuesdays-election-results/,read
+20101102,Whitman,Fire District 4$,,property_tax,60,"EMS levy for six years, before June 2012",the ballot text,read
+20110208,Asotin,^Clarkston$,,other,50,referendum on the storm sewer utility ordinance,the ballot text,read
+20110517,Grays Harbor,^Hoquiam$,,bond,60,fire truck bonds,58.3% was not enough: the city asked for ladder truck bonds again in February 2013,inferred
+20121106,Asotin,^Asotin$,,property_tax,60,first six-year EMS levy after one-year special levies,"the ballot texts of 2009, 2011 and 2012",read
+20121106,Grays Harbor,^Westport$,,property_tax,60,first EMS levy,one-year levies every year until then,inferred
+20121106,Kittitas,Flood Control Zone,,property_tax,50,"regular levy of a flood control zone district, seven years",https://www.co.kittitas.wa.us/public-works/flood/default.aspx (says that voters approved the funding; the count was 50.7% yes),read
+20140805,Grays Harbor,Fire District 11$,Emergency Medical Services Regular,property_tax,60,first six-year EMS levy after one-year special levies,"the ballot texts of 2009, 2010, 2011 and 2012",inferred
+20141104,San Juan,Hospital District 1$,,property_tax,60,"EMS levy, higher rate in place of a running levy",https://www.sanjuanjournal.com/?p=15804 (60 percent needed; failed twice in 2014),read
+20141104,Spokane,Fire District 12$,,property_tax,50,EMS levy renewal,"votes every six years: 2008, 2014, 2020 and 2026",inferred
+20141104,Spokane,^Airway Heights$,,property_tax,60,first EMS levy,https://www.spokesman.com/stories/2014/nov/12/airway-heights-fire-levy-fails,read
+20150428,Grays Harbor,^Ocean Shores$,,property_tax,60,first EMS levy,the earlier levies of 2010 and 2012 were lid lifts,inferred
+20160802,Pend Oreille,Fire District 4$,,property_tax,60,first EMS levy,"https://pendoreillerivervalley.com/article/993,election-certified-ems-levy-didn-t-pass",read
+20160802,San Juan,Hospital District 1$,,property_tax,60,"EMS levy, higher rate",https://sanjuanjournal.com/?p=14057 (the necessary 60 percent threshold),read
+20161108,Lewis,Fire District 5$,,property_tax,60,first EMS levy,"asked for the same levy again, so the share had not been enough (August 2017, August 2018); the levy renewed in 2024 is that of 2018",inferred
+20161108,Lincoln,^Sprague$,,property_tax,60,EMS levy after a gap,"asked for the same levy again, so the share had not been enough (59.1% in November 2016, again in February 2017 for a start in 2018)",inferred
+20161108,Whitman,Fire District 4$,,property_tax,60,"EMS levy, higher rate","asked for the same levy again, so the share had not been enough (November 2017)",inferred
+20170214,Lincoln,^Sprague$,,property_tax,60,EMS levy after a gap,"asked for the same levy again, so the share had not been enough (59.1% in November 2016, again in February 2017 for a start in 2018)",inferred
+20170801,Snohomish,^Marysville$,,levy_limit_override,50,"lid lift of the emergency medical services levy, 2018 to 2023",https://www.marysvillefiredistrict.org/files/301ef1f6c/FD+12+Resolution+2017A-1+Supporting+the+City+Prop.+No.+1+EMS+Tax+Levy.pdf quotes the ordinance: increases in the levy otherwise allowed by RCW 84.55.050,inferred
+20180213,Grays Harbor,Fire District 7$,EMS,property_tax,60,first EMS levy,https://thedailyworld.com/?p=5949 (one-year levies until then),read
+20180424,Kittitas,Port District$,,governance,50,formation of a port district,https://www.co.kittitas.wa.us/notices/default.aspx?pnID=3800,read
+20180807,Benton,Fire District 1$,,property_tax,60,first EMS levy,https://610kona.com/ems-levy-falls-short-of-60-support/,read
+20180807,Snohomish,^South Snohomish,,property_tax,50,EMS levy renewal,https://www.heraldnet.com/?p=619951; RCW 84.52.069(2): a new fire authority whose whole area already paid the levy needs only a majority,read
+20190806,Chelan,^Chelan-Douglas Public,,sales_tax,50,transit sales tax of 0.2%,https://cfte.org/news/link-transit-sales-tax-passes,read
+20190806,Clark,^Clark County EMS,No\. 3,property_tax,50,"EMS levy, simple majority",https://columbian.com/news/2019/aug/06/east-county-fire-and-rescue-north-country-ems-levies-passing-easily,read
+20190806,Clark,^East County Fire,No\. 3,levy_limit_override,50,one-year levy lid lift,https://columbian.com/news/2019/aug/06/east-county-fire-and-rescue-north-country-ems-levies-passing-easily,read
+20190806,Whitman,Cemetery District 3$,,property_tax,60,one-year cemetery levy,the same government's later ballots ask for the same levy for one year at a time,inferred
+20200428,Kittitas,^Cle Elum$,,levy_limit_override,50,levy lid lift,"records.co.kittitas.wa.us, city resolution",search
+20201103,Asotin,^Asotin County EMS District 2$,,property_tax,60,first EMS levy of the rural district,no earlier vote of the district in the county's results since 2007,inferred
+20210209,Snohomish,^Arlington$,,governance,50,annexation into the North County Regional Fire Authority,https://www.heraldnet.com/news/voters-overwhelmingly-approve-fire-deparment-annexation,read
+20210803,Pierce,Fire District 16$,,levy_limit_override,50,levy lid lift,https://www.piercecountywa.gov/DocumentCenter/View/106836,read
+20210803,Pierce,^Steilacoom$,,property_tax,50,EMS levy renewal,https://www.piercecountywa.gov/DocumentCenter/View/106836,read
+20210803,Snohomish,^Snohomish$,,sales_tax,50,transportation benefit district sales tax,"city notices; any tax or fee of such a district needs a majority, RCW 36.73.065",search
+20211102,Kitsap,^Kitsap County$,No\. 1,governance,50,charter-type question: appointed medical examiner in place of an elected coroner,https://www.kitsap.gov/auditor/Documents/Sample112021.pdf,read
+20211102,Kitsap,^Kitsap County$,No\. 2,sales_tax,50,sales tax of 0.1% for emergency communications,https://www.kitsap.gov/auditor/Documents/Sample112021.pdf,read
+20211102,Pierce,Fire District 23$,Proposition No\. 1\b,property_tax,50,EMS levy renewal,https://www.piercecountywa.gov/DocumentCenter/View/107886,read
+20211102,Pierce,Fire District 23$,Proposition No\. 2\b,levy_limit_override,50,multi-year levy lid lift,https://www.piercecountywa.gov/DocumentCenter/View/107886,read
+20211102,Pierce,^Pierce County$,51,governance,50,charter amendment,https://www.piercecountywa.gov/DocumentCenter/View/107886,read
+20211102,Pierce,^Puyallup$,,bond,60,public safety building bonds,https://www.piercecountywa.gov/DocumentCenter/View/107886,read
+20211102,San Juan,Fire District 3$,,property_tax,60,first EMS levy,https://www.sanjuanjournal.com/?p=43556,read
+20211102,Snohomish,Fire District 19$,,levy_limit_override,50,levy lid lift,https://www.heraldnet.com/news/2021-general-election-results-for-snohomish-county,read
+20211102,Snohomish,Fire District 21$,,levy_limit_override,50,levy lid lift,https://www.heraldnet.com/news/2021-general-election-results-for-snohomish-county,read
+20211102,Snohomish,^Lake Stevens$,,,0,advisory vote,https://www.heraldnet.com/news/2021-general-election-results-for-snohomish-county,read
+20211102,Snohomish,^Mukilteo$,,,0,advisory vote,https://www.heraldnet.com/news/2021-general-election-results-for-snohomish-county,read
+20220208,Clark,^Vancouver$,No\. 2,levy_limit_override,50,fire levy lid lift,https://columbian.com/news/2022/feb/08/vancouver-voters-backing-levy-for-fire-protection-ridgefield-evergreen-school-measures-going-down,read
+20220208,Yakima,^Grandview School,,property_tax,50,replacement educational programs and operations levy,county voters pamphlet,search
+20220426,Yakima,^Grandview School,,property_tax,50,replacement educational programs and operations levy,county voters pamphlet,search
+20220802,Clark,^Clark-Cowlitz Fire,,property_tax,60,first EMS levy,"https://thereflector.com/stories/school-fire-district-ballot-measures-on-track-to-pass,298096",read
+20220802,Spokane,Fire District 3$,,property_tax,60,first EMS levy,https://www.spokesman.com/stories/2022/aug/20/fire-district-3-tax-vote,read
+20230214,Clark,^Vancouver School,No\. 6,property_tax,50,"school levy, replacement",https://columbian.com/news/2023/feb/15/vancouver-affordable-housing-school-levies-pass,read
+20230214,Clark,^Vancouver$,No\. 3,property_tax,50,"affordable housing levy, renewal",https://columbian.com/news/2023/feb/15/vancouver-affordable-housing-school-levies-pass,read
+20230801,Snohomish,^Marysville Fire,,property_tax,50,EMS levy renewal,the ballot text; RCW 84.52.069(2): a new fire authority whose whole area already paid the levy needs only a majority,read
+20240806,Clallam,Fire District 2$,For Emergency Medical Services,property_tax,60,first EMS levy,https://www.peninsuladailynews.com/2026/08/06/voters-rejecting-ems-levy-for-clallam-county-fire-district-2/,read
+20240806,Grays Harbor,^South Beach Regional,,levy_limit_override,50,"levy lid lift, although headed excess levy",the ballot text restores the regular levy under RCW 84.55,read
+20250211,Clark,^Camas$,No\. 5,other_tax,50,utility tax for police,https://clark.wa.gov/sites/default/files/media/document/2025-01/city-of-camas-proposition-no-5-city-utility-tax-to-pay-for-police-services-levy.pdf,read
+20250422,Yakima,^Yakima County$,,sales_tax,50,sales tax of 0.2% for emergency communications,county notices,search
+20251104,Clark,^Camas-Washougal Regional,No\. 2,governance,50,creation of a regional fire authority,https://cityofwashougal.us/CivicAlerts.asp?AID=654 (passed with 51.7%),read
+20251104,Clark,^Port of Camas-Washougal$,No\. 1,governance,50,length of port commissioners' terms,county ballot; RCW 53.12.176,search
+20251104,Clark,^Vancouver$,No\. 5,levy_limit_override,50,police levy lid lift,https://www.opb.org/article/2025/11/04/vancouver-voters-reelect-mayor-mcenerny-ogle-police/,read
+20260804,Asotin,^Asotin County EMS District 2$,,property_tax,50,EMS renewal: a six-year levy after the one approved in November 2020,https://elkhornmediagroup.com/?p=218084 (says it was a six-year levy); the approval of 2020 is on record,read
+20260804,Mason,^North Mason Regional,,property_tax,50,EMS levy renewal,https://www.kitsap.gov/auditor/Documents/Sample200826.pdf,read
+20261103,Spokane,Fire District 3$,,property_tax,60,first EMS levy,the 2022 vote on the first levy failed,inferred

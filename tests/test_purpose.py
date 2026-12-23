@@ -20,6 +20,20 @@ from closecalls.purpose import purpose_from_text as p, renewal_from_text as r
     ("County hospital levy", "health"),
     ("Reconstruction of School Street", "roads"),
     ("Replace the School Street bridge and Park Avenue culvert", "roads"),
+    ("Supplemental levy for the fire district", "public_safety"),                       # "supplemental" is not about mental health
+    ("Water Park construction", "parks_culture"),
+    ("Industrial Park land purchase", "other"),
+    ("P/W Police Jury -- 6 Mills", "unknown"),                                          # Louisiana's name for a county board
+    ("Operating expenses of police department", "public_safety"),
+    ("general governmental uses such as funding firefighters", "general"),
+    ("Construct an elementary school including parking, athletic fields and drainage", "schools"),
+    ("Override for schools, police, fire and highway departments", "general"),
+    ("Street improvements including sidewalks, drainage and lighting", "roads"),
+    ("Land at 123 Main Street for a firehouse", "public_safety"),
+    ("Appropriate $2,400,000 for the Road Improvement Program", "roads"),               # not a street address
+    ("Student programs at the library", "parks_culture"),
+    ("Tennis courts", "parks_culture"),
+    ("Watertown fire truck", "public_safety"),
     ("Something nobody can classify", "unknown"),
     (None, "unknown"),
 ])

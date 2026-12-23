@@ -37,8 +37,12 @@ _ABBR = {"ST": "SAINT", "STE": "SAINTE", "MT": "MOUNT", "FT": "FORT", "TWP": "TO
          "CSD": "CENTRAL SCHOOL DISTRICT", "UFSD": "UNION FREE SCHOOL DISTRICT", "HS": "HIGH SCHOOL",
          "JT": "JOINT", "COMM": "COMMUNITY", "CONS": "CONSOLIDATED", "CONSOL": "CONSOLIDATED", "EX": "EXEMPTED",
          "VILL": "VILLAGE", "UN": "UNION", "UNIF": "UNIFIED", "REG": "REGIONAL", "NO": "NUMBER"}
-_LEAD = re.compile(r"^(THE )?(CHARTER TOWNSHIP|CITY AND COUNTY|CITY AND BOROUGH|MUNICIPALITY|TOWNSHIP|VILLAGE|BOROUGH|"
-                   r"PLANTATION|COUNTY|PARISH|CITY|TOWN) OF ")
+_LEAD = re.compile(r"^((THE )?(CHARTER TOWNSHIP|CITY AND COUNTY|CITY AND BOROUGH|CITY PARISH|MUNICIPALITY|TOWNSHIP|VILLAGE|BOROUGH|"
+                   r"PLANTATION|COUNTY|PARISH|CITY|TOWN|(UNIFIED|CONSOLIDATED|METROPOLITAN|METRO|URBAN COUNTY) GOVERNMENT) OF )+")
+# Cities merged with their county, which people call by the city's name.
+_MERGED = {"BATON ROUGE EAST BATON ROUGE": "BATON ROUGE", "ATHENS CLARKE COUNTY": "ATHENS", "AUGUSTA RICHMOND COUNTY": "AUGUSTA",
+           "MACON BIBB": "MACON", "NASHVILLE DAVIDSON COUNTY": "NASHVILLE", "LOUISVILLE JEFFERSON COUNTY": "LOUISVILLE",
+           "LEXINGTON FAYETTE": "LEXINGTON", "BUTTE SILVER BOW": "BUTTE", "WYANDOTTE COUNTY AND KANSAS CITY": "KANSAS CITY"}
 _TAIL = re.compile(r" (CHARTER TOWNSHIP|CIVIL TOWNSHIP|TOWNSHIP|VILLAGE|BOROUGH|PLANTATION|COUNTY|PARISH|CITY|TOWN)$")
 # Words that say what kind of school district it is. They separate "Fremont Unified" from "Fremont Union High".
 _SCHOOL_KIND = ["EXEMPTED VILLAGE", "UNION HIGH", "UNION FREE", "UNION ELEMENTARY", "CONSOLIDATED INDEPENDENT",
@@ -53,6 +57,7 @@ def norm(name) -> str:
     s = re.sub(r"\(.*?\)", " ", s)
     s = re.sub(r"['’`]", "", s)
     s = re.sub(r"[^A-Z0-9]+", " ", s).strip()
+    s = re.sub(r"\b(C )?I S D\b", lambda m: "CISD" if m[1] else "ISD", s)
     s = " ".join(_ABBR.get(t, t) for t in s.split())
     return re.sub(r"\s+", " ", s).strip()
 
@@ -67,6 +72,8 @@ def place_keys(name) -> list[str]:
     k2 = _TAIL.sub("", k)             # "Barnstable Town city"
     if k2 and k2 not in keys:
         keys.append(k2)
+    if keys[0] in _MERGED:
+        keys.insert(1, _MERGED[keys[0]])
     return [k for k in keys if k]
 
 
@@ -137,20 +144,43 @@ _KINDS = {"municipality": ("municipality", "township"), "township": ("township",
           "school_district": ("school_district",)}
 
 
+def _county(name) -> str:
+    return re.sub(r" (COUNTY|PARISH)$", "", re.sub(r"^(COUNTY|PARISH) OF ", "", norm(name)))
+
+
+def _counties(names) -> set[str]:
+    """The county or counties named: "McLennan, Bell" is two, "Lewis and Clark" is one."""
+    if names is None or pd.isna(names) or not str(names).strip():
+        return set()
+    return {_county(names)} | {_county(p) for p in re.split(r"[,;/]", str(names)) if p.strip()}
+
+
+@lru_cache(maxsize=1)
+def _lives() -> pd.DataFrame:
+    """First and last year of each government under any name. Those in the latest list are still open."""
+    d = load_govs().groupby("gov_id").agg(first=("first_year", "min"), last=("last_year", "max"))
+    d.loc[d["last"] >= 2023, "last"] = 2100
+    return d
+
+
 @lru_cache(maxsize=256)
 def _index(state: str, gov_type: str):
     g = load_govs()
+    # Some county names are misspelled in the list ("SAN BERNADINO"); each county's own row has it right.
+    own = g[(g["state"] == state) & (g["kind"] == "county")].drop_duplicates("county_fips").set_index("county_fips")["name"].map(_county)
     g = g[(g["state"] == state) & g["kind"].isin(_KINDS[gov_type])]
+    lives = _lives()
     idx: dict[str, list[tuple]] = {}
     for r in g.itertuples(index=False):
-        cty = norm(r.county or "").removesuffix(" COUNTY").removesuffix(" PARISH")
+        cty = frozenset({own.get(r.county_fips), _county(r.county or "")} - {None, ""})
         if gov_type == "school_district":
             core, kinds = school_key(r.name)
             entries = [(core, 0)]
         else:
             kinds, entries = frozenset([r.kind]), [(k, i) for i, k in enumerate(place_keys(r.name))]
         for k, rank in entries:
-            idx.setdefault(k, []).append((r.gov_id, rank, kinds, cty, norm(r.name), r.first_year, r.last_year))
+            idx.setdefault(k, []).append((r.gov_id, rank, kinds, cty, norm(r.name), r.first_year, r.last_year,
+                                          lives.at[r.gov_id, "first"], lives.at[r.gov_id, "last"]))
     return idx
 
 
@@ -165,7 +195,7 @@ def match_one(state: str, gov_type: str, name: str, county: str | None = None, y
     if gov_type not in _KINDS or state not in STATE_FIPS:
         return None, "no id for this kind of government"
     idx = _index(state, gov_type)
-    cty = norm(county).removesuffix(" COUNTY").removesuffix(" PARISH") if county is not None and pd.notna(county) else ""
+    cty = _counties(county)
     school = gov_type == "school_district"
     if school:
         core, kinds = school_key(name)
@@ -175,6 +205,14 @@ def match_one(state: str, gov_type: str, name: str, county: str | None = None, y
 
     def settle(cands, how):
         full = norm(name)
+        if year:                                             # a district closed or not yet formed that year cannot have voted
+            alive = [c for c in cands if c[7] - 1 <= year <= c[8] + 1]
+            here = lambda cs: any(c[3] & cty for c in cs)
+            if alive and (here(alive) or not here(cands)):   # but the right county counts for more than the years on file
+                cands = alive
+            brief = [c for c in cands if c[8] - c[7] <= 3]    # records that lasted a year or two, during a merger
+            if len({c[0] for c in cands}) > 1 and len(brief) < len(cands):
+                cands = [c for c in cands if c not in brief]
         steps = [("", cands)]
         same = [c for c in cands if c[4] == full]
         if same:
@@ -184,14 +222,16 @@ def match_one(state: str, gov_type: str, name: str, county: str | None = None, y
             if hit:
                 return hit, how + tag
             if cty:
-                near = [c for c in cs if c[3] == cty]
+                near = [c for c in cs if c[3] & cty]
                 hit = _one(near)
                 if hit:
                     return hit, how + tag + " + county"
                 cs = near or cs
             if school and kinds:
-                best = max(len(c[2] & kinds) - len(c[2] ^ kinds) for c in cs)
-                cs = [c for c in cs if len(c[2] & kinds) - len(c[2] ^ kinds) == best]
+                words = lambda k: set(" ".join(k).split())
+                like = lambda c: len(words(c[2]) & words(kinds)) - len(words(c[2]) ^ words(kinds))
+                best = max(map(like, cs))
+                cs = [c for c in cs if like(c) == best]
                 hit = _one(cs)
                 if hit:
                     return hit, how + tag + " + kind"
@@ -201,10 +241,10 @@ def match_one(state: str, gov_type: str, name: str, county: str | None = None, y
                 if hit:
                     return hit, how + tag + " + incorporated"
             if year:
-                alive = [c for c in cs if c[5] - 1 <= year <= c[6] + 1]
-                hit = _one(alive)
-                if hit:
-                    return hit, how + tag + " + year"
+                for alive in ([c for c in cs if c[7] <= year <= c[8]], [c for c in cs if c[5] <= year <= c[6]]):
+                    hit = _one(alive)
+                    if hit:
+                        return hit, how + tag + " + year"
         return None, f"ambiguous: {len({c[0] for c in cands})} governments"
 
     for k in keys:
@@ -214,22 +254,30 @@ def match_one(state: str, gov_type: str, name: str, county: str | None = None, y
             if not hit and top == 0 and len({c[1] for c in idx[k]}) > 1:
                 hit, how = settle(idx[k], "exact")
             return hit, how
+    joined = {k for k in idx if k.replace(" ", "") == keys[0].replace(" ", "")} if keys else set()
+    if len(joined) == 1:
+        return settle(idx[joined.pop()], "exact but for spaces")
     if fuzzy and keys and len(keys[0]) >= 5:
         res = process.extract(keys[0], list(idx), scorer=fuzz.ratio, limit=3, score_cutoff=88)
         res = [r for r in res if r[0][0] == keys[0][0] and re.findall(r"\d+", r[0]) == re.findall(r"\d+", keys[0])]
         if res and (len(res) == 1 or res[0][1] - res[1][1] >= 4):
-            hit, how = settle(idx[res[0][0]], f"fuzzy {res[0][1]:.0f}")
-            return hit, how
+            # a near name in another county is another place, unless the difference is a single letter in a long name
+            cands = [c for c in idx[res[0][0]] if not cty or not c[3] or c[3] & cty or res[0][1] >= 95]
+            if cands:
+                return settle(cands, f"fuzzy {res[0][1]:.0f}")
     return None, "no such name"
 
 
 def link(df: pd.DataFrame) -> pd.DataFrame:
     """Add gov_id and link_how. Special districts keep an id made of state, kind and name so they can be clustered."""
-    key = ["state", "gov_type", "gov_name", "county"]
-    u = df[key].assign(year=pd.to_datetime(df["date"]).dt.year).drop_duplicates(key)
-    got = [match_one(r.state, r.gov_type, r.gov_name, r.county, r.year) for r in u.itertuples(index=False)]
-    u = u.drop(columns="year").assign(gov_id=[g[0] for g in got], link_how=[g[1] for g in got])
-    out = df.drop(columns=[c for c in ("gov_id", "link_how") if c in df]).merge(u, on=key, how="left")
+    key = ["state", "gov_type", "gov_name", "county", "_year"]
+    df = df.drop(columns=[c for c in ("gov_id", "link_how") if c in df])
+    # School districts open, merge and close, so the year matters for them.
+    df = df.assign(_year=pd.to_datetime(df["date"]).dt.year.where(df["gov_type"] == "school_district", 2010))
+    u = df[key].drop_duplicates()
+    got = [match_one(r[0], r[1], r[2], r[3], int(r[4])) for r in u.itertuples(index=False)]
+    u = u.assign(gov_id=[g[0] for g in got], link_how=[g[1] for g in got])
+    out = df.merge(u, on=key, how="left").drop(columns="_year")
     miss = out["gov_id"].isna()
     made = "X" + out["state"] + "|" + out["gov_type"] + "|" + out["gov_name"].map(norm) + "|" + out["county"].map(
         lambda c: norm(c) if pd.notna(c) else "")

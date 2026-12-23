@@ -1,0 +1,99 @@
+government,date,proposition,yes,no,why
+El Paso,2022-11-08,1,80635,50930,city canvass (elpasotexas.gov); BRB has part of the early vote
+El Paso,2022-11-08,2,69371,61615,city canvass (elpasotexas.gov); BRB has part of the early vote
+El Paso,2022-11-08,3,66346,64692,city canvass (elpasotexas.gov); BRB has part of the early vote
+Nocona ISD,2016-05-07,1,426,552,"yes and no swapped: Bowie News, May 2016; HB 103 list: defeated"
+Caldwell ISD,2018-05-05,1,559,606,"yes and no swapped: WTAW, May 2018; HB 103 list: defeated"
+Georgetown ISD,2018-11-06,1.2,17656,18609,"yes and no swapped: Community Impact, November 2018 (48.7% for); HB 103 list: defeated"
+Kermit ISD,2023-05-06,3,185,301,yes and no swapped: statewide list; HB 103 list: defeated
+Granbury ISD,2023-11-07,B,6225,6227,"trustees' canvass (Hood County News, November 2023); BRB has one county of four"
+Keller,2013-11-05,1,1531,1532,"Tarrant County recount report, 20 November 2013"
+Fort Stockton ISD,2025-11-04,C,733,741,"BRB's own counts; its label says carried, HB 103 list: defeated"
+Dawson ISDb,2023-11-07,A,308,277,statewide list; BRB has only 103 votes
+Hawkins ISD,2018-05-05,2,,,counts look like the City of Hawkins question; HB 103 list: defeated
+Pflugerville,2015-11-03,2,,,repeats the question and votes of proposition 1; the road question is missing
+Plano,2019-05-04,*,,,"one county only: Collin County alone reports 20,576 votes"
+Richardson,2023-05-06,*,,,one county only: these are Collin County's votes
+Marble Falls ISD,2018-11-06,*,,,one county only: these are Travis County's votes
+Van Alstyne ISD,2014-11-04,*,,,"one county only: 84 votes, and Collin County alone reports 124"
+Van ISD,2015-11-03,*,,,"one county only: 161 votes, and KTBB counted 1,091 on election night"
+Azle ISD,2013-11-05,*,,,"too few votes to be the whole district: 26, at least 2,500 in its other elections"
+Cedar Park,2015-11-03,*,,,"too few votes to be the whole city: 442, at least 1,799 in its other elections"
+Corrigan-Camden ISD,2022-11-08,*,,,"too few votes to be the whole district: 25 in a general election, 375 in May 2015"
+Cumby ISD,2010-11-02,*,,,"too few votes to be the whole district: 50, at least 325 in its other elections"
+Dallas,2012-11-06,*,,,"too few votes to be the whole city: 5,091 in a presidential election"
+Godley ISD,2015-11-03,*,,,"too few votes to be the whole district: 104, at least 513 in its other elections"
+Ovilla,2019-11-05,*,,,"too few votes to be the whole city, which lies in two counties: 43"
+Quinlan ISD,2022-11-08,*,,,"too few votes to be the whole district: 127, and 989 six months later"
+Sands CISD,2022-11-08,*,,,"too few votes to be the whole district: 57 in a general election, 134 in November 2025"
+Sanford-Fritch ISD,2021-11-02,*,,,"too few votes to be the whole district: 40, at least 175 in its other elections"
+Weimar ISD,2019-11-05,*,,,"too few votes to be the whole district: 42, at least 584 in its other elections"
+Woodsboro ISD,2013-11-05,*,,,"too few votes to be the whole district: 66, at least 450 in its other elections"
+Fairfield ISD,2022-05-07,1,526,471,statewide list; BRB has only 930 votes
+Florence ISD,2022-05-07,1,410,207,statewide list; BRB has only 532 votes
+Florence ISD,2022-05-07,2,362,257,statewide list; BRB has only 534 votes
+Leon ISD,2022-05-07,1,320,182,statewide list; BRB has only 440 votes
+Meyersville ISD,2022-05-07,1,122,142,statewide list; BRB has only 218 votes
+New Diana ISD,2022-05-07,1,331,412,statewide list; BRB has only 720 votes
+New Diana ISD,2022-05-07,2,331,412,statewide list; BRB has only 721 votes
+Normangee ISD,2022-05-07,1,333,199,statewide list; BRB has only 472 votes
+Poolville ISD,2022-05-07,1,55,312,statewide list; BRB has only 301 votes
+Sabinal ISD,2022-05-07,1,138,189,statewide list; BRB has only 288 votes
+Terrell ISD,2022-05-07,1,694,801,"statewide list; BRB has only 1,415 votes"
+Terrell ISD,2022-05-07,2,638,858,"statewide list; BRB has only 1,416 votes"
+Comal ISD,2023-05-06,1,6637,6093,"statewide list; BRB has only 2,256 votes"
+Comal ISD,2023-05-06,2,5194,7518,"statewide list; BRB has only 2,248 votes"
+Comal ISD,2023-05-06,3,6715,5983,"statewide list; BRB has only 2,246 votes"
+Devine ISD,2023-05-06,1,362,401,statewide list; BRB has only 727 votes
+Devine ISD,2023-05-06,2,294,466,statewide list; BRB has only 724 votes
+Godley ISD,2023-05-06,1,487,1080,"statewide list; BRB has only 1,530 votes"
+Graham ISD,2023-05-06,1,334,689,statewide list; BRB has only a placeholder
+Mabank ISD,2023-05-06,1,805,1063,"statewide list; BRB has only 1,252 votes"
+Mabank ISD,2023-05-06,2,668,1199,"statewide list; BRB has only 1,251 votes"
+Mabank ISD,2023-05-06,3,672,1195,"statewide list; BRB has only 1,250 votes"
+Medina Valley ISD,2023-05-06,1,1966,1156,"statewide list; BRB has only 3,021 votes"
+Nixon-Smiley CISD,2023-05-06,1,304,127,statewide list; BRB has only 196 votes
+Nixon-Smiley CISD,2023-05-06,2,311,130,statewide list; BRB has only 207 votes
+Nixon-Smiley CISD,2023-05-06,3,270,172,statewide list; BRB has only 204 votes
+Nixon-Smiley CISD,2023-05-06,4,260,184,statewide list; BRB has only 203 votes
+Nixon-Smiley CISD,2023-05-06,5,237,211,statewide list; BRB has only 207 votes
+Northwest ISD,2023-05-06,1,8346,5427,"statewide list; BRB has only 12,951 votes"
+Northwest ISD,2023-05-06,2,6939,6813,"statewide list; BRB has only 12,929 votes"
+Northwest ISD,2023-05-06,3,8492,5260,"statewide list; BRB has only 12,929 votes"
+Pawnee ISD,2023-05-06,1,49,92,statewide list; BRB has only 131 votes
+San Marcos CISD,2023-05-06,1,1664,927,statewide list; BRB typed other numbers (Fox 7 Austin gives the same shares as the list)
+San Marcos CISD,2023-05-06,2,1304,1279,statewide list; BRB typed other numbers (Fox 7 Austin gives the same shares as the list)
+San Marcos CISD,2023-05-06,3,1307,1273,statewide list; BRB typed other numbers (Fox 7 Austin gives the same shares as the list)
+Slidell ISD,2023-05-06,1,224,84,statewide list; BRB has only 57 votes
+Southwest ISD,2023-05-06,1,938,376,"statewide list; BRB has only 1,214 votes"
+Springtown ISD,2023-05-06,1,1187,1244,"statewide list; BRB has only 2,176 votes"
+Abernathy ISD,2023-11-07,A,336,206,statewide list; BRB has only 149 votes
+Abernathy ISD,2023-11-07,B,294,243,statewide list; BRB has only 147 votes
+Abernathy ISD,2023-11-07,C,238,301,statewide list; BRB has only 148 votes
+Clear Creek ISD,2023-11-07,A,18047,14475,"statewide list; BRB has only 20,351 votes"
+Clear Creek ISD,2023-11-07,B,17577,14939,"statewide list; BRB has only 20,354 votes"
+Cleveland ISD,2023-11-07,A,543,1005,"statewide list; BRB has only 1,281 votes"
+Decatur ISD,2023-11-07,A,1139,1453,"statewide list; BRB has only 1,455 votes"
+Decatur ISD,2023-11-07,B,669,1923,"statewide list; BRB has only 1,453 votes"
+Decatur ISD,2023-11-07,C,1113,1472,"statewide list; BRB has only 1,447 votes"
+Duncanville ISD,2023-11-07,A,4005,2062,"statewide list; BRB has only 2,858 votes"
+Duncanville ISD,2023-11-07,B,3819,2244,"statewide list; BRB has only 2,859 votes"
+Graford ISD,2023-11-07,A,327,370,statewide list; BRB has only a placeholder
+Karnes City ISD,2023-11-07,A,319,234,statewide list; BRB typed other numbers
+Lexington ISD,2023-11-07,A,549,960,statewide list; BRB has only 691 votes
+Lexington ISD,2023-11-07,B,500,1010,statewide list; BRB has only 688 votes
+Mart ISD,2023-11-07,A,263,144,statewide list; BRB has only 384 votes
+Mart ISD,2023-11-07,B,235,170,statewide list; BRB has only 382 votes
+Mart ISD,2023-11-07,C,211,195,statewide list; BRB has only 383 votes
+Merkel ISD,2023-11-07,A,351,505,statewide list; BRB has only 742 votes
+Merkel ISD,2023-11-07,B,335,521,statewide list; BRB has only 742 votes
+Moody ISD,2023-11-07,A,366,302,statewide list; BRB has only 396 votes
+Orangefield ISD,2023-11-07,A,1044,471,statewide list; BRB has only 868 votes
+Poolville ISD,2023-11-07,A,313,394,statewide list; BRB has only 567 votes
+Santo ISD,2023-11-07,A,516,425,statewide list; BRB has only 881 votes
+Schulenburg ISD,2023-11-07,A,778,494,statewide list; BRB has only 632 votes
+Schulenburg ISD,2023-11-07,B,809,474,statewide list; BRB has only 639 votes
+Springtown ISD,2023-11-07,A,1708,2280,"statewide list; BRB has only 3,494 votes"
+New Braunfels ISD,2024-05-04,A,3356,1143,"statewide list; BRB has only 3,747 votes"
+New Braunfels ISD,2024-05-04,B,2936,1545,"statewide list; BRB has only 3,737 votes"
+New Braunfels ISD,2024-05-04,C,3236,1249,statewide list; BRB typed other numbers

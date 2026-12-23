@@ -48,3 +48,24 @@ def test_refuses_to_guess():
 def test_ids_are_unique():
     g = load_govs()
     assert g[g.kind != "school_district"].gov_id.is_unique
+
+
+def test_merged_city_counties_are_found_by_the_citys_name():
+    assert match_one("LA", "municipality", "Baton Rouge")[0] == "M2205000"
+    assert match_one("LA", "municipality", "Lafayette")[0] == "M2240735"
+    assert match_one("TN", "municipality", "Nashville")[0] == "M4752004"
+
+
+def test_the_kind_of_school_district_decides_between_namesakes():
+    assert match_one("CA", "school_district", "Jefferson Union High School District", "San Mateo County", 1995)[0] == "S0618930"
+    assert match_one("CA", "school_district", "Jefferson Elementary School District", "San Mateo County", 1995)[0] == "S0618870"
+
+
+def test_a_district_formed_later_is_not_chosen_for_an_earlier_vote():
+    assert match_one("CA", "school_district", "Wiseburn Unified School District", "Los Angeles County", 2018)[0] == "S0601428"
+    assert match_one("CA", "school_district", "Wiseburn Elementary School District", "Los Angeles County", 2005)[0] == "S0642990"
+
+
+def test_several_counties_and_spaced_initials():
+    a = match_one("TX", "school_district", "Moody ISD", "McLennan, Bell", 2015)[0]
+    assert a is not None and a == match_one("TX", "school_district", "Moody I S D", "McLennan", 2015)[0]

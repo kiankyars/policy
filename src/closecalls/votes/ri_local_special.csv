@@ -1,0 +1,108 @@
+date,town,question,title,mechanism,purpose,amount,yes,no,ref
+2011-09-13,North Kingstown,1,"Bonds for artificial turf and improvements at McGinn Park, $850,000",bond,parks_culture,850000,458,1327,2011-09-13_North_Kingstown_Special_Referenda.pdf; subject: Patch
+2011-09-13,North Kingstown,2,"Bonds to convert Wickford Elementary School into a joint town hall and school administration building, $3,850,000",bond,general,3850000,678,1114,2011-09-13_North_Kingstown_Special_Referenda.pdf; subject: Patch
+2011-09-13,North Kingstown,3,Authorize the Town Council to sell Wickford Elementary School if the bonds are not issued,other,other,,986,795,2011-09-13_North_Kingstown_Special_Referenda.pdf; subject: Patch
+2011-11-08,Tiverton,1,"Library bond: bonds and notes not to exceed $7,000,000 for a public library",bond,parks_culture,7000000,2416,2066,2011-11-08_Tiverton_Special_Referenda.pdf; P.L. 2011 ch. 86
+2011-11-08,Tiverton,2,Charter amendment,governance,other,,2996,1482,2011-11-08_Tiverton_Special_Referenda.pdf
+2011-11-08,Warren,1,Question 1 (subject not stated in the official report),other,unknown,,219,208,2011-11-08_Warren_Special_Referendum.pdf
+2011-11-08,Jamestown,1,"Bonds for the costs of closing the town landfill, $1,000,000",bond,water_sewer,1000000,515,368,2011-11-08_Jamestown_Municipal_Election.pdf; P.L. 2011 ch. 291
+2011-11-08,Woonsocket,1,Bonds/notes,bond,unknown,,2115,1728,2011-11-08_Woonsocket_Municipal_Election.pdf
+2011-11-08,Woonsocket,2,Charter amendment: purchasing,governance,other,,1825,2077,2011-11-08_Woonsocket_Municipal_Election.pdf
+2011-11-08,Woonsocket,3,Charter amendment: elections,governance,other,,2466,1593,2011-11-08_Woonsocket_Municipal_Election.pdf
+2011-11-08,Woonsocket,4,"Charter amendment: boards, committees or commissions",governance,other,,2743,1267,2011-11-08_Woonsocket_Municipal_Election.pdf
+2012-04-03,North Kingstown,1,"Bonds for replacements and renovations at the Davisville Middle School and four elementary schools, $6,465,000",bond,schools,6465000,1278,761,2012-04-03_North_Kingstown_Special_Referendum.pdf; P.L. 2012 ch. 8
+2013-10-22,West Greenwich,1,Amendment to the home rule charter,governance,other,,130,68,2013-10-22_West_Greenwich_Referendum.pdf; P.L. 2014 ch. 65
+2014-04-24,Westerly,1,"Bonds to buy land in the Bradford area (Lucey Property) as open space, $1,300,000",bond,parks_culture,1300000,828,248,2014-04-24_Westerly_Special_Referendum.pdf; subject: town clerk
+2014-06-17,North Kingstown,1,"Bonds for sewers, primarily for Post Road North, $6,600,000",bond,water_sewer,6600000,1884,275,2014-06-17_North_Kingstown_Special_Referenda.pdf; P.L. 2014 ch. 22
+2014-06-17,North Kingstown,2,"Bonds for sewers, primarily for the Wickford commercial area, $4,900,000",bond,water_sewer,4900000,1872,284,2014-06-17_North_Kingstown_Special_Referenda.pdf; P.L. 2014 ch. 23
+2014-06-17,North Kingstown,3,Permission to sell the property at 80 Cross Park Ave.,other,other,,1695,337,2014-06-17_North_Kingstown_Special_Referenda.pdf; subject: Patch
+2015-04-28,Jamestown,1,"Buy 138 Narragansett Avenue (arts center) and finance its purchase and renovation with bonds, $1,500,000",bond,parks_culture,1500000,497,602,2015-04-28_Jamestown_Special_Referendum.pdf; P.L. 2015 ch. 3
+2015-11-10,Richmond,1,Question 1 (subject not stated in the official report),other,unknown,,86,52,2015-11-10_Richmond_Special_Referenda.pdf
+2015-11-10,Richmond,2,Question 2 (subject not stated in the official report),other,unknown,,94,43,2015-11-10_Richmond_Special_Referenda.pdf
+2015-11-10,Richmond,3,Question 3 (subject not stated in the official report),other,unknown,,99,38,2015-11-10_Richmond_Special_Referenda.pdf
+2015-11-10,Richmond,4,Question 4 (subject not stated in the official report),other,unknown,,71,66,2015-11-10_Richmond_Special_Referenda.pdf
+2015-11-10,Richmond,5,Question 5 (subject not stated in the official report),other,unknown,,119,17,2015-11-10_Richmond_Special_Referenda.pdf
+2015-11-10,Richmond,6,Question 6 (subject not stated in the official report),other,unknown,,107,31,2015-11-10_Richmond_Special_Referenda.pdf
+2015-11-10,Richmond,7,Question 7 (subject not stated in the official report),other,unknown,,121,16,2015-11-10_Richmond_Special_Referenda.pdf
+2015-11-10,Richmond,8,Question 8 (subject not stated in the official report),other,unknown,,126,12,2015-11-10_Richmond_Special_Referenda.pdf
+2015-11-10,Richmond,9,Question 9 (subject not stated in the official report),other,unknown,,121,15,2015-11-10_Richmond_Special_Referenda.pdf
+2015-11-10,Westerly,1,,governance,other,,338,102,2015-11-10_Westerly_Special_Referenda.pdf
+2015-11-10,Westerly,2,,governance,other,,234,207,2015-11-10_Westerly_Special_Referenda.pdf
+2015-11-10,Westerly,3,,governance,other,,319,119,2015-11-10_Westerly_Special_Referenda.pdf
+2015-11-10,Westerly,4,,governance,other,,370,72,2015-11-10_Westerly_Special_Referenda.pdf
+2015-11-10,Westerly,5,,governance,other,,285,156,2015-11-10_Westerly_Special_Referenda.pdf
+2015-11-10,Westerly,6,,governance,other,,381,59,2015-11-10_Westerly_Special_Referenda.pdf
+2015-11-10,Westerly,7,,governance,other,,274,166,2015-11-10_Westerly_Special_Referenda.pdf
+2017-11-07,East Providence,1,Charter amendment: mayoral term,governance,other,,814,276,2017-11-07_East_Providence_Special_Referendum.pdf
+2017-11-07,East Providence,2,Charter amendment: recall provision,governance,other,,1000,98,2017-11-07_East_Providence_Special_Referendum.pdf
+2017-11-07,East Providence,3,Charter amendment: mayor amendments,governance,other,,860,235,2017-11-07_East_Providence_Special_Referendum.pdf
+2017-11-07,East Providence,4,Charter amendment: appointments,governance,other,,820,272,2017-11-07_East_Providence_Special_Referendum.pdf
+2017-11-07,East Providence,5,Charter amendment: finance department and fund balance,governance,other,,839,229,2017-11-07_East_Providence_Special_Referendum.pdf
+2017-11-07,East Providence,6,Charter amendment: charter update,governance,other,,917,157,2017-11-07_East_Providence_Special_Referendum.pdf
+2017-11-07,Lincoln,1,"$60,000,000 bond for Lincoln High School and facilities",bond,schools,60000000,1661,474,2017-11-07_Lincoln_Special_Referendum.pdf
+2017-11-07,Scituate,1,"Bonds and notes $4,900,000 Scituate public schools",bond,schools,4900000,1120,511,2017-11-07_Scituate_Special_Referendum.pdf
+2017-11-13,Westerly,1,,bond,,1664000,429,82,2017-11-13_Westerly_Special_Referendum.pdf
+2018-01-23,Scituate,1,"Bonds not to exceed $1,700,000 to finance new police station",bond,public_safety,1700000,1276,925,2018-01-23_Scituate_Special_Referendum.pdf
+2019-10-10,Westerly,1,,bond,,71410000,1726,2180,2019-10-10_Westerly_Referenda.pdf
+2019-10-10,Westerly,2,,governance,other,,948,2904,2019-10-10_Westerly_Referenda.pdf
+2019-10-10,Westerly,3,,governance,other,,2853,930,2019-10-10_Westerly_Referenda.pdf
+2019-10-10,Westerly,4,,governance,other,,2870,917,2019-10-10_Westerly_Referenda.pdf
+2019-11-05,East Greenwich,1,"School bonds $5,000,000",bond,schools,5000000,1091,495,2019-11-05_East_Greenwich_Referenda.pdf
+2019-11-05,East Greenwich,2,"Sewer bonds $4,500,000",bond,water_sewer,4500000,1147,432,2019-11-05_East_Greenwich_Referenda.pdf
+2019-11-05,North Kingstown,1,"Bonds $7,500,000 (improvements to the town hall and Memorial Park)",bond,general,7500000,1752,2427,2019-11-05_North_Kingstown_Referenda.pdf; subject: Patch
+2019-11-05,North Kingstown,2,Lease of town land,other,other,,2781,1397,2019-11-05_North_Kingstown_Referenda.pdf
+2021-05-04,South Kingstown,1,"School facilities bond, $85,000,000",bond,schools,85000000,1986,5261,2021-05-04_South_Kingstown_Local_Referendum.pdf; subject: Patch
+2021-05-04,Westerly,1,"Schools and school facilities $2,000,000 bonds and notes",bond,schools,2000000,727,264,2021-05-04_Westerly_Local_Referenda.pdf
+2021-05-04,Westerly,2,"Road and sidewalk infrastructure and related water line improvements $11,000,000 bonds and notes",bond,roads,11000000,784,209,2021-05-04_Westerly_Local_Referenda.pdf
+2021-11-02,Central Falls,1,"New high school and school facilities $5,760,000",bond,schools,5760000,322,36,2021-11-02_Central_Falls_Special_Referenda_and_Non_Partisan_C.pdf
+2021-11-02,Portsmouth,1,"School construction and renovation projects, $21,440,000",bond,schools,21440000,2391,1414,2021-11-02_Portsmouth_Special_Referenda.pdf; amount: school department
+2021-11-02,Portsmouth,2,Approval of property transfer,other,other,,2082,1718,2021-11-02_Portsmouth_Special_Referenda.pdf
+2022-04-05,Johnston,1,"Schools and school facilities $215,000,000",bond,schools,215000000,1110,180,2022-04-05_Johnston_Special_Referendum.pdf
+2023-10-03,Coventry,1,"Bonds and notes for schools and school facilities, not more than $80,000,000",bond,schools,80000000,1391,530,2023-10-03_Coventry_Referendum.pdf (marked unofficial); House bill 6296 of 2023
+2023-11-07,East Greenwich,1,"$150,000,000 school construction/improvements",bond,schools,150000000,1572,698,2023-11-07_East_Greenwich_Bond_Referendum.pdf
+2023-11-07,North Kingstown,1,"$222,460,000 school/public safety complex",bond,schools,222460000,2898,4703,2023-11-07_North_Kingstown_Bond_Referenda.pdf
+2023-11-07,North Kingstown,2,"$25,000,000 rec center/emergency shelter",bond,parks_culture,25000000,2691,4901,2023-11-07_North_Kingstown_Bond_Referenda.pdf
+2024-05-07,South Kingstown,1,"School bond, $150,000,000",bond,schools,150000000,4228,3516,2024-05-07_Chariho_Special_Referendum_and_South_Kingstown_Spe.pdf; subject: ABC6 and Patch
+2024-06-04,Cranston,1,"School facilities $40,000,000",bond,schools,40000000,1860,507,cranstonspec24.json
+2024-08-06,Glocester,1,"Police station renovation/expansion, not more than $10,700,000",bond,public_safety,10700000,342,370,glocesterspec24.json
+2025-07-08,Central Falls,1,Charter amendment: school board,governance,schools,,177,17,spec25.json
+2025-10-08,West Warwick,1,"Schools and school facilities $71,000,000",bond,schools,71000000,1172,533,westwarwickspec25.json
+2026-02-03,North Smithfield,1,"Public safety complex bonds $9,000,000",bond,public_safety,9000000,532,462,febspec26.json
+2026-02-03,Warwick,1,"Schools $50,000,000 bonds",bond,schools,50000000,2241,2991,febspec26.json
+2026-02-03,Warwick,2,Notice of special meetings,governance,other,,3684,1464,febspec26.json
+2026-02-03,Warwick,3,Small purchases,governance,other,,2961,2153,febspec26.json
+2026-02-03,Warwick,4,Minority representation,governance,other,,2228,2861,febspec26.json
+1990-11-06,Westerly,1,"Bonds to buy the Pond View Country Club nine hole golf course, not more than $2,200,000",bond,parks_culture,2200000,2867,3160,westerly_1990_2024.pdf
+1990-11-06,Westerly,2,"Bonds to buy the Felicetti property, not more than $250,000",bond,unknown,250000,1423,4143,westerly_1990_2024.pdf
+1990-11-06,Westerly,3,"Bonds to close the town's landfill, not more than $600,000",bond,water_sewer,600000,3426,2266,westerly_1990_2024.pdf
+1990-11-06,Westerly,4,"Bonds to buy the Westerly Savings and Loan building for municipal purposes, not more than $650,000",bond,general,650000,1380,4160,westerly_1990_2024.pdf
+1990-11-06,Westerly,5,"Bonds to renovate and improve the public soccer field, not more than $250,000",bond,parks_culture,250000,3027,2750,westerly_1990_2024.pdf
+1990-11-06,Westerly,6,Act relating to zoning ordinances (allows the Town Manager to appoint the Zoning Inspector),governance,other,,2856,2808,westerly_1990_2024.pdf
+1991-03-19,Westerly,1,"Bonds to buy land and buildings at Ward Avenue, Park Avenue and Linden Street for school, recreation or municipal use, not more than $625,000",bond,general,625000,1418,1286,westerly_1990_2024.pdf
+1992-06-02,Westerly,1,Charter amendment: change from council and manager to council and elected mayor,governance,other,,577,1241,westerly_1990_2024.pdf
+1992-06-02,Westerly,2,Charter amendment: auxiliary member of the Board of Assessment Review,governance,other,,1248,459,westerly_1990_2024.pdf
+1992-06-02,Westerly,3,Charter amendment: date the School Committee submits its budget,governance,other,,1010,700,westerly_1990_2024.pdf
+1992-06-02,Westerly,4,Charter amendment: membership and terms of the Board of Finance,governance,other,,1308,399,westerly_1990_2024.pdf
+1992-06-02,Westerly,5,Charter amendment: dates for the proposed budget,governance,other,,1011,673,westerly_1990_2024.pdf
+1992-06-02,Westerly,6,Charter amendment: council revisions to the budget and two public hearings,governance,other,,996,661,"westerly_1990_2024.pdf (both counts are printed as ""Approve""; the second is taken as Reject)"
+1992-06-02,Westerly,7,Charter amendment: time for holding a budget referendum,governance,other,,997,670,westerly_1990_2024.pdf
+1992-06-02,Westerly,8,Charter amendment: water and sewer budget,governance,other,,1261,428,westerly_1990_2024.pdf
+1994-06-21,Westerly,1,"Bonds for land, a new school, and additions and repairs to schools, not more than $19,000,000",bond,schools,19000000,3320,1728,westerly_1990_2024.pdf
+1994-11-08,Westerly,1,Continue the pay-by-the-bag trash disposal system,other,other,,3289,2742,westerly_1990_2024.pdf
+1995-06-20,Westerly,1,"Bonds for sewers in the Franklin Street and Riverdale Gardens areas, not more than $475,000",bond,water_sewer,475000,291,196,westerly_1990_2024.pdf
+1995-06-20,Westerly,2,"Bonds for sewers into Mockingbird Lane, Lovat Lane, East Avenue and other streets, not more than $1,374,000",bond,water_sewer,1374000,271,219,westerly_1990_2024.pdf
+1996-06-18,Westerly,1,"Bonds for the Westerly Senior Citizens' Center, not more than $515,000",bond,health,515000,805,514,westerly_1990_2024.pdf
+2000-05-09,Westerly,1,"Borrow an additional $700,000 for sewers into Mockingbird Lane, Lovat Lane, East Avenue and other streets",bond,water_sewer,700000,252,71,westerly_1990_2024.pdf
+2000-05-09,Westerly,2,"Borrow an additional $195,000 for sewers into Mary Lou Avenue",bond,water_sewer,195000,252,74,westerly_1990_2024.pdf
+2000-12-19,Westerly,1,"Borrow $8,000,000 for sewers into the Misquamicut area",bond,water_sewer,8000000,819,1425,westerly_1990_2024.pdf
+2003-05-06,Westerly,1,"Bonds for schools and school facilities, not to exceed $40,000,000",bond,schools,40000000,2498,2088,westerly_1990_2024.pdf
+2003-06-17,Westerly,1,"Bonds to buy and improve beach land on Atlantic Avenue, not to exceed $4,000,000",bond,parks_culture,4000000,874,618,westerly_1990_2024.pdf
+2003-06-17,Westerly,2,Sell the beach land on Atlantic Avenue at public auction,other,other,,611,874,westerly_1990_2024.pdf
+2003-06-17,Westerly,3,"Additional bonds for the wastewater treatment facility, not to exceed $1,000,000",bond,water_sewer,1000000,1074,397,westerly_1990_2024.pdf
+2003-06-17,Westerly,4,Charter amendment: rename the Tax Assessor the Town Assessor,governance,other,,1029,417,westerly_1990_2024.pdf
+2003-06-17,Westerly,5,Charter amendment: independent audit,governance,other,,1202,255,westerly_1990_2024.pdf
+2005-03-01,Westerly,1,"Bonds for a new police station and a new public works highway garage, not more than $16,575,000",bond,public_safety,16575000,1388,930,westerly_1990_2024.pdf
+2005-03-01,Westerly,2,Charter amendment: appointed licensing board,governance,other,,1528,754,westerly_1990_2024.pdf
+2005-03-01,Westerly,3,Charter amendment: budget submission timelines,governance,other,,1865,398,westerly_1990_2024.pdf
+2007-05-08,Westerly,1,"Bonds for the Vision 2020 Phase II school building project, not to exceed $30,000,000",bond,schools,30000000,1276,1518,westerly_1990_2024.pdf
+2007-05-08,Westerly,2,"Bonds for highway and drainage improvements, not to exceed $5,000,000",bond,roads,5000000,1528,1252,westerly_1990_2024.pdf

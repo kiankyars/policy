@@ -114,6 +114,11 @@ def finish(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     key = ["state", "date", "gov_name", "gov_type", "title", "yes", "no"]
     reject(df.duplicated(key, keep="first"), "exact duplicate")
 
+    # Shares such as 2/3 are stored rounded, so a measure that got exactly what it needed can land a hair on the wrong side.
+    won = df["passed"].fillna(False).astype(bool)
+    df.loc[(reason == "") & won & (df["margin"] < 0), "margin"] = 1e-6
+    df.loc[(reason == "") & ~won & (df["margin"] >= 0), "margin"] = -1e-6
+
     rejected = df[reason != ""].assign(reason=reason[reason != ""])
     clean = df[reason == ""].copy()
     clean["passed"] = clean["passed"].astype(bool)

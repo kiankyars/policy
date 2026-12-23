@@ -27,14 +27,15 @@ def country(tmp_path, monkeypatch):
         for q in v[v.passed].itertuples():
             k = (q.date.year - 2000) * 12 + q.date.month - 1
             x[pos[q.gov_id], k + 12:] += effect
-        z = pd.DataFrame({"gov_id": np.repeat(ids, len(months)), "month": np.tile(months, towns), "zhvi": 1e5 * np.exp(x).ravel()})
+        z = pd.DataFrame({"gov_id": np.repeat(ids, len(months)), "month": np.tile(months, towns), "zhvi": 1e5 * np.exp(x).ravel(),
+                          "log_index": x.ravel(), "area_ratio": 1.0})
         (tmp_path / "votes").mkdir(exist_ok=True); (tmp_path / "out").mkdir(exist_ok=True)
         v.to_csv(tmp_path / "votes" / "s.csv.gz", index=False)
         z.to_parquet(tmp_path / "out" / "zhvi_city.parquet")
         yearly = z.assign(year=z.month.dt.year).groupby(["gov_id", "year"]).zhvi.mean().reset_index()
-        yearly.assign(log_index=np.log(yearly.zhvi), coverage=1.0).to_parquet(tmp_path / "out" / "hpi_area.parquet")
+        yearly.assign(log_index=np.log(yearly.zhvi), coverage=1.0, own_share=1.0).to_parquet(tmp_path / "out" / "hpi_area.parquet")
         monkeypatch.setattr(panel, "VOTE_DIRS", [tmp_path / "votes"])
-        monkeypatch.setattr(panel, "OUT", tmp_path / "out"); monkeypatch.setattr(analysis, "OUT", tmp_path / "out")
+        monkeypatch.setattr(panel, "OUT", tmp_path / "out")
         return analysis.build()[0]
     return make
 
