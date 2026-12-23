@@ -53,6 +53,9 @@ def main() -> None:
 data the sign of every government's margin on every day was flipped by a coin, so there is no true effect in it. The distances from
 the line, the sample sizes and the noise are the real ones.*
 
+*Added after the unblinding: the figures for dollars per dollar are about three times too good. Scrambling also cut the link between
+losing and trying again. See the end of [`deviations.md`](deviations.md).*
+
 **The sample.** {f['new_money']:,} votes on new or increased taxes and bonds, in {f['governments']:,} governments of {f['states']} states,
 from {f['first'][:4]} to {f['last'][:4]}. {f['within_5']:,} ended within 5 points of the line, {f['within_2']:,} within 2 points and
 {f['within_1']:,} within 1 point. Home values are known for {f['with_home_values_within_5']:,} of the votes within 5 points, budgets for

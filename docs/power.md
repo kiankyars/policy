@@ -4,6 +4,9 @@
 data the sign of every government's margin on every day was flipped by a coin, so there is no true effect in it. The distances from
 the line, the sample sizes and the noise are the real ones.*
 
+*Added after the unblinding: the figures for dollars per dollar are about three times too good. Scrambling also cut the link between
+losing and trying again. See the end of [`deviations.md`](deviations.md).*
+
 **The sample.** 36,199 votes on new or increased taxes and bonds, in 9,347 governments of 44 states,
 from 1973 to 2026. 10,107 ended within 5 points of the line, 4,245 within 2 points and
 2,103 within 1 point. Home values are known for 7,414 of the votes within 5 points, budgets for

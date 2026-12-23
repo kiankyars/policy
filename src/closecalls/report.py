@@ -62,8 +62,8 @@ def main(argv=None) -> str:
     folder = RESULTS / ("blind" if a.blind else "real")
     read = lambda n: pd.read_csv(folder / f"{n}.csv")
     f = json.loads((folder / "facts.json").read_text())
-    p, atlas, first, dollars, cred, tries, jump, method, explore, bench, places, value, loss = (read(n) for n in (
-        "primary", "atlas", "first_stage", "value_per_dollar", "credibility", "second_tries", "second_tries_jump", "method_test", "explore",
+    p, atlas, first, by_year, dollars, cred, tries, jump, method, explore, bench, places, value, loss = (read(n) for n in (
+        "primary", "atlas", "first_stage", "first_stage_by_year", "value_per_dollar", "credibility", "second_tries", "second_tries_jump", "method_test", "explore",
         "benchmarks", "composition", "measures_of_value", "after_a_loss"))
     prim = p[p["what"].str.startswith("PRIMARY")].set_index("spec")
     main_row, near_row = prim.loc["adjusted for prior trend"], prim[prim.index.str.contains("neighb")].iloc[0]
@@ -82,6 +82,10 @@ def main(argv=None) -> str:
             table([[r.headline, r.check, "" if r.p != r.p else f"{r.p:.3f}", r.verdict] for r in cred.itertuples()], ["Number", "Test", "p", "Verdict"]), ""]
     out += ["## What a yes did to the budget", "", "In percent of the government's yearly spending before the vote.", "",
             table([[r.who, r.measure, r.outcome.replace(" (log)", ""), num(r.est, r.y), interval(r, r.y), inside(r)] for r in first[first["est"].notna()].itertuples()], ["Governments", "Votes", "Outcome", "Effect", "95% interval", "Votes used"]), ""]
+    years = by_year[by_year["who"].eq("School districts") & by_year["measure"].eq("bonds")]
+    pick = lambda o, k: next(f"{num(r.est, r.y)} ({interval(r, r.y)})" for r in years[years["outcome"].eq(o) & years["at"].eq(k)].itertuples())
+    out += ["School bonds year by year. Year 0 is the budget year of the vote; the years before it should show nothing.", "",
+            table([[o, *[pick(o, k) for k in sorted(years["at"].unique())]] for o in years["outcome"].unique()], ["Outcome", *[f"Year {k}".replace("-", "−") for k in sorted(years["at"].unique())]]), ""]
     d = dollars[dollars["what"].str.startswith("dollars")]
     out += ["## Dollars of home value per dollar of bonds", "", "Zero: buyers think the projects are worth their taxes and no more. Money that was burned would show as −0.4 to −0.6. "
             "The row for all bonds that uses the size of each decides; it speaks mostly for large bonds. \"Cannot tell\" is no sign of waste.", "",
@@ -98,9 +102,15 @@ def main(argv=None) -> str:
             "What places do after losing by less than 5 points (a description, not an experiment):", "",
             table([[r.places, r.what, f"{100 * r.value:.0f}%" if r.unit == "share" else f"{r.value:.1f} {r.unit}", f"{r.n:,}"] for r in loss.itertuples()],
                   ["Places", "What", "Value", "Cases"]), ""]
-    out += ["## Against two published studies", "", "In percent of home values.", "",
-            table([[r.study, r.when, num(r.published, digits=1), num(r.est, digits=1), interval(r, digits=1), f"{r.p_gap:.2f}"] for r in bench.itertuples()],
+    out += ["## Against two published studies", "", "In percent of home values. The first study compares narrow winners with all narrow losers, as we do. The second leaves out "
+            "every loser that passes a bond in the next ten years, so its figures are not like for like.", "",
+            table([[r.study, r.when, num(r.published, digits=1), num(r.est, digits=1), interval(r, digits=1), "under 0.01" if r.p_gap < 0.01 else f"{r.p_gap:.2f}"] for r in bench.itertuples()],
                   ["Study", "When", "Published", "Here", "95% interval", "p of the gap"]), ""]
+    if (folder / "published_recipe.csv").exists():
+        t = read("published_recipe")
+        cell = lambda name, when: next(f"{num(r.est, digits=1)} ({interval(r, digits=1)})" for r in t[t["recipe"].eq(name) & t["when"].eq(when)].itertuples())
+        out += ["Added after the results were visible: the second study's recipe on our votes, changed one step at a time. Percent, unless index points are named.", "",
+                table([[name, *[cell(name, when) for when in t["when"].unique()]] for name in t["recipe"].unique()], ["Recipe", *[w.capitalize() for w in t["when"].unique()]]), ""]
     gap = lambda r, tag: "" if getattr(r, tag) != getattr(r, tag) else f"{num(getattr(r, tag), 'hv')} ({num(getattr(r, tag + '_lo'), 'hv')} to {num(getattr(r, tag + '_hi'), 'hv')})"
     out += ["## Can look-alike towns replace close votes?", "",
             "The same question answered without vote counts. The gap is the method's answer less the close-vote answer on the same votes. The fair gap allows for the "

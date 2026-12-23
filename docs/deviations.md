@@ -209,4 +209,28 @@ in them.
 
 # Decided after unblinding
 
-*Nothing yet.*
+**The order of things** (23 December 2026, UTC; each step is a commit). 03:26: code, scrambled tables and smallest detectable effects
+frozen (`8946e72`). 03:28: step one, real margins against facts from before the vote only (`ece11fc`). The pass mark said go on: for all
+votes the density test gives p = 0.058, the joint test of 12 traits 0.19, the joint test of changes before the vote 0.13. 03:28 to 03:32:
+step two, all outcomes.
+
+**Nothing in the estimates was changed after either step**: no vote, list, trait, rule or word. Five reviewers' scripts that share no code
+with the study ([`replication/`](../replication/)) give the same numbers on the real votes.
+
+What was found out, or added, afterwards:
+
+- **The slip in the blinding made no difference.** With the 32 votes with copied counts put back, the primary estimate moves from +0.239% to
+  +0.240%.
+- **The study can say far less about dollars per dollar than it promised.** `docs/power.md` gives $0.63 as the smallest effect it could
+  see. The scrambled data were wrong for this one number. Scrambling also cut the link between losing and trying again, so on them a
+  narrow yes brought new bond money worth 2.0% of home values. In truth half of the narrow losers win within three years, and a narrow yes
+  brings only 0.9% more. The error bar is three times as wide: the smallest effect that the study could see is about $1.90.
+- **City, town and county accounts show no trace of a yes.** After narrowly passed bonds the estimates for local taxes and for building
+  even have the wrong sign (-5.6% of the budget, p = 0.009, and -5.4%, p = 0.043). No state, period or kind of government drives them, and
+  they shrink as the window widens. We take them for noise in thin data and draw no conclusion about these budgets.
+- **Added, exploratory: the recipe of a published study on our votes** (`published_recipe.py`). Our result for school bonds contradicts
+  [Biasi, Lafortune and Schönholzer](https://docs.iza.org/dp16713.pdf), who find home prices 4.2% higher after five to eight years. They
+  compare winners with those losers that pass no bond in the next ten years; the table fixed in advance compares with all losers, so
+  it is not like for like. (The figures of Cellini, Ferreira and Rothstein are for all losers, like ours.) With their choice of losers,
+  their weights, their straight line and an index in points, taken together or one by one, our votes still show no gain. So the
+  difference lies in the votes or in the price index, and we cannot say which is right.
