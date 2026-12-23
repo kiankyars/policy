@@ -67,14 +67,16 @@ def main() -> None:
     SITE.mkdir(exist_ok=True)
     data = {"blind": a.blind, "facts": json.loads((folder / "facts.json").read_text())}
     for name in ("primary", "same_places", "measures_of_value", "event_study", "first_stage", "first_stage_by_year", "atlas", "balance", "checks", "credibility", "composition", "bins", "lines",
-                 "second_tries", "second_tries_jump", "per_lasting_yes", "value_per_dollar", "share_needed", "benchmarks", "method_test"):
+                 "second_tries", "second_tries_jump", "per_lasting_yes", "value_per_dollar", "share_needed", "benchmarks", "method_test", "explore"):
         f = folder / f"{name}.csv"
         if f.exists():
             data[name] = records(pd.read_csv(f))
     (SITE / "results.json").write_text(json.dumps(data, separators=(",", ":")))
+    print((SITE / "results.json").stat().st_size // 1024, "KB of results")
     if not a.blind:
         close_votes(pd.read_parquet(ROOT / "data" / "interim" / "wide.parquet")).to_csv(SITE / "close_votes.csv", index=False)
-    print((SITE / "results.json").stat().st_size // 1024, "KB of results;", (SITE / "close_votes.csv").stat().st_size // 1024, "KB of votes")
+        print((SITE / "close_votes.csv").stat().st_size // 1024, "KB of votes")
+
 
 if __name__ == "__main__":
     main()

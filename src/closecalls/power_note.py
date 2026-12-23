@@ -8,16 +8,18 @@ import json
 
 import pandas as pd
 
-from .analysis import RESULTS
+from .analysis import POWER, RESULTS
+from .calibrate import SPECS
 from .geo import ROOT
 
-UNITS = {"hv": (100, "%"), "zc": (100, "%"), "za": (100, "%"), "fh": (100, "%"), "pop": (100, "%"), "permits": (1, " homes per 1,000 people"),
-         "pupils": (100, "%")}
-NAMES = {"hv_3": "Home values, 3 years", "permits_1to3": "New homes permitted per 1,000 people, years 1-3", "pop_y5": "Population, 5 years",
-         "any_spend_after": "Total spending, years 1-3", "any_tax_after": "Local tax revenue, years 1-3"}
+UNITS = {"hv": (100, "%"), "zc": (100, "%"), "za": (100, "%"), "fh": (100, "%"), "pop": (100, "%"), "permits": (1, " homes"), "pupils": (100, "%")}
+PURPOSE = {"all": "**All purposes**", "schools": "Schools", "roads": "Roads", "public_safety": "Police, fire, courts", "parks_culture": "Parks, libraries, culture",
+           "water_sewer": "Water and sewers", "general": "General budget", "health": "Health"}
 
 
 def size(y: str, x: float) -> str:
+    if not x == x:
+        return "too few votes"
     k, unit = UNITS.get(y.split("_")[0], (1, "% of the budget"))
     if y.startswith("pupils_per"):
         k, unit = 1, " pupils"
@@ -29,19 +31,22 @@ def table(rows: list[list], head: list[str]) -> str:
     return "\n".join([line(head), line(["---"] * len(head)), *map(line, rows)])
 
 
+def read(name: str) -> pd.DataFrame | None:
+    f = RESULTS / name
+    return pd.read_csv(f) if f.exists() else None
+
+
 def main() -> None:
-    read = lambda n: pd.read_csv(RESULTS / "blind" / f"{n}.csv")
     f = json.loads((RESULTS / "blind" / "facts.json").read_text())
-    p, a, m, b = read("primary"), read("atlas"), read("first_stage"), read("balance")
-    prim = [[r.what.replace("PRIMARY: home", "**Primary:** home"), r.spec, size(r.y, r.smallest_detectable), f"{r.eff_left + r.eff_right:,}"]
-            for r in p.itertuples()]
+    p, a, m, d = (read(f"blind/{n}.csv") for n in ("primary", "atlas", "first_stage", "value_per_dollar"))
+    inside = lambda r: f"{r.eff_left + r.eff_right:,.0f}"
+    prim = [[r.what.replace("PRIMARY: home", "**Primary:** home"), r.spec, size(r.y, r.smallest_detectable), inside(r)] for r in p.itertuples()]
     eff = a[a["role"] == "effect"]
-    names = {"schools": "Schools", "roads": "Roads", "public_safety": "Police, fire, courts", "parks_culture": "Parks, libraries, culture",
-             "water_sewer": "Water and sewers", "general": "General budget", "health": "Health"}
-    byp = [[names[k], f"{g['close_votes'].iloc[0]:,}", *[size(r.y, r.smallest_detectable) if r.smallest_detectable == r.smallest_detectable else "too few"
-                                                         for r in g.itertuples()]] for k, g in eff.groupby("purpose", sort=False)]
-    mon = [[r.who, r.measure, r.outcome, size(r.y, r.smallest_detectable), f"{r.eff_left + r.eff_right:,}"]
-           for r in m[m["smallest_detectable"].notna() & m["who"].str.startswith("All")].itertuples()]
+    outcomes = list(dict.fromkeys(eff["outcome"]))
+    cell = lambda g, o: next((size(r.y, r.smallest_detectable) for r in g[g["outcome"] == o].itertuples()), "not tested")
+    by_purpose = [[PURPOSE[k], f"{int(g['close_votes'].max()):,}", *[cell(g, o) for o in outcomes]] for k, g in eff.groupby("purpose", sort=False)]
+    money = [[r.measure, r.outcome, size(r.y, r.smallest_detectable), inside(r)] for r in m[m["smallest_detectable"].notna() & m["who"].str.startswith("All")].itertuples()]
+    dollars = [[r.bonds, r.what.replace("dollars per dollar, ", ""), f"${r.smallest_detectable:.2f}", inside(r)] for r in d[d["what"].str.startswith("dollars per dollar")].itertuples()]
     out = f"""# What this study could have seen
 
 *Written by `python -m closecalls.power_note` from the scrambled data, before the real margins were switched on. In the scrambled
@@ -54,43 +59,57 @@ from {f['first'][:4]} to {f['last'][:4]}. {f['within_5']:,} ended within 5 point
 {f['with_budgets_within_5']:,}, population for {f['with_population_within_5']:,} and permits for {f['with_permits_within_5']:,}.
 
 **How to read the tables.** "Smallest effect" is the true effect that this study would find (at the 5% level) in four of five tries.
-A finding of "no effect" rules out effects larger than about this; it says nothing about smaller ones.
+A finding of "no effect" rules out effects larger than about this; it says nothing about smaller ones. Permits are homes per 1,000
+people and year.
 
 ## Main results
 
 {table(prim, ["Outcome", "Version", "Smallest effect", "Votes in the bandwidth"])}
 
+## Dollars of home value per dollar of bonds
+
+{table(dollars, ["Bonds", "Version", "Smallest effect", "Votes in the bandwidth"])}
+
 ## By purpose
 
-{table(byp, ["Purpose", "Votes within 5 points", *[r.outcome for r in eff.groupby("purpose", sort=False).get_group(eff["purpose"].iloc[0]).itertuples()]])}
+{table(by_purpose, ["Purpose", "Votes within 5 points", *outcomes])}
 
-Purposes with fewer than 200 votes within 5 points are not tested.
+"Not tested": fewer than 200 votes within 5 points have this outcome. Home values over all purposes are the primary estimate above.
 
 ## Budgets
 
-{table(mon, ["Governments", "Votes", "Outcome", "Smallest effect", "Votes in the bandwidth"])}
+All governments with yearly or five-yearly accounts.
+
+{table(money, ["Votes", "Outcome", "Smallest effect", "Votes in the bandwidth"])}
 """
-    cal = RESULTS / "calibration.csv"
-    if cal.exists():
-        c = pd.read_csv(cal)
-        rows = [[NAMES[r.outcome], int(r.runs), f"{100 * r.false_alarms:.0f}%", f"{r.stated_over_true:.2f}"] for r in c.itertuples() if r.outcome in NAMES]
+    c = read("calibration.csv")
+    if c is not None:
+        rows = [[r.outcome, int(r.runs), f"{100 * r.false_alarms:.0f}%", size(SPECS[r.outcome][0], POWER * r.stated_error) if not r.outcome.startswith("people") else "",
+                 f"{r.stated_over_true:.2f}"] for r in c.itertuples()]
         out += f"""
 ## Are the error bars honest?
 
 The whole estimate was repeated on many different scramblings, where the truth is zero. Honest 95% intervals miss zero in about 5% of
-them. The last column compares the error the method states with the spread it really has: above 1 is cautious.
+them. The last column compares the error the method states with the spread it really has: above 1 is cautious. The smallest effect here
+is the typical one over all scramblings; the tables above show a single one.
 
-{table(rows, ["Outcome", "Scramblings", "False alarms", "Stated error / true spread"])}
+{table(rows, ["Outcome", "Scramblings", "False alarms", "Smallest effect", "Stated error / true spread"])}
 """
-    cal = RESULTS / "calibration_neighbours.csv"
-    if cal.exists():
-        c = pd.read_csv(cal)
-        rows = [[NAMES[r.outcome], {"gov_id": "government", "county": "county"}[r.clustered_by], int(r.runs), f"{100 * r.false_alarms:.0f}%",
-                 f"{r.stated_over_true:.2f}"] for r in c.itertuples() if r.outcome in NAMES]
+    c = read("calibration_neighbours.csv")
+    if c is not None:
+        rows = [[r.outcome, {"gov_id": "government", "county": "county"}[r.clustered_by], int(r.runs), f"{100 * r.false_alarms:.0f}%", f"{r.stated_over_true:.2f}"] for r in c.itertuples()]
         out += f"""
-A harder test: every vote in a county on one day gets the same coin, as if neighbours, who share a housing market, always chose alike.
+A harder test: every vote in a county on one day gets the same coin, as if neighbors, who share a housing market, always chose alike.
 
 {table(rows, ["Outcome", "Error bars clustered by", "Scramblings", "False alarms", "Stated error / true spread"])}
+"""
+    c = read("calibration_joint.csv")
+    if c is not None:
+        rows = [[r.outcome, int(r.runs), f"{100 * r.false_alarms:.0f}%", f"{100 * r.at_1_percent:.1f}%"] for r in c.itertuples()]
+        out += f"""
+The tests that look at many facts at once, and the dollars per dollar. A headline number is called "not credible" at the 1% level.
+
+{table(rows, ["Test", "Scramblings", "Alarms at the 5% level", "Alarms at the 1% level"])}
 """
     (ROOT / "docs" / "power.md").write_text(out)
     print(out)
