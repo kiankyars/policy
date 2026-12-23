@@ -102,7 +102,10 @@ def same_places(v):
 
 
 def measures_of_value(v):
-    """The primary estimate on each home-value index, and where the index describes the government's own homes."""
+    """The primary estimate on each home-value index, and where the index describes the government's own homes.
+
+    About one vote in a hundred is in neither the "80%+" nor the "wider area" row: the area of its Zillow city is not known.
+    """
     s = sample_new_money(v)
     own = s[s["hv_own"] >= 0.8]
     seam = s[~s["date"].between("2009-02-01", "2012-08-31")]
@@ -305,15 +308,16 @@ def credibility(v):
 def composition(v, by=("state", "gov_type", "hv_source", "purpose", "mechanism", "threshold")):
     """Whose votes the primary estimate rests on: shares of its weight, and of the governments that ask often."""
     s = sample_new_money(v)
+    s = s.assign(first=first_asks(s), days=s.groupby("gov_id")["date"].transform("nunique"), threshold=s["threshold"].round(1))
     s = s[s[["hv_3", *ADJ]].notna().all(axis=1) & (s["margin"].abs() <= 30)]
-    s = s.assign(w=government_day_weights(s), first=first_asks(s), threshold=s["threshold"].round(1))
+    s = s.assign(w=government_day_weights(s))
     h = rd(s, "hv_3", covs=ADJ)["h"]
     s = s[s["margin"].abs() < h]
     s["k"] = s["w"] * (1 - s["margin"].abs() / h)
     total = s["k"].sum()
     rows = [dict(by=b, group=str(g), share=k / total, votes=int((s[b] == g).sum())) for b in by for g, k in s.groupby(b)["k"].sum().sort_values(ascending=False).items()]
-    days = s.groupby("gov_id")["date"].transform("nunique")
-    rows += [dict(by="how often", group="places with three or more vote days", share=s.loc[days >= 3, "k"].sum() / total, votes=int((days >= 3).sum())),
+    often = s["days"] >= 3
+    rows += [dict(by="how often", group="places with new-money votes on three or more days on file", share=s.loc[often, "k"].sum() / total, votes=int(often.sum())),
              dict(by="how often", group="no new-money vote in the three years before", share=s.loc[s["first"], "k"].sum() / total, votes=int(s["first"].sum()))]
     return pd.DataFrame(rows)
 

@@ -31,6 +31,9 @@ No bot check was defeated and no closed data was used. These are the lapses we k
 | Also in tracing the pairs, about a dozen sites got two or three requests closer together than their robots files ask (5 to 30 seconds). | Slowed down when noticed. |
 | Three files were first taken from other people's GitHub repositories (California's 1995 votes and two copies of a price index). | Replaced by the original sources, compared, and deleted. |
 
+One rule about the analysis was also broken: a reviewer saw the real result of eight votes next to their later home values before the
+analysis was frozen. [`deviations.md`](deviations.md) says how and what followed.
+
 ## Choices a reader may want to know about
 
 - The results sites of Virginia, Connecticut and South Carolina ask crawlers that collect AI training data to stay away and allow all

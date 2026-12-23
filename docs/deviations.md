@@ -5,6 +5,11 @@ Everything in the first part was decided **before** the real results were visibl
 scrambled in anything that touched an outcome. Four independent reviewers, each with their own code, rebuilt the study on scrambled
 data; most of the later changes come from them.
 
+**One slip in the blinding.** While looking for copied counts, one reviewer printed the real counts of 26 votes after having printed the
+later home-value changes of the same votes, and so saw the true result of eight votes together with their outcome. The reviewer stopped,
+reported it and changed nothing because of it. All eight are among the 32 votes that were then left out because two elections or two
+places show the same counts.
+
 # Decided before unblinding
 
 ## Which votes count
@@ -16,7 +21,8 @@ data; most of the later changes come from them.
 | **Massachusetts town-election votes are left out** and appear only in a robustness row. State-election-day votes stay. | The state revenue department's list loses defeats. On state election days, where the state's own results site is complete, it holds 131 of 150 wins but only 56 of 131 defeats. Nothing completes it for spring town elections. |
 | Texas city and county bonds before September 2002, and LandVote's Missouri measures, are left out. | Two failures in the first hundred Texas bonds on file, about one in five afterwards. All 25 Missouri measures on file passed. |
 | **A vote that two lists hold counts once**: Ohio's three lists against each other, and LandVote against every other list. A copy is a question of the same place and kind in the same week whose yes share is within three points, or one with identical counts within 45 days; copies are paired one to one. The better list's copy stays, unless its years failed the screen. What it does not know (new or renewed, for what purpose) is taken from the other copy. | About 2,800 Ohio votes and 434 LandVote votes were on file twice. Where each Ohio list has a single question, the lists never disagree about the winner. |
-| **Seventy-one hand repairs** (`repairs.csv`): counts that belong to another place, one question entered twice, a vote filed under a neighbor, a wrong label, a yes that lowers a tax. Each line gives its reason. | Found by checks on titles, counts, population and other lists, never on outcomes. |
+| **A hundred and three hand repairs** (`repairs.csv`): counts that belong to another place, one question entered twice, a vote filed under a neighbor, a wrong label, a yes that lowers a tax. Each line gives its reason. | Found by checks on titles, counts, population and other lists, never on outcomes. |
+| Where a place shows the same two counts at two elections, or two places show the same two counts on one day, both votes are left out (32 votes, among the repairs). | One of the two is a copying error in the list, and nothing on file says which. |
 | Votes in which yes lowers or ends a tax, or only swaps old debt for new, are left out of "new or increased taxes and bonds". Votes in a named zone of a place count only if at least six ballots were cast per hundred residents of the whole place. | A yes to those does not mean more money, and a few dozen landowners do not speak for a city. |
 | Special districts (fire, library, hospital and so on) are left out of the outcome analysis. They stay in the vote files. | They have no common id to link to outcomes. |
 | School districts' questions all count as "schools". | A stadium or an arts center built by a school district was being filed under parks. |

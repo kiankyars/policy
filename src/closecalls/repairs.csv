@@ -70,3 +70,35 @@ or_osba,1998-11-03,S4108430,1419,3172,gov,S4108310,Monroe 1J: county and bond si
 or_osba,2006-11-07,S4108430,2530,4061,gov,S4108310,Monroe 1J: county and bond size fit Molalla River
 or_osba,2010-11-02,S4108430,2986,4024,gov,S4108310,Monroe 1J: county and bond size fit Molalla River
 tx_brb,2016-05-07,S4840770,493,485,drop,,Somerville schools: the exact reverse of the count of November 2014; local news reports 327 to 312
+mi_treasury,2014-11-04,S2610200,980,768,drop,,Coleman schools: the same two counts in November 2014 and November 2024; one is a copy and we cannot tell which
+mi_treasury,2024-11-05,S2610200,980,768,drop,,Coleman schools: the same two counts in November 2014 and November 2024; one is a copy and we cannot tell which
+mi_treasury,1998-12-08,S2611030,944,1139,drop,,Crawford AuSable schools: the same two counts in December 1998 and June 1999; one is a copy and we cannot tell which
+mi_treasury,1999-06-14,S2611030,944,1139,drop,,Crawford AuSable schools: the same two counts in December 1998 and June 1999; one is a copy and we cannot tell which
+ny_nysed,2022-05-17,S3614340,827,336,drop,,Hicksville schools: the same two counts in May 2022 and May 2023; one is a copy and we cannot tell which
+ny_nysed,2023-05-16,S3614340,827,336,drop,,Hicksville schools: the same two counts in May 2022 and May 2023; one is a copy and we cannot tell which
+tx_brb,2018-05-05,S4809720,993,1139,drop,,Beeville schools: the same two counts in May 2018 and November 2019; one is a copy and we cannot tell which
+tx_brb,2019-11-05,S4809720,993,1139,drop,,Beeville schools: the same two counts in May 2018 and November 2019; one is a copy and we cannot tell which
+tx_brb,2013-05-11,S4810710,2895,1079,drop,,Boerne schools: the same two counts in May 2013 and May 2016; one is a copy and we cannot tell which
+tx_brb,2016-05-07,S4810710,2895,1079,drop,,Boerne schools: the same two counts in May 2013 and May 2016; one is a copy and we cannot tell which
+tx_brb,2022-05-07,S4821720,1073,1402,drop,,Greenville schools: the same two counts in May 2022 and November 2022; one is a copy and we cannot tell which
+tx_brb,2022-11-08,S4821720,1073,1402,drop,,Greenville schools: the same two counts in May 2022 and November 2022; one is a copy and we cannot tell which
+tx_brb,2019-05-04,S4828350,68,288,drop,,Louise schools: the same two counts in May 2019 and May 2022; one is a copy and we cannot tell which
+tx_brb,2022-05-07,S4828350,68,288,drop,,Louise schools: the same two counts in May 2019 and May 2022; one is a copy and we cannot tell which
+tx_brb,1996-09-21,S4830390,1528,306,drop,,Mesquite schools: the same two counts in September 1996 and December 1999; one is a copy and we cannot tell which
+tx_brb,1999-12-11,S4830390,1528,306,drop,,Mesquite schools: the same two counts in September 1996 and December 1999; one is a copy and we cannot tell which
+tx_brb,2019-05-04,S4834550,741,1023,drop,,Pecos-Barstow-Toyah schools: the same two counts in May 2019 and November 2019; one is a copy and we cannot tell which
+tx_brb,2019-11-05,S4834550,741,1023,drop,,Pecos-Barstow-Toyah schools: the same two counts in May 2019 and November 2019; one is a copy and we cannot tell which
+tx_brb,2012-05-12,S4842690,104,16,drop,,Three Rivers schools: the same two counts in May 2012 and November 2014; one is a copy and we cannot tell which
+tx_brb,2014-11-04,S4842690,104,16,drop,,Three Rivers schools: the same two counts in May 2012 and November 2014; one is a copy and we cannot tell which
+tx_brb,2019-05-04,S4843290,410,415,drop,,Westwood schools: the same two counts in May 2019 and November 2019; one is a copy and we cannot tell which
+tx_brb,2019-11-05,S4843290,410,415,drop,,Westwood schools: the same two counts in May 2019 and November 2019; one is a copy and we cannot tell which
+tx_brb,1997-10-25,S4843720,2525,819,drop,,Uvalde schools: the same two counts in October 1997 and May 2000; one is a copy and we cannot tell which
+tx_brb,2000-05-06,S4843720,2525,819,drop,,Uvalde schools: the same two counts in October 1997 and May 2000; one is a copy and we cannot tell which
+tx_brb,2007-11-06,S4807980,307,157,drop,,Alto and Orange Grove show the same two counts; the true owner is unknown
+tx_brb,2007-11-06,S4833720,307,157,drop,,Alto and Orange Grove show the same two counts; the true owner is unknown
+tx_brb,2018-05-05,S4821600,215,136,drop,,Grape Creek and Hawkins show the same two counts; the true owner is unknown
+tx_brb,2018-05-05,S4822770,215,136,drop,,Grape Creek and Hawkins show the same two counts; the true owner is unknown
+tx_brb,2025-05-03,S4899130,293,81,drop,,Benavides and Bremond show the same two counts; the true owner is unknown
+tx_brb,2025-05-03,S4811250,293,81,drop,,Benavides and Bremond show the same two counts; the true owner is unknown
+tx_brb,2025-05-03,S4833420,164,84,drop,,Oglesby and Robert Lee show the same two counts; the true owner is unknown
+tx_brb,2025-05-03,S4837380,164,84,drop,,Oglesby and Robert Lee show the same two counts; the true owner is unknown

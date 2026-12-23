@@ -85,10 +85,13 @@ def drop_repeats(v: pd.DataFrame, sound: pd.Series | None = None, gap: float = 3
 
 
 def county_of(gov_id: pd.Series) -> pd.Series:
-    """State and county of a government; the government itself where the county is unknown."""
-    g = load_govs().dropna(subset=["county"]).drop_duplicates("gov_id").set_index("gov_id")["county"].astype(str)
+    """The county code of a government; the government itself where the code is missing or belongs to another state.
+
+    Names will not do: school districts write "Contra Costa County" where cities write "CONTRA COSTA".
+    """
+    g = load_govs().dropna(subset=["county_fips"]).drop_duplicates("gov_id").set_index("gov_id")["county_fips"].astype(str)
     c = gov_id.map(g)
-    return (gov_id.str[1:3] + "-" + c).where(c.notna(), gov_id)
+    return c.where(c.str[:2].eq(gov_id.str[1:3]), gov_id)
 
 
 NEW_ENGLAND = ("09", "23", "25", "33", "44", "50")
