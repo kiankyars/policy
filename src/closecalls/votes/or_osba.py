@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -43,10 +44,13 @@ NAMES = {  # the table's short names -> names the federal school list uses
 
 def fetch() -> None:
     """The table is drawn by a script, so the export needs a browser (Playwright): see or_osba_export.js."""
-    if any((DIR / "pages").glob("*")):
+    pages, part = DIR / "pages", DIR / "pages.part"
+    if pages.exists():
         return
+    shutil.rmtree(part, ignore_errors=True)
     root = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True, check=True).stdout.strip()
-    subprocess.run(["node", str(Path(__file__).with_name("or_osba_export.js")), str(DIR / "pages")], check=True, env={**os.environ, "NODE_PATH": root})
+    subprocess.run(["node", str(Path(__file__).with_name("or_osba_export.js")), str(part)], check=True, env={**os.environ, "NODE_PATH": root})
+    part.rename(pages)                                          # only a complete export gets this name
 
 
 def read() -> pd.DataFrame:

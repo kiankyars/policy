@@ -297,6 +297,10 @@ School bonds year by year. Year 0 is the budget year of the vote; the years befo
 
 *Added after the results were visible.* The plan's list of main numbers left these figures out, so they faced the five tests only now.
 
+- Building and equipment, year 1: **not credible** (chance of having data)
+- Building and equipment, year 2: passes, with a warning (same kind of places on both sides, chance of having data)
+- New borrowing, year of the vote: passes all five
+
 | School bonds | Test | p | Verdict |
 | --- | --- | --- | --- |
 | Building and equipment, year 1 | nothing before the vote | 0.261 | passes |
@@ -315,7 +319,7 @@ School bonds year by year. Year 0 is the budget year of the vote; the years befo
 | New borrowing, year of the vote | no pile-up at the line | 0.754 | passes |
 | New borrowing, year of the vote | chance of having data | 0.117 | passes |
 
-The test on missing data fails for a plain reason: there are no accounts for the oldest votes and none yet for the newest, and winners and losers are not spread evenly over those years. Of the votes of 1993 to 2021, 99.7% have their accounts, and there the test passes (p = 0.11). The figures stay the same:
+By our rule a failed test makes a number "not credible". We keep the building figure, because the test on missing data fails for a plain reason: there are no accounts for the oldest votes and none yet for the newest, and winners and losers are not spread evenly over those years. Of the votes of 1993 to 2021, 99.7% have the accounts of year 1, and there the test passes (p = 0.11). The figures hardly change:
 
 | In percent of the budget | All votes | Votes of 1993 to 2021 |
 | --- | --- | --- |
@@ -368,9 +372,9 @@ The secondary family. q is the false-discovery rate over all lines.
 
 ## After a narrow no
 
-Of the 1,771 votes lost by less than 2 points, 66% were followed within three years by another question about new money for the same purpose, and 50% by a win: 61% in school districts, 30% in cities, towns and counties. For a school district, every school tax or bond counts as the same purpose. Some later votes are missing from our lists or are filed as renewals, so these shares are floors.
+Of the 1,771 votes lost by less than 2 points, 66% were followed within three years by another question about new money for the same purpose, and 50% by a win: 61% in school districts, 30% in cities, towns and counties. For a school district, every new school tax or bond counts as the same purpose. Some later votes are missing from our lists or are filed as renewals, which makes these shares too low. Some votes of unknown kind are renewals, which makes them too high.
 
-Winning a vote rather than losing it adds 0.47 measures won within three years. The table below describes what places do after they lose by less than 5 points. One case is one day on which a place lost. The next try is the next question about new money for the same purpose.
+Winning a vote rather than losing it adds 0.47 measures won within three years. The table below describes what places do after they lose by less than 5 points. One case is one day on which a place lost. The next try is the next question about new money for the same purpose. Of the same kind means a bond after a bond or a tax after a tax.
 
 |  | All | School districts | Cities, towns and counties | All, bonds | All, taxes | Ohio | All but Ohio |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -380,6 +384,7 @@ Winning a vote rather than losing it adds 0.47 measures won within three years. 
 | share that win the next question within 3 years | 36% | 43% | 23% | 39% | 33% | 34% | 37% |
 | share that win any later question within 3 years | 45% | 57% | 25% | 51% | 40% | 47% | 45% |
 | share that win any later question of the same kind within 3 years | 42% | 53% | 24% | 47% | 38% | 43% | 42% |
+| share that win any later question known to be new within 3 years | 42% | 54% | 21% | 50% | 35% | 43% | 41% |
 | months until the next question, median | 8.0 months | 6.9 months | 12.0 months | 8.0 months | 8.0 months | 6.0 months | 11.0 months |
 | share of next tries that win | 56% (2,315) | 55% (1,787) | 59% (528) | 56% (1,182) | 57% (1,133) | 49% (808) | 60% (1,507) |
 | points gained at the next try, average | 3.9 points | 3.5 points | 5.3 points | 3.7 points | 4.1 points | 2.5 points | 4.7 points |

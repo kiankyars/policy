@@ -25,12 +25,10 @@ Wright (it has Clayton's vote of May 2007, which the report does not count). Fir
 """
 from __future__ import annotations
 
-import subprocess
-
 import pandas as pd
 
 from ..geo import RAW
-from .common import save
+from .common import curl, save
 
 FILE = RAW / "ia_doe" / "local_option_history.xls"
 URL = "https://educate.iowa.gov/media/1488/download?inline"
@@ -41,8 +39,7 @@ def fetch() -> None:
     if FILE.exists():
         return
     FILE.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["curl", "-fsSL", "-m", "120", "--retry", "4", "--retry-all-errors", "-A", "natural-experiments-research/0.1",
-                    "-o", str(FILE), URL], check=True)
+    curl(FILE, "--retry", "4", "--retry-all-errors", URL)
 
 
 def load() -> pd.DataFrame:

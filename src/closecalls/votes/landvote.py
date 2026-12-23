@@ -37,14 +37,13 @@ percent of the property tax bill, not of value.
 from __future__ import annotations
 
 import re
-import subprocess
 
 import numpy as np
 import pandas as pd
 
 from ..geo import RAW, STATE_FIPS, load_govs, place_keys
 from ..purpose import purpose_from_text, renewal_from_text
-from .common import save
+from .common import curl, save
 
 DIR = RAW / "landvote"
 FILE = DIR / "measures.csv"
@@ -95,11 +94,8 @@ def fetch() -> None:
     if FILE.exists():
         return
     DIR.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        ["curl", "-sS", "-L", "--max-time", "120", "-A", "natural-experiments-research/0.1", "-o", str(FILE), "-G",
-         "https://tpl.quickbase.com/db/ba72nhu5n", "--data-urlencode", "a=q", "--data-urlencode", f"clist={FIELDS}",
-         "--data-urlencode", "query={'3'.GT.'0'}", "--data-urlencode", "slist=3", "--data-urlencode", "opts=csv",
-         "--data-urlencode", "dlta=mog"], check=True)
+    curl(FILE, "-G", "https://tpl.quickbase.com/db/ba72nhu5n", "--data-urlencode", "a=q", "--data-urlencode", f"clist={FIELDS}",
+         "--data-urlencode", "query={'3'.GT.'0'}", "--data-urlencode", "slist=3", "--data-urlencode", "opts=csv", "--data-urlencode", "dlta=mog")
 
 
 def _mechanism(kind: str, comment: str, text: str) -> str:

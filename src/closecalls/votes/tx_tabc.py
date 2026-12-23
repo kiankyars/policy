@@ -77,7 +77,7 @@ from pathlib import Path
 import pandas as pd
 
 from ..geo import RAW
-from .common import save
+from .common import curl, save
 
 DIR = RAW / "tx_tabc"
 SCANS = Path(__file__).with_name("tx_tabc_scans.csv")       # the scanned lists, read page by page by eye
@@ -177,7 +177,7 @@ def fetch(whole: bool = False) -> None:
             time.sleep(3)
     for p in CURRENT.values():
         if not (DIR / Path(p).name).exists():
-            (DIR / Path(p).name).write_bytes(_curl(SITE + p))
+            curl(DIR / Path(p).name, SITE + p)
             time.sleep(2)
     for name, (t, path) in WHOLE.items() if whole else []:
         if not (library / name).exists():

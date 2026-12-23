@@ -39,7 +39,7 @@ from bs4 import BeautifulSoup
 from ..geo import RAW
 from ..purpose import purpose_from_text
 from ..schema import computed_result
-from .common import save
+from .common import curl, save
 
 DIR = RAW / "ri_local"
 HERE = Path(__file__).parent
@@ -99,7 +99,7 @@ def fetch() -> None:
             continue
         out.parent.mkdir(parents=True, exist_ok=True)
         if "westerlyri.gov" in url:                    # answers 404 to the HEAD request that fetch.sh sends first, but serves the file
-            subprocess.run(["curl", "-fsSL", "-A", "natural-experiments-research/0.1", "-o", str(out), url], check=True)
+            curl(out, url)
         else:
             subprocess.run(["bash", str(sh), url, str(out)], check=True)
         if out.suffix == ".zip":

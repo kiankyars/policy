@@ -30,7 +30,7 @@ import pandas as pd
 from ..geo import GOVS, RAW
 from ..purpose import purpose_from_text
 from ..schema import computed_result
-from .common import save
+from .common import curl, save
 
 DIR = RAW / "nm_sos"
 _ = re.IGNORECASE
@@ -41,13 +41,12 @@ RESULTS = {"2014-11-04": 2, "2016-11-08": 84, "2018-11-06": 2698, "2019-11-05": 
 
 def fetch() -> None:
     """The results files."""
-    import subprocess
     import time
     DIR.mkdir(parents=True, exist_ok=True)
     for e in RESULTS.values():
         f = DIR / f"nm_{e}_STATE.csv"
         if not f.exists():
-            subprocess.run(["curl", "-sSL", "--fail", "--max-time", "100", "-A", "natural-experiments-research/0.1", "-o", str(f), URL.format(e)], check=True)
+            curl(f, URL.format(e))
             time.sleep(1)
 
 

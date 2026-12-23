@@ -34,15 +34,21 @@ DAYS = """20071106 20080219 20080311 20080422 20080520 20080819 20081104 2009020
 GUIDE_KEEP = ("RaceID", "ElectionID", "Name", "MeasureName", "ShortDescription", "BallotTitle", "Jurisdiction", "JurisdictionID", "MultiCounty", "CountyDisplay", "CountyCode")
 
 
+FAILED = []                                              # addresses that gave no answer, half a file or a server error
+
+
 def get(url: str, out: Path, wait: float = 1.0) -> bool:
     """Download to `out` unless it is there. A refusal (401, 403) stops the run; a missing page is reported and skipped."""
     if out.exists() and out.stat().st_size > 0:
         return True
     out.parent.mkdir(parents=True, exist_ok=True)
     part = out.with_name(out.name + ".part")
-    code = subprocess.run(["curl", "-sS", "-L", "--max-time", "120", "-A", UA, "-o", str(part), "-w", "%{http_code}", url], capture_output=True, text=True).stdout
+    r = subprocess.run(["curl", "-sS", "-L", "--max-time", "120", "-A", UA, "-o", str(part), "-w", "%{http_code}", url], capture_output=True, text=True)
+    code = r.stdout
     time.sleep(wait)
-    if code == "200":
+    if r.returncode or code >= "500":
+        FAILED.append(url)
+    elif code == "200":
         part.rename(out)
         return True
     part.unlink(missing_ok=True)
@@ -107,6 +113,8 @@ def state() -> None:
                             b = re.search(r'id="BallotTitle\d+".*?<p>(.*?)</p>', read(page), re.S)
                             out.parent.mkdir(exist_ok=True)
                             json.dump({"id": i, "election": e, "county": c, "jurisdiction": head, "ballot": plain(b.group(1)) if b else ""}, open(out, "w", encoding="utf-8"))
+    if FAILED:
+        sys.exit(f"{len(FAILED)} downloads failed")
 
 
 def _king_page(s: str) -> tuple[str, str]:
@@ -175,6 +183,8 @@ def counties() -> None:
                 get(f"{PIERCE_SITE}/DocumentCenter/{old}View/{n}", PIERCE / "docs" / f"{y}_{'H' if old else ''}{n}.pdf", 10)
     for n in [*PIERCE_RESULTS.values(), "2019_81369", "2021_102430", "2021_106836", "2021_107886"]:          # results, voters' pamphlets
         get(f"{PIERCE_SITE}/DocumentCenter/View/{n[5:]}", PIERCE / "docs" / f"{n}.pdf", 10)
+    if FAILED:
+        sys.exit(f"{len(FAILED)} downloads failed")
 
 
 if __name__ == "__main__":

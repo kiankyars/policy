@@ -224,7 +224,8 @@ votes the density test gives p = 0.058, the joint test of 12 traits 0.19, the jo
 step two, all outcomes.
 
 **Nothing in the estimates was changed after either step**: no vote, list, trait or rule. One planned sentence was dropped and one overlooked
-rule was applied late, as explained below. Mistakes in the data that were found since then are listed here and left as they are. Five
+rule was applied late, as explained below. Mistakes in the data that were found since then are listed here and left as they are, except
+that the yearly tables of road deaths and building permits were made again (last section). Five
 reviewers' scripts that share no code with the study ([`replication/`](../replication/)) give the same numbers on the real votes: 409 of 410 agree to
 within a twentieth of their error bar. The scripts start from our linked votes and yearly tables, so they do not check how those were made.
 The headlines of the page and the README were written after the results were visible. The words for each kind of result were not.
@@ -253,11 +254,14 @@ The headlines of the page and the README were written after the results were vis
   place.)
 - **The clearest figure of the study was not on our list of main numbers.** What a school bond builds is in the headline, but the five tests were
   planned for home values, new homes, population, and the spending and taxes of all places together. A reviewer noticed. We then ran the tests on
-  the school bond figures (`school_tests.py`). Building in the first year passes three of them, gets a warning on the traits (p = 0.02) and falls
-  below our bar on missing data (p = 0.003). The reason is plain: there are no accounts for the oldest votes and none yet for the newest, and
-  winners and losers are not spread evenly over those years. Of the votes of 1993 to 2021, 99.7% have their accounts. There the test passes
-  (p = 0.11), and the figure is the same: +22.7% of the budget instead of +22.6%. Building in the second year gets two warnings, borrowing in the
-  year of the vote none.
+  the school bond figures (`school_tests.py`). Building in the first year passes three of them, gets a warning on the traits (p = 0.02) and fails
+  the one on missing data (p = 0.003). By our rule that makes it "not credible". We keep it, because the reason is plain: there are no accounts
+  for the oldest votes and none yet for the newest, and winners and losers are not spread evenly over those years. Of the votes of 1993 to 2021,
+  99.7% have their accounts. There the test passes (p = 0.11), and the figure is the same: +22.7% of the budget instead of +22.6%. Building in the
+  second year gets two warnings, borrowing in the year of the vote none.
+- **The shares after a narrow no are not lower limits.** We had written "at least" before them, because our lists lack some later votes. But later
+  votes of unknown kind count as new, and some of those are renewals. Counting only later votes known to be new, 54% instead of 57% of the school
+  losses within five points were followed by a win within three years, and 21% instead of 25% of the others (`after_a_loss.csv`).
 - **City, town and county accounts cannot be trusted near the line.** After narrowly passed bonds the estimates for local taxes and for building
   have the wrong sign: -5.6% of the budget (p = 0.009) and -5.4% (p = 0.043). A yes to a bond should not lower either. Leaving out any one state
   or period leaves most of the figure for taxes. The votes of 2003 to 2009 are behind the one for building: without them it is -0.4%

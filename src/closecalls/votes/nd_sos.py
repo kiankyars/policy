@@ -36,7 +36,6 @@ import csv
 import io
 import json
 import re
-import subprocess
 import sys
 import time
 
@@ -45,7 +44,7 @@ import pandas as pd
 from ..geo import RAW
 from ..purpose import purpose_from_text
 from ..schema import computed_result
-from .common import save
+from .common import curl, save
 
 DIR = RAW / "nd_sos"
 EXPORT = "https://results.sos.nd.gov/ResultsExport.aspx"
@@ -318,7 +317,7 @@ def fetch() -> None:
         for name, call in calls.items():
             out = DIR / f"{day.replace('-', '')}_{name}.json"
             if not out.exists():
-                subprocess.run(["curl", "-sSfL", "--max-time", "60", "-A", AGENT, "-o", str(out), API + call], check=True)
+                curl(out, API + call)
                 time.sleep(1.1)
 
 

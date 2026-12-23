@@ -4,6 +4,7 @@ share that ask again within one year,0.23986828774062816,share,3948,all
 share that win the next question within 3 years,0.18034447821681865,share,3948,all
 share that win any later question within 3 years,0.21732522796352582,share,3948,all
 share that win any later question of the same kind within 3 years,0.1879432624113475,share,3948,all
+share that win any later question known to be new within 3 years,0.2013677811550152,share,3948,all
 "months until the next question, median",9.888304862023652,months,1445,all
 share of next tries that win,0.49273356401384083,share,1445,all
 "points gained at the next try, average",2.0824740632229797,points,1445,all
@@ -23,6 +24,7 @@ share that ask again within one year,0.306425702811245,share,2490,school distric
 share that win the next question within 3 years,0.221285140562249,share,2490,school districts
 share that win any later question within 3 years,0.26947791164658635,share,2490,school districts
 share that win any later question of the same kind within 3 years,0.22570281124497993,share,2490,school districts
+share that win any later question known to be new within 3 years,0.25783132530120484,share,2490,school districts
 "months until the next question, median",8.508541392904073,months,1123,school districts
 share of next tries that win,0.4906500445235975,share,1123,school districts
 "points gained at the next try, average",2.1726215079679565,points,1123,school districts
@@ -42,6 +44,7 @@ share that ask again within one year,0.1262002743484225,share,1458,"cities, town
 share that win the next question within 3 years,0.11042524005486969,share,1458,"cities, towns and counties"
 share that win any later question within 3 years,0.12825788751714678,share,1458,"cities, towns and counties"
 share that win any later question of the same kind within 3 years,0.12345679012345678,share,1458,"cities, towns and counties"
+share that win any later question known to be new within 3 years,0.10493827160493827,share,1458,"cities, towns and counties"
 "months until the next question, median",11.957950065703022,months,322,"cities, towns and counties"
 share of next tries that win,0.5,share,322,"cities, towns and counties"
 "points gained at the next try, average",1.7680778506496615,points,322,"cities, towns and counties"
@@ -61,6 +64,7 @@ share that ask again within one year,0.24562334217506632,share,1885,"all, bonds"
 share that win the next question within 3 years,0.176657824933687,share,1885,"all, bonds"
 share that win any later question within 3 years,0.21644562334217507,share,1885,"all, bonds"
 share that win any later question of the same kind within 3 years,0.18885941644562335,share,1885,"all, bonds"
+share that win any later question known to be new within 3 years,0.21220159151193635,share,1885,"all, bonds"
 "months until the next question, median",8.968462549277266,months,702,"all, bonds"
 share of next tries that win,0.47435897435897434,share,702,"all, bonds"
 "points gained at the next try, average",1.7674481622847797,points,702,"all, bonds"
@@ -80,6 +84,7 @@ share that ask again within one year,0.23460979156568104,share,2063,"all, taxes"
 share that win the next question within 3 years,0.18371303926320892,share,2063,"all, taxes"
 share that win any later question within 3 years,0.21812893843916625,share,2063,"all, taxes"
 share that win any later question of the same kind within 3 years,0.18710615608337372,share,2063,"all, taxes"
+share that win any later question known to be new within 3 years,0.19146873485215704,share,2063,"all, taxes"
 "months until the next question, median",11.957950065703022,months,743,"all, taxes"
 share of next tries that win,0.5100942126514132,share,743,"all, taxes"
 "points gained at the next try, average",2.380116300717753,points,743,"all, taxes"
@@ -99,6 +104,7 @@ share that ask again within one year,0.3368055555555556,share,1152,Ohio
 share that win the next question within 3 years,0.23524305555555555,share,1152,Ohio
 share that win any later question within 3 years,0.2899305555555556,share,1152,Ohio
 share that win any later question of the same kind within 3 years,0.2404513888888889,share,1152,Ohio
+share that win any later question known to be new within 3 years,0.2734375,share,1152,Ohio
 "months until the next question, median",5.978975032851511,months,519,Ohio
 share of next tries that win,0.5221579961464354,share,519,Ohio
 "points gained at the next try, average",2.463506026454818,points,519,Ohio
@@ -118,6 +124,7 @@ share that ask again within one year,0.19992846924177396,share,2796,all but Ohio
 share that win the next question within 3 years,0.157725321888412,share,2796,all but Ohio
 share that win any later question within 3 years,0.18741058655221746,share,2796,all but Ohio
 share that win any later question of the same kind within 3 years,0.16630901287553648,share,2796,all but Ohio
+share that win any later question known to be new within 3 years,0.17167381974248927,share,2796,all but Ohio
 "months until the next question, median",11.957950065703022,months,926,all but Ohio
 share of next tries that win,0.4762419006479482,share,926,all but Ohio
 "points gained at the next try, average",1.8689151119083753,points,926,all but Ohio

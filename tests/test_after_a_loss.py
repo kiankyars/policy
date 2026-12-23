@@ -20,3 +20,5 @@ def test_the_next_question_for_the_same_purpose_is_compared_with_the_lost_one():
     assert t.loc["A", "won_later"] and t.loc["A", "won_same_kind"] and not t.loc["B", "won_later"]
     tax = second_try(v.assign(mechanism=["bond", "property_tax", "property_tax", *["bond"] * (len(v) - 3)])).set_index("gov_id")
     assert tax.loc["A", "won_later"] and not tax.loc["A", "won_same_kind"]                                                  # a tax after a bond is another kind of question
+    unsure = second_try(v.assign(new_or_renewal=["new", "unknown", "unknown", *["new"] * (len(v) - 3)])).set_index("gov_id")
+    assert t.loc["A", "won_known_new"] and unsure.loc["A", "won_later"] and not unsure.loc["A", "won_known_new"]             # might be a renewal

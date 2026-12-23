@@ -67,14 +67,17 @@ SCHOOL_ALIAS = {"Ortonville": "Ortonville Public Schools",
 
 def fetch() -> None:
     """Download every file; a 404 means that election had no such questions."""
+    failed = 0
     for day in DAYS:
         for name in COUNTS + TABLES:
             out = DIR / day / f"{name}.txt"
             if out.exists():
                 continue
             out.parent.mkdir(parents=True, exist_ok=True)
-            subprocess.run(["bash", str(ROOT / "src/closecalls/fetch.sh"), f"{HOST}/{day}/{name}.txt", str(out)])
+            failed += subprocess.run(["bash", str(ROOT / "src/closecalls/fetch.sh"), f"{HOST}/{day}/{name}.txt", str(out)]).returncode == 1       # 2 is a 404
             time.sleep(1.5)
+    if failed:
+        sys.exit(f"{failed} downloads failed")
 
 
 def _rows(day: str, name: str) -> list[list[str]]:

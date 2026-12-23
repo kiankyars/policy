@@ -237,8 +237,7 @@ ONE_COUNTY_ONLY = re.compile(r"^(Atlanta|College Park|Lula|Austell|Meigs)\b")   
 # ---------------------------------------------------------------- download
 def _get(url: str) -> bytes:
     time.sleep(1)
-    r = subprocess.run(["curl", "-sSf", "-L", "-m", "300", "-A", AGENT, url], capture_output=True)
-    return r.stdout if r.returncode == 0 else b""
+    return subprocess.run(["curl", "-sSf", "-L", "-m", "300", "-A", AGENT, url], capture_output=True, check=True).stdout
 
 
 def fetch() -> None:
@@ -251,7 +250,8 @@ def fetch() -> None:
             out.write_bytes(_get(f"{STATE}cdn/results/Georgia/{out.name}"))
     pdf = DIR / "tax_record" / "history.pdf"
     pdf.parent.mkdir(exist_ok=True)
-    pdf.write_bytes(_get(TAXES))
+    if not pdf.exists():
+        pdf.write_bytes(_get(TAXES))
     subprocess.run(["pdftotext", "-layout", str(pdf), str(pdf.with_suffix(".txt"))], check=True)
     for county in COUNTY_SITES:
         folder = DIR / "county_sites" / county
@@ -259,6 +259,8 @@ def fetch() -> None:
         listing = _get(f"{CLARITY}{county}/elections.json")
         (folder / "elections.json").write_bytes(listing)
         for e in json.loads(listing.decode("utf-8-sig")):
+            if (folder / f"{e['EID']}.zip").exists():
+                continue
             version = _get(f"{CLARITY}{county}/{e['EID']}/current_ver.txt").decode().strip()
             if version:
                 (folder / f"{e['EID']}.zip").write_bytes(_get(f"{CLARITY}{county}/{e['EID']}/{version}/reports/summary.zip"))

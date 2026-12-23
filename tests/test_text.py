@@ -63,8 +63,8 @@ def test_the_main_result(says):
     school = f"{signed(added('school bonds alone').est)}% ({rng(added('school bonds alone'))})"
     says(f"School bonds alone give {school}", README), says(f"school bonds {school}", PAGE)
     c = T("checks").query("y == 'hv_3' and check == 'kind of government'").set_index("detail").loc["municipality"]
-    says(f"Votes in cities and villages alone give {signed(100 * c.est)}% on home values ({rng(c, 100)})", PAGE)
-    says(f"votes in cities and villages alone {signed(100 * c.est)}% ({rng(c, 100)})", README)
+    says(f"Votes in cities, villages and New England towns alone give {signed(100 * c.est)}% on home values ({rng(c, 100)})", PAGE)
+    says(f"votes in cities, villages and New England towns alone {signed(100 * c.est)}% ({rng(c, 100)})", README)
     per = T("per_lasting_yes").iloc[1]
     says(f"the effect is {signed(100 * per.est)}% ({rng(per, 100)})", README)
     says(f"Per extra tax or bond won within three years, home values change by {signed(100 * per.est)}% ({rng(per, 100)})", PAGE)
@@ -122,9 +122,8 @@ def test_the_five_tests_for_the_school_building_figure(says):
     some = next(k for k in first.index if k.startswith("chance of having data, votes of"))
     years, figure = some.split(", ")[1], first.loc["the figure itself" + some[len("chance of having data"):]]
     assert first.loc[some, "verdict"] == "passes" and round(figure.est) == round(first.loc["the figure itself", "est"])
-    says(f"gets a warning on the traits (p = {five.iloc[1].p:.2f})")
-    says(f"below our bar (p = {five.iloc[4].p:.3f})", PAGE), says(f"below our bar on missing data (p = {five.iloc[4].p:.3f})", README)
-    says(f"For the {years}, {100 * first.loc[some, 'share_with_data']:.1f}% have their accounts, and the figure is the same, +{figure.est:.0f}%")
+    says(f"It passes three and gets a warning on the traits (p = {five.iloc[1].p:.2f}). It fails the one on missing data (p = {five.iloc[4].p:.3f}), and by our rule that")
+    says(f"For the {years}, {100 * first.loc[some, 'share_with_data']:.1f}% have their accounts. There the test passes, and the figure is the same, +{figure.est:.0f}%")
 
 
 def test_value_per_dollar(says):
@@ -143,6 +142,7 @@ def test_value_per_dollar(says):
     says(f"about ${round(r.smallest_detectable, 1):.2f}")
     promised = pd.read_csv(RESULTS / "blind" / "value_per_dollar.csv").query("bonds == 'all bonds'").set_index("what").loc["dollars per dollar, using the size of each bond"]
     says(f"an effect of ${promised.smallest_detectable:.2f} would be visible", README)
+    says(f"an effect of about {round(100 * promised.smallest_detectable, -1):.0f} cents per dollar of bonds would be visible", PAGE)
 
 
 def test_purposes_and_side_questions(says):
@@ -166,7 +166,8 @@ def test_look_alikes(says):
     r = m.loc["twins who voted no, basic matching"]
     votes, naive = m.loc["close votes, on the votes that basic matching can use"], m.loc["naive, on the votes that basic matching can use"]
     assert r.verdict == "agrees with the close votes"
-    says(f"Three years later their home values had grown {100 * r.est:.1f}% more ({rng(r, 100)})")
+    says(f"a close enough match for {pc(r.n_matched / r.n_treated)} of them. Three years later their home values had grown {100 * r.est:.1f}% more ({rng(r, 100)})")
+    says(f"so they read {signed(100 * votes.est)}% here", PAGE)
     says(f"The close votes that matching can use say {100 * votes.est:.1f}%", PAGE)
     says(f"a gap of {100 * r.gap:.1f} points to the close votes ({signed(100 * r.gap_lo)} to {signed(100 * r.gap_hi)})", README)
     assert abs(naive.est - votes.est) < abs(r.est - votes.est)           # "without any matching came as close"
@@ -195,16 +196,21 @@ def test_after_a_narrow_no(says):
     t = T("second_tries").query("passed == False").set_index("places")["won_within_3y"]
     says(f"{pc(t['school districts'])} of school votes that fell less than two points short (48% to 50% yes where half is enough) were followed by a win within three years. "
          f"In cities, towns and counties: {pc(t['cities, towns and counties'])}", PAGE)
-    says(f"it is at least {pc(t['school districts'])}. In cities, towns and counties it is {pc(t['cities, towns and counties'])}", README)
-    assert t["all"] >= 0.5                                               # "at least half"
+    says(f"it is {pc(t['school districts'])}. In cities, towns and counties it is {pc(t['cities, towns and counties'])}", README)
+    says(f"{pc(t['school districts'])} for school districts, {pc(t['cities, towns and counties'])} for cities, towns and counties", README)
+    assert 0.49 < t["all"] < 0.51                                        # "half are followed by a win"
     a = T("after_a_loss").set_index(["places", "what"])["value"]
     won, same_kind = "share that win any later question within 3 years", "share that win any later question of the same kind within 3 years"
     school, town, kind = pc(a["school districts", won]), pc(a["cities, towns and counties", won]), pc(a["school districts", same_kind])
-    says(f"In school districts, {school} of the votes that fell less than five points short were followed by a win within three years. In cities, towns and counties it was {town}", PAGE)
+    says(f"In school districts, {school} of the losses that fell less than five points short were followed by a win within three years. In cities, towns and counties it was {town}", PAGE)
     says(f"Counting only a bond after a bond and a tax after a tax, it is {kind}", PAGE)
     says(f"Within five points it is {school} and {town}", README), says(f"its {school} become {kind}", README)
-    says(f"so these shares and the {pc(a['all', 'share that ask again within 3 years'])} are at least this high", PAGE)
-    says(f"{pc(a['all', 'share that ask again within 3 years'])} are followed by another try within three years, half of those within "
+    known = "share that win any later question known to be new within 3 years"
+    says(f"Counting only later votes known to be new, the {school} and {town} become {pc(a['school districts', known])} and {pc(a['cities, towns and counties', known])}", README)
+    notes = re.sub(r"\s+", " ", (ROOT / "docs" / "deviations.md").read_text())
+    assert (f"{pc(a['school districts', known])} instead of {school} of the school losses within five points were followed by a win within three years, "
+            f"and {pc(a['cities, towns and counties', known])} instead of {town} of the others") in notes
+    says(f"Of all votes that fell less than five points short, {pc(a['all', 'share that ask again within 3 years'])} are followed by another try within three years, half of those within "
          f"{'eight' if round(a['all', 'months until the next question, median']) == 8 else '?'} months, and {pc(a['all', 'share of next tries that win'])} of these next tries win", README)
     same, less, more = (a["all, bonds", f"request {k}: share that win"] for k in ("the same", "smaller", "larger"))
     says(f"the same amount again wins {pc(same)} of the time, a smaller one {pc(less)}, a larger one {pc(more)}", README)
@@ -289,7 +295,7 @@ def test_published_studies(says):
 
 def test_the_sample(says):
     f = json.loads((RESULTS / "real" / "facts.json").read_text())
-    says(f"{f['within_5']:,}")
+    says(f"{f['within_5']:,}"), says(f"In {f['within_5']:,} of them", README)
     says(f"We use {f['new_money']:,} votes on new local taxes and bonds in {f['states']} states", README)
     v = list(csv.DictReader((ROOT / "site" / "close_votes.csv").open()))
     assert 0.68 < len(v) / f["within_2"] < 0.72                          # "three in ten are missing here"
@@ -328,7 +334,7 @@ def test_shares_that_need_the_linked_votes(says):
     names = dict(AL="Alabama", DE="Delaware", HI="Hawaii", IN="Indiana", KS="Kansas", KY="Kentucky", MD="Maryland", MS="Mississippi", MO="Missouri", SD="South Dakota", WV="West Virginia")
     assert c["state"].nunique() == 39 and not {"DC", *names} & set(c["state"]) and (c["state"].value_counts() < 12).sum() == 14      # "fourteen more have fewer than twelve"
     says("Eleven states have none that we could use: " + ", ".join(list(names.values())[:-1]) + " and West Virginia. Fourteen more have fewer than twelve.", PAGE)
-    says(f"school districts hold {pc(c['gov_type'].eq('school_district').mean())}", PAGE)
+    says(f"school districts hold {pc(c['gov_type'].eq('school_district').mean())}", PAGE), says(f"school districts {pc(c['gov_type'].eq('school_district').mean())}", README)
     assert round(3 * c["purpose"].eq("schools").mean()) == 2             # "two thirds are about schools"
     private = c["source"].isin(["co_clarity", "landvote", "nd_leg", "oh_osba", "oh_sos", "or_osba"])
     says(f"{private.sum():,} of the {len(c):,} close votes, and all close votes of {private.groupby(c['state']).all().sum()} states", README)

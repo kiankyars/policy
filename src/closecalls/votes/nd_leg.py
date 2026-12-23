@@ -36,7 +36,7 @@ import pandas as pd
 
 from ..geo import RAW
 from ..schema import computed_result
-from .common import save
+from .common import curl, save
 
 DIR = RAW / "nd_leg"
 FILES = {"school_bond_history.pdf": "https://ndlegis.gov/sites/default/files/committees/68-2023/25.5066.03000appendixh.pdf",
@@ -91,8 +91,7 @@ def fetch() -> None:
     for name, url in FILES.items():
         if (DIR / name).exists():
             continue
-        subprocess.run(["curl", "-fsSL", "-m", "180", "--retry", "4", "--retry-all-errors", "-A",
-                        "natural-experiments-research/0.1", "-o", str(DIR / name), url], check=True)
+        curl(DIR / name, "--retry", "4", "--retry-all-errors", url)
         time.sleep(1)
 
 

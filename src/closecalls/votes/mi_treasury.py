@@ -13,13 +13,12 @@ bond votes, and no other kind of levy. Eight defeats from 1997-2002 have no coun
 from __future__ import annotations
 
 import re
-import subprocess
 
 import pandas as pd
 from bs4 import BeautifulSoup
 
 from ..geo import RAW
-from .common import save
+from .common import curl, save
 
 DIR = RAW / "mi_treasury"
 URL = ("https://treas-secure.state.mi.us/apps/findschoolbondelectinfo.asp"
@@ -33,8 +32,7 @@ def fetch() -> None:
     if (DIR / "all_years.html").exists():
         return
     DIR.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["curl", "-fsS", "-m", "120", "-A", "natural-experiments-research/0.1", "-o", str(DIR / "all_years.html"),
-                    URL], check=True)
+    curl(DIR / "all_years.html", URL)
 
 
 def _records() -> pd.DataFrame:

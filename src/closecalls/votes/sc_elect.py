@@ -379,8 +379,10 @@ NUMBERS = {"two": 2.0, "four": 4.0}
 
 
 def _curl(url: str) -> bytes:
-    r = subprocess.run(["curl", "-sSL", "--compressed", "-m", "180", "-A", AGENT, url], capture_output=True, check=True)
+    r = subprocess.run(["curl", "-fsSL", "--compressed", "-m", "180", "-A", AGENT, url], capture_output=True)
     time.sleep(1.2)
+    if r.returncode and b"error: 4" not in r.stderr:                              # 404 and the like: the site does not have the page
+        raise RuntimeError(f"download failed: {url}")
     return r.stdout
 
 
@@ -435,8 +437,7 @@ def fetch() -> None:
     for year in ELECTIONS:
         if any((DIR / "counties").glob(f"{year}_*.zip")):
             continue
-        for name, url in _reports(year):
-            body = _curl(url)
+        for name, body in [(name, _curl(url)) for name, url in _reports(year)]:   # saved together, so a year is there whole or not at all
             if body[:2] == b"PK":                                                # seven old reports are gone from the site
                 (DIR / "counties" / f"{year}_{name}.zip").write_bytes(body)
 

@@ -19,7 +19,7 @@ for i in 1 2 3 4 5 6 7 8 9 10; do
   if [ "$rc" -eq 22 ]; then case "$got" in 401|403|404|410) rm -f "$out.part"; echo "FAILED http $got: $url" >&2; exit 2;; esac; fi
   if [ "$rc" -eq 33 ]; then resume=""; rm -f "$out.part"; continue; fi   # server cannot resume: restart, accept slow
   if [ "$want" -gt 0 ] && [ "$have" -eq "$want" ]; then mv "$out.part" "$out"; echo "OK $have bytes, attempt $i"; exit 0; fi
-  if [ "$want" -eq 0 ] && [ "$rc" -eq 0 ]; then mv "$out.part" "$out"; echo "OK $have bytes (size not announced), attempt $i"; exit 0; fi
+  if [ "$want" -eq 0 ] && [ "$rc" -eq 0 ] && [ "$have" -gt 0 ]; then mv "$out.part" "$out"; echo "OK $have bytes (size not announced), attempt $i"; exit 0; fi
   [ "$want" -gt 0 ] && [ "$have" -gt "$want" ] && rm -f "$out.part"
   sleep 1
 done

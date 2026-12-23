@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -45,12 +46,18 @@ LISTS = {   # folder: (seconds between requests, {file: address})
 }
 
 
+FAILED = []                                              # addresses that gave no answer, half a file or a server error
+
+
 def get(url: str, out: Path | None = None) -> str:
     """The page's text, or its status when written to a file. A refusal (401, 403, 429) stops the run."""
     r = subprocess.run(["curl", "-sSL", "--compressed", "--max-time", "60", "-A", UA, "-o", str(out) if out else "-", "-w", "\n%{http_code}", url],
-                       capture_output=True, text=True, errors="replace").stdout
+                       capture_output=True, text=True, errors="replace")
     time.sleep(1)
-    body, code = r.rsplit("\n", 1)
+    body, code = r.stdout.rsplit("\n", 1)
+    if r.returncode or code >= "500":
+        FAILED.append(url)
+        code = "failed"
     if code in ("401", "403", "429"):
         raise SystemExit(f"refused: {url}")
     return code if out else (body if code == "200" else "")
@@ -110,6 +117,8 @@ def fetch() -> None:
                         code += f", {name} kept"
                         break
             print(year, c, i, version, code, flush=True)
+    if FAILED:
+        sys.exit(f"{len(FAILED)} downloads failed")
 
 
 if __name__ == "__main__":

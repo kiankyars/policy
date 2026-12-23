@@ -115,7 +115,9 @@ WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 
 
 def _curl(url: str, dest=None) -> str:
-    r = subprocess.run(["curl", "-sSL", "-m", "300", "-A", AGENT, url], capture_output=True, check=True)
+    if dest and dest.exists():
+        return ""
+    r = subprocess.run(["curl", "-fsSL", "-m", "300", "-A", AGENT, url], capture_output=True, check=True)
     time.sleep(1.2)
     text = r.stdout.decode("utf-8-sig", "replace")
     if dest:

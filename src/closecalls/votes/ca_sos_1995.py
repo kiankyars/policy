@@ -13,6 +13,7 @@ import subprocess
 import pandas as pd
 
 from ..geo import RAW
+from .common import curl
 
 DIR = RAW / "ca_sos_1995"
 URL = "https://elections.cdn.sos.ca.gov/county-city-school-district-election-results/{}_report_1995.pdf"
@@ -127,7 +128,7 @@ def fetch() -> None:
     for kind in KINDS:
         out = DIR / f"{kind}_report_1995.pdf"
         if not out.exists():
-            subprocess.run(["curl", "-fsSL", "--max-time", "90", "-A", "natural-experiments-research/0.1", "-o", str(out), URL.format(kind)], check=True)
+            curl(out, URL.format(kind))
 
 
 if __name__ == "__main__":

@@ -46,7 +46,7 @@ from ..geo import RAW
 from ..purpose import purpose_from_text
 from ..schema import computed_result
 from . import la_sos_agendas as agendas
-from .common import save
+from .common import curl, save
 from .la_sos_names import PARISH, government
 
 DIR = RAW / "la_sos"
@@ -81,7 +81,7 @@ ELECTIONS = """
 
 
 def _download(url: str, out) -> None:
-    subprocess.run(["curl", "-sS", "-f", "-L", "--max-time", "120", "-A", "natural-experiments-research/0.1", "-o", str(out), url], check=True)
+    curl(out, url)
     time.sleep(1)
 
 

@@ -34,4 +34,5 @@ const { chromium } = require('playwright'); const fs=require('fs');
   if(!got){ console.log('windows after:',await p.evaluate(()=>[...document.querySelectorAll('.v-window,.v-Notification')].map(e=>e.innerText).join('\n##\n').slice(0,1500))); console.log('links',await p.evaluate(()=>[...document.querySelectorAll('a[href]')].map(a=>a.href).join('\n').slice(0,1500))); }
   else await got.saveAs(target);
   await b.close();
+  if(!got) process.exit(1);
 })().catch(e=>{console.error(e);process.exit(1)});

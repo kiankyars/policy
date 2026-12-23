@@ -3,9 +3,10 @@
     python -m closecalls.school_tests [--unblind]
 
 Written after the results were visible. A reviewer noticed that the clearest figure of this study, what a school bond builds, had never
-faced the tests that the five main numbers had to pass. Same tests and same bar as in `analysis.credibility`: p < 0.01 sinks a number,
-p < 0.05 is a warning. The last rows look at the one test that fails, missing data: accounts exist only for some years, so they repeat
-the test and the figure on the votes of the years in which nearly every district has its accounts.
+faced the tests that the five main numbers had to pass. Same tests and same bar as in `analysis.credibility` (but the three years before
+the vote are tested together, there only one gap): p < 0.01 sinks a number, p < 0.05 is a warning. The last rows look at the one test that
+fails, missing data: accounts exist only for some years, so they repeat the test and the figure on the votes of the years in which nearly
+every district has its accounts.
 """
 from __future__ import annotations
 

@@ -11,8 +11,8 @@ of the share needed. Around that line we compare places that narrowly said yes w
   more on buildings than a district that narrowly failed.
 - **Home prices show no clear change.** Across all new taxes and bonds, home values three years later differ by +0.2% (95% interval −0.4% to
   +1.1%).
-- **Most narrow school losses are followed by a win within three years.** Among school votes that fell less than two points short, it is at least
-  61%. In cities, towns and counties it is 30%.
+- **Most narrow school losses are followed by a win within three years.** Among school votes that fell less than two points short, it is 61%. In
+  cities, towns and counties it is 30%.
 
 ## Why close votes
 
@@ -39,10 +39,10 @@ losers get one later too. For cities, towns and counties we can say nothing: nea
 which makes no sense.
 
 **Did home values change?** There is no clear effect of narrowly passing a new tax or bond on home values three years later: +0.2% (−0.4% to
-+1.1%). No year from five before the vote to eight after it shows a clear gap. School bonds alone give −0.6% (−2.0% to +0.8%), votes in cities
-and villages alone +0.3% (−1.3% to +2.0%). With all votes together the study would have found a true effect of about 1.1% in four of five tries
-(we had expected 1.3%), with school bonds alone one of about 2%. Many losers win a later vote, so a narrow yes adds only about half a measure.
-Per extra measure won, the effect is +0.7% (−0.8% to +2.6%).
++1.1%). No year from five before the vote to eight after it shows a clear gap. School bonds alone give −0.6% (−2.0% to +0.8%), votes in cities,
+villages and New England towns alone +0.3% (−1.3% to +2.0%). With all votes together the study would have found a true effect of about 1.1% in
+four of five tries (we had expected 1.3%), with school bonds alone one of about 2%. Many losers win a later vote, so a narrow yes adds only about
+half a measure. Per extra measure won, the effect is +0.7% (−0.8% to +2.6%).
 
 Of 42 other cuts of the data, two leave out zero, about as many as when a coin picks the winners: taxes alone (+1.1%, 0.1% to 2.4%) and Louisiana
 alone (+5.0%, 1.6% to 9.4%). We count neither as a finding. Measured against places of the same kind in the same county, taxes alone give +0.2%
@@ -61,10 +61,12 @@ population (14 comparisons, smallest q-value 0.78). Water, sewer and health proj
 1,000 people (−1.4 to +0.3, where 5 is usual), and 0.1% fewer people after five years (−1.3% to +1.2%). By the rule of our plan these two numbers
 are not credible as effects of a yes, because the budgets of these places show no clear change after one.
 
-**What happens after a narrow no?** Of the votes that fell less than two points short, at least half are followed by a win for the same purpose within
-three years: 61% for school districts, 30% for cities, towns and counties. Within five points it is 57% and 25%. For a school district, every school
-tax or bond counts as the same purpose. Counting only a bond after a bond and a tax after a tax, its 57% become 53%. Of all votes within five points,
-63% are followed by another try within three years, half of those within eight months, and 56% of these next tries win.
+**What happens after a narrow no?** Of the votes that fell less than two points short, half are followed by a win for the same purpose within
+three years: 61% for school districts, 30% for cities, towns and counties. Within five points it is 57% and 25%. Renewals of old taxes do not
+count. For a school district, every new school tax or bond counts as the same purpose. Counting only a bond after a bond and a tax after a tax,
+its 57% become 53%. Of all votes that fell less than five points short, 63% are followed by another try within three years, half of those within
+eight months, and 56% of these next tries win. These shares are not exact: our lists lack some later votes, and some that we count as new may be
+renewals. Counting only later votes known to be new, the 57% and 25% become 54% and 21%.
 
 For bonds, the same amount again wins 44% of the time, a smaller one 64%, a larger one 63%. Among similar first losses, a smaller bond still goes with
 14 points more wins than the same amount (6 to 21). For a larger one the gap is not clear (−1 to +16), and for taxes the size makes no clear
@@ -96,9 +98,10 @@ pupils per teacher, where 12.5 is usual.
   overlooked until the results were visible.
 - **Five tests for five main numbers.** Home values pass four and get a warning on one: twelve traits of the places differ slightly more than
   chance usually allows (p = 0.049). New homes get three warnings, spending and local taxes of all places together one each, population none.
-- **The school building figure was not on that list.** It faced the five tests only after the results were visible. It passes three, gets a
-  warning on the traits (p = 0.02) and falls below our bar on missing data (p = 0.003): there are no accounts for the oldest votes and none yet
-  for the newest. For the votes of 1993 to 2021, 99.7% have their accounts, and the figure is the same, +23%.
+- **The school building figure was not on that list.** It faced the five tests only after the results were visible. It passes three and gets a
+  warning on the traits (p = 0.02). It fails the one on missing data (p = 0.003), and by our rule that makes a number "not credible". We keep it,
+  because nearly all the missing accounts are those of the oldest and the newest votes. For the votes of 1993 to 2021, 99.7% have their accounts.
+  There the test passes, and the figure is the same, +23%.
 - **Independent code.** Other AI agents rebuilt the estimates with code of their own from the written rules. They could read our code, but their
   scripts use none of it. 409 of 410 numbers agree ([`replication/`](replication/)). They start from our list of linked votes and our yearly
   tables, so they do not check how those were made.

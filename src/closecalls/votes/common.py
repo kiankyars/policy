@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 from pathlib import Path
 
 import pandas as pd
@@ -28,6 +29,15 @@ def without_names(titles: pd.Series) -> pd.Series:
         for pattern, new in _PEOPLE:
             t.at[i] = re.sub(pattern, new, t.at[i])
     return t
+
+
+def curl(out: Path, *args: str) -> None:
+    """Download with curl. Only a whole file gets the name `out`, so one that was cut off is asked for again."""
+    part = out.with_name(out.name + ".part")
+    subprocess.run(["curl", "-fsSL", "--max-time", "180", "-A", "natural-experiments-research/0.1", "-o", str(part), *args], check=True)
+    if not part.stat().st_size:
+        raise ValueError(f"{out.name}: the site sent an empty file")
+    part.rename(out)
 
 
 def save(source: str, raw: pd.DataFrame, public: bool) -> pd.DataFrame:

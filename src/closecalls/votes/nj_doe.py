@@ -44,7 +44,7 @@ from pathlib import Path
 import pandas as pd
 
 from ..geo import ROOT
-from .common import save
+from .common import curl, save
 
 DIR = ROOT / "data" / "raw" / "nj_doe"
 GSCS = "https://www.gscschools.org/gsc/School%20%20Facts%20-%20%20Information%20%26%20Funding%20Data%20%26%20Reports/"
@@ -70,8 +70,7 @@ def fetch() -> None:
     for name, url in FILES.items():
         if (DIR / name).exists():
             continue
-        subprocess.run(["curl", "-sSfL", "-m", "120", "-A", "natural-experiments-research/0.1", "-o", str(DIR / name), url],
-                       check=True)
+        curl(DIR / name, url)
         time.sleep(1)
 
 

@@ -131,9 +131,11 @@ def bond_tests(t) -> list[str]:
     names = t["figure"].unique()
     first = on(names[0], some & ~figure)
     return [LATER + " The plan's list of main numbers left these figures out, so they faced the five tests only now.", "",
+            *[f"- {n[0].upper() + n[1:]}: {credible(t[t['figure'].eq(n) & ~figure & ~some])}" for n in names], "",
             table([[r.figure[0].upper() + r.figure[1:], r.check, f"{r.p:.3f}", r.verdict] for r in t[~figure & ~some].itertuples()], ["School bonds", "Test", "p", "Verdict"]), "",
-            f"The test on missing data fails for a plain reason: there are no accounts for the oldest votes and none yet for the newest, and winners and losers are not spread evenly over "
-            f"those years. Of the {years}, {first.share_with_data:.1%} have their accounts, and there the test passes (p = {first.p:.2f}). The figures stay the same:", "",
+            f"By our rule a failed test makes a number \"not credible\". We keep the building figure, because the test on missing data fails for a plain reason: there are no accounts for the "
+            f"oldest votes and none yet for the newest, and winners and losers are not spread evenly over those years. Of the {years}, {first.share_with_data:.1%} have the accounts of year 1, "
+            f"and there the test passes (p = {first.p:.2f}). The figures hardly change:", "",
             table([[n[0].upper() + n[1:], plain(on(n, figure & ~some)), plain(on(n, figure & some))] for n in names], ["In percent of the budget", "All votes", years[0].upper() + years[1:]]), ""]
 
 
@@ -213,10 +215,11 @@ def main(argv=None) -> str:
     pc = lambda x: f"{np.floor(100 * x + 0.5):.0f}%"            # a half rounds up, as on the page
     out += ["## After a narrow no", "", f"Of the {lost.loc['all', 'n']:,} votes lost by less than 2 points, {pc(lost.loc['all', 'asked_again'])} were followed within three years by another question "
             f"about new money for the same purpose, and {pc(lost.loc['all', 'won_later'])} by a win: {pc(lost.loc['school districts', 'won_later'])} in school districts, "
-            f"{pc(lost.loc['cities, towns and counties', 'won_later'])} in cities, towns and counties. For a school district, every school tax or bond counts as the same purpose. Some later "
-            "votes are missing from our lists or are filed as renewals, so these shares are floors.", "",
+            f"{pc(lost.loc['cities, towns and counties', 'won_later'])} in cities, towns and counties. For a school district, every new school tax or bond counts as the same purpose. Some later "
+            "votes are missing from our lists or are filed as renewals, which makes these shares too low. Some votes of unknown kind are renewals, which makes them too high.", "",
             f"Winning a vote rather than losing it adds {wins['all']:.2f} measures won within three years. The table below describes what places do after they lose by less than 5 points. "
-            "One case is one day on which a place lost. The next try is the next question about new money for the same purpose.", ""]
+            "One case is one day on which a place lost. The next try is the next question about new money for the same purpose. "
+            "Of the same kind means a bond after a bond or a tax after a tax.", ""]
     names = loss["places"].drop_duplicates().tolist()
     cell = loss.assign(text=[pc(r.value) if r.unit == "share" else f"{r.value:.1f} {r.unit}" for r in loss.itertuples()]).pivot(index="what", columns="places", values=["text", "n"])
     count = "share that ask again within 3 years"
