@@ -225,6 +225,10 @@ What was found out, or added, afterwards:
   see. The scrambled data were wrong for this one number. Scrambling also cut the link between losing and trying again, so on them a
   narrow yes brought new bond money worth 2.0% of home values. In truth half of the narrow losers win within three years, and a narrow yes
   brings only 0.9% more. The error bar is three times as wide: the smallest effect that the study could see is about $1.90.
+- **One sentence of the plan is not used.** For a home-value effect near zero with a tight interval, the plan announced the headline "voters at
+  the margin were getting about what they paid for". The interval is tight, but so little extra money stands behind a narrow yes that wasting all
+  of it would lower home values by only about half a percent, at the very edge of the interval. The direct test, dollars per dollar, says
+  "cannot tell", and so do we.
 - **City, town and county accounts show no trace of a yes.** After narrowly passed bonds the estimates for local taxes and for building
   even have the wrong sign (-5.6% of the budget, p = 0.009, and -5.4%, p = 0.043). No state, period or kind of government drives them, and
   they shrink as the window widens. We take them for noise in thin data and draw no conclusion about these budgets.
