@@ -70,6 +70,8 @@ def fetch() -> None:
           ("https://datahub.transportation.gov/resource/nxha-wg33.csv?$limit=100000", FHWA)]
     bad = [u for u, out in s if not get(u, out)]
     print(f"{len(bad)} downloads failed", *bad, sep="\n  ")
+    if bad:
+        sys.exit(f"{len(bad)} downloads failed")
 
 
 def table(y: int, name: str) -> pd.DataFrame:
@@ -234,7 +236,8 @@ def city_code_map(c: pd.DataFrame, inside: pd.DataFrame, names: pd.DataFrame, ne
             both = here[here["city"].between(1, 9896)].groupby(["gov_id", "city"]).size().rename("both")
 
             def tally(d):
-                return d.assign(n_map=d["gov_id"].map(n_map).fillna(0), n_code=d["city"].map(n_code).fillna(0))
+                return d.assign(n_map=d["gov_id"].map(n_map).astype(float).fillna(0),
+                                n_code=d["city"].map(n_code).astype(float).fillna(0))
 
             own = tally(both.reset_index())
             own["fit"] = 2 * own["both"] / (own["n_map"] + own["n_code"])

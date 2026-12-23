@@ -17,7 +17,7 @@
 - A replacement levy counts as a renewal, although it can raise the tax by updating old property values. 1,256 taxes and bonds do not say whether they are new.
 - Alcohol questions belong to a precinct, not to its town.
 - 707 questions without counts and 15 with fewer than 20 votes are left out.
-- Clermont County's 27 reports must be saved by hand; `python -m closecalls.rebuild fetch` prints their addresses.
+- Clermont County's site let our program download its 27 reports and now checks for browsers, so they must be saved by hand; `python -m closecalls.rebuild fetch` prints their addresses.
 - 77 titles named the person who filed a petition for alcohol sales. The names were cut after the ids were made, so an id no longer follows from its title there.
 
 **Terms.** Public election records; no restrictions stated.

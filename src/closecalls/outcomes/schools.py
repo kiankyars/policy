@@ -139,6 +139,8 @@ def fetch() -> None:
     print(f"{len(failed)} downloads failed", *failed, sep="\n  ")
     print("Test scores are not downloaded: a person has to accept the agreement at "
           "https://edopportunity.org/trends/data/ and put the district files in", SEDA)
+    if failed:
+        sys.exit(f"{len(failed)} downloads failed")
 
 
 # ---------------------------------------------------------------------------------------------------- finance

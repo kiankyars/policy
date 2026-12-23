@@ -1,6 +1,6 @@
 # Road deaths (`road_deaths`)
 
-`data/interim/outcomes/road_deaths.parquet`: one row per government and calendar year, 1982-2024, 1,051,449 rows, 38,774
+`data/interim/outcomes/road_deaths.parquet`: one row per government and calendar year, 1982-2024, 1,051,731 rows, 38,774
 governments. A covered place with no fatal crash has zeros. A place and year that cannot be counted has no row.
 
 **Source.** [FARS](https://static.nhtsa.gov/nhtsa/downloads/FARS/), the federal census of crashes in which someone died within 30

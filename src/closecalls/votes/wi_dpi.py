@@ -60,7 +60,9 @@ _RENEW = re.compile(r"\brenew(?!able)|reclassif|revenue limit renewal|previously
 
 
 def fetch() -> None:
-    """Download both copies again."""
+    """Download both copies."""
+    if all((DIR / name).exists() for name in ("wisfpr_all.json", "custom_reporting_all.xls")):
+        return
     import requests
     from bs4 import BeautifulSoup
     DIR.mkdir(parents=True, exist_ok=True)

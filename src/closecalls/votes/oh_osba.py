@@ -99,6 +99,8 @@ OFFICIAL = {
 
 def fetch() -> None:
     """The database is a FileMaker web page, so the export needs a browser (Playwright): see oh_osba_export.js."""
+    if FILE.exists():
+        return
     DIR.mkdir(parents=True, exist_ok=True)
     script = Path(__file__).with_name("oh_osba_export.js")
     root = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True, check=True).stdout.strip()

@@ -89,6 +89,8 @@ _MONTH = "January|February|March|April|May|June|July|August|September|October|No
 def fetch() -> None:
     DIR.mkdir(parents=True, exist_ok=True)
     for name, url in FILES.items():
+        if (DIR / name).exists():
+            continue
         subprocess.run(["curl", "-fsSL", "-m", "180", "--retry", "4", "--retry-all-errors", "-A",
                         "natural-experiments-research/0.1", "-o", str(DIR / name), url], check=True)
         time.sleep(1)

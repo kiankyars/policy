@@ -18,6 +18,7 @@ from .analysis import RESULTS, sample_new_money
 from .geo import ROOT
 
 YEARS, CLOSE = 3, 5.0
+DEBT = ["bond", "debt_exclusion"]
 SAME = 0.05                                                    # a request within five percent of the old one is "the same"
 
 
@@ -37,6 +38,8 @@ def second_try(v: pd.DataFrame) -> pd.DataFrame:
     p = lost[["vote_id", "state", "gov_type", *cols]].merge(s[cols], on=["gov_id", "purpose"], suffixes=("", "_next"))
     p = p[(p["date_next"] > p["date"]) & (p["date_next"] <= p["date"] + pd.DateOffset(years=YEARS))]
     won_later = p.groupby("vote_id")["passed_next"].any()
+    kind = p["mechanism"].isin(DEBT).eq(p["mechanism_next"].isin(DEBT))       # a bond after a bond, a tax after a tax
+    won_same_kind = (p["passed_next"].astype(bool) & kind).groupby(p["vote_id"]).any()
     comparable = p["mechanism"].eq(p["mechanism_next"]) & p["amount_kind"].eq(p["amount_kind_next"])
     p["change"] = np.where(comparable, np.expm1(p["size_next"] - p["size"]), np.nan)
     p = p.assign(far=p["change"].abs().fillna(np.inf)).sort_values(["date_next", "far"]).drop_duplicates("vote_id")
@@ -44,6 +47,7 @@ def second_try(v: pd.DataFrame) -> pd.DataFrame:
         p[["vote_id", "date_next", "passed_next", "margin_next", "change"]], how="left", on="vote_id")
     out["asked"] = out["date_next"].notna()
     out["won_later"] = out["vote_id"].map(won_later).eq(True)   # any later question for the same purpose, not only the next one
+    out["won_same_kind"] = out["vote_id"].map(won_same_kind).eq(True)
     out["months"] = (out["date_next"] - out["date"]).dt.days / 30.44
     out["request"] = np.select([out["change"] < -SAME, out["change"] <= SAME, out["change"] > SAME], ["smaller", "the same", "larger"], "size not known")
     return out
@@ -57,6 +61,7 @@ def describe(t: pd.DataFrame) -> pd.DataFrame:
     add("share that ask again within one year", (t["months"] <= 12.5).mean(), len(t))
     add(f"share that win the next question within {YEARS} years", (t["asked"] & t["passed_next"].eq(True)).mean(), len(t))
     add(f"share that win any later question within {YEARS} years", t["won_later"].mean(), len(t))
+    add(f"share that win any later question of the same kind within {YEARS} years", t["won_same_kind"].mean(), len(t))
     add("months until the next question, median", a["months"].median(), len(a), "months")
     add("share of next tries that win", a["passed_next"].astype(bool).mean(), len(a))
     add("points gained at the next try, average", (a["margin_next"] - a["margin"]).mean(), len(a), "points")
@@ -79,7 +84,7 @@ def adjusted(t: pd.DataFrame) -> pd.DataFrame:
     """
     rows = []
     for kind, bond in (("bonds", True), ("taxes", False)):
-        a = t[t["asked"] & t["request"].isin(["the same", "smaller", "larger"]) & t["mechanism"].isin(["bond", "debt_exclusion"]).eq(bond)]
+        a = t[t["asked"] & t["request"].isin(["the same", "smaller", "larger"]) & t["mechanism"].isin(DEBT).eq(bond)]
         other = pd.DataFrame({k: a["request"].eq(k) for k in ("smaller", "larger")}, dtype=float)
         like = pd.get_dummies(a[["state", "gov_type", "mechanism"]].assign(period=(a["date_next"].dt.year // 5).astype(str)), drop_first=True)
         held = pd.concat([a[["margin", "months"]], like], axis=1).astype(float)
@@ -98,7 +103,7 @@ def main(argv=None):
     v = pd.read_parquet(ROOT / "data" / "interim" / ("wide.parquet" if a.unblind else "wide_scrambled.parquet"))
     folder = RESULTS / ("real" if a.unblind else "blind")
     t = second_try(v)
-    school, bond = t["gov_type"].eq("school_district"), t["mechanism"].isin(["bond", "debt_exclusion"])
+    school, bond = t["gov_type"].eq("school_district"), t["mechanism"].isin(DEBT)
     groups = [("all", t), ("school districts", t[school]), ("cities, towns and counties", t[~school]), ("all, bonds", t[bond]), ("all, taxes", t[~bond]),
               ("Ohio", t[t["state"].eq("OH")]), ("all but Ohio", t[~t["state"].eq("OH")])]
     out = pd.concat([describe(g).assign(places=who) for who, g in groups], ignore_index=True)

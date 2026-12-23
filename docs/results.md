@@ -6,7 +6,7 @@
 
 There is no clear effect of narrowly passing a new tax or bond on home values three years later: +0.2% (95% interval −0.4% to +1.1%).
 
-The sample is 36,199 votes on new or increased taxes and bonds in 9,347 governments of 44 states; 10,107 of them ended within 5 points of the line. The primary number uses the 12,210 votes with home values that lie within 9 points of the line, 7,190 of them within 5. They come from 40 states, and closer votes count more. The middle one was 124 ballots from the line.
+The sample is 36,199 votes on new or increased taxes and bonds in 9,347 governments of 44 states; 10,107 of them ended within 5 points of the line. The primary number uses the 12,210 votes with home values that lie within 9 points of the line, 7,190 of them within 5. They come from 40 states, and closer votes count more. In the middle one, 124 people voting the other way would have changed the result.
 
 | Outcome | Version | Effect | 95% interval | p | Votes used |
 | --- | --- | --- | --- | --- | --- |
@@ -295,6 +295,34 @@ School bonds year by year. Year 0 is the budget year of the vote; the years befo
 | year 2 | +8.6 (+5.3 to +11.8) | +3.5 (−0.6 to +7.5) |
 | year 3 | +6.0 (+1.8 to +9.8) | +1.0 (−4.0 to +6.1) |
 
+*Added after the results were visible.* The plan's list of main numbers left these figures out, so they faced the five tests only now.
+
+| School bonds | Test | p | Verdict |
+| --- | --- | --- | --- |
+| Building and equipment, year 1 | nothing before the vote | 0.261 | passes |
+| Building and equipment, year 1 | same kind of places on both sides | 0.021 | warning |
+| Building and equipment, year 1 | fake thresholds | 0.429 | passes |
+| Building and equipment, year 1 | no pile-up at the line | 0.278 | passes |
+| Building and equipment, year 1 | chance of having data | 0.003 | fails |
+| Building and equipment, year 2 | nothing before the vote | 0.261 | passes |
+| Building and equipment, year 2 | same kind of places on both sides | 0.040 | warning |
+| Building and equipment, year 2 | fake thresholds | 0.858 | passes |
+| Building and equipment, year 2 | no pile-up at the line | 0.585 | passes |
+| Building and equipment, year 2 | chance of having data | 0.011 | warning |
+| New borrowing, year of the vote | nothing before the vote | 0.279 | passes |
+| New borrowing, year of the vote | same kind of places on both sides | 0.092 | passes |
+| New borrowing, year of the vote | fake thresholds | 0.458 | passes |
+| New borrowing, year of the vote | no pile-up at the line | 0.754 | passes |
+| New borrowing, year of the vote | chance of having data | 0.117 | passes |
+
+The test on missing data fails for a plain reason: there are no accounts for the oldest votes and none yet for the newest, and winners and losers are not spread evenly over those years. Of the votes of 1993 to 2021, 99.7% have their accounts, and there the test passes (p = 0.11). The figures stay the same:
+
+| In percent of the budget | All votes | Votes of 1993 to 2021 |
+| --- | --- | --- |
+| Building and equipment, year 1 | +22.6 (+19.3 to +26.8) | +22.7 (+19.4 to +26.9) |
+| Building and equipment, year 2 | +19.0 (+13.2 to +23.9) | +19.1 (+13.4 to +24.5) |
+| New borrowing, year of the vote | +46.1 (+37.9 to +52.6) | +47.4 (+38.4 to +54.8) |
+
 ## Dollars of home value per dollar of bonds
 
 Zero: buyers think the projects are worth their taxes and no more. Money that was burned would show as −0.4 to −0.6. The row for all bonds that uses the size of each decides; it speaks mostly for large bonds. "Cannot tell" is no sign of waste.
@@ -351,6 +379,7 @@ Winning a vote rather than losing it adds 0.47 measures won within three years. 
 | share that ask again within one year | 46% | 59% | 24% | 50% | 42% | 58% | 40% |
 | share that win the next question within 3 years | 36% | 43% | 23% | 39% | 33% | 34% | 37% |
 | share that win any later question within 3 years | 45% | 57% | 25% | 51% | 40% | 47% | 45% |
+| share that win any later question of the same kind within 3 years | 42% | 53% | 24% | 47% | 38% | 43% | 42% |
 | months until the next question, median | 8.0 months | 6.9 months | 12.0 months | 8.0 months | 8.0 months | 6.0 months | 11.0 months |
 | share of next tries that win | 56% (2,315) | 55% (1,787) | 59% (528) | 56% (1,182) | 57% (1,133) | 49% (808) | 60% (1,507) |
 | points gained at the next try, average | 3.9 points | 3.5 points | 5.3 points | 3.7 points | 4.1 points | 2.5 points | 4.7 points |
@@ -560,10 +589,10 @@ Leads at most, never findings. Of the 21 lines about the years after the vote, 0
 | land use, rules for the whole place | Homes permitted per 1,000 people a year | before the vote | +0.59 | −1.91 to +2.92 | 0.680 | 3.4 | 5.0 |
 | land use, rules for the whole place | Population, percent | year 5 | +3.90 | −4.31 to +12.62 | 0.336 | 12.1 |  |
 | land use, rules for the whole place | Population, percent | before the vote | −1.44 | −4.87 to +1.32 | 0.261 | 4.4 |  |
-| alcohol | Deaths in crashes with a drinker, per 100,000 people a year | years 1 to 5 | −0.14 | −4.01 to +4.67 | 0.882 | 6.2 | 5.9 |
-| alcohol | All road deaths, per 100,000 people a year | years 1 to 5 | −1.81 | −7.87 to +5.50 | 0.729 | 9.5 | 14.4 |
+| alcohol | Deaths in crashes with a drinker, per 100,000 people a year | years 1 to 5 | −0.14 | −4.01 to +4.66 | 0.883 | 6.2 | 5.9 |
+| alcohol | All road deaths, per 100,000 people a year | years 1 to 5 | −1.80 | −7.84 to +5.51 | 0.733 | 9.5 | 14.4 |
 | alcohol | Deaths in crashes with a drinker, per 100,000 people a year | before the vote | +0.26 | −3.09 to +3.50 | 0.903 | 4.7 | 5.9 |
-| alcohol | All road deaths, per 100,000 people a year | before the vote | +0.75 | −6.41 to +7.06 | 0.924 | 9.6 | 14.4 |
+| alcohol | All road deaths, per 100,000 people a year | before the vote | +0.71 | −6.45 to +7.02 | 0.934 | 9.6 | 14.4 |
 
 ## Whose votes these are
 

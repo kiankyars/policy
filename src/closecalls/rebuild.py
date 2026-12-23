@@ -6,8 +6,8 @@
     python -m closecalls.rebuild outcomes    home values, permits, population, budgets, traits, road deaths
     python -m closecalls.rebuild results     every table in data/results/real, docs/results.md and the data of the web page
 
-Downloads are skipped where the file is already there. A source that fails does not stop the others; failures are listed at
-the end, and the exit code is then 1.
+Downloads are skipped where the file is already there; a few lists first ask the site which files it has. A source that fails does not
+stop the others; failures are listed at the end, and the exit code is then 1.
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ OUTCOMES = ["home_values", "permits_population", "schools", "ma_finance", "local
 
 REAL = "--unblind"
 RESULTS = [("analysis", REAL), ("method_test", REAL), ("explore", REAL), ("after_a_loss", REAL), ("look_alike_schools", REAL), ("added", REAL),
-           ("published_recipe",), ("report",), ("site_data",)]                                   # `added` reads what `analysis` wrote; the last two read all
+           ("school_tests", REAL), ("published_recipe",), ("report",), ("site_data",)]                                   # `added` reads what `analysis` wrote; the last two read all
 
 
 def run(*args: str) -> bool:
@@ -40,7 +40,7 @@ def fetch() -> list[str]:
         try:
             print("==", name, flush=True)
             get() if get else print("   no download step")
-        except Exception as e:                               # one closed site should not stop the rest
+        except (Exception, SystemExit) as e:                               # one closed site should not stop the rest
             print("   failed:", e)
             failed.append(name)
     return failed
@@ -51,6 +51,8 @@ def main(step: str) -> list[str]:
         return fetch()
     if step == "govs":
         missing = [n for n in SOURCES if not (RAW / n).exists()]
+        if missing:
+            print("These files are not in data/raw yet. Run `python -m closecalls.geo fetch` first (three files, 260 MB).")
         return missing or ([] if run("closecalls.geo", "build") else ["geo"])
     if step == "votes":
         return [n for n in VOTES if not run(f"closecalls.votes.{n}")]

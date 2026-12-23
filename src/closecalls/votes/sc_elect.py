@@ -426,11 +426,15 @@ def _reports(year: str) -> list[tuple[str, str]]:
 
 def fetch() -> None:
     (DIR / "counties").mkdir(parents=True, exist_ok=True)
-    pages = {str(i): _contest(_curl(CONTESTS.format(i)).decode("utf-8", "replace")) for a, b in PAGES for i in range(a, b + 1)}
-    (DIR / "contests.json").write_text(json.dumps(pages))
-    words = {str(i): _wording(_curl(WORDS.format(i)).decode("utf-8", "replace")) for i in WORD_IDS}
-    (DIR / "wording.json").write_text(json.dumps({k: v for k, v in words.items() if v}, indent=0))
+    if not (DIR / "contests.json").exists():
+        pages = {str(i): _contest(_curl(CONTESTS.format(i)).decode("utf-8", "replace")) for a, b in PAGES for i in range(a, b + 1)}
+        (DIR / "contests.json").write_text(json.dumps(pages))
+    if not (DIR / "wording.json").exists():
+        words = {str(i): _wording(_curl(WORDS.format(i)).decode("utf-8", "replace")) for i in WORD_IDS}
+        (DIR / "wording.json").write_text(json.dumps({k: v for k, v in words.items() if v}, indent=0))
     for year in ELECTIONS:
+        if any((DIR / "counties").glob(f"{year}_*.zip")):
+            continue
         for name, url in _reports(year):
             body = _curl(url)
             if body[:2] == b"PK":                                                # seven old reports are gone from the site

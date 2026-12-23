@@ -263,8 +263,12 @@ def fetch() -> None:
     DIR.mkdir(parents=True, exist_ok=True)
     sh = Path(__file__).resolve().parents[1] / "fetch.sh"
     for folder, file, *_ in (*FIRST.values(), *REVOTE.values()):
+        if (DIR / file).exists():
+            continue
         subprocess.run(["bash", str(sh), f"{BASE}{folder}{file}", str(DIR / file)], check=True)
         time.sleep(1)
+    if CAP.exists():
+        return
     with tempfile.TemporaryDirectory() as tmp:
         for file, *_ in CARDS.values():
             subprocess.run(["bash", str(sh), f"{BASE}propertytax/{file}", str(Path(tmp) / Path(file).name)], check=True)

@@ -1,5 +1,5 @@
 // Exports the OSBA public levy-results database with the site's own guest "Export Records..." command.
-// usage: NODE_PATH=$(npm root -g) node osba_levy_export.js <output.csv>
+// usage: NODE_PATH=$(npm root -g) node oh_osba_export.js <output.csv>
 const { chromium } = require('playwright'); const fs=require('fs');
 (async()=>{
   const target=process.argv[2];

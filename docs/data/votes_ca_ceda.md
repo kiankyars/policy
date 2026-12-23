@@ -1,6 +1,6 @@
 # California local ballot measures (`ca_ceda`)
 
-**What.** Local measures of counties, cities, school and college districts: taxes, bonds, land use, cannabis, governance and the rest. 10,870 measures in 1,947 governments, 28 February 1995 to 4 November 2025; 1,098 within 2 points of the threshold, 2,700 within 5. Most special districts (fire, water, hospital, transit) are left out by design.
+**What.** Local measures of counties, cities, school and college districts: taxes, bonds, land use, cannabis, governance and the rest. 10,870 measures in 1,945 governments, 28 February 1995 to 4 November 2025; 1,098 within 2 points of the threshold, 2,700 within 5. Most special districts (fire, water, hospital, transit) are left out by design.
 
 **Where.** The [California Elections Data Archive](https://scholars.csus.edu/esploro/outputs/dataset/California-Elections-Data-Archive-CEDA/99257830890201671) of Sacramento State University, one workbook a year. The archive's page leaves out 1995, so that year is read from the [Secretary of State's three printed reports](https://www.sos.ca.gov/elections/county-city-school-district-ballot-measure-election-results) (`ca_sos_1995.py`); every count agrees with the printed percentage and result. Marked "Open Access"; the Secretary of State permits release.
 

@@ -14,6 +14,7 @@
 - *Turnout.* Bonds and yearly levies also need voters equal to 40% of the last November turnout. Where that may have failed the vote has no line at 60%: 142 questions above and 42 below 60% carry no threshold and are left out. No bond of 2021 survives this. The turnout is estimated unless a county printed the minimum.
 - *Renewals.* 49% are renewals, which pass more often: within 3 points 65% of money renewals pass, but 53% of the other money questions. This is why the fairness screen drops property taxes of 2010-2014. In that block 37 of 45 close renewals passed and 26 of 48 others.
 - *Gaps.* King, Pierce, Snohomish and Kitsap are missing in some years (see `wa_counties`). Clark 2008-09, Whatcom 2007-09, Yakima 2007-11 and Kittitas to 2010 are thin. A few November 2026 questions are not in the state's file.
+- *A new download differs a little.* The program that saved 349 pages of King County is not in this repository. A new download takes these measures from the county's older pages, so some ballot texts, and the ids of about 150 votes with them, will differ.
 - About 50 questions say too little to tell what they needed and are left out, won or lost. 122 thresholds rest on a lookup or on what the same government always asks.
 - The [MRSC database of local measures](https://mrsc.org/) forbids automated reading and was not used.
 

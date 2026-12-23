@@ -1,6 +1,6 @@
 # Housing permits (`permits`)
 
-`data/interim/outcomes/permits.parquet`: one row per government and calendar year, 1980 to 2025. 870,339 rows for 15,023 cities, villages and
+`data/interim/outcomes/permits.parquet`: one row per government and calendar year, 1980 to 2025. 870,341 rows for 15,024 cities, villages and
 boroughs, 5,937 towns and townships and 2,013 counties. It counts new privately owned homes *authorised* by a permit, not homes started or finished.
 
 **Source.** The Census Bureau's [Building Permits Survey](https://www.census.gov/construction/bps/): [yearly files by place](https://www2.census.gov/econ/bps/Place/),

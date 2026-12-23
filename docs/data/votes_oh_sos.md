@@ -1,6 +1,6 @@
 # Ohio, all counties, 2003-2012 and November 2018 (`oh_sos`)
 
-**What.** Local questions of all kinds in all 88 counties: levies, bonds, income taxes, charters, zoning, energy buying groups, liquor options. 16,571 questions, 6 May 2003 to 6 November 2018; 1,511 within 2 points of the threshold, 3,702 within 5 (without the 3,844 liquor options: 1,174 and 2,853). 75% passed.
+**What.** Local questions of all kinds in all 88 counties: levies, bonds, income taxes, charters, zoning, energy buying groups, liquor options. 16,571 questions, 6 May 2003 to 6 November 2018; 1,511 within 2 points of the threshold, 3,701 within 5 (without the 3,844 liquor options: 1,171 and 2,848). 75% passed.
 
 **Where.** The Secretary of State's own result lists. **How we got them.** The state's site turns programs away, so we asked it for nothing. The files are copies in the public web archive Common Crawl. The archive has its own terms, so the table is not shared here. `oh_sos_files.csv` gives every original address.
 

@@ -64,9 +64,10 @@ analysis was frozen. [`deviations.md`](deviations.md) says how, what followed, a
 
 ## Choices a reader may want to know about
 
-- The Ohio Secretary of State's older reports, some Ohio county reports and the Texas lists of alcohol votes are no longer online at
-  their old addresses, or the site turns programs away. They were read from Common Crawl, a public web archive. Its terms allow research
-  and count any use as agreement to them.
+- The Ohio Secretary of State's older reports and the Texas lists of alcohol votes are no longer online at their old addresses, or the site
+  turns programs away. They were read from Common Crawl, a public web archive. Its terms allow research and count any use as agreement to them.
+- The election board of Clermont County, Ohio, let our program download 27 reports and then answered eight more pages with a check for
+  browsers. The agent stopped there. A new download therefore asks a person to save these 27 reports.
 - Six lists of votes are used in the analysis but **not shared here**. LandVote, the two school boards associations (Ohio
   and Oregon) and three associations in Colorado give no license to pass their data on. The list of older North Dakota
   school bonds comes from a published article. The Ohio Secretary of State's reports are official, but our copies come from

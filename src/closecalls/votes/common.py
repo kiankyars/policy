@@ -36,7 +36,10 @@ def save(source: str, raw: pd.DataFrame, public: bool) -> pd.DataFrame:
     clean["title"], rejected["title"] = without_names(clean["title"]), without_names(rejected["title"])      # after the ids are made
     folder = PUBLIC if public else PRIVATE
     folder.mkdir(parents=True, exist_ok=True)
-    clean.to_csv(folder / f"{source}.csv.gz", index=False)
+    out = folder / f"{source}.csv.gz"
+    if out.exists() and len(clean) < len(pd.read_csv(out, usecols=["vote_id"])):
+        raise SystemExit(f"{source}: fewer votes than the list on disk. Is a download missing? To replace it anyway, delete {out} first.")
+    clean.to_csv(out, index=False)
     rejected.to_csv(folder / f"{source}.rejected.csv.gz", index=False)
     print(f"== {source}\n{report(clean, rejected)}")
     can = clean["gov_type"] != "special_district"

@@ -38,6 +38,8 @@ COLUMNS = ["no", "county_no", "county", "date", "rate", "result", "yes", "no_vot
 
 
 def fetch() -> None:
+    if FILE.exists():
+        return
     FILE.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["curl", "-fsSL", "-m", "120", "--retry", "4", "--retry-all-errors", "-A", "natural-experiments-research/0.1",
                     "-o", str(FILE), URL], check=True)

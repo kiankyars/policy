@@ -43,6 +43,8 @@ NAMES = {  # the table's short names -> names the federal school list uses
 
 def fetch() -> None:
     """The table is drawn by a script, so the export needs a browser (Playwright): see or_osba_export.js."""
+    if any((DIR / "pages").glob("*")):
+        return
     root = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True, check=True).stdout.strip()
     subprocess.run(["node", str(Path(__file__).with_name("or_osba_export.js")), str(DIR / "pages")], check=True, env={**os.environ, "NODE_PATH": root})
 

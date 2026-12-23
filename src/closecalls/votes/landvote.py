@@ -92,6 +92,8 @@ MECHANISM = {"Bond": "bond", "Property tax": "property_tax", "Sales tax": "sales
 
 
 def fetch() -> None:
+    if FILE.exists():
+        return
     DIR.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         ["curl", "-sS", "-L", "--max-time", "120", "-A", "natural-experiments-research/0.1", "-o", str(FILE), "-G",

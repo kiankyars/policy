@@ -211,8 +211,10 @@ the same rule picks 18 of the 24 pairs. Five of the other six lose a tie in clos
 | Change | Reason |
 |---|---|
 | Consumer prices come from the OECD's copy of the US index, and California's 1995 votes from the Secretary of State's own reports. | The first copies came from other people's repositories. They were replaced by the original sources and compared. |
-| New Mexico's votes start in November 2014. | An older table came from a site that asks AI crawlers to stay away, so it was left out. Three other lists from sites with the same rule were kept: see [`conduct.md`](conduct.md). |
-| School taxes and test scores were not analyzed. | The test-score files require accepting terms of use, which only a person can do. |
+| New Mexico's votes start in November 2014. | An older table came from a site that asks AI crawlers to stay away, so it was left out. Five other lists from sites or hosts with such a rule were kept: see [`conduct.md`](conduct.md). |
+| Home values from the federal index (FHFA) start from the calendar year before the vote, not three months before it. | That index is yearly. It stands behind 10,057 of the 12,210 votes in the primary number. |
+| The planned question on school taxes and test scores was not analyzed. What school taxes do to budgets is reported. | The test-score files require accepting terms of use, which only a person can do. |
+| Crime, which the plan names among the data, was not used. | The plan asks no question about it. |
 
 # Decided after unblinding
 
@@ -249,6 +251,13 @@ The headlines of the page and the README were written after the results were vis
   brings only 1.2% more. The error bar is three times as wide: the smallest effect that the study could see is about $1.90. (An earlier
   version of this page gave 2.0% and 0.9%. Those figures were scaled down for homes that the price index covers but that lie outside the
   place.)
+- **The clearest figure of the study was not on our list of main numbers.** What a school bond builds is in the headline, but the five tests were
+  planned for home values, new homes, population, and the spending and taxes of all places together. A reviewer noticed. We then ran the tests on
+  the school bond figures (`school_tests.py`). Building in the first year passes three of them, gets a warning on the traits (p = 0.02) and falls
+  below our bar on missing data (p = 0.003). The reason is plain: there are no accounts for the oldest votes and none yet for the newest, and
+  winners and losers are not spread evenly over those years. Of the votes of 1993 to 2021, 99.7% have their accounts. There the test passes
+  (p = 0.11), and the figure is the same: +22.7% of the budget instead of +22.6%. Building in the second year gets two warnings, borrowing in the
+  year of the vote none.
 - **City, town and county accounts cannot be trusted near the line.** After narrowly passed bonds the estimates for local taxes and for building
   have the wrong sign: -5.6% of the budget (p = 0.009) and -5.4% (p = 0.043). A yes to a bond should not lower either. Leaving out any one state
   or period leaves most of the figure for taxes. The votes of 2003 to 2009 are behind the one for building: without them it is -0.4%
@@ -259,7 +268,7 @@ The headlines of the page and the README were written after the results were vis
 - **Another agent tried to overturn the main result** ([`replication/versions/`](../replication/versions/)). It ran 382 versions: other windows,
   curves, weights, years, price indexes and parts of the votes. The middle one is +0.3%, the extremes are -2.0% and +2.2%. In four of them the interval leaves out zero. On scrambled votes the same
   versions give 20 on average and 6 in the middle run. Two of our own 42 cuts leave out zero as well: taxes alone (+1.1%, 0.1 to 2.4) and
-  Louisiana alone (+5.0%, 1.6 to 9.4). Chance gives about two. With neighboring places held constant, taxes alone come to +0.2% (-0.6 to 1.1).
+  Louisiana alone (+5.0%, 1.6 to 9.4). Chance gives about two. Measured against places of the same kind in the same county, taxes alone come to +0.2% (-0.6 to 1.1).
 - **On scrambled votes the interval of the primary estimate was honest there too**: 3,000 scrambles by the same agent gave 4.9% false alarms.
 
 ## Added, and exploratory
@@ -277,6 +286,8 @@ The headlines of the page and the README were written after the results were vis
     other of the 25 largest districts changes little (4.4 to 5.1).
   - The interval around +4.8% is also too narrow. The reviewer swapped the price histories of similar districts, so that there was nothing to find: 44
     of 54 results looked significant with Los Angeles in, and 3 of 60 without.
+  - The paper does not say how it dates a vote held in autumn. We date votes by calendar year. By school year the same equation gives +2.8% (-0.2 to
+    5.9), and -2.7% (-4.6 to -0.7) without Los Angeles.
   - So on our data the gain does not come from close votes but from one large district. We have not seen the authors' data and cannot say whether the
     same holds there.
 - **Numbers that reviewers asked for** (`added.py`): school bonds alone, everything but school bonds, taxes against bonds, budgets without school
@@ -303,8 +314,10 @@ The headlines of the page and the README were written after the results were vis
 - A bond of the Miami Valley Career Technology Center in Ohio has an amount of 3.46 quadrillion dollars on file. Bonds that large are left out of
   every table that uses amounts.
 
-## Changes to published files that leave every number alone
+## Changes to published files that leave every number alone, or nearly
 
+- The yearly tables of road deaths and building permits had been made with an older version of the program that matches names, and were made again.
+  In the table of side questions, 4 of 38 rows moved, by less than 0.05 each: road deaths after votes on alcohol. No other number changed.
 - The names of private people were cut out of 80 question titles, after the ids of the votes had been worked out from the full titles.
 - One sentence in `power.md` was wrong and was taken out. The page says so itself.
 - The part on published studies above used to say that two studies had used this design before us. There are more, and the text now says so.

@@ -21,7 +21,7 @@ RESULTS = "https://results.vote.wa.gov/results"
 NEW = "https://results.votewa.gov/cdn/results/washington/export-{day}.json"
 GUIDE = "https://voter.votewa.gov/elections"
 OLD_GUIDE = "https://eledataweb.votewa.gov/OVG/OnlineVotersGuide"
-SCHOOLS = "https://ospi.k12.wa.us/policy-funding/school-apportionment/election-results-school-financing"      # its files are listed in ospi/urls.txt
+SCHOOLS = "https://ospi.k12.wa.us/policy-funding/school-apportionment/election-results-school-financing"      # its files are listed in wa_ospi_files.txt
 KING_LIST = "https://info.kingcounty.gov/kcelections/vote/Contests/pastballotmeasures.aspx"
 KING_PAGE = "https://info.kingcounty.gov/kcelections/Vote/contests/ballotmeasures.aspx"
 KING_DATA = "https://data.kingcounty.gov"
@@ -77,7 +77,7 @@ def state() -> None:
                         get(f"{RESULTS}/{day}/{slug(c)}/Breakdown-{n.group(1)}.html", STATE / "breakdown" / f"{day}_{n.group(1)}.html")
     for day in ("20260210", "20260428", "20260804", "20261103"):
         get(NEW.format(day=day), STATE / "json" / f"{day}.json")
-    for url in read(STATE / "ospi" / "urls.txt").split():
+    for url in Path(__file__).with_name("wa_ospi_files.txt").read_text().split():
         get(url, STATE / "ospi" / url.rsplit("/", 1)[1])
 
     for e in GUIDE_DAYS:                                                                 # ballot texts, November 2019 on

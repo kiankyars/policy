@@ -99,6 +99,8 @@ def fetch() -> None:
     DIR.mkdir(parents=True, exist_ok=True)
     script = Path(__file__).resolve().parents[1] / "fetch.sh"
     for url, name in [(URL, FILE), (HB103_URL, "HB103DataExport.csv")] + [(LISTS_URL + f, f) for f in LISTS]:
+        if (DIR / name).exists():
+            continue
         subprocess.run(["bash", str(script), url, str(DIR / name)], check=True)
 
 

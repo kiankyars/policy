@@ -17,3 +17,6 @@ def test_the_next_question_for_the_same_purpose_is_compared_with_the_lost_one():
     assert set(t.index) == {"A", "B"}
     assert t.loc["A", "asked"] and t.loc["A", "passed_next"] and t.loc["A", "request"] == "smaller" and round(t.loc["A", "months"]) == 6
     assert not t.loc["B", "asked"]
+    assert t.loc["A", "won_later"] and t.loc["A", "won_same_kind"] and not t.loc["B", "won_later"]
+    tax = second_try(v.assign(mechanism=["bond", "property_tax", "property_tax", *["bond"] * (len(v) - 3)])).set_index("gov_id")
+    assert tax.loc["A", "won_later"] and not tax.loc["A", "won_same_kind"]                                                  # a tax after a bond is another kind of question

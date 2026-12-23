@@ -42,6 +42,7 @@ from ..geo import GOVS, RAW, match_one
 from ..purpose import purpose_from_text
 from ..schema import computed_result
 from . import co_lists
+from .co_fetch import fetch                                  # noqa: F401 (closecalls.rebuild calls it)
 from .common import save
 
 DIR = RAW / "co_clarity"

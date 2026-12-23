@@ -118,7 +118,7 @@ def pierce() -> list[dict]:
     """Reading the PDFs takes a minute, so the result is kept beside them."""
     done = PIERCE / "requirements.json"
     if not done.exists():
-        out = [r for f in sorted((PIERCE / "docs").glob("*.pdf")) if f.stat().st_size < 3e6 for r in _pierce_pdf(f)]
+        out = [r for f in sorted((PIERCE / "docs").glob("*.pdf")) if f.stem < "2019" and f.stat().st_size < 3e6 for r in _pierce_pdf(f)]
         json.dump(out, open(done, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     return json.load(open(done, encoding="utf-8"))
 

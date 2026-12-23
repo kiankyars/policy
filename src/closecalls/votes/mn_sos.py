@@ -70,6 +70,8 @@ def fetch() -> None:
     for day in DAYS:
         for name in COUNTS + TABLES:
             out = DIR / day / f"{name}.txt"
+            if out.exists():
+                continue
             out.parent.mkdir(parents=True, exist_ok=True)
             subprocess.run(["bash", str(ROOT / "src/closecalls/fetch.sh"), f"{HOST}/{day}/{name}.txt", str(out)])
             time.sleep(1.5)

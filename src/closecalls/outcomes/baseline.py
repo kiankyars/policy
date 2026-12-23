@@ -77,6 +77,8 @@ def sources() -> list[tuple[str, Path]]:
 def fetch() -> None:
     bad = [u for u, out in sources() if not get(u, out)]
     print(f"{len(bad)} downloads failed", *bad, sep="\n  ")
+    if bad:
+        sys.exit(f"{len(bad)} downloads failed")
 
 
 # Cells to add up. ACS: table and cell numbers. 2000: file segment and positions, read off 0SF3_table_matrix.doc.

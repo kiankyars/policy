@@ -123,6 +123,20 @@ def school_test(t) -> list[str]:
                         ["Outcome", "Gap", "Fair gap", "Gap it could see", "In words: the look-alike answer is"]), ""]
 
 
+def bond_tests(t) -> list[str]:
+    """The five tests for the school bond figures, and what the votes without accounts do to them."""
+    figure, some = t["check"].str.startswith("the figure itself"), t["check"].str.contains(", votes of ")
+    on = lambda name, check: next(t[t["figure"].eq(name) & check].itertuples())
+    years = t.loc[some, "check"].iloc[0].split(", ")[1]
+    names = t["figure"].unique()
+    first = on(names[0], some & ~figure)
+    return [LATER + " The plan's list of main numbers left these figures out, so they faced the five tests only now.", "",
+            table([[r.figure[0].upper() + r.figure[1:], r.check, f"{r.p:.3f}", r.verdict] for r in t[~figure & ~some].itertuples()], ["School bonds", "Test", "p", "Verdict"]), "",
+            f"The test on missing data fails for a plain reason: there are no accounts for the oldest votes and none yet for the newest, and winners and losers are not spread evenly over "
+            f"those years. Of the {years}, {first.share_with_data:.1%} have their accounts, and there the test passes (p = {first.p:.2f}). The figures stay the same:", "",
+            table([[n[0].upper() + n[1:], plain(on(n, figure & ~some)), plain(on(n, figure & some))] for n in names], ["In percent of the budget", "All votes", years[0].upper() + years[1:]]), ""]
+
+
 def main(argv=None) -> str:
     ap = argparse.ArgumentParser()
     ap.add_argument("--blind", action="store_true")
@@ -134,7 +148,7 @@ def main(argv=None) -> str:
         "primary", "atlas", "first_stage", "first_stage_by_year", "value_per_dollar", "credibility", "second_tries", "second_tries_jump", "method_test", "explore",
         "benchmarks", "composition", "measures_of_value", "after_a_loss"))
     more, amounts, checks, shares, same = read("per_lasting_yes"), read("after_a_loss_adjusted"), read("checks"), read("share_needed"), read("same_places")
-    schools, added = read("look_alike_schools"), read("added")
+    schools, added, bonds = read("look_alike_schools"), read("added"), read("school_tests")
     extra = lambda topic: added[added["topic"].str.startswith(topic)]
     fact = lambda sample: added.loc[added["sample"].str.startswith(sample), "est"].iloc[0]
     prim = p[p["what"].str.startswith("PRIMARY")].set_index("spec")
@@ -146,7 +160,7 @@ def main(argv=None) -> str:
            "middle of its interval. All tables, also those not shown here, are in `data/results/" + folder.name + "`.*", "", "## The one primary number", "", primary_words(main_row, near_row), "",
            f"The sample is {f['new_money']:,} votes on new or increased taxes and bonds in {f['governments']:,} governments of {f['states']} states; "
            f"{f['within_5']:,} of them ended within 5 points of the line. The primary number uses the {fact('votes'):,.0f} votes with home values that lie within {fact('points'):.0f} points of the "
-           f"line, {fact('of them within 5'):,.0f} of them within 5. They come from {fact('states'):.0f} states, and closer votes count more. The middle one was {fact('ballots'):.0f} ballots from the line.", "",
+           f"line, {fact('of them within 5'):,.0f} of them within 5. They come from {fact('states'):.0f} states, and closer votes count more. In the middle one, {fact('ballots'):.0f} people voting the other way would have changed the result.", "",
            table([[r.what.replace("PRIMARY: home", "**Home"), r.spec, num(r.est, r.y), interval(r, r.y), f"{r.p:.3f}", inside(r)] for r in p.itertuples()],
                  ["Outcome", "Version", "Effect", "95% interval", "p", "Votes used"]).replace("**Home values, 3 years", "**Home values, 3 years**"), "",
            f"These are effects of winning this vote. Many losers win a later one, so a win adds only {more['divided_by'].iloc[1]:.2f} measures won within three years. Per extra measure won, the effect on "
@@ -185,7 +199,7 @@ def main(argv=None) -> str:
             LATER + f" All figures above are in percent of the whole budget. Local taxes pay for a third of it, so for a taxpayer the change is larger. Added up over years 0 to 6, the winners "
             f"spend {plain(next(extra('School bonds: building').itertuples()), 0).replace('+', '')} percent of a year's budget more on buildings.", "",
             table([[y, *[plain(next(extra(f"School {k}: local taxes").query("sample == @y").itertuples())) for k in ("bonds", "taxes")]] for y in extra("School bonds: local taxes")["sample"]],
-                  ["Local taxes, in percent of the district's own local taxes", "After a bond", "After a tax"]), ""]
+                  ["Local taxes, in percent of the district's own local taxes", "After a bond", "After a tax"]), "", *bond_tests(bonds)]
     d = dollars[dollars["what"].str.startswith("dollars")]
     out += ["## Dollars of home value per dollar of bonds", "", "Zero: buyers think the projects are worth their taxes and no more. Money that was burned would show as −0.4 to −0.6. "
             "The row for all bonds that uses the size of each decides; it speaks mostly for large bonds. \"Cannot tell\" is no sign of waste.", "",

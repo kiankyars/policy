@@ -1,10 +1,11 @@
 # Notes on the 24 pairs of places
 
 The page shows 24 pairs of places, one narrow yes and one narrow no in each. They were picked by a fixed rule before
-any result was seen. They illustrate; no estimate rests on them. AI agents traced them in public records and wrote the cards, and other agents reopened the sources on
+any result was seen. They are examples; the estimates use all votes. AI agents traced them in public records and wrote the cards, and other agents reopened the sources on
 23 December 2026 and checked every statement. This page says where each count comes from, when the losing side got its yes after all, and what we could not confirm.
 
-In 16 of the 24 pairs the losing side won a vote for the same purpose within three years. In 4 it took six years or more. In 4 we found none for the same project.
+In 16 of the 24 pairs the losing side won a vote for the same purpose within three years. One of these 16 wins, in Orange Township, is inferred from a later tax rate. In 4 pairs it took
+six years or more. In 4 we found none for the same project.
 
 **The rule.** New taxes and bonds from 2004 to 2019 with 300 votes or more, both within half a point of the line for school districts and within one point for other places. Same state, same kind of
 government, same purpose, same kind of measure, at most two years apart, and populations within a factor of 1.5 (2 for places other than school districts). The closest pairs come first, each place is

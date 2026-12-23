@@ -312,6 +312,8 @@ def fetch():
             with zipfile.ZipFile(got) as z:
                 out.write_bytes(z.read(next(n for n in z.namelist() if n.endswith(out.name))))
             got.unlink()
+        elif got != out:
+            got.rename(out)
 
 
 if __name__ == "__main__":                               # python -m closecalls.geo fetch|build

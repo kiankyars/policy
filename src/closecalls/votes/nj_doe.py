@@ -68,6 +68,8 @@ WORDS = {"BORO": "BOROUGH", "TWP": "TOWNSHIP", "REG": "REGIONAL", "SCH": "SCHOOL
 def fetch() -> None:
     DIR.mkdir(parents=True, exist_ok=True)
     for name, url in FILES.items():
+        if (DIR / name).exists():
+            continue
         subprocess.run(["curl", "-sSfL", "-m", "120", "-A", "natural-experiments-research/0.1", "-o", str(DIR / name), url],
                        check=True)
         time.sleep(1)

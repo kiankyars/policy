@@ -25,10 +25,16 @@ places or in the panels would pass unseen.
 
 First run the five steps under "Rebuild it" in the [main README](../README.md), and then `python -m closecalls.analysis` once, without options. That writes
 `data/interim/wide_scrambled.parquet`, which `checks_and_dollars.py` needs: it takes the outcomes from there, since outcomes do not depend on
-who won. Then, for example:
+who won. Then:
 
 ```bash
-mkdir -p out && python replication/home_values.py --wide data/interim/wide.parquet --out out/home_values.csv
+mkdir -p out
+python replication/home_values.py --wide data/interim/wide.parquet --out out/home_values.csv --keep out/homes.parquet
+python replication/budgets.py --wide data/interim/wide.parquet --out out/budgets.csv
+python replication/people_and_permits.py --wide data/interim/wide.parquet --out out/people_and_permits.csv --home-values out/homes.parquet
+python replication/look_alikes.py --wide data/interim/wide.parquet --out out/look_alikes.csv
+python replication/checks_and_dollars.py --wide data/interim/wide.parquet --out out/checks_and_dollars.csv --study data/results/real
+python replication/compare.py --ours out
 ```
 
 `data/interim/wide.parquet` has one row per vote. The scripts read only what is known on election day from it: the date, the place, the

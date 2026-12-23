@@ -30,6 +30,8 @@ COUNTY = {"GRAND TRAVERSE COU": "GRAND TRAVERSE", "SAINT JOSEPH COUNT": "SAINT J
 
 
 def fetch() -> None:
+    if (DIR / "all_years.html").exists():
+        return
     DIR.mkdir(parents=True, exist_ok=True)
     subprocess.run(["curl", "-fsS", "-m", "120", "-A", "natural-experiments-research/0.1", "-o", str(DIR / "all_years.html"),
                     URL], check=True)
