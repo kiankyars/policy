@@ -386,6 +386,9 @@ def bonds_with_dose(v):
     return s
 
 
+VALUE_WORDS = ["worth more than residents paid", "worth less than residents paid", "about what residents paid", "not wasted, perhaps worth more than residents paid"]
+
+
 def value_per_dollar(v):
     """Dollars by which homes gain or lose for every dollar of bonds that a narrow yes adds.
 
@@ -409,8 +412,7 @@ def value_per_dollar(v):
     t = run_jobs(jobs)
     # The wording was fixed before the unblinding: burned money would show as -0.4 or less.
     money = t["what"].str.contains("dollar")
-    t.loc[money, "reading"] = np.select([t["lo"] > 0, t["hi"] < 0, t["lo"] > -0.4], ["worth more than residents paid", "worth less than residents paid", "about what residents paid"],
-                                        "cannot tell")[money]
+    t.loc[money, "reading"] = np.select([t["lo"] > 0, t["hi"] < 0, (t["lo"] > -0.4) & (t["hi"] < 0.4), t["lo"] > -0.4], VALUE_WORDS, "cannot tell")[money]
     return t
 
 

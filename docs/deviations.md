@@ -1,77 +1,105 @@
 # Deviations from the analysis plan
 
-Anything done differently from [`analysis_plan.md`](analysis_plan.md), with the reason. Every entry says whether it was
-decided **before** or **after** the real results were visible. Until unblinding, the sign of every vote margin was scrambled
-in anything that touched an outcome.
+Anything done differently from [`analysis_plan.md`](analysis_plan.md), with the reason, and every rule that the plan left open.
+Everything in the first part was decided **before** the real results were visible: until then, the sign of every vote margin was
+scrambled in anything that touched an outcome. Four independent reviewers, each with their own code, rebuilt the study on scrambled
+data; most of the later changes come from them.
 
-## Decided before unblinding
+# Decided before unblinding
 
-**Which votes count**
+## Which votes count
 
-| Change | Reason |
+| Rule | Reason |
 |---|---|
-| A fairness screen for every vote source (`src/closecalls/screen.py`). Five-year blocks are dropped when their close votes split in a way chance would rarely produce, or when failures are far rarer than in the source's other years. What is left must pass a density test at the line. | The plan had a density check but no rule for what to do when a source fails it. The screen looks at vote counts only. |
+| **A fairness screen for every vote list** (`screen.py`). A cell is one list, one kind of measure, school districts or other governments, new measures or renewals, cut into blocks of five years. A block is dropped when its votes within 3 points of the line split in a way that chance would produce less than once in 1,000 tries, or when its failures are under a third of the usual share in the cell's other years and chance would do that less than once in 1,000 tries. What is left of a cell is dropped if the number of votes jumps at the line (density test, p < 0.01). | Some officials record a measure only when it passes. The plan had a density check but no rule for a list that fails it. The screen looks at vote counts only. Cells with fewer than 30 votes on a side cannot be tested; that holds for the lists of Iowa, Georgia, Rhode Island and New York. |
 | The expected split of close votes comes from a smooth curve, not from 50/50. | Popular measures win a little more than half of the close votes even on a perfect record. The first version of the screen dropped good data for that reason. |
-| **Massachusetts town-election votes are left out of the main sample** and appear only in a robustness row. State-election-day votes stay. | The state revenue department's list loses defeats. On state election days, where the state's own results site is complete, it holds 131 of 150 wins but only 56 of 131 defeats. Nothing completes it for spring town elections. The density test flags its later debt votes too (p = 0.0003). |
-| Texas city and county bonds before September 2002 are left out. | Two failures in the first hundred bonds on file, about one in five afterwards. |
+| **Massachusetts town-election votes are left out** and appear only in a robustness row. State-election-day votes stay. | The state revenue department's list loses defeats. On state election days, where the state's own results site is complete, it holds 131 of 150 wins but only 56 of 131 defeats. Nothing completes it for spring town elections. |
+| Texas city and county bonds before September 2002, and LandVote's Missouri measures, are left out. | Two failures in the first hundred Texas bonds on file, about one in five afterwards. All 25 Missouri measures on file passed. |
+| **A vote that two lists hold counts once**: Ohio's three lists against each other, and LandVote against every other list. A copy is a question of the same place and kind in the same week whose yes share is within three points, or one with identical counts within 45 days; copies are paired one to one. The better list's copy stays, unless its years failed the screen. What it does not know (new or renewed, for what purpose) is taken from the other copy. | About 2,800 Ohio votes and 434 LandVote votes were on file twice. Where each Ohio list has a single question, the lists never disagree about the winner. |
+| **Seventy hand repairs** (`repairs.csv`): counts that belong to another place, one question entered twice, a vote filed under a neighbour, a wrong label, a yes that lowers a tax. Each line gives its reason. | Found by checks on titles, counts, population and other lists, never on outcomes. |
+| Votes in which yes lowers or ends a tax, or only swaps old debt for new, are left out of "new or increased taxes and bonds". Votes in a named zone of a place count only if at least six ballots were cast per hundred residents of the whole place. | A yes to those does not mean more money, and a few dozen landowners do not speak for a city. |
+| Special districts (fire, library, hospital and so on) are left out of the outcome analysis. They stay in the vote files. | They have no common id to link to outcomes. |
 | School districts' questions all count as "schools". | A stadium or an arts centre built by a school district was being filed under parks. |
-| Special districts (fire, library, hospital and so on) are left out of the outcome analysis. | They have no common id to link to outcomes. They stay in the vote files. |
-| LandVote's Missouri measures are left out. | All 25 on file passed, eight of them by less than five points. Elsewhere LandVote has one defeat in four. |
-| A vote that two lists hold counts once: Ohio's three lists against each other, and LandVote against the states' lists. The better list's copy stays. | About 2,300 Ohio votes and 500 LandVote votes were on file twice, which would have given them double weight. Copies are paired one to one: same place and kind, same week, yes shares within three points. Where each Ohio list has one question, the lists never disagree about the winner. |
-| Votes in which yes lowers or ends a tax are left out of "new or increased taxes and bonds". | In these 18 votes a yes means less money, not more. |
-| Every measure's purpose is read from its title by one rulebook, revised after checks on samples from all lists. Whether it renews an old tax comes from the source's own field, or from rules fitted to that state's wording. | The first purpose rules read "a new school on the old school site" as the sale of a school. All revisions were made on titles alone, blind to outcomes. |
+| Every measure's purpose is read from its title by one rulebook, revised after checks on samples from all lists. Whether it renews an old tax comes from the source's own field, or from rules fitted to that state's wording. Votes whose label stays unknown count as new. | All revisions were made on titles alone. About half of the unknown county levies in Ohio are in fact renewals, which pulls estimates towards zero. A robustness row uses only measures known to be new. |
+| Every vote's id is computed from its own content. | Row numbers changed whenever a list was parsed again. |
 
-**How outcomes are measured**
+## How outcomes are measured
 
-| Change | Reason |
+**What is taken off.** From every change we subtract the average change, over the same period, of all places of the same kind in the same
+state. Townships are a kind of their own except in New England, where towns do what cities do elsewhere.
+
+| Home values | Reason |
 |---|---|
-| Home values use a repaired version of Zillow's city index. | The published dollar series carries false jumps where Zillow changed its method or its set of cities; a checker found them. The repair uses the index alone and no votes. |
+| Zillow's city index is used in a repaired form. | The published dollar series carries false jumps where Zillow changed its method or its set of cities. The repair uses the index alone and no votes. |
 | The FHFA index is used only where it covers at least half of a government's homes. | Below that it describes the neighbours. |
-| Two robustness rows were added: places where at least 80% of the homes in the index are the government's own, and a version without votes from February 2009 to August 2012. | Indexes often cover a wider area than the government, which pulls estimates towards zero. The second row avoids a seam in Zillow's data in spring 2012. |
-| Permits count only where the permit office reported at least one month of the year, and are not compared across a change in the area that an office covers. Places above 10,000 people with three or more years of zero permits are left out. | Silent offices are filled in with imputed homes, and false zeros look like a collapse in building. |
+| **A second version of the primary estimate also holds constant what the county's other places of the same kind did** over the same years. | It cuts the error bar by a fifth or more. It is not the headline: it is measured after the vote, so it would hide an effect that spills over to the neighbours. |
+| Rows were added for places where at least 80% of the homes in the index are the government's own, where they are fewer, and without votes from February 2009 to August 2012. | An index that covers a wider area pulls estimates towards zero. The last row avoids a seam in Zillow's data in spring 2012. |
+
+| Permits and population | Reason |
+|---|---|
+| Permits are homes per 1,000 residents and year: the average of years 1 to 3 after the vote less the average of the three years before (at least two values in each). A year counts only if the permit office reported at least one month, and years are not compared across a change in the area an office covers. Places above 10,000 people with three or more years of zero permits are left out. | Silent offices are filled in with imputed homes, and false zeros look like a collapse in building. |
+| For counties, all permit offices in the county are added up. Years in which offices with a quarter of the homes did not report are left out. | The county's own office covers only the unincorporated land, while a county vote binds everybody. |
+| Changes in population, permits and budgets are pulled in to their 1st and 99th percentiles, taken over all votes and without regard to the result. | One flooded town would otherwise outweigh thousands of others. |
+| **The headline for population is the version without adjustment for the earlier trend**; the adjusted one stands beside it, and so does the change from the last census before the vote to the first one at least five years after it. | The Census Bureau spreads what a census finds over the whole decade before it. Part of a real effect therefore shows up *before* the vote, and adjusting for the earlier trend removes it. Even the unadjusted version misses 17 to 39% of a real effect in a reviewer's simulations. |
 | Population after 2020 is left out where imputed permits had fed the estimate. | The estimate turns imputed homes into people. |
-| Budget effects are in percent of the government's own average budget in the three years before the vote, in constant dollars, net of the state average for the same kind of government, averaged over years 1 to 3. | The plan said "revenue and spending in the years after the vote" without a unit. |
-| Budget records are left out where the amounts are likely errors (`suspect`), or where the month in which the books closed is unsure. | A checker found 5,308 estimates in the Census files that posed as reports, and records dated a year off. |
 
-**Data sources and links**
-
-| Change | Reason |
+| Budgets | Reason |
 |---|---|
-| The list of governments now keeps every county on record for a place, and comes out the same on every run. | The old build picked one county at random for places that lie in several. No link of a vote to a place changed. |
-| Consumer prices come from the OECD's copy of the US index, and California's 1995 votes from the Secretary of State's own reports. | The first copies came from other people's repositories. They were replaced by the original sources and compared. |
+| Effects are in percent of the government's own average spending before the vote, in constant dollars, averaged over years 1 to 3 (years 1 to 5 where there is only the federal count every five years). School borrowing is averaged over years 0 to 3. | The plan gave no unit. Most bonds are sold in the budget year of the vote. |
+| School taxes include sales, utility, income and other local taxes. Budget years start in the month that the place's own record nearest to the vote gives. | The first version missed Louisiana's school sales taxes and dated some years wrongly. |
+| Records are left out where the amounts are likely errors, where the closing month is unsure, where a tax falls below a tenth of its usual share and returns, or where a school district's year is under a quarter of the years on either side. | A reviewer found estimates posing as reports, records dated a year off and part-years. The last two rules need normal years on *both* sides, so they cannot remove a tax that a vote started. |
+| No budget outcome for votes that raise money for another body: Iowa's county-wide sales taxes for schools and New York's library votes. None from the state accounts for Massachusetts Community Preservation votes. | The budget on file cannot show the result. |
 
-**Estimates and checks added**
+## Estimates, error bars and tests
 
-| Change | Reason |
+| Rule | Reason |
 |---|---|
-| Weights are worked out inside each sample. | A renewal on the same ballot was halving the weight of the new tax beside it. |
-| The real margins are switched on in two steps. Step one (`analysis --design`) compares them only with facts from before the vote: density at the line, balance, earlier trends. Step two adds the outcomes. | If the coin is not fair somewhere, the sample can still be repaired while nobody has seen a result. |
-| Error bars clustered by county are reported beside the planned ones, which are clustered by government. | Neighbours share a housing market. In a harsher test, where all votes in a county on one day got the same coin, the planned error bars still held: 7 false alarms in 100 for home values (`data/results/calibration_neighbours.csv`). |
-| Error bars were tested on 100 scrambled versions of the real data (`data/results/calibration.csv`). | To know that the 95% intervals are honest on data this lumpy. Home values raised a false alarm in 6 of 100. |
-| Question 5 gets two more tests: every matching run is repeated on close votes only, and narrow *no*-towns are compared with twins that never voted, where the right answer is about zero. | Landslide towns may truly respond differently from close ones. The second test has a known answer, so it measures the method's bias directly. |
-| The effect per *lasting* yes is reported beside the primary estimate: the jump in home values divided by the jump in having passed such a measure within three years. | The plan promised this scaling without a formula. |
-| All eight checks are run for each headline number: home values, permits, population, spending and local tax revenue. | As the plan says; the code first ran them for home values only. |
-| Matching uses a second, richer set of traits as well (income, education, home ownership, age, race, density). | To give the look-alike method its best chance. |
+| The real margins are switched on in two steps. Step one (`analysis --design`) compares them only with facts from before the vote: density at the line, 13 traits, earlier trends. Step two adds the outcomes. | If the coin is not fair somewhere, the sample can still be repaired while nobody has seen a result. |
+| Weights are worked out inside each sample. An estimate needs 30 votes on each side inside its bandwidth. | A renewal on the same ballot was halving the weight of the new tax beside it. Below 30, error bars were too small. |
+| Error bars were tested on many scrambled versions of the real data (`calibration*.csv`): the plain scramble, and one in which all votes in a county on one day share the same coin. Error bars clustered by county are reported too. | To know that the 95% intervals are honest on data this lumpy, and that shared housing markets do not spoil them. |
+| In the bandwidth check, the bandwidth for the bias correction moves with the main one. | Otherwise half and double the bandwidth test something else. |
+| Three robustness rows were added: only votes of governments that had not asked for new money in three years, all lists including those that failed the screen, and the density test before the screen. | 40% of the votes near the line come from places that had asked recently. The other two show what the screen does. |
+| **Secondary family**: permits and population over all purposes, and each purpose on the three outcomes, wherever at least 200 votes within 5 points have that outcome. | The plan's 200-vote rule did not say that the votes must have the outcome. |
+| **Per extra measure won**: the primary effect divided by the jump in the *number* of new-money measures won within three years. The plan's divisor (ever passing) is shown beside it. | Winning once does not stop a place from winning again, so the planned divisor overstates the effect. |
+| All checks are run for each headline number: home values, permits, population, spending and local tax revenue. | As the plan says; the code first ran them for home values only. |
 
-**Pairs of places, for the reader**
+## Words fixed in advance
 
-Twenty-four pairs of the closest votes were traced in public records to show what a coin flip did in real places. They illustrate;
-they are not evidence, and no estimate uses them. `src/closecalls/pairs.py` picks them by a fixed rule on votes and on traits known
-before the vote: same state, kind of government, purpose and kind of measure, similar population, at most two years apart, closest
-first, at most two pairs per state. The list was fixed on 23 December 2026, before any outcome was seen, and all 24 pairs are
-reported whatever happened in them.
+**Primary estimate.** If the 95% interval leaves out zero, there is an effect; if not, there is "no clear effect", and the interval says how
+large an effect remains possible. If the version adjusted for neighbours disagrees, the same sentence says so.
 
-**Two analyses added, with what theory predicts**
+**Secondary family.** A *finding* needs a false-discovery q-value under 0.10, a second version (with or without the adjustment) of the
+same sign with p < 0.10, and nothing before the vote (p ≥ 0.05). With only the first it is a *lead*. Otherwise there is *no sign of an effect*.
+
+**Credible or not.** Each headline number faces five tests: nothing before the vote; the same chance of having data; 13 traits tested
+jointly; six fake thresholds tested jointly; no pile-up at the line. Any p < 0.01 makes the number "not credible"; 0.01 to 0.05 is a
+"warning" that is printed beside it. Two dozen single tests at the 5% level would fail somewhere two times in three on pure noise.
+
+**Value for money** (dollars of home value per dollar of bonds, all bonds, using the size of each; see below).
+
+| 95% interval | Words |
+|---|---|
+| above zero | worth more than residents paid |
+| below zero | worth less than residents paid |
+| between -0.4 and 0.4, zero inside | about what residents paid |
+| above -0.4, zero inside, upper end above 0.4 | not wasted, perhaps worth more than residents paid |
+| anything else | cannot tell |
+
+Money that was simply burned would show as -0.4 to -0.6. Rows for single groups of bonds are exploratory.
+
+## Analyses added, with what theory predicts
 
 *Dollars of home value per dollar raised* (`value_per_dollar`). For bonds with an amount on file, the effect on home values is
 divided by the extra money that a narrow yes brings: all bonds that voters of the same government approve from this vote until three
 years later, in percent of the value of all homes there. A losing place that wins on its second try is thus counted as having the
-money. The prediction: **zero** if buyers think the projects are worth their taxes and no more; **about -0.4 to -0.6** if the money were
-wasted; above zero if the projects are worth more than residents pay for them. The middle figure is the share of property tax that
-falls on homes: [44% in 2010](https://taxfoundation.org/research/all/state/state-and-local-property-taxes-target-commercial-and-industrial-property/)
+money. The version that decides the wording uses the size of each bond (a bond of 5% of home values says more than one of 0.5%), and
+scales by the share of homes in the index that are the government's own. The prediction: **zero** if buyers think the projects are worth
+their taxes and no more; **about -0.4 to -0.6** if the money were wasted; above zero if the projects are worth more than residents pay
+for them. The middle figure is the share of property tax that falls on homes:
+[44% in 2010](https://taxfoundation.org/research/all/state/state-and-local-property-taxes-target-commercial-and-industrial-property/)
 by one count, [52 to 64% between 1981 and 2004](https://www.brookings.edu/articles/residential-property-taxes-in-the-united-states)
-by another. Where a state pays part of a school building, a project can be worth more to residents than they pay without being worth
-its full cost. On scrambled data the standard error is 0.32 for all bonds and 0.24 for the larger half.
+by another. A gain says that buyers valued the spending above what *homes* pay, not above its full cost: businesses and the state pay a
+part. And at the line the deciding voter is indifferent, so a value near zero is what theory expects.
 
 *Published studies* (`benchmarks`). Two studies used close school bond votes before us. Their numbers were written into the code
 before ours could be seen, with the votes and years nearest to theirs. [Cellini, Ferreira and Rothstein](https://www.nber.org/papers/w14516)
@@ -82,9 +110,38 @@ home's current value.
 
 *The share of votes needed* (`share_needed`). Where 55%, 60% or two thirds must agree, a measure that just wins pleases more people
 than one that just wins a simple majority. If votes and home values reflect the same benefits, a narrow yes should do **more** for home
-values under the stricter rules. The smallest difference this can detect is 4.5%. These votes are all in California, Washington, North
-Dakota and a few in Iowa, so the comparison is also one between states.
+values under the stricter rules. These votes are nearly all in California, Washington and North Dakota, so the comparison is also one
+between states.
 
-## Decided after unblinding
+*The same places* (`same_places`). Home values rest mostly on school districts, permits and population only on cities, towns and counties.
+This table repeats all three on the votes that have all three.
+
+## The look-alike test (question 5)
+
+| Change | Reason |
+|---|---|
+| Every matching run is repeated on close votes only, and narrow *no*-towns are compared with twins that never voted, where the right answer is about zero. | Landslide towns may truly respond differently from close ones. The second test has a known answer, so it measures the method's bias directly. No-towns that win a later vote do get money; a row says how much that can add. |
+| A second, richer set of traits is matched as well (income, education, home ownership, age, race, density). | To give the look-alike method its best chance. |
+| Twins are three different towns, and the error bars count a town as often as it serves as a twin. | The first version treated the twins as fixed. A reviewer measured 8 to 14 false alarms in 100 instead of 5. |
+| The method's own test before the vote uses the two years *before* the matched trend begins. | The first version used a window that overlapped the trend it had matched on, so it could not fail. |
+| The close-vote estimate is repeated on exactly the votes that the matching can use, and the gap between the two methods gets its own error bar. | Otherwise a gap could come from different towns. |
+
+## Pairs of places, for the reader
+
+Twenty-four pairs of the closest votes were traced in public records to show what a coin flip did in real places. They illustrate;
+they are not evidence, and no estimate uses them. `pairs.py` picks them by a fixed rule on votes and on traits known before the vote:
+same state, kind of government, purpose and kind of measure, similar population, at most two years apart, closest first, at most two
+pairs per state. The list was fixed on 23 December 2026, before any outcome was seen, and all 24 pairs are reported whatever happened
+in them.
+
+## Data sources
+
+| Change | Reason |
+|---|---|
+| Consumer prices come from the OECD's copy of the US index, and California's 1995 votes from the Secretary of State's own reports. | The first copies came from other people's repositories. They were replaced by the original sources and compared. |
+| New Mexico's votes start in November 2014. | An older table came from a site that asks automated readers to stay away, so it was removed. |
+| School taxes and test scores were not analysed. | The test-score files require accepting terms of use, which only a person can do. |
+
+# Decided after unblinding
 
 *Nothing yet.*
