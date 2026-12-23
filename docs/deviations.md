@@ -55,6 +55,7 @@ state. Townships are a kind of their own except in New England, where towns do w
 | Rule | Reason |
 |---|---|
 | The real margins are switched on in two steps. Step one (`analysis --design`) compares them only with facts from before the vote: density at the line, 13 traits, earlier trends. Step two adds the outcomes. | If the coin is not fair somewhere, the sample can still be repaired while nobody has seen a result. |
+| After step one only three things may still change: a wrong record, a list or years that turn out to lose defeats, and a trait that was measured wrongly. Each such change is listed at the end of this page with what it did to the tests of step one. | Otherwise step one would be a second chance to pick the sample. |
 | Weights are worked out inside each sample. An estimate needs 30 votes on each side inside its bandwidth. | A renewal on the same ballot was halving the weight of the new tax beside it. Below 30, error bars were too small. |
 | Error bars were tested on many scrambled versions of the real data (`calibration*.csv`): the plain scramble, and one in which all votes in a county on one day share the same coin. Error bars clustered by county are reported too. | To know that the 95% intervals are honest on data this lumpy, and that shared housing markets do not spoil them. |
 | In the bandwidth check, the bandwidth for the bias correction moves with the main one. | Otherwise half and double the bandwidth test something else. |
