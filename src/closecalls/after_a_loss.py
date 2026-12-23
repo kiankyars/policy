@@ -48,14 +48,14 @@ def second_try(v: pd.DataFrame) -> pd.DataFrame:
 
 def describe(t: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    add = lambda what, x, n: rows.append(dict(what=what, value=float(x), n=int(n)))
+    add = lambda what, x, n, unit="share": rows.append(dict(what=what, value=float(x), unit=unit, n=int(n)))
     a = t[t["asked"]]
     add(f"share that ask again within {YEARS} years", t["asked"].mean(), len(t))
     add("share that ask again within one year", (t["months"] <= 12.5).mean(), len(t))
     add(f"share that win the next question within {YEARS} years", (t["asked"] & t["passed_next"].eq(True)).mean(), len(t))
-    add("months until the next question, median", a["months"].median(), len(a))
+    add("months until the next question, median", a["months"].median(), len(a), "months")
     add("share of second tries that win", a["passed_next"].astype(bool).mean(), len(a))
-    add("points gained at the second try, average", (a["margin_next"] - a["margin"]).mean(), len(a))
+    add("points gained at the second try, average", (a["margin_next"] - a["margin"]).mean(), len(a), "points")
     for k in ("smaller", "the same", "larger", "size not known"):
         g = a[a["request"].eq(k)]
         if len(g) >= 30:

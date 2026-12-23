@@ -55,9 +55,9 @@ def main(argv=None) -> str:
     folder = RESULTS / ("blind" if a.blind else "real")
     read = lambda n: pd.read_csv(folder / f"{n}.csv")
     f = json.loads((folder / "facts.json").read_text())
-    p, atlas, first, dollars, cred, tries, jump, method, explore, bench, places, value = (read(n) for n in (
+    p, atlas, first, dollars, cred, tries, jump, method, explore, bench, places, value, loss = (read(n) for n in (
         "primary", "atlas", "first_stage", "value_per_dollar", "credibility", "second_tries", "second_tries_jump", "method_test", "explore",
-        "benchmarks", "composition", "measures_of_value"))
+        "benchmarks", "composition", "measures_of_value", "after_a_loss"))
     prim = p[p["what"].str.startswith("PRIMARY")].set_index("spec")
     main_row, near_row = prim.loc["adjusted for prior trend"], prim[prim.index.str.contains("neighb")].iloc[0]
     inside = lambda r: f"{r.eff_left + r.eff_right:,.0f}" if r.eff_left == r.eff_left else ""
@@ -85,7 +85,10 @@ def main(argv=None) -> str:
     t = tries.set_index("passed")
     out += ["## Second tries", "", f"Of places that lost by less than 2 points, {100 * t.loc[False, 'asked_again']:.0f}% asked for new money again within three years and "
             f"{100 * t.loc[False, 'won_later']:.0f}% won. Winning this vote rather than losing it adds "
-            f"{jump[jump['outcome'].eq('wins_3y') & jump['sample'].eq('all')]['est'].iloc[0]:.2f} measures won within three years.", ""]
+            f"{jump[jump['outcome'].eq('wins_3y') & jump['sample'].eq('all')]['est'].iloc[0]:.2f} measures won within three years.", "",
+            "What places do after losing by less than 5 points (a description, not an experiment):", "",
+            table([[r.places, r.what, f"{100 * r.value:.0f}%" if r.unit == "share" else f"{r.value:.1f} {r.unit}", f"{r.n:,}"] for r in loss.itertuples()],
+                  ["Places", "What", "Value", "Cases"]), ""]
     out += ["## Against two published studies", "", "In percent of home values.", "",
             table([[r.study, r.when, num(r.published, digits=1), num(r.est, digits=1), interval(r, digits=1), f"{r.p_gap:.2f}"] for r in bench.itertuples()],
                   ["Study", "When", "Published", "Here", "95% interval", "p of the gap"]), ""]
@@ -93,7 +96,9 @@ def main(argv=None) -> str:
             table([[r.outcome, r.what, r.towns, num(r.est, "hv") if "share" not in r.what else f"{100 * r.est:.0f}%", interval(r, "hv") if r.lo == r.lo else "",
                     interval(r_early(r), "hv") if r.lo_early == r.lo_early else "", num(r.gap, "hv"), "" if r.gap_se != r.gap_se else f"{100 * r.gap_se:.1f}%"] for r in method.itertuples()],
                   ["Outcome", "Method", "Votes", "Answer", "95% interval", "Its own test before the vote", "Gap", "Error of the gap"]), ""]
-    out += ["## Exploratory", "", "Leads at most, never findings.", "",
+    after = explore[~explore["when"].eq("before the vote") & explore["p"].notna()]
+    out += ["## Exploratory", "", f"Leads at most, never findings. Of the {len(after)} lines about the years after the vote, {(after['p'] < 0.05).sum()} have p < 0.05; "
+            f"luck alone would give about {0.05 * len(after):.0f}.", "",
             table([[r.question, r.outcome, r.when, num(r.est, digits=2), interval(r, digits=2), f"{r.p:.3f}" if r.p == r.p else "", num(r.smallest_detectable, digits=1).strip("+")] for r in explore.itertuples()],
                   ["Question", "Outcome", "When", "Effect", "95% interval", "p", "Smallest effect it could see"]), ""]
     out += ["## Whose votes these are", "", "Share of the weight inside the primary estimate.", "",
