@@ -12,6 +12,7 @@ close in size, home values and trend. Fixed here, before the real run, where the
 - A smoke-free law counts if both restaurants and bars were smoke-free, from the later of the two days, and if the state had no such law of
   its own within the three years that follow.
 - The first school year with four days is year 1, so the last one with five days is the base.
+- Neighbors share a housing market, and places that chose a rule often lie close together. So the intervals let all places of a county move together.
 """
 from __future__ import annotations
 
@@ -106,7 +107,8 @@ def candidates(rule: str, t: pd.DataFrame) -> pd.DataFrame:
     r = RULES[rule]
     yes = adopters(rule, t)
     g = load_govs().drop_duplicates("gov_id")
-    g = g[g["kind"].isin(r.kinds)][["gov_id", "state", "kind"]].rename(columns={"kind": "gov_type"})
+    g = g[g["kind"].isin(r.kinds)][["gov_id", "state", "kind", "county_fips"]].rename(columns={"kind": "gov_type", "county_fips": "county"})
+    g["county"] = g["county"].fillna(g["gov_id"])
     if r.listed:
         g = g[g["gov_id"].isin(t["gov_id"])]
     d = yes[yes["date"].notna()].merge(g, on="gov_id")
@@ -173,15 +175,15 @@ def deal_anew(q: pd.DataFrame, seed: int) -> pd.DataFrame:
 
 def compare(d: pd.DataFrame, o: Outcome) -> dict:
     d = d[(d["adopted"] == 1) | (d["free_years"] > o.years - 0.1)]
-    m, _ = match_att(d[d["adopted"] == 1], d[d["adopted"] == 0], o.y, o.match, CELL, extra=(o.early,))
+    m, _ = match_att(d[d["adopted"] == 1], d[d["adopted"] == 0], o.y, o.match, CELL, extra=(o.early,), area="county")
     out = dict(chose=int((d["adopted"] == 1).sum()), n_matched=m["n_matched"], n_twins=m.get("n_twins", 0))
     if "est" not in m:
         return out
     for tag, name in (("", ""), (f"_{o.early}", "_before")):
-        est, se = m[f"est{tag}"], m[f"se{tag}"]
-        out |= {f"est{name}": o.scale * est, f"se{name}": o.scale * se, f"lo{name}": o.scale * m[f"lo{tag}"], f"hi{name}": o.scale * m[f"hi{tag}"],
+        est, se = m[f"est{tag}"], m[f"se_area{tag}"]
+        out |= {f"est{name}": o.scale * est, f"se{name}": o.scale * se, f"lo{name}": o.scale * (est - 1.96 * se), f"hi{name}": o.scale * (est + 1.96 * se),
                 f"p{name}": float(2 * norm.sf(abs(est) / se)) if se > 0 else np.nan}
-    plain = naive_gap(d.assign(passed=d["adopted"] == 1), o.y, CELL)
+    plain = naive_gap(d.assign(passed=d["adopted"] == 1), o.y, CELL, area="county")
     return out | dict(smallest_detectable=POWER * out["se"], unmatched_est=o.scale * plain["est"], unmatched_lo=o.scale * plain["lo"], unmatched_hi=o.scale * plain["hi"])
 
 

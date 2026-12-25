@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 from closecalls.extra import common, fresh, later, rules, side, web
+from closecalls.geo import ROOT
 
 from conftest import needs_govs
 
@@ -222,3 +223,15 @@ def test_home_values_for_rules_are_those_of_the_study():
     study, mine = home_values(q, neighbors=False), rules.homes(q, {3, 5})
     for c in mine:
         np.testing.assert_allclose(mine[c], study[c], equal_nan=True)
+
+
+# ------------------------------------------------------------------ the table of every source
+def test_the_page_of_every_source_is_the_table():
+    from closecalls.extra import all_sources
+    if not (ROOT / "data" / "extra" / "all_sources.csv").exists():
+        pytest.skip("the table is not made yet")
+    d = all_sources.load()
+    assert (ROOT / "docs" / "all_sources.md").read_text() == all_sources.page(d)
+    assert not d[["holds", "years", "why"]].stack().str.contains(r"\?|TODO|\bI\b").any()          # nothing left open, nothing from the notes
+    links = d.loc[d["link"].ne(""), "link"]
+    assert links.str.match(r"https?://[^\s|)]+$").all()

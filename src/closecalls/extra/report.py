@@ -141,7 +141,7 @@ def rules_part(read) -> list[str]:
     casino = t[t["rule"].eq("casino_refused") & t["decides"]].iloc[0]
     return ["## 7. Rules that places chose without a vote we could use", "",
             "There is no coin flip here. Places that took up a rule are compared with up to three places of the same state and kind that did not, and that had a similar size, similar home values and a similar trend. "
-            "In this study that method gave the same answer as close votes only on an easy test. So nothing here is a finding.", "",
+            "In this study that method gave the same answer as close votes only on an easy test. So nothing here is a finding. The intervals let all places of a county move together, because neighbors share a housing market.", "",
             ("None of the eight rules shows a clear difference." if hints.empty else "**Hints:** " + "; ".join(f"{r.name.lower()}, {r.outcome}: {say(r._asdict())}" for r in hints.itertuples()) + "."), "",
             table(main, ["Rule", "What was measured", "Difference and 95% interval", "The same before the rule (should be zero)", "Smallest difference it could see", "Places with a look-alike", "q-value", "Reading"]), "",
             f"The casinos test the method. Over a thousand places in Pennsylvania refused them, and hardly any were built, so refusing should make no difference: {say(casino)}. "

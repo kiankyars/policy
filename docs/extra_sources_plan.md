@@ -220,4 +220,8 @@ goes with them is in the same commit.
   counts from the day on which both restaurants and bars were smoke-free, and only if the state had no such law of its own within the three years that follow. The
   last school year with five days is the base, so the first one with four days is year 1. The code was tried on made-up lists in which chance
   decided who had a rule: nothing showed, as it should.
+- **Error bars for the rules (4d):** the study's error bars treat every town as independent. Places that chose a rule often lie close together, and neighbors share a housing
+  market. We tried this out on real home values with made-up lists in which whole counties leaned one way by lot. The study's error bars raised a
+  false alarm in 30% to 50% of the tries. Error bars that let all places of a county move together did so in 4% to 10%, where 5% is right. So the rules get those. The
+  study's own look-alike comparison does not change with them: +0.2% (−0.1% to +0.5%).
 - **The words of the report** were written before the results. `src/closecalls/extra/report.py` picks "agree" or "disagree" by the rule above.

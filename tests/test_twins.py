@@ -52,3 +52,19 @@ def test_error_bars_allow_for_towns_that_serve_as_twins_many_times():
         z.append(m["est"] / m["se"])
     assert np.mean(np.abs(z) > 1.96) < 0.12 and 0.8 < np.std(z) < 1.25
     assert m["n_twins"] <= 60 and np.isclose(score.sum(), 0, atol=1e-9)
+
+
+def test_error_bars_that_let_a_county_move_together():
+    """Counties boom together and choose together. Then errors by town are far too small, and errors by county are about right."""
+    found, by_town, by_county = [], [], []
+    for seed in range(60):
+        r = np.random.default_rng(seed)
+        county = np.repeat(np.arange(100), 12)
+        d = pd.DataFrame({"gov_id": [f"g{i}" for i in range(1200)], "county": county, "state": "MA", "size": r.normal(size=1200), "w": 1.0})
+        d["passed"] = (r.random(100) < 0.4)[county] ^ (r.random(1200) < 0.1)
+        d["y"] = r.normal(0, 0.03, 100)[county] + r.normal(0, 0.03, 1200)
+        m = match_att(d[d.passed], d[~d.passed], "y", ["size"], ["state"], area="county")[0]
+        found.append(m["est"]), by_town.append(m["se"]), by_county.append(m["se_area"])
+    assert np.mean(by_town) < 0.6 * np.std(found) and 0.8 < np.mean(by_county) / np.std(found) < 1.25
+    m = match_att(d[d.passed], d[~d.passed], "y", ["size"], ["state"], area="gov_id")[0]
+    assert abs(m["se"] - m["se_area"]) < 1e-12

@@ -12,11 +12,12 @@ import pandas as pd
 
 
 def match_att(treated: pd.DataFrame, pool: pd.DataFrame, y: str, covs: list[str], exact: list[str], k: int = 3,
-              caliper: float = 0.5, extra: tuple[str, ...] = (), dose: str | None = None) -> tuple[dict, pd.Series | None]:
+              caliper: float = 0.5, extra: tuple[str, ...] = (), dose: str | None = None, area: str | None = None) -> tuple[dict, pd.Series | None]:
     """Average effect on the treated, and each town's share in its error. `extra` outcomes (the change before the vote) use the same pairs,
-    and so does `dose`: how much more often the treated got what the outcome responds to."""
+    and so does `dose`: how much more often the treated got what the outcome responds to. With `area` there is also an error, `se_area`,
+    that lets all towns of one area (a county, say) move together."""
     ys = [y, *extra]
-    need = ["gov_id", *exact, *covs, *ys, *([dose] if dose else [])]
+    need = list(dict.fromkeys(["gov_id", *exact, *covs, *ys, *([dose] if dose else []), *([area] if area else [])]))
     a = treated[[*need, "w"]].replace([np.inf, -np.inf], np.nan).dropna().reset_index(drop=True)
     b = pool[need].replace([np.inf, -np.inf], np.nan).dropna().reset_index(drop=True)
     res = dict(y=y, n_treated=len(a), n_pool=len(b), n_matched=0)
@@ -47,6 +48,9 @@ def match_att(treated: pd.DataFrame, pool: pd.DataFrame, y: str, covs: list[str]
     used = np.bincount(j, w, len(b))
     at, root = used > 0, np.sqrt(used[used > 0])[:, None]
     score = None
+    if area:
+        where = pd.factorize(np.concatenate([a[area], b[area]]))[0]
+        here, there, areas = where[:len(a)][i], where[len(a):][j], where.max() + 1
     if dose:
         res["dose"] = float((w * (a[dose].to_numpy(float)[i] - b[dose].to_numpy(float)[j])).sum())
     for v in ys:
@@ -60,20 +64,25 @@ def match_att(treated: pd.DataFrame, pool: pd.DataFrame, y: str, covs: list[str]
         se = float(np.sqrt(max((by_town ** 2).sum() - (same_pair ** 2).sum(), 0)))
         tag = "" if v == y else f"_{v}"
         res.update({f"est{tag}": est, f"se{tag}": se, f"lo{tag}": est - 1.96 * se, f"hi{tag}": est + 1.96 * se})
+        if area:
+            apart = np.where(here == there, 0, u)                                # a pair inside one area counts once
+            by_area = np.bincount(here, u, areas) + np.bincount(there, apart, areas)
+            two_areas = pd.Series(apart).groupby(np.minimum(here, there) * areas + np.maximum(here, there)).sum()
+            res[f"se_area{tag}"] = float(np.sqrt(max((by_area ** 2).sum() - (two_areas ** 2).sum(), 0)))
         score = pd.Series(by_town, index=names) if score is None else score
     res["mean_gap"] = float(np.average(gap, weights=w))
     return res, score
 
 
-def naive_gap(df: pd.DataFrame, y: str, exact: list[str], share: bool = False):
-    """Passed minus failed within state and year, no other adjustment, clustered by town. With `share`, also each town's share in the error."""
+def naive_gap(df: pd.DataFrame, y: str, exact: list[str], share: bool = False, area: str = "gov_id"):
+    """Passed minus failed within state and year, no other adjustment, clustered by town (or by `area`). With `share`, also each town's share in the error."""
     import statsmodels.api as sm
-    d = df[["gov_id", "passed", "w", y, *exact]].replace([np.inf, -np.inf], np.nan).dropna()
+    d = df[list(dict.fromkeys(["gov_id", area, "passed", "w", y, *exact]))].replace([np.inf, -np.inf], np.nan).dropna()
     g = d.groupby(exact)
     wsum = g["w"].transform("sum")
     dm = lambda s: s - (s * d["w"]).groupby([d[c] for c in exact]).transform("sum") / wsum
     x = dm(d["passed"].astype(float))
-    m = sm.WLS(dm(d[y]), x, weights=d["w"]).fit(cov_type="cluster", cov_kwds={"groups": pd.factorize(d["gov_id"])[0]})
+    m = sm.WLS(dm(d[y]), x, weights=d["w"]).fit(cov_type="cluster", cov_kwds={"groups": pd.factorize(d[area])[0]})
     lo, hi = m.conf_int().iloc[0]
     out = dict(y=y, est=float(m.params.iloc[0]), se=float(m.bse.iloc[0]), lo=float(lo), hi=float(hi),
                n_treated=int(d["passed"].sum()), n_pool=int((~d["passed"]).sum()), n_matched=len(d))
