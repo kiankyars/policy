@@ -12,7 +12,9 @@ test_scores.py and police.py, which were written without sight of any vote. Fixe
 - From every change in officers and crimes the average change of the state's places of the same kind is taken off, as in the study.
 - A place with several police agencies gets the one with the most officers.
 - A force that closes leaves the FBI's tables, and so does one that only stops reporting. The deciding number uses the forces on file. Beside it stands
-  the same number with every force counted as closed that leaves the tables for good while others in its state stay.
+  the same number with every force counted as closed that leaves both tables, officers and crimes, for good while others in its state stay.
+- Where a state changes its high school test, districts with high schools alone jump. So beside each number on test scores stands one that allows for the
+  grades a district has.
 - Rates per resident after votes on alcohol: places count by their residents, 3,000 at most. With the study's 100,000 some fifteen places carry the
   number, and in trials its interval was too narrow.
 """
@@ -73,10 +75,12 @@ class Table:
 
 def scores(v: pd.DataFrame) -> pd.DataFrame:
     """Test scores in the spread between districts. A school year is named by its autumn; the base is that of the vote and the one before."""
-    t = pd.read_parquet(TABLES / "test_scores.parquet")
-    t = Table(t[t["score"].notna()], "score", v["gov_id"], v["date"].dt.year - (v["date"].dt.month < 7))
-    base = t.mean((-1, 0), 1)
-    return v.assign(score_1to4=t.at(t.mean((1, 4), 2) - base), score_5to8=t.at(t.mean((5, 8), 2) - base), score_before=t.at(t.mean((-3, -2), 1) - base))
+    t, cols = pd.read_parquet(TABLES / "test_scores.parquet"), {}
+    for tag, column in (("score", "score"), ("same_grades", "score_same_grades")):
+        x = Table(t[t[column].notna()], column, v["gov_id"], v["date"].dt.year - (v["date"].dt.month < 7))
+        base = x.mean((-1, 0), 1)
+        cols |= {f"{tag}_1to4": x.at(x.mean((1, 4), 2) - base), f"{tag}_5to8": x.at(x.mean((5, 8), 2) - base), f"{tag}_before": x.at(x.mean((-3, -2), 1) - base)}
+    return v.assign(**cols)
 
 
 def freer(a: pd.DataFrame) -> pd.DataFrame:
@@ -101,11 +105,13 @@ def agencies() -> pd.DataFrame:
     return t.merge(size[["gov_id", "agency"]], on=["gov_id", "agency"])
 
 
-def with_closed(staff: pd.DataFrame) -> pd.DataFrame:
-    """Zero officers for a force from the year after its last report, in years in which the FBI has reports from its state, if it has been gone for three years or more."""
+def with_closed(t: pd.DataFrame) -> pd.DataFrame:
+    """Zero officers for a force from the year after its last report, in years in which the FBI has reports from its state, if it has been gone for
+    three years or more. A force whose crimes are still printed later is not closed."""
+    staff, seen = t[t["officers_reported"].astype(bool)], t.groupby("gov_id")["year"].max()
     state, last = staff["gov_id"].str[1:3], staff.groupby("gov_id")["year"].max()
     years = {s: np.sort(y.unique()) for s, y in staff["year"].groupby(state)}
-    rows = [(g, y, 0.0) for g, end in last.items() if years[g[1:3]][-1] >= end + 3 for y in years[g[1:3]] if y > end]
+    rows = [(g, y, 0.0) for g, end in last.items() if seen[g] <= end and years[g[1:3]][-1] >= end + 3 for y in years[g[1:3]] if y > end]
     return pd.concat([staff[["gov_id", "year", "officers"]], pd.DataFrame(rows, columns=["gov_id", "year", "officers"])], ignore_index=True)
 
 
@@ -113,7 +119,7 @@ def police(v: pd.DataFrame) -> pd.DataFrame:
     """Officers and crimes, in percent of the average of before and after."""
     t = agencies()
     staff, full, cols = t[t["officers_reported"].astype(bool)], t[t["months_reported"].eq(12)], {}
-    for name, d in (("officers", staff), ("with_closed", with_closed(staff).rename(columns={"officers": "with_closed"})), ("violent", full), ("property", full)):
+    for name, d in (("officers", staff), ("with_closed", with_closed(t).rename(columns={"officers": "with_closed"})), ("violent", full), ("property", full)):
         x = Table(d, name, v["gov_id"], v["date"].dt.year)
         before = x.mean(BEFORE, 2)
         cols[f"{name}_after"], cols[f"{name}_early"] = (x.at(x.less_peers(percent(x.mean(span, 2), before))) for span in (AFTER, EARLIER))
@@ -153,7 +159,8 @@ def estimates(v: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     jobs, tests = [], []
     for who in ("school bonds", "other new school taxes"):
         d = scores(g[who])
-        for y, what in (("score_1to4", "test scores, years 1 to 4"), ("score_5to8", "test scores, years 5 to 8"), ("score_before", "test scores, years 3 to 2 before (should be zero)")):
+        for y, what in (("score_1to4", "test scores, years 1 to 4"), ("score_5to8", "test scores, years 5 to 8"), ("score_before", "test scores, years 3 to 2 before (should be zero)"),
+                        ("same_grades_1to4", "test scores, years 1 to 4, allowing for the grades a district has"), ("same_grades_5to8", "test scores, years 5 to 8, allowing for the grades a district has")):
             jobs.append((d, dict(sample=who, what=what, published=PUBLISHED.get(y, np.nan) if who == "school bonds" else np.nan), dict(y=y)))
         heads = [("Test scores, years 1 to 4", "score_1to4", []), ("Test scores, years 5 to 8", "score_5to8", [])]
         tests.append(five_tests(d, heads, {"score_1to4": "score_before", "score_5to8": "score_before"}).assign(sample=who))

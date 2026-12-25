@@ -1,0 +1,754 @@
+state,place,name,gov_id,agency,first,last,kind,why
+AK,city,Bristol Bay Borough,C02060,,,,,a borough is Alaska's county
+AK,city,Haines,C02100,,,,,a borough is Alaska's county
+AK,city,North Slope Borough,C02185,,,,,a borough is Alaska's county
+AK,city,Petersburg,C02195,,,,,a borough is Alaska's county
+AK,city,Skagway,C02230,,,,,a borough is Alaska's county
+AK,city,St. Paul Island,M0266470,,,,,other spelling
+AL,city,Brighten,M0109400,,,,,other spelling
+AL,city,Kingston,,,,,,no such place
+AR,city,Bethel Heights,,,,,,place merged or dissolved since
+AR,city,Helena,,,,,,place merged or dissolved since
+AR,city,Norfolk,M0550000,,,,,other spelling
+AR,city,Plummerville,M0556480,,,,,other spelling
+AR,city,West Helena,,,,,,place merged or dissolved since
+AZ,city,Snowflake-Taylor,,,,,,joint force
+AZ,county,Yavajo,C04025,,,,,"misprint of 2001 for Yavapai, which is missing that year"
+CA,city,Angels Camp,M0602112,,,,,old or short name
+CA,city,Bear Valley,,,,,,special district or private place
+CA,city,Bear Valley Springs,,,,,,special district or private place
+CA,city,Big Bear,M0606434,,,,,old or short name
+CA,city,Broadmoor,,,,,,special district or private place
+CA,city,Buelton,M0608758,,,,,other spelling
+CA,city,Carmel,M0611250,,,,,old or short name
+CA,city,Central Marin,,,,,,joint force
+CA,city,Del Ray Oaks,M0618688,,,,,other spelling
+CA,city,Grover City,M0631393,,,,,old or short name
+CA,city,Ingelwood,M0636546,,,,,other spelling
+CA,city,Kensington,,,,,,special district or private place
+CA,city,Laguena Niguel,M0639248,,,,,other spelling
+CA,city,Lake Shastina,,,,,,special district or private place
+CA,city,Morena Valley,M0649270,,,,,other spelling
+CA,city,Paso Robles,M0622300,,,,,old or short name
+CA,city,Rancho Santa Margarit,M0659587,,,,,other spelling
+CA,city,Rolling Hills Estate,M0662644,,,,,other spelling
+CA,city,San Juan Bautisto,M0668014,,,,,other spelling
+CA,city,Stallion Springs,,,,,,special district or private place
+CA,city,Twin Cities,,,,,,joint force
+CA,city,Ventura,M0665042,,,,,old or short name
+CA,city,Westmoreland,M0684606,,,,,other spelling
+CO,city,Calahan,M0811260,,,,,other spelling
+CO,city,Fraser/Winter Park,,,,,,joint force
+CO,city,Haxton,M0834960,,,,,other spelling
+CO,city,Le Veta,M0844100,,,,,other spelling
+CT,city,Groton Long Point,,,,,,special district or private place
+CT,city,Newtown,M0952980,,,,,"the town, not the borough: the number of people fits"
+CT,city,Stonington,M0973770,,,,,"the town, not the borough: the number of people fits"
+CT,city,Willimantic,M0986790,,,,,the police of the town of Windham
+CT,city,Winsted,M0986440,,,,,the police of the town of Winchester
+DC,city,Washington,M1150000,,,,,other spelling
+DE,city,Camden-Wyoming,,,,,,joint force
+FL,city,Astratula,M1202250,,,,,other spelling
+FL,city,Bay Harbor Island,M1203975,,,,,other spelling
+FL,city,Cedar Grove,,,,,,place merged or dissolved since
+FL,city,Dania,M1216335,,,,,old or short name
+FL,city,Fellesmere,M1222100,,,,,other spelling
+FL,city,Hallandale,M1228452,,,,,old or short name
+FL,city,Lake Worth,M1239081,,,,,old or short name
+FL,city,Loxatachee Groves,M1241577,,,,,other spelling
+FL,city,Miami-Dade,M1245000,,,,,misprint of 1999: people and officers are those of the city of Miami
+FL,city,Miccosukee,,,,,,tribal police
+FL,city,North Miama Beach,M1249475,,,,,other spelling
+FL,city,Redington Beaches,,,,,,joint force
+FL,city,Seminole Tribal,,,,,,tribal police
+FL,city,St. Petersburg Beach,M1262885,,,,,old or short name
+FL,county,Dade,C12086,,,,,old or short name
+FL,county,Suwanee,C12121,,,,,other spelling
+GA,city,Augusta,M1304204,old city police,,,,"the old city, before it merged with its county"
+GA,city,Cusseta,,,,,,place merged or dissolved since
+GA,city,Georgetown,,,,,,place merged or dissolved since
+GA,city,Glenville,M1333336,,,,,other spelling
+GA,city,Helena,,,,,,place merged or dissolved since
+GA,city,Hilltonia,M1338920,,,,,other spelling
+GA,city,Lake Lanier Islands,,,,,,"park, port, campus, court or base police"
+GA,city,Matsville,,,,,,no such place
+GA,city,McRae,,,,,,place merged or dissolved since
+GA,city,Muscogee,,,,,,"park, port, campus, court or base police"
+GA,city,Muscogee City,,,,,,"park, port, campus, court or base police"
+GA,city,Muscogee City Marshall,,,,,,"park, port, campus, court or base police"
+GA,city,Preston,,,,,,place merged or dissolved since
+GA,city,Savannah-Chatham Metropolitan,M1369000,Savannah-Chatham Metropolitan,,,,"joint force of city and county, 2005 to 2018"
+GA,city,Stockbridge,,,,,,144 officers cannot be the city's: a misprint of 2001
+GA,city,Stone Mountain Park,,,,,,"park, port, campus, court or base police"
+GA,city,Talbottom,M1375244,,,,,other spelling
+GA,county,Augusta-Richmond,C13245,,,,,the sheriff of the merged city and county
+GA,county,Cherokee,C13057,county police,1999,1999,staff,the officers of 1999 are those of the small county police by their number
+GA,county,Cherokee County Police Department,C13057,county,2001,2001,crimes,the crimes of 2001 are the sheriff's by their number
+GA,county,Dooley,C13093,,,,,other spelling
+GA,county,Fayette County Marshal,,,,,,"park, port, campus, court or base police"
+GA,county,Hall County Marshal,,,,,,"park, port, campus, court or base police"
+GA,county,Henry,C13151,county police,2001,2001,crimes,the crimes of 2001 are the county police's by their number
+GA,county,Richmond County Marshal,,,,,,"park, port, campus, court or base police"
+GA,county,Troup County Marshal,,,,,,"park, port, campus, court or base police"
+HI,city,Hilo,,,,,,a part of the county police
+IA,county,Poweshick,C19157,,,,,other spelling
+IA,county,lowa,C19095,,,,,other spelling
+ID,city,Glens Ferry,M1631690,,,,,other spelling
+IL,city,Alorton,,,,,,place merged or dissolved since
+IL,city,Buffalo-Mechanicsburg,,,,,,joint force
+IL,city,Cahokia,,,,,,place merged or dissolved since
+IL,city,Centreville,,,,,,place merged or dissolved since
+IL,city,Deer Creek-Goodfield,,,,,,joint force
+IL,city,Effimgham,M1722736,,,,,other spelling
+IL,city,Fox River Valley Gardens,M1761216,,,,,old or short name
+IL,city,Green Rock,,,,,,place merged or dissolved since
+IL,city,Leroy,M1742971,,,,,other spelling
+IL,city,National City,,,,,,place merged or dissolved since
+IL,city,Wilmington,M1782101,,,,,the number of people fits
+IN,county,Bartholemew,C18005,,,,,other spelling
+KS,city,Howard,,,,,,not in the list of governments
+KY,city,Cold Springs,M2116372,,,,,other spelling
+KY,city,Crescent Springs-Dixie,,,,,,joint force
+KY,city,Devondale,M2132523,,,,,old or short name
+KY,city,Devondale-Graymoor,M2132523,,,,,old or short name
+KY,city,Dixie Police Authority,,,,,,joint force
+KY,city,Highland Heights Southgate,,,,,,joint force
+KY,city,Lakeside Park-Crestview Hills,,,,,,joint force
+KY,city,Land Between The Lakes,,,,,,"park, port, campus, court or base police"
+KY,city,Land between the Lakes,,,,,,"park, port, campus, court or base police"
+KY,city,Land-between-the-Lakes,,,,,,"park, port, campus, court or base police"
+KY,city,Lone Oak,,,,,,place merged or dissolved since
+KY,city,Louisville,M2148003,old city police,,,,"the old city, before it merged with its county"
+KY,city,Louisville Metro,M2148003,Louisville Metro,,,,"merged force of city and county, from 2003"
+KY,city,Middlesboro,M2151924,,,,,other spelling
+KY,city,Minor Lane Heights,,,,,,place merged or dissolved since
+KY,county,Breckenridge,C21027,,,,,other spelling
+KY,county,Bullitt Constable District,,,,,,"park, port, campus, court or base police"
+LA,city,Houma,M2236255,,,,,the city is run by the parish
+LA,county,Assymption,C22007,,,,,other spelling
+LA,county,Tensas Basin Levee,,,,,,"park, port, campus, court or base police"
+MA,city,Boxboro,M2507350,,,,,other spelling
+MA,city,Foxboro,M2524820,,,,,other spelling
+MA,city,Gay Head,M2501585,,,,,old or short name
+MA,city,Lanesboro,M2534340,,,,,other spelling
+MA,city,Manchester,M2537995,,,,,old or short name
+MA,city,Middleboro,M2540850,,,,,other spelling
+MA,city,Nattick,M2543895,,,,,other spelling
+MA,city,North Attleboro,M2546598,,,,,other spelling
+MA,city,Tyngsboro,M2571025,,,,,other spelling
+MD,city,Baltimore City Sheriff,,,,,,"park, port, campus, court or base police"
+MD,city,Cheasapeake City,M2415950,,,,,other spelling
+MD,city,Ocean Pines,,,,,,special district or private place
+MD,city,Riverdale,M2466635,,,,,old or short name
+MD,city,Rosewood,,,,,,"park, port, campus, court or base police"
+MD,city,Rosewood Center,,,,,,"park, port, campus, court or base police"
+MD,city,"Takoma Park, Montgomery County",,,,,,half of the city: printed in two parts in 1995 and 1996
+MD,city,"Takoma Park, Prince George's County",,,,,,half of the city: printed in two parts in 1995 and 1996
+MD,county,Baltimore County Sherriff,C24005,,,,,other spelling
+MD,county,Howard,C24027,county police,1998,1999,crimes,the crimes of 1998 and 1999 are the county police's by their number
+MD,county,Montgomery,C24031,county police,1995,1995,staff,the book has the officers of police and sheriff the wrong way round
+MD,county,Montgomery,C24031,county police,1998,1999,crimes,the crimes of 1998 and 1999 are the county police's by their number
+MD,county,Montgomery Police Department,C24031,county,1995,1995,staff,the book has the officers of police and sheriff the wrong way round
+ME,city,Gouldsboro-Winter Harbor,,,,,,joint force
+ME,city,Indian Township,,,,,,tribal police
+ME,city,Lincoln,M2339475,,,,,the number of people fits
+ME,city,Old Town,M2355225,,,,,the number of people fits
+ME,city,Penobscot Nation,,,,,,tribal police
+ME,city,Pleasant Point,,,,,,tribal police
+ME,city,Rangeley,M2361840,,,,,the number of people fits
+MI,city,Akron-Fairgrove,,,,,,joint force
+MI,city,Au Gres-Sims,,,,,,joint force
+MI,city,Baroda Lake Township,,,,,,joint force
+MI,city,Baroda-Lake Township,,,,,,joint force
+MI,city,Bedford Township,M2606720,,,,,the number of people fits
+MI,city,Benton Township,M2607400,,,,,the number of people fits
+MI,city,Berrien Springs-Oronoko,,,,,,joint force
+MI,city,Berrien Springs-Oronoko Township,,,,,,joint force
+MI,city,Bloomfield Township,M2609110,,,,,the number of people fits
+MI,city,Brooklyn/Columbia,,,,,,joint force
+MI,city,Camp Grayling,,,,,,"park, port, campus, court or base police"
+MI,city,Caspian-Gaastra,,,,,,joint force
+MI,city,Clay-Algonac,,,,,,joint force
+MI,city,Clayton Township,M2616260,,,,,the number of people fits
+MI,city,Clinton Township,M2616520,,,,,the number of people fits
+MI,city,Columbia Township,M2617400,,,,,the number of people fits
+MI,city,Crystal Township,M2619080,,,,,the number of people fits
+MI,city,De Witt Township,M2622140,,,,,the number of people fits
+MI,city,Detour Village,M2621780,,,,,other spelling
+MI,city,Edmore-Home,,,,,,joint force
+MI,city,Emmett Township,M2625935,,,,,the number of people fits
+MI,city,Fair Haven Township,M2627120,,,,,the number of people fits
+MI,city,Gaines Township,M2631220,,,,,the number of people fits
+MI,city,Garfield Township,M2631600,,,,,the number of people fits best
+MI,city,Highland Township,M2638080,,,,,the number of people fits
+MI,city,Home Township,M2638840,,,,,the number of people fits without the villages in the township
+MI,city,Huron Township,M2640040,,,,,the number of people fits
+MI,city,Lincoln Township,M2647600,,,,,the number of people fits
+MI,city,Lyon Township,M2649820,,,,,the number of people fits
+MI,city,Mackinac City,M2650320,,,,,other spelling
+MI,city,Metro Police Authority of Genesee County,,,,,,joint force
+MI,city,Napolean Township,M2656640,,,,,other spelling
+MI,city,New Lothrup,M2657520,,,,,other spelling
+MI,city,Oakley-Brady,,,,,,joint force
+MI,city,Ontwa Township-Edwardsburg,,,,,,joint force
+MI,city,Ontwa Township-Edwardsburgh,,,,,,joint force
+MI,city,Parma Sandstone,,,,,,joint force
+MI,city,Parma-Sandstone,,,,,,joint force
+MI,city,"Richfield Township, Genessee County",M2668180,,,,,the number of people fits
+MI,city,Richland Township,M2668340,,,,,the number of people fits
+MI,city,Richmond Township,,,,,,"several places of this name, nothing tells which"
+MI,city,Saugatuck-Douglas,,,,,,joint force
+MI,city,Shelby Township,M2672820,,,,,the number of people fits
+MI,city,Spring Lake-Ferrysburg,,,,,,joint force
+MI,city,Springfield Township,M2675760,,,,,the number of people fits
+MI,city,Summit Township,M2677200,,,,,the number of people fits
+MI,city,Tawas,,,,,,joint force
+MI,city,Twin City,,,,,,joint force
+MI,city,Watertown Township,,,,,,"several places of this name, nothing tells which"
+MI,county,Allegany,C26005,,,,,other spelling
+MN,city,Belgrade/Brooten,,,,,,joint force
+MN,city,Centennial Lakes,,,,,,joint force
+MN,city,Circle Pines-Lexington,,,,,,joint force
+MN,city,Cold Spring/Richmond,,,,,,joint force
+MN,city,Colquet,M2712160,,,,,other spelling
+MN,city,Dawson/Boyd,,,,,,joint force
+MN,city,Deephaven-Woodland,,,,,,joint force
+MN,city,Deephaven/Woodland,,,,,,joint force
+MN,city,East Range,,,,,,joint force
+MN,city,Lakes Area,,,,,,joint force
+MN,city,Rosemont,M2755726,,,,,other spelling
+MN,city,South Lake Minnetonka,,,,,,joint force
+MN,city,St. Anthony,M2756680,,,,,the number of people fits
+MN,city,St. Bonifacius-Minnetrista,,,,,,joint force
+MN,city,Tri-City,,,,,,joint force
+MN,city,West Hennepin,,,,,,joint force
+MO,city,Bellerive,M2904248,,,,,old or short name
+MO,city,County Club Village,M2916802,,,,,other spelling
+MO,city,Glen Echo Park,,,,,,place merged or dissolved since
+MO,city,Hayti Heigths,M2931168,,,,,other spelling
+MO,city,JASCO Metropolitian,,,,,,joint force
+MO,city,La Tour Village,,,,,,not in the list of governments
+MO,city,Miramiguoa,M2948880,,,,,old or short name
+MO,city,St. Genevieve,M2964180,,,,,other spelling
+MO,city,St. George,,,,,,place merged or dissolved since
+MO,city,St. John,M2964478,,,,,other spelling
+MO,city,St. Marys,M2965034,,,,,other spelling
+MO,city,Terre du Lac,,,,,,special district or private place
+MO,city,Vinita Terrace,,,,,,place merged or dissolved since
+MT,city,Brockton,,,,,,not in the list of governments
+MT,city,Flathead Tribal,,,,,,tribal police
+MT,city,Miles City-Custer County,,,,,,joint force
+MT,county,Butte-Silver Bow,C30093,,,,,the sheriff of the merged city and county
+NC,city,Alexander Mills,,,,,,not in the list of governments
+NC,city,Bald Head Islands,M3703150,,,,,other spelling
+NC,city,Battleboro,,,,,,place merged or dissolved since
+NC,city,Boiling Spring Lake,M3706760,,,,,other spelling
+NC,city,Boiling Springs Lake,M3706760,,,,,other spelling
+NC,city,Charlotte-Mecklenburg,M3712000,,,,,"the force of the city, also for the county around it"
+NC,city,Elon College,M3721095,,,,,old or short name
+NC,city,Lake Royale,,,,,,special district or private place
+NC,city,Lewiston,M3738030,,,,,old or short name
+NC,city,Long Beach,,,,,,place merged or dissolved since
+NC,city,Robertsonville,M3757100,,,,,other spelling
+NC,city,Yaupon Beach,,,,,,place merged or dissolved since
+NC,county,Gaston,C37071,county police,1995,1996,crimes,the crimes of 1995 and 1996 are the county police's by their number
+NC,county,Gaston Rural Police,C37071,county police,,,,old or short name
+ND,city,Lamoure,M3844540,,,,,the number of people fits
+ND,city,Manden,M3849900,,,,,other spelling
+ND,city,New Town,M3856740,,,,,the number of people fits
+NE,city,Boys Town,M3106015,,,,,other spelling
+NE,city,Elkhorn,,,,,,place merged or dissolved since
+NH,city,Hillsboro,M3336180,,,,,other spelling
+NH,city,Moultonboro,M3349380,,,,,other spelling
+NJ,city,Camden County Police Department,C34007,county police,,,,"the county's force, serves the city of Camden"
+NJ,city,Dover Township,M3473125,,,,,old or short name
+NJ,city,Fairfield,M3422385,,,,,the officers fit
+NJ,city,Fairfield Township,M3422385,,,,,the number of people fits
+NJ,city,Franklin Township,M3424870,,,,,the number of people fits
+NJ,city,"Hamilton Township, Atlantic County",M3429310,,2000,2001,staff,the book has the officers of the two townships the wrong way round
+NJ,city,"Hamilton Township, Atlantic Couny",M3429280,,,,,the number of people fits
+NJ,city,"Hamilton Township, Mercer County",M3429280,,2000,2001,staff,the book has the officers of the two townships the wrong way round
+NJ,city,"Hamilton Township, Mercer Couny",M3429310,,,,,the number of people fits
+NJ,city,Hopewell Burough,M3433150,,,,,other spelling
+NJ,city,Hopewell Township,M3433180,,,,,the number of people fits
+NJ,city,Lawrence Township,M3439510,,,,,the number of people fits
+NJ,city,Lower Alloways Creek Tow,M3441640,,,,,other spelling
+NJ,city,MendhamTownship,M3445360,,,,,other spelling
+NJ,city,Monroe Township,M3447250,,,,,the number of people fits
+NJ,city,Neptune,M3449920,,,,,the officers fit: the township is printed beside it
+NJ,city,Peapack-Gladstone,M3457300,,,,,other spelling
+NJ,city,Pine Valley,,,,,,place merged or dissolved since
+NJ,city,Princeton,M3460900,old borough police,,2012,,"the old borough, before it merged with the township"
+NJ,city,Princeton,M3460900,police,2013,,,borough and township in one from 2013
+NJ,city,Princeton Township,,,,,,place merged or dissolved since
+NJ,city,South Belmar,M3437560,,,,,old or short name
+NJ,city,Springfield,M3470020,,,,,the number of people fits
+NJ,city,Springfield Township,M3469990,,,,,the number of people fits
+NJ,city,Union Township,M3474480,,,,,the number of people fits
+NJ,city,"Washington Township, Glouchester County",M3477180,,,,,the number of people fits
+NJ,city,"Washington Township, Mercer County",M3463850,,,,,old or short name
+NJ,city,"Washington Township, Warren County",,,2001,2001,crimes,the table of 2001 has two different rows under this name
+NJ,city,West Paterson,M3482423,,,,,old or short name
+NJ,county,Atlantic Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Bergen Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Burlington Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Camden Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Cape May Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Cumberland Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Essex Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Gloucester Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Hudson Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Hunterdon Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Mercer Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Middlesex Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Monmouth Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Morris Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Ocean Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Passaic Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Salem Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Somerset Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Sussex Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Union Prosecutor,,,,,,prosecutor or detectives
+NJ,county,Warren Prosecutor,,,,,,prosecutor or detectives
+NM,city,Acoma,,,,,,tribal police
+NM,city,Central,M3570270,,,,,old or short name
+NM,city,Estanica,M3525380,,,,,other spelling
+NM,city,Los Alamos,C35028,police,,,,the police of the county
+NM,city,Taos Pueblo Tribal,,,,,,tribal police
+NM,city,Zuni Tribal,,,,,,tribal police
+NV,city,Boulder Ciy,M3206500,,,,,other spelling
+NV,city,Las Vegas Metropolitan Police Department,M3240000,,,,,"the force of the city, also for the county around it"
+NV,city,Las Vegas Metropolitan Police Department Jurisdiction,M3240000,,,,,"the force of the city, also for the county around it"
+NV,city,Las Vegas Metropolitan Police Jurisdiction,M3240000,,,,,"the force of the city, also for the county around it"
+NV,county,Story,C32029,,,,,other spelling
+NY,city,Addison Town and Village,M3600287,,,,,one force for the town and the village inside it
+NY,city,Amity Town and Belmont Village,M3602011,,,,,one force for the town and the village inside it
+NY,city,Brighton Town,M3608246,,,,,the number of people fits
+NY,city,Camillus Town and Village,M3611913,,,,,one force for the town and the village inside it
+NY,city,Chester Town,M3615308,,,,,the number of people fits without the village in the town
+NY,city,Clyde Town,M3616573,,,,,other spelling
+NY,city,DeWitt Town,M3620478,,,,,the number of people fits
+NY,city,Dewitt Town,M3620478,,,,,other spelling
+NY,city,East Aurora-Aurora Town,M3603199,,,,,one force for the town and the village inside it
+NY,city,East Chester Town,M3621820,,,,,other spelling
+NY,city,Ellicottville,M3624031,,,,,"the town, not the village: the number of people fits"
+NY,city,Goshen,M3629553,,,,,the town: the village is printed beside it
+NY,city,Kenmore Vlilage,M3639232,,,,,other spelling
+NY,city,Lakewood-Busti,M3611451,,,,,one force for the town and the village inside it
+NY,city,Lewiston Town and Village,M3642158,,,,,one force for the town and the village inside it
+NY,city,Lyons Village,,,,,,place merged or dissolved since
+NY,city,Macedon Town and Village,M3644160,,,,,one force for the town and the village inside it
+NY,city,New Hartford Town and Village,M3650309,,,,,one force for the town and the village inside it
+NY,city,New Paltz Town and Village,M3650562,,,,,one force for the town and the village inside it
+NY,city,North Tarrytown Village,M3667638,,,,,old or short name
+NY,city,Nunda Town and Village,M3654089,,,,,one force for the town and the village inside it
+NY,city,Penn Yann Village,M3657177,,,,,other spelling
+NY,city,Pittsburgh,M3658574,,,,,other spelling
+NY,city,Port Washington,,,,,,special district or private place
+NY,city,Port Washington Village,,,,,,special district or private place
+NY,city,Seneca Falls Village,,,,,,place merged or dissolved since
+NY,city,South Nyack Village,,,,,,place merged or dissolved since
+NY,city,South Nyack-Grandview,,,,,,joint force
+NY,city,Suffolk,C36103,county police,,,,"the county police, printed among the cities from 1999 to 2001"
+NY,city,Waterford Town and Village,M3678531,,,,,one force for the town and the village inside it
+NY,city,Webster Town and Village,M3678971,,,,,one force for the town and the village inside it
+NY,city,WoodridgeVillage,M3682953,,,,,other spelling
+NY,county,Duchess,C36027,,,,,other spelling
+NY,county,Westchester,C36119,county police,,,,the same force as Westchester Public Safety
+OH,city,Amelia,,,,,,place merged or dissolved since
+OH,city,Bath Township,M3904248,,,,,only this one is in the tables from 2010 on
+OH,city,Beaver Township,M3904668,,,,,the number of people fits
+OH,city,Brady Lake,,,,,,place merged or dissolved since
+OH,city,Briarwood Beach,,,,,,not in the list of governments
+OH,city,Brookfield Township,M3909190,,,,,the number of people fits
+OH,city,Butler Township,M3910618,,,,,the number of people fits
+OH,city,Centerville,M3913190,,,,,the number of people fits
+OH,city,Chester Township,M3913988,,,,,the number of people fits
+OH,city,Clear Creek Township,M3915700,,,,,only this one is in the tables from 2010 on
+OH,city,Clearcreek Township,M3915700,,,,,the number of people fits
+OH,city,Clinton Township,M3916112,,,,,"two places fit, and the one beside Columbus is known to have police"
+OH,city,Colerain Township,M3916616,,,,,the number of people fits
+OH,city,Fairfield Township,M3925984,,,,,the number of people fits
+OH,city,Fort Shawnee,,,,,,place merged or dissolved since
+OH,city,Franklin Township,M3928280,,,,,"the nearest in people, and the others have no force in later tables"
+OH,city,German Township,,,,,,"several places of this name, nothing tells which"
+OH,city,Goshen Township,M3931010,,,,,the number of people fits
+OH,city,Green Township,M3931752,,,,,the number of people fits
+OH,city,Hamler-Marion Township,,,,,,joint force
+OH,city,Hartford Township,M3934230,,,,,the number of people fits
+OH,city,Jackson Township,M3938094,,,,,the number of people fits
+OH,city,"Jackson Township, Montgomery County",M3938094,,2014,2014,staff,the people and officers printed are those of the one in Stark County
+OH,city,Lake Township,M3941328,,,,,the number of people fits without the villages in the township
+OH,city,Lawrence Township,M3942168,,,,,the number of people fits without the villages in the township
+OH,city,Liberty Township,M3943344,,,,,the number of people fits without the villages in the township
+OH,city,Liverpool Township,M3944226,,,,,the number of people fits
+OH,city,Lowell Marshal,M3945164,,,,,other spelling
+OH,city,Madison Township,M3946494,,,,,the number of people fits without the villages in the township
+OH,city,"Madison Township, Montgomery County",,,,,,place merged or dissolved since
+OH,city,Marlboro Township,M3947936,,,,,the number of people fits
+OH,city,Miami Township,M3949322,,,,,the number of people fits
+OH,city,Mifflin Township,M3950064,,,,,the number of people fits without the villages in the township
+OH,city,Milton Township,M3950638,,,,,the number of people fits without the villages in the township
+OH,city,Montville Township,M3951856,,,,,the number of people fits
+OH,city,Napolean,M3953550,,,,,other spelling
+OH,city,New Matamoras,M3948286,,,,,old or short name
+OH,city,Oakwood,M3957764,,,,,the number of people fits
+OH,city,Oakwood Village,M3957750,,,,,the number of people fits
+OH,city,Oxford Township,M3959241,,,,,the number of people fits without the city in the township
+OH,city,Perry Township,M3962078,,,,,the number of people fits
+OH,city,Randolph Township,,,,,,place merged or dissolved since
+OH,city,Richfield Township,,,,,,"several places of this name, nothing tells which"
+OH,city,Richland Township,M3966628,,,,,the number of people fits without the city in the township
+OH,city,Ross Township,M3968616,,,,,the number of people fits
+OH,city,Sharon Township,M3971787,,,,,the number of people fits without the city in the township
+OH,city,Smith Township,M3972740,,,,,the number of people fits
+OH,city,"Springfield Township, Hamilton Couny",M3974121,,,,,the number of people fits
+OH,city,St. Clair Township,M3969512,,,,,the number of people fits
+OH,city,Sugarcreek Township,M3975201,,,,,the number of people fits
+OH,city,Union Township,M3978288,,,,,the number of people fits
+OH,city,"Union Township, Butler County",M3983150,,,,,old or short name
+OH,city,Uniontown,,,,,,special district or private place
+OH,city,Valley View,M3979268,,,,,the number of people fits
+OH,city,Vam Wert,M3979562,,,,,other spelling
+OH,city,Warren Township,M3980906,,,,,the number of people fits best
+OK,city,Cordell,M4051250,,,,,old or short name
+OK,city,Le Flore,,,,,,"the county, printed among the cities in 2001"
+OK,city,Pryor,M4061000,,,,,old or short name
+OK,city,Putnam City,,,,,,"park, port, campus, court or base police"
+OK,city,West Siloam,M4080350,,,,,old or short name
+OK,county,Capitol Park Police,,,,,,"park, port, campus, court or base police"
+OR,city,Black Butte,,,,,,special district or private place
+OR,city,Junction Ciy,M4138000,,,,,other spelling
+OR,city,Nehalem Bay,,,,,,joint force
+OR,city,Newberg-Dundee,,,,,,joint force
+OR,city,Rockaway,M4162900,,,,,old or short name
+OR,city,Sunriver,,,,,,special district or private place
+OR,city,Umatilla Tribal,,,,,,tribal police
+OR,county,Umatilla Tribal,,,,,,tribal police
+PA,city,"Abington Township, Lackawanna County",M4281668,,,,,old or short name
+PA,city,Aleppo Township,M4200724,,,,,the number of people fits
+PA,city,Allegheny Valley Regional,,,,,,joint force
+PA,city,Amity Township,M4202328,,,,,the number of people fits
+PA,city,Athens Township,M4203400,,,,,the number of people fits
+PA,city,Barnesboro,,,,,,place merged or dissolved since
+PA,city,Bath,,,,,,joint force
+PA,city,Belle Acres,M4205216,,,,,other spelling
+PA,city,Benton Area,,,,,,joint force
+PA,city,Berks-Lehigh Regional,,,,,,joint force
+PA,city,Berwick Township,,,,,,joint force
+PA,city,Bigler Township Regional,,,,,,joint force
+PA,city,Bloomsburg Town,M4207128,,,,,other spelling
+PA,city,Bradford Township,M4208048,,,,,the number of people fits
+PA,city,Brandywine Regional,,,,,,joint force
+PA,city,Brecknock Township,,,,,,two townships of this name added up
+PA,city,Buckingham Township,M4209816,,,,,the number of people fits
+PA,city,Buffalo Township,M4210000,,,,,the number of people fits
+PA,city,Buffalo Valley Region,,,,,,joint force
+PA,city,Buffalo Valley Regional,,,,,,joint force
+PA,city,Butler Township,M4210472,,,,,the number of people fits best
+PA,city,"Butler Township, Schuykill County",M4210488,,,,,other spelling
+PA,city,Caernarvon Township,M4210696,,,,,only this one is in the tables from 2010 on
+PA,city,"Carroll Township, Washinton County",M4211424,,,,,the number of people fits
+PA,city,Cass Township,M4211608,,,,,the number of people fits
+PA,city,Center Township,M4212016,,,,,the number of people fits
+PA,city,Centerville,M4212224,,,,,the number of people fits
+PA,city,Central Berks Regional,,,,,,joint force
+PA,city,Central Bucks Regional,,,,,,joint force
+PA,city,Charelroi Regional,,,,,,joint force
+PA,city,Charleroi Regional,,,,,,joint force
+PA,city,Clay Township,M4213960,,,,,the number of people fits
+PA,city,Coaldale,M4214600,,,,,the number of people fits
+PA,city,Colebrookdale District,,,,,,joint force
+PA,city,Colonial Regional,,,,,,joint force
+PA,city,Conewago Township,M4215632,,,,,only this one is in the tables from 2010 on
+PA,city,Conneaut Lake Regional,,,,,,joint force
+PA,city,Covington Township,M4216664,,,,,the number of people fits
+PA,city,Cranberry Township,M4216920,,,,,the number of people fits
+PA,city,Decatur Township,M4218456,,,,,the number of people fits
+PA,city,Derry Township,M4218936,,,,,the number of people fits
+PA,city,Donegal Township,M4219464,,,,,the number of people fits
+PA,city,Downington,M4219752,,,,,other spelling
+PA,city,Earl Township,M4220688,,,,,the number of people fits
+PA,city,East Fallowfield Township,M4221104,,,,,the number of people fits
+PA,city,East NorritonTownship,M4221600,,,,,other spelling
+PA,city,Eastern Adams Regional,,,,,,joint force
+PA,city,Eastern Pike Regional,,,,,,joint force
+PA,city,Elizabeth Township,M4223000,,,,,the number of people fits
+PA,city,Emelton Borough,M4223568,,,,,other spelling
+PA,city,Evans City-Seven Fields Regional,,,,,,joint force
+PA,city,Exeter Township,M4224384,,,,,the number of people fits
+PA,city,Fairview,,,,,,place merged or dissolved since
+PA,city,Fairview Township,M4224936,,,,,the number of people fits
+PA,city,Falls Township,M4225112,,,,,the number of people fits
+PA,city,Fawn Township,M4225400,,,,,the number of people fits
+PA,city,Ferguson Township,M4225624,,,,,the number of people fits
+PA,city,Forks Township,M4226728,,,,,the number of people fits
+PA,city,Forward Township,M4226896,,,,,the number of people fits
+PA,city,Foster Township,M4226936,,,,,the number of people fits
+PA,city,"Foster Township, Schuykill County",M4226944,,,,,the number of people fits
+PA,city,Franklin,M4227456,,,,,the number of people fits
+PA,city,Freedom Township,M4227720,,,,,the number of people fits
+PA,city,Freedom-Greenfield Township,,,,,,joint force
+PA,city,Granville Township,M4230480,,,,,the number of people fits
+PA,city,Greene County Regional Police Department,,,,,,joint force
+PA,city,Greenfield Township,,,,,,"several places of this name, nothing tells which"
+PA,city,Greenwood Township,M4231392,,,,,the number of people fits
+PA,city,Halstead,M4232080,,,,,other spelling
+PA,city,Hanover Township,M4232416,,,,,the number of people fits
+PA,city,Harleton,,,,,,no such place
+PA,city,Harmony Township,M4232680,,,,,the number of people fits
+PA,city,Harrison Township,M4232832,,,,,the number of people fits
+PA,city,Hempfield Township,M4233784,,,,,only this one is in the tables from 2010 on
+PA,city,Hickory Township,M4234248,,,,,the number of people fits
+PA,city,Highland Township,M4234448,,,,,the number of people fits
+PA,city,Hopewell Township,M4235640,,,,,the number of people fits
+PA,city,Independence Township,M4236776,,,2017,,the number of people fits
+PA,city,Independence Township,M4236800,,2018,,,the number of people fits
+PA,city,Jefferson,M4237955,,,,,old or short name
+PA,city,Jefferson Township,,,,,,"several places of this name, nothing tells which"
+PA,city,Jefferson-Clark Regional,,,,,,joint force
+PA,city,Juniata Valley Region,,,,,,joint force
+PA,city,Juniata Valley Regional,,,,,,joint force
+PA,city,Kopple Boro,M4240400,,,,,other spelling
+PA,city,Lake Township,,,,,,"several places of this name, nothing tells which"
+PA,city,Lancaster Township,M4241224,,,,,the number of people fits
+PA,city,Lawrence Township,M4241952,,,,,the number of people fits
+PA,city,Lehigh Township,M4242432,,,,,the number of people fits
+PA,city,Lehman Township,M4242504,,,,,the number of people fits
+PA,city,Liberty,M4243064,,,,,the number of people fits
+PA,city,Logan Township,M4244328,,,,,the number of people fits
+PA,city,Madison Township,M4246472,,,,,the number of people fits
+PA,city,"Mahoning Township, Carloon County",M4246640,,,,,other spelling
+PA,city,Manheim Township,M4246896,,,,,the number of people fits
+PA,city,Manor Township,M4246992,,,,,the number of people fits
+PA,city,Mid-Cumberland Valley Regional,,,,,,joint force
+PA,city,Middletown Township,M4249120,,,,,the number of people fits
+PA,city,Mifflin County Regional,,,,,,joint force
+PA,city,Mifflin Town,,,,,,"several places of this name, nothing tells which"
+PA,city,Mifflin Township,M4249256,,,,,the number of people fits
+PA,city,Millcreek Township,M4249548,,,,,the number of people fits
+PA,city,Montgomery Township,M4250640,,,,,the number of people fits
+PA,city,Morris-Cooper Regional,,,,,,joint force
+PA,city,Morris-Cooper Township,,,,,,joint force
+PA,city,Mount Joy Township,M4251664,,,,,the number of people fits
+PA,city,Mount Pleasant Township,M4251864,,,,,the number of people fits
+PA,city,Mountaintop Regional,,,,,,joint force
+PA,city,Nazareth Area,,,,,,joint force
+PA,city,Nether Providence Towship,M4253104,,,,,other spelling
+PA,city,Newtown Township,M4254224,,,,,the number of people fits
+PA,city,North Union Township,M4255472,,,,,the number of people fits
+PA,city,Northampton Township,M4254688,,,,,the number of people fits
+PA,city,Northeast Police Department,,,,,,joint force
+PA,city,"Northeast, Bradford County",,,,,,joint force
+PA,city,Northeastern Berks Regional,,,,,,joint force
+PA,city,Northeastern Regional,,,,,,joint force
+PA,city,Northern Berks Regional,,,,,,joint force
+PA,city,Northern Cambria Regional,,,,,,joint force
+PA,city,Northern Lancaster County Regional,,,,,,joint force
+PA,city,Northern Regional,,,,,,joint force
+PA,city,Northern York County Regional,,,,,,joint force
+PA,city,Northern York Regional,,,,,,joint force
+PA,city,Northwest Lancaster County Regional,,,,,,joint force
+PA,city,O'Hara Township,M4256384,,,,,other spelling
+PA,city,Oliver Township,M4256728,,,,,the number of people fits
+PA,city,Orangeville Area,,,,,,joint force
+PA,city,Otto Eldred Regional,,,,,,joint force
+PA,city,Paint Township,M4257552,,,,,the number of people fits best
+PA,city,Patterson Area,,,,,,joint force
+PA,city,Pennridge Regional,,,,,,joint force
+PA,city,Peters Township,M4259608,,,,,the number of people fits
+PA,city,Pine Creek Township,M4260360,,,,,the number of people fits
+PA,city,Pine Township,,,,,,joint force
+PA,city,Pine-Marshall-Bradford Woods,,,,,,joint force
+PA,city,Plymouth Township,M4261664,,,,,the number of people fits
+PA,city,Pocono Mountain Regional,,,,,,joint force
+PA,city,Quarreyville,M4263064,,,,,other spelling
+PA,city,Resa Regional,,,,,,joint force
+PA,city,Richland Township,M4264544,,,,,the number of people fits
+PA,city,Robinson Township,M4265352,,,,,the number of people fits
+PA,city,Ross Township,M4266264,,,,,the number of people fits
+PA,city,Rush Township,M4266760,,,,,the number of people fits
+PA,city,S. W. Mercer County Regional,,,,,,joint force
+PA,city,S.W. Mercer County Regional,,,,,,joint force
+PA,city,Salisbury Township,M4267576,,,,,the number of people fits
+PA,city,Schuylkill Township,M4268288,,,,,only this one is in the tables from 2010 on
+PA,city,Scott Township,M4268388,,,,,the number of people fits
+PA,city,Scottsdale,M4268432,,,,,other spelling
+PA,city,Slate Belt Regional,,,,,,joint force
+PA,city,Southern,,,,,,joint force
+PA,city,Southern Chester County Regional,,,,,,joint force
+PA,city,Southern Regional,,,,,,joint force
+PA,city,Southern Regional Lancaster County,,,,,,joint force
+PA,city,Southern Regional York County,,,,,,joint force
+PA,city,"Southern Regional, Lancaster County",,,,,,joint force
+PA,city,"Southern Regional, York County",,,,,,joint force
+PA,city,Southwest Mercer County Regional,,,,,,joint force
+PA,city,Southwest Regional,,,,,,joint force
+PA,city,"Southwest Regional, Fayette County",,,,,,joint force
+PA,city,"Southwest Regional, Greene County",,,,,,joint force
+PA,city,"Southwest Regional, Washington County",,,,,,joint force
+PA,city,Southwestern Regional,,,,,,joint force
+PA,city,Spring Township,M4272824,,,,,the number of people fits
+PA,city,Springettbury Township,M4272992,,,,,other spelling
+PA,city,Stoney Creek Township,M4274432,,,,,the officers fit
+PA,city,Stoneycreek Township,M4274432,,,,,the officers fit
+PA,city,Stonycreek Township,M4274432,,,,,the number of people fits
+PA,city,Stroud Area Regional,,,,,,joint force
+PA,city,Sugarloaf Township,M4275064,,,,,only this one is in the tables from 2010 on
+PA,city,"Sugarloaf Township, Luzurne County",M4275064,,,,,the number of people fits
+PA,city,Summerhill Township,M4275144,,,,,the number of people fits
+PA,city,Summit Township,M4275232,,,,,the number of people fits
+PA,city,Susquehanna,M4275568,,,,,old or short name
+PA,city,Susquehanna Regional,,,,,,joint force
+PA,city,Susquehanna Township,M4275528,,,2018,,the number of people fits
+PA,city,Susquehanna Township,M4275520,,2019,,,the number of people fits
+PA,city,Swatara Township,M4275672,,,,,the number of people fits
+PA,city,Teleford,M4276304,,,,,other spelling
+PA,city,Temple,,,,,,place merged or dissolved since
+PA,city,Tiadaghton Valley Regional,,,,,,joint force
+PA,city,Tunkhannock Township,M4277792,,,,,only this one is in the tables from 2010 on
+PA,city,"Tunkhannock Township, Westmoreland County",M4277792,,,,,"the number of people fits, the county is a misprint"
+PA,city,"Union Township, Lawerence County",M4278368,,,,,the number of people fits
+PA,city,"Union Township, Schuykill County",M4278400,,,,,the number of people fits
+PA,city,Upper Macungine Township,M4279104,,,,,other spelling
+PA,city,Upper Perkiomen,,,,,,joint force
+PA,city,Upper Providence Township,M4279256,,,,,the number of people fits best
+PA,city,Valley Township,M4279544,,,,,the number of people fits
+PA,city,Walker Township,M4280576,,,,,the number of people fits
+PA,city,Warrington Township,M4281048,,,,,the number of people fits
+PA,city,Warwick Township,M4281168,,,,,the number of people fits best
+PA,city,Washington Township,M4281240,,,,,the number of people fits
+PA,city,Wayne Township,M4281776,,,,,the number of people fits
+PA,city,Wayneshoro,M4281824,,,,,other spelling
+PA,city,West Alexander,,,,,,place merged or dissolved since
+PA,city,West Fallowfield Township,M4282936,,,,,the number of people fits
+PA,city,West Hills Regional,,,,,,joint force
+PA,city,West Shore Regional,,,,,,joint force
+PA,city,Western Berks Regional,,,,,,joint force
+PA,city,Westtown-East Goshen Regional,,,,,,joint force
+PA,city,Westtown-East Goshen Township,,,,,,joint force
+PA,city,White Township,M4284444,,,,,the number of people fits
+PA,city,Windsor Township,M4285736,,,,,the number of people fits
+PA,city,Woodward Township,M4286448,,,,,the number of people fits
+PA,city,Wyomissing Hills,,,,,,place merged or dissolved since
+PA,city,York Area Regional,,,,,,joint force
+PA,city,York Springs - Latimore Township,,,,,,joint force
+PA,city,York Springs-Latimore Township,,,,,,joint force
+PA,county,Berks Detective,,,,,,prosecutor or detectives
+PA,county,Chester Detective,,,,,,prosecutor or detectives
+PA,county,Delaware Criminal Investigation Division,,,,,,prosecutor or detectives
+PA,county,Lebanon Detective,,,,,,prosecutor or detectives
+PA,county,Lehigh Detective,,,,,,prosecutor or detectives
+PA,county,Westmoreland Detective,,,,,,prosecutor or detectives
+RI,county,Chepachet/Lincoln Woods,,,,,,state police
+RI,county,Hope Valley,,,,,,state police
+RI,county,Portsmouth,,,,,,state police
+RI,county,Wickford,,,,,,state police
+SC,city,St. Stephens,M4562755,,,,,other spelling
+SC,city,Whitten Center,,,,,,"park, port, campus, court or base police"
+SC,county,Dillion,C45033,,,,,other spelling
+SD,city,Chancellor-Davis,,,,,,joint force
+SD,county,Edmonds,C46045,,,,,other spelling
+SD,county,Shannon,C46102,,,,,old or short name
+TN,city,Hartsville,,,,,,place merged or dissolved since
+TN,city,Lake City,M4764668,,,,,old or short name
+TN,city,Lakewood,,,,,,place merged or dissolved since
+TN,city,Metropolitan Nashville Police Department,M4752004,,,,,old or short name
+TN,city,Nashville Metropolitan,M4752004,,,,,old or short name
+TN,city,Savanannh,M4766720,,,,,other spelling
+TN,city,Sewanee,,,,,,"park, port, campus, court or base police"
+TN,city,South Pittsburgh,M4770060,,,,,other spelling
+TN,city,Trezavant,M4775100,,,,,other spelling
+TN,county,Hartsville-Trousdale,C47169,,,,,the sheriff of the merged city and county
+TN,county,Hartsville/Trousdale,C47169,,,,,the sheriff of the merged city and county
+TN,county,McNair,C47109,,,,,other spelling
+TX,city,Alama,M4801576,,,,,other spelling
+TX,city,Bloomberg,M4808752,,,,,other spelling
+TX,city,Bogota,M4809172,,,,,other spelling
+TX,city,Dalworthington Garden,M4819084,,,,,other spelling
+TX,city,Lakeside,M4840744,,,,,the number of people fits best
+TX,city,Lakeview,,,,,,joint force
+TX,city,"Lakeview, Harris County",,,,,,joint force
+TX,city,"Lakeview, Harrison County",,,,,,joint force
+TX,city,Marshall Creek,,,,,,not in the list of governments
+TX,city,Meadows,M4847337,,,,,old or short name
+TX,city,Memorial Villages,,,,,,joint force
+TX,city,Northcrest,,,,,,place merged or dissolved since
+TX,city,Northeast,,,,,,joint force
+TX,city,Oak Ridge,M4853154,,,,,the number of people fits
+TX,city,Perrytown,M4856912,,,,,other spelling
+TX,city,Planview,M4857980,,,,,other spelling
+TX,city,Port Mansfield,,,,,,special district or private place
+TX,city,Reno,M4861592,,,,,the number of people fits
+TX,city,San Angelo Park,,,,,,"park, port, campus, court or base police"
+TX,city,Sante Fe,M4865726,,,,,other spelling
+TX,city,Sulphur Srings,M4870904,,,,,other spelling
+TX,city,Tarleton Station,,,,,,"park, port, campus, court or base police"
+TX,city,Village,,,,,,joint force
+UT,city,Alpine/Highland,,,,,,joint force
+UT,city,American Fork/Cedar Hills,,,,,,joint force
+UT,city,Lone Peak,,,,,,joint force
+UT,city,North Park,,,,,,joint force
+UT,city,Pleasant Grove/Lindon,,,,,,joint force
+UT,city,Salem/Woodland Hills,,,,,,joint force
+UT,city,Santa Clara/Ivins,,,,,,joint force
+UT,city,Santaquin/Genola,,,,,,joint force
+UT,city,Stockton/Rush Valley,,,,,,joint force
+UT,city,Unitah,,,,,,no such place
+UT,county,Salt Lake County Unified Police Department,C49035,county,,,,the sheriff's patrol under a new name from 2010
+VA,city,Clincho,M5117504,,,,,other spelling
+VA,city,Glade Springs,M5131056,,,,,other spelling
+VA,county,Arlington,C51013,county police,,,,the county police without the word police
+VA,county,Prince George,C51149,county police,,,,the county police without the word police
+VT,city,Ludlow,M5041275,,,,,"the town, not the village: the number of people fits"
+VT,city,Lyndonville,,,,,,not in the list of governments
+VT,city,Manchester,M5042850,,,,,"the town, not the village: the number of people fits"
+VT,city,Swanton,M5071725,,,,,"the town, not the village: the number of people fits"
+VT,city,Woodstock,M5085975,,,,,"the town, not the village: the number of people fits"
+WA,city,Lewis,,,,,,"the county, printed among the cities in 1997"
+WA,city,Lummi Tribal,,,,,,tribal police
+WA,city,Nisqually Tribal,,,,,,tribal police
+WA,city,Port of Seattle,,,,,,"park, port, campus, court or base police"
+WA,city,SeaTac Police Services,M5362288,,,,,old or short name
+WA,city,Skokomish Tribal,,,,,,tribal police
+WA,city,Swinomish Tribal,,,,,,tribal police
+WA,county,Challam,C53009,,,,,other spelling
+WI,city,Brandon-Fairwater,,,,,,joint force
+WI,city,Colby-Abbotsford,,,,,,joint force
+WI,city,Everest,,,,,,joint force
+WI,city,Everest Metropolitan,,,,,,joint force
+WI,city,Fox Valley,,,,,,joint force
+WI,city,Fox Valley Metro,,,,,,joint force
+WI,city,Freedom,M5527650,,,,,the number of people fits
+WI,city,Hallie,M5541525,,,,,"the force of the village of Lake Hallie, part of the town until 2003"
+WI,city,Hobart-Lawrence,,,,,,joint force
+WI,city,Menasha Town,M5526982,,,,,old or short name
+WI,city,Milton Town,M5552225,,,,,the number of people fits
+WI,city,Monomonie,M5551025,,,,,other spelling
+WI,city,Pewaukee,M5562250,,,,,the number of people fits
+WI,city,Pewaukee Township,M5562240,,,,,the number of people fits
+WI,city,Pewaukee Village,M5562250,,,,,the number of people fits
+WI,city,Sauk Prairie,,,,,,joint force
+WI,city,Silver Lake,,,,,,place merged or dissolved since
+WI,city,Superior,M5578650,,,,,the number of people fits
+WI,city,Town of Madison,,,,,,place merged or dissolved since
+WI,city,Town of Menasha,M5526982,,,,,now the village of Fox Crossing
+WI,city,Treampealeau,M5580475,,,,,other spelling
+WI,city,Washington Island,M5583600,,,,,the town of Washington is the island
+WI,city,Waukesha,M5584250,,,,,the number of people fits
+WI,county,Menominee Tribal Pd,,,,,,tribal police
+WI,county,Shawanno,C55115,,,,,other spelling
+WV,city,Berkeley Springs,M5404876,,,,,old or short name
+WV,city,Berkley Springs,M5404876,,,,,old or short name
+WV,city,Charles Town,M5414610,,,,,other spelling
+WV,city,Grant Town,M5432908,,,,,other spelling
+WV,city,Harpers Ferry/Bolivar,,,,,,joint force
+WV,city,Henderson,,,,,,place merged or dissolved since
+WV,city,Matoaka,,,,,,place merged or dissolved since
+WV,city,Ranson,M5466988,,,,,other spelling
+WV,city,Rhodell,,,,,,not in the list of governments
+WV,city,Summerville,M5477980,,,,,other spelling
+WV,city,Webster Springs,M5400364,,,,,old or short name
+WV,county,Quincy,,,,,,state police
+WV,county,South Charleston,,,,,,state police
+WY,city,Encampment,M5624750,,,,,old or short name

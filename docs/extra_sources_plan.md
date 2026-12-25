@@ -256,6 +256,14 @@ goes with them is in the same commit.
 - **Error bars of the fresh number.** With winners by lot they left out zero in 6.8% to 7.0% of the tries instead of 5%. They are the study's own and stay; the report says so.
 - **A list is named for wrong winners** only from 30 second records on.
 
+**Settled when the tables of test scores and police were ready** (3 and 4), before any vote was set beside them.
+
+- **Test scores:** in some states the high school test got much harder or easier. Then districts that have only high schools jump. So beside each number stands the same with a score that
+  allows for the grades a district has. The plain score decides, as planned.
+- **Closed police forces:** of about 2,300 forces that leave the list of officers for good, about 1,000 are still in the list of crimes. They have not closed. The row that counts closed forces now takes only
+  those that are gone from both.
+- **The FBI's books of 2004 to 2009** stand on a server that is closed to programs. So outside California only votes of 1997 to 2001 and of 2012 to 2017 can tell something about officers.
+
 **Settled when the lists of rules arrived** (4d), before any of them was set beside an outcome.
 
 - **Cannabis shops in New Jersey:** 18 towns refuse shops according to one list of the state, while its list of licensed businesses has a shop there. They are left out, on both sides.
@@ -263,7 +271,9 @@ goes with them is in the same commit.
   nobody's look-alike. The list on zoning is different. It also names places that turned a reform down or have not decided yet, and these may be look-alikes. A place that only
   passed a plan, or a reform of another kind, is on neither side.
 - **First a small step, then the full rule.** Then the day of the full rule counts.
-- **A county's smoke-free law** often holds in the cities of the county too. Such a city has the rule from that day. It is nobody's look-alike, and its own later law is not new.
+- **A county's smoke-free law** often holds in the cities of the county too. Such a city has the rule from that day. It is nobody's look-alike, and its own later law is not new. Cities
+  that the list names as exceptions are free of it.
+- **Rules that were given up later** count from their day like any other. Gainesville's zoning reform lasted six months, for example.
 - **Public networks:** the ones that serve homes decide. A third of the owners' networks reach only public buildings or businesses. They are shown apart.
 - **Parking cuts that only let car chargers count as parking spaces** are not a reform of parking. New Jersey asked them of every town. They are left out, on both sides.
 - **Homes below market price: no list.** The host of the network's map does not let programs read its rules, and we take that as a no. So seven rules remain, and seven deciding numbers.

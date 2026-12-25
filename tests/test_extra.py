@@ -177,8 +177,10 @@ def test_words_for_police():
 
 def test_forces_that_leave_the_tables_for_good():
     t = pd.DataFrame([(g, y, 5.0) for g, years in (("M1700001", (2010, 2011)), ("M1700002", (2010, 2011, 2012, 2013, 2014)), ("M1700003", (2010, 2011, 2012, 2013)), ("M1800001", (2010, 2011)))
-                      for y in years], columns=["gov_id", "year", "officers"])
-    got = later.with_closed(t).iloc[len(t):]
+                      for y in years], columns=["gov_id", "year", "officers"]).assign(officers_reported=True)
+    crimes_only = pd.DataFrame({"gov_id": "M1700004", "year": [2010, 2011, 2012, 2013, 2014], "officers": [3.0, 3.0, np.nan, np.nan, np.nan], "officers_reported": [True, True, False, False, False]})
+    t = pd.concat([t, crimes_only], ignore_index=True)                # still there with its crimes: not closed
+    got = later.with_closed(t).iloc[int(t["officers_reported"].sum()):]
     assert [tuple(x) for x in got.to_numpy()] == [("M1700001", 2012, 0.0), ("M1700001", 2013, 0.0), ("M1700001", 2014, 0.0)]       # gone for one year only, or with its whole state: not closed
 
 
@@ -309,13 +311,17 @@ def test_a_countys_smoke_free_law_holds_in_its_towns(monkeypatch, tmp_path):
     g = load_govs().drop_duplicates("gov_id")
     g = g[(g["state"] == "WV") & (g["kind"] == "municipality")]
     inside = g[g["county_fips"] == g["county_fips"].value_counts().index[0]]
-    fips, (own_later, other) = inside["county_fips"].iloc[0], inside["gov_id"].head(2)
+    fips, (own_later, other, spared) = inside["county_fips"].iloc[0], inside["gov_id"].head(3)
+    town = inside.set_index("gov_id")["name"][spared].split(" OF ")[1].title()
     outside, free = g.loc[g["county_fips"] != fips, "gov_id"].head(2)
-    t = pd.DataFrame({"gov_id": [f"C{fips}", own_later, outside], "state": "WV", "adopted": 1, "whole_county": [1, 0, 0], "date": pd.to_datetime(["2008-03-01", "2012-05-01", "2007-02-01"])})
+    t = pd.DataFrame({"gov_id": [f"C{fips}", own_later, outside], "state": "WV", "adopted": 1, "whole_county": [1, 0, 0], "date": pd.to_datetime(["2008-03-01", "2012-05-01", "2007-02-01"]),
+                      "name": [f"Some County (except the cities of Nowhere, and {town})", "x", "y"]})
     q = rules.candidates("smoke_free", t)
     assert q[q["adopted"] == 1]["gov_id"].tolist() == [outside]      # the town inside the county already had the rule when it passed its own law
     look_alikes = set(q[q["adopted"] == 0]["gov_id"])
-    assert free in look_alikes and not {own_later, other} & look_alikes
+    assert {free, spared} <= look_alikes and not {own_later, other} & look_alikes
+    assert rules.exceptions("Indianapolis/Marion County (except the cities of Beech Grove, Lawrence, Southport, and Speedway)") == {"BEECH GROVE", "LAWRENCE", "SOUTHPORT", "SPEEDWAY"}
+    assert rules.exceptions("Perry County (except the city of Hazard)") == {"HAZARD"} and not rules.exceptions("Olmsted County")
 
 
 def test_the_words_for_a_rule():

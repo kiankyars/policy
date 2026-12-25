@@ -1,0 +1,26 @@
+state,name,list,status,printed,adopted,date,date_kind,full,ended,why
+AR,Ward,rm_min,adopted,2025-11-18,1,,none,1,,the code before this one had no parking rules either
+FL,Miami,reduce_min,repealed,,1,,none,0,2022,taken back in part
+FL,Winter Haven,rm_min,adopted,2000-01-01,1,2000-07-01,year only,0,,"the list prints 1 January, its text names only the year"
+GA,Dunwoody,rm_min,adopted,2019-01-01,1,2019-07-01,year only,1,,"the list prints 1 January, its text names only the year"
+ID,Council,reduce_min,repealed,,1,,none,0,2025,until 10 June 2025
+IN,Crown Point,rm_min,repealed,,1,,none,0,,"given up, at the latest with the new code of June 2021"
+IN,Greensburg,rm_min,adopted,2024-01-01,1,2024-07-01,year only,0,,"the list prints 1 January, the file of the code names May 2024"
+KS,Kansas City,rm_min,adopted,2025-06-26,1,2025-06-26,own date,0,,for three years
+MA,Greenfield,rm_min,adopted,2026-07,0,,none,0,,only a proposal: the city is considering it
+ME,Windham,rm_min,adopted,2018-06-12,1,2018-06-12,own date,0,,not for homes in the village center
+MI,Muir,rm_min,adopted,2023-12-16,1,,none,1,,"the village's first zoning code, so there was no such rule before"
+MT,Libby,rm_min,repealed,2023-06-19,1,,none,0,2023,the day printed is that of its end
+NC,Albemarle,rm_min,adopted,,1,,none,0,,not for a few uses
+NC,Chapel Hill,rm_min,adopted,,1,,none,0,,only some districts and uses before 2026
+NC,Mount Airy,rm_min,repealed,2022-12-02,1,2022-12-02,own date,0,2025,taken back in part
+NM,Ruidoso,rm_min,repealed,2025-01-14,1,,none,0,2025,the day printed is that of its end
+NY,Kingston,rm_min,adopted,2023-08-02,1,2023-08-02,own date,0,,not in special districts
+OK,Yukon,rm_min,repealed,,1,,none,0,2017,"given up after two years, in July 2017"
+RI,Central Falls,rm_min,adopted,2022-10-26,1,2022-10-26,own date,1,2025,parking rules came back on 8 December 2025
+RI,Central Falls,rm_min,adopted,2025-12-08,1,2025-12-08,own date,0,,on the day on which the parking rules came back
+RI,Central Falls,reduce_min,adopted,2025-12-08,1,2025-12-08,own date,0,,on the day on which the parking rules came back
+RI,Jamestown,reduce_min,repealed,,1,,none,0,2025,given up on 3 February 2025
+UT,Ephraim,reduce_min,repealed,2026-10-21,1,,none,0,2026,the day printed is that of its end
+WI,Town of Lac du Flambeau,rm_min,repealed,,1,,none,0,2024,the town gave up its zoning code
+WY,Cheyenne,rm_min,adopted,2012-01-01,1,2012-07-01,year only,0,,"the list prints 1 January, its text names only the year"

@@ -1,0 +1,65 @@
+lists,state,name,gov_id,why
+smoke_free|parking,AK,Petersburg,C02195,the city became a borough in 2013 and is on file as a county
+smoke_free,AK,Haines Borough,C02100,a borough is on file as a county
+smoke_free,AK,Skagway Borough,C02230,a borough is on file as a county
+parking,AK,Skagway,C02230,a borough is on file as a county
+parking,CA,29 Palms,M0680994,Twentynine Palms
+smoke_free|public_broadband,CA,Paso Robles,M0622300,official name: El Paso de Robles
+smoke_free,CA,Ventura,M0665042,official name: San Buenaventura; the county has a name of its own in the list
+public_broadband,CA,Hermosa,M0633364,"Hermosa Beach, by the map point"
+parking,CT,Stonington,M0973770,"the rule is the town's (Downtown Pawcatuck, stonington-ct.gov); the residents printed are the borough's"
+smoke_free|parking|zoning_reform,DC,Washington,M1150000,the district has one government
+public_broadband,DC,"Washington, D.C.",M1150000,the district has one government
+public_broadband,FL,Ocean Breeze Park,M1250875,Ocean Breeze dropped the word Park; same place code
+parking,GA,Athens-Clarke County,M1303436,city and county in one
+parking,GA,Macon-Bibb County,M1349008,city and county in one
+smoke_free,IN,Indianapolis/Marion County,M1836003,city and county in one
+parking,IN,Richland City,M1864206,"the town of Richland in Spencer County, by map point and residents"
+smoke_free,KS,Kansas City/Wyandotte County,M2036000,city and county in one
+parking,KS,Lincoln,M2041300,"official name: Lincoln Center, by map point and residents"
+parking,MA,North Attleboro,M2546598,North Attleborough
+public_broadband,ME,Cranbery Isles,M2314905,misprint for Cranberry Isles
+parking,MI,St. Claire Shores,M2670760,misprint for St. Clair Shores
+public_broadband,MN,Bismark Township,M2706130,misprint for Bismarck Township; same place code
+parking,MT,Anaconda-Deer Lodge County,M3001675,city and county in one
+parking,MT,Butte-Silver Bow County,M3011390,city and county in one
+parking,NC,Camden,C37029,"the rule is the county's (camdencountync.gov), and so are the residents printed"
+parking,NY,Alfred,M3601198,the village: map point in its middle; the rule is for its business district
+parking,NY,Cambridge,M3611825,the village: map point in its middle; the rule is for its main street
+parking,NY,Canandaigua,M3612155,"the town: map point there, and the list has the city apart, as Canandaigua (City)"
+zoning_reform,NY,Canandaigua,M3612155,the town: the source named is a paper on townofcanandaigua.org
+parking,NY,Deposit,M3620346,the village: map point in its middle; the rule is for its business district
+parking,NY,Harrison,,town and village cover the same ground
+parking,NY,Lockport,M3643082,the city: map point in its middle; the rule is for the downtown
+parking,NY,Newburgh,M3650034,"the city: closest in residents; the rule names its Broadway, downtown and waterfront"
+parking,NY,Schoharie,M3665585,the village: the source named is schoharievillage.org; the residents printed are the town's
+parking,NY,Woodbury,M3682750,"the village in Orange County, by residents; the map point lies in a Woodbury on Long Island that has no government"
+public_broadband,NY,Allegany,C36003,the county: map point in its middle; the network is one of counties
+public_broadband,NY,Broome,C36007,the county: map point there; the network is one of counties
+public_broadband,NY,Chemung,C36015,the county: map point there; the network is one of counties
+public_broadband,NY,Schuyler,C36097,the county: map point there; the network is one of counties
+public_broadband,NY,Steuben,C36101,the county: map point in its middle; the network is one of counties
+public_broadband,NY,Tioga,C36107,the county: map point in its middle; the network is one of counties
+public_broadband,NY,Tompkins,C36109,the county: map point in its middle; the network is one of counties
+public_broadband,NY,Yates,C36123,the county: map point in its middle; the network is one of counties
+parking,OH,Medina,M3948790,the city: the rule names its Downtown Parking District; the residents printed are the township's
+public_broadband,OH,Conventry,M3919036,"misprint for Coventry Township, Summit County, by map point and residents"
+public_broadband,OH,Copely,M3918658,"misprint for Copley Township, Summit County, by map point and residents"
+public_broadband,OH,Lafayette,M3941174,the township in Medina County: map point there; the network is that county's
+public_broadband,OH,Montville,M3951856,the township in Medina County: map point there; the network is that county's
+public_broadband,OH,Springfield,,"map point, residents and place code are the city's in Clark County, but the network is in Summit County, where a township has this name"
+parking,PA,Liberty,,"the map point fits the borough in Allegheny County, the residents fit the one in Tioga County"
+parking,PA,Susquehanna,M4275568,official name: Susquehanna Depot; the source named is susquehannaborough.com
+public_broadband,RI,Block Island,M4450500,the island is the town of New Shoreham
+public_broadband,TN,Greenville,M4730980,misprint for Greeneville
+public_broadband,UT,Clearview,,"no such place in Utah; same map point and residents as Clearfield, which has a row of its own"
+zoning_reform,VA,Arlington,C51013,the county; there is no city of that name
+public_broadband,VA,Lancaster,,"map point and residents are those of Lancaster County, Virginia, but LanCity Connect is, as far as we know, the network of Lancaster, Pennsylvania"
+public_broadband,VA,Onacock,M5159336,misprint for Onancock
+parking,VT,Barre,M5003175,the city: the source named is barrecity.org
+parking,VT,St. Albans,M5061675,the city: the source named is the city's land development code
+zoning_reform,WA,Yakima,C53077,the county: the text and the source name Yakima County
+parking,WI,Fontana-on-Geneva Lake,M5526350,on file as Fontana
+parking,WI,Marathon City,M5549100,the village's official name; on file as Marathon
+parking,WV,Ranson,M5466988,on file as Corporation of Ranson
+public_broadband,WI,Superior,M5578650,the point printed is that of Eau Claire but the residents fit the city

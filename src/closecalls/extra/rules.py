@@ -12,8 +12,9 @@ close in size, home values and trend. Fixed here, before the real run, where the
 - So is a place that the list names with a part of the rule only: a smoke-free law for offices, a network of a union of towns, a mere ceiling on parking,
   a cut in parking that only counts car chargers, a plan for new zoning that is no rule yet.
 - A smoke-free law counts if both restaurants and bars were smoke-free, from the later of the two days, and if the state had no such law of
-  its own within the three years that follow. A county's law that holds in its cities too counts as theirs: such a city is nobody's look-alike, and
-  its own later law is not new.
+  its own within the three years that follow. A county's law that holds in its cities too counts as theirs, except where the list names a city as an
+  exception: such a city is nobody's look-alike, and its own later law is not new.
+- A rule that was given up later counts from its day like any other. A place that had one is nobody's look-alike afterwards.
 - A public network counts if it serves homes. Networks for public buildings and businesses alone are shown apart.
 - The first school year with four days is year 1, so the last one with five days is the base.
 - Neighbors share a housing market, and places that chose a rule often lie close together. So the intervals let all places of a county move together.
@@ -21,6 +22,7 @@ close in size, home values and trend. Fixed here, before the real run, where the
 from __future__ import annotations
 
 import argparse
+import re
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 
@@ -29,7 +31,7 @@ import pandas as pd
 from scipy.stats import norm
 
 from ..analysis import POWER, RESULTS
-from ..geo import ROOT, load_govs
+from ..geo import ROOT, load_govs, place_keys
 from ..method_test import BASIC
 from ..outcomes_wide import BASE_M, BASE_Y, MIN_COVERAGE, growth, read, traits
 from ..panel import Series, winsor
@@ -103,11 +105,21 @@ def smoke_free(t: pd.DataFrame) -> pd.DataFrame:
 
 
 def from_the_county(t: pd.DataFrame, g: pd.DataFrame) -> pd.DataFrame:
-    """A county's law that also holds in its cities and towns, as one row for each of them."""
+    """A county's law that also holds in its cities and towns, as one row for each of them, without the cities that the list names as exceptions."""
     if "whole_county" not in t:
         return pd.DataFrame(columns=["gov_id", "adopted", "date"]).astype({"date": "datetime64[ns]"})
-    law = t[t["whole_county"].eq(1)].merge(load_govs().drop_duplicates("gov_id")[["gov_id", "county_fips"]], on="gov_id")
-    return law[["county_fips", "adopted", "date"]].merge(g[["gov_id", "county"]], left_on="county_fips", right_on="county")[["gov_id", "adopted", "date"]]
+    every = load_govs().drop_duplicates("gov_id").set_index("gov_id")
+    law = t[t["whole_county"].eq(1)]
+    law = law.assign(county=law["gov_id"].map(every["county_fips"]), free=[exceptions(n) for n in law["name"]])
+    d = law[["county", "adopted", "date", "free"]].merge(g[["gov_id", "county"]], on="county")
+    held = [place_keys(n)[0] not in free for n, free in zip(d["gov_id"].map(every["name"]), d["free"])]
+    return d.loc[np.array(held, bool), ["gov_id", "adopted", "date"]]
+
+
+def exceptions(name: str) -> set[str]:
+    """'Perry County (except the city of Hazard)' -> {'HAZARD'}"""
+    m = re.search(r"except the cit(?:y|ies) of ([^)]+)", str(name))
+    return {place_keys(n)[0] for n in re.split(r",? and |, ", m[1])} if m else set()
 
 
 def adopters(rule: str, t: pd.DataFrame, county: pd.DataFrame) -> pd.DataFrame:
