@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from closecalls.extra import common, fresh, later, web
+from closecalls.extra import common, fresh, later, side, web
 
 from conftest import needs_govs
 
@@ -140,3 +140,33 @@ def test_the_report_says_what_the_gap_decides():
     assert "disagree with" in other and "leaves out zero" in other and "unnoticed" not in other
     assert "no clear change" in change_words("Scores", row(0.05, -0.02, 0.12), "")
     assert "lower" in change_words("Scores", row(-0.05, -0.08, -0.02), "")
+
+
+@needs_govs
+def test_zip_changes_are_percent_and_less_the_state(monkeypatch, tmp_path):
+    from closecalls.geo import load_govs
+    g = load_govs().drop_duplicates("gov_id")
+    towns = g[(g["state"] == "OH") & (g["kind"] == "municipality")]["gov_id"].head(12).tolist()
+    t = pd.DataFrame([(town, year, m, 10 + 0.01 * (year - 2000) + (0.02 if town == towns[0] and year > 2010 else 0), 1.0)
+                      for town in towns for year in range(2000, 2016) for m in side.ZIP], columns=["gov_id", "year", "measure", "value", "coverage"])
+    t.to_parquet(tmp_path / "zip_outcomes.parquet")
+    monkeypatch.setattr(side, "TABLES", tmp_path)
+    monkeypatch.setattr(side, "winsor", lambda x: x)
+    v = side.zip_changes(pd.DataFrame({"gov_id": towns[:2], "date": pd.to_datetime(["2010-11-02"] * 2)}))
+    assert v["jobs_after"].tolist() == pytest.approx([2 - 2 / 12, -2 / 12]) and v["jobs_before"].tolist() == pytest.approx([0, 0])
+
+
+@needs_govs
+def test_a_yes_that_forbids_alcohol_is_turned_around(monkeypatch, tmp_path):
+    from closecalls.geo import load_govs
+    g = load_govs().drop_duplicates("gov_id")
+    towns = g[(g["state"] == "TX") & (g["kind"] == "municipality")]["gov_id"].head(40).tolist()
+    t = pd.DataFrame([(town, year, 5000, 10, 20) for town in towns for year in range(2003, 2020)], columns=["gov_id", "year", "population", "drinking_crashes", "injury_crashes"])
+    t.to_parquet(tmp_path / "tx_crashes.parquet")
+    seen = []
+    monkeypatch.setattr(side, "TABLES", tmp_path)
+    monkeypatch.setattr(side, "rd", lambda d, y: seen.append(d) or dict(est=0.0, se=1.0, lo=-2.0, hi=2.0, p=1.0))
+    v = pd.DataFrame({"gov_id": towns, "date": pd.to_datetime("2010-05-08"), "state": "TX", "mechanism": "alcohol", "usable": True, "margin": 3.0,
+                      "title": ["Sale of all alcohol"] * 39 + ["Prohibit the sale [yes=prohibits]"]})
+    side.crashes(v)
+    assert sorted(seen[0]["margin"]) == [-3.0] + [3.0] * 39

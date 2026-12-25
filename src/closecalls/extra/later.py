@@ -28,6 +28,7 @@ from ..rd import rd, scramble
 from .common import PRIVATE
 
 TABLES = ROOT / "data" / "interim" / "extra_outcomes"
+ALCOHOL = "votes on alcohol sales"
 POLICE = r"\bpolic(?:e|ing)\b|\bsheriff|\blaw[ -]?enforcement"
 PUBLISHED = {"score_1to4": 0.04, "score_5to8": 0.09}               # Biasi, Lafortune and Schönholzer (2024), same unit
 AFTER, BEFORE, EARLIER = (1, 3), (-3, -1), (-6, -4)                # years around a vote on police money or alcohol
@@ -108,7 +109,7 @@ def crimes_after_alcohol(v: pd.DataFrame) -> list[dict]:
             d = ready(a.assign(y=winsor(x.at(x.less_peers(x.mean(span, 2) - before)))), "y", ["people"])
             r = rd(d.assign(w=d["w"] * d["people"]), "y")
             level, people = x.at(before), a["people"].fillna(0).to_numpy()
-            rows.append(dict(sample="votes on alcohol sales", what=f"{NAMES[name]} per 1,000 residents, {when}", **r, smallest_detectable=POWER * r["se"],
+            rows.append(dict(sample=ALCOHOL, what=f"{NAMES[name]} per 1,000 residents, {when}", **r, smallest_detectable=POWER * r["se"],
                              usual=float(np.average(level[np.isfinite(level)], weights=people[np.isfinite(level)]))))
     return rows
 
@@ -137,11 +138,23 @@ def estimates(v: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
             jobs += [(d, dict(sample=who, what=f"{what}, years 1 to 3"), dict(y=f"{y}_after")), (d, dict(sample=who, what=f"{what}, years 6 to 4 before (should be zero)"), dict(y=f"{y}_early"))]
         if who == "new money for police":
             tests.append(credibility(d, [("Full-time officers, years 1 to 3", "officers_after", [])], {"officers_after": "officers_early"}).assign(sample=who))
-    deaths = [dict(sample="votes on alcohol sales", what=f"{r['outcome'][0].lower()}{r['outcome'][1:]}, {r['when']}", **{k: x for k, x in r.items() if k not in ("question", "outcome", "when")})
+    deaths = [dict(sample=ALCOHOL, what=f"{r['outcome'][0].lower()}{r['outcome'][1:]}, {r['when']}", **{k: x for k, x in r.items() if k not in ("question", "outcome", "when")})
               for r in road_deaths_after_alcohol(v)]
     t = pd.concat([run_jobs(jobs), pd.DataFrame(crimes_after_alcohol(v) + deaths)], ignore_index=True)
     t["holds_published"] = np.where(t["published"].notna() & t["lo"].notna(), (t["lo"] <= t["published"]) & (t["published"] <= t["hi"]), None)
     return t, pd.concat(tests, ignore_index=True)
+
+
+def all_votes(unblind: bool) -> pd.DataFrame:
+    """The study's votes and the fresh ones in one table; without `unblind` a coin picks the winners."""
+    fresh = pd.read_parquet(PRIVATE / f"fresh_{'real' if unblind else 'blind'}.parquet")
+    study = pd.read_parquet(ROOT / "data" / "interim" / "wide.parquet")
+    names = [c for c in study.columns if c in fresh.columns]
+    v = pd.concat([study[names], fresh[names]], ignore_index=True)
+    if not unblind:
+        v = scramble(v)
+        v["passed"] = v["margin"] >= 0
+    return v
 
 
 def main(argv=None):
@@ -150,13 +163,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     folder = RESULTS / "extra" / ("real" if a.unblind else "blind")
     folder.mkdir(parents=True, exist_ok=True)
-    fresh = pd.read_parquet(PRIVATE / "fresh_real.parquet" if a.unblind else PRIVATE / "fresh_blind.parquet")
-    study = pd.read_parquet(ROOT / "data" / "interim" / "wide.parquet")
-    names = [c for c in study.columns if c in fresh.columns]
-    v = pd.concat([study[names], fresh[names]], ignore_index=True)
-    if not a.unblind:
-        v = scramble(v)
-        v["passed"] = v["margin"] >= 0
+    v = all_votes(a.unblind)
     t, tests = estimates(v)
     for name, d in (("later", t), ("later_tests", tests)):
         d.to_csv(folder / f"{name}.csv", index=False)

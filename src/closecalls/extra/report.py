@@ -14,10 +14,8 @@ from ..geo import ROOT
 from ..power_note import table
 from ..report import clear, credible, interval, num
 from .fresh import GAP
-from .later import PUBLISHED
+from .later import ALCOHOL, PUBLISHED
 from .sources import NAMES
-
-ALCOHOL = "votes on alcohol sales"
 
 PLACES = {"school_district": "school districts", "municipality": "cities, towns and villages", "county": "counties", "township": "townships"}
 CUTS = {"source": "List", "state": "State", "gov_type": "Kind of place", "kind": "Kind of measure"}
@@ -94,7 +92,7 @@ def records_part(read) -> list[str]:
 
 
 def later_part(read) -> list[str]:
-    t, tests = read("later"), read("later_tests")
+    t, tests, crashes = read("later"), read("later_tests"), read("side_crashes")
     row = lambda who, what: next(t[t["sample"].eq(who) & t["what"].str.startswith(what)].itertuples())
     good = lambda who, head: credible(tests[tests["sample"].eq(who) & tests["headline"].eq(head) & tests["verdict"].ne("not judged")])
     out = ["## 3. Test scores", ""]
@@ -112,7 +110,21 @@ def later_part(read) -> list[str]:
                   table(cells(t[police], 1), heads), "", "In percent of the average of before and after, less the state's average change.", "",
                   "## 5. Alcohol sales", "", f"{change_words('Violent crimes per 1,000 residents and year in years 1 to 3 after a place narrowly allowed the sale of alcohol, or more kinds of it', crime, '')} The usual number is "
                   f"{crime.usual:.1f}. Added late and meant as a hint: nothing is decided here.", "",
-                  table([[c[1], f"{r.usual:.1f}", *c[2:]] for c, r in zip(cells(t[alcohol], 2), t[alcohol & t["est"].notna()].itertuples())], ["What", "Usual number", *heads[2:]]), ""]
+                  table([[c[1], f"{r.usual:.1f}", *c[2:]] for c, r in zip(cells(t[alcohol], 2), t[alcohol & t["est"].notna()].itertuples())], ["What", "Usual number", *heads[2:]]), "",
+                  "Texas counts all crashes by city, not only the deadly ones. So there the question can be asked with more crashes, though with fewer votes:", "",
+                  table([[c[1], f"{r.usual:.1f}", *c[2:]] for c, r in zip(cells(crashes, 2), crashes.itertuples())], ["What", "Usual number", *heads[2:]]), ""]
+
+
+def side_part(read) -> list[str]:
+    t = read("side_who_lives_there")
+    main = t[t["q"].notna()]
+    found = main[main["q"] < 0.05]
+    cells = [[r.sample, r.what, f"{num(r.est, digits=1)} ({interval(r, digits=1)})", f"{r.smallest_detectable:.1f}", "" if r.q != r.q else f"{r.q:.2f}", f"{r.eff_left + r.eff_right:,.0f}"] for r in t[t["est"].notna()].itertuples()]
+    return ["## 6. Who lives and works there", "",
+            ("None of these numbers stands out" if found.empty else "What stands out: " + "; ".join(f"{r.what} after {r.sample}, {num(r.est, digits=1)} percent ({interval(r, digits=1)})" for r in found.itertuples()))
+            + f" (smallest q-value {main['q'].min():.2f} among {len(main)} comparisons). Added late and meant as a hint.", "",
+            table(cells, ["Votes", "What", "Change in percent and 95% interval", "Smallest effect it could see", "q-value", "Votes used"]), "",
+            "In percent, from the year before the vote to three years after it, less the state's average change. The numbers come by ZIP area, which is often wider than the place that voted. So an effect inside a small place would show up weaker here.", ""]
 
 
 def main(argv=None) -> str:
@@ -124,11 +136,11 @@ def main(argv=None) -> str:
     out = ["# The extra sources: what they show", "",
            "*Written by `python -m closecalls.extra.report` from the tables in `data/results/extra/" + folder.name + "`. What is computed, and what decides, was written down in [`extra_sources_plan.md`](extra_sources_plan.md) before "
            "the data were collected. All of it was added after the study's results were known. The study's own votes and numbers are unchanged. Intervals are 95%.*", "",
-           *fresh_part(read), *records_part(read), *later_part(read),
-           "## 6. The data of the published study", "",
+           *fresh_part(read), *records_part(read), *later_part(read), *side_part(read),
+           "## 7. The data of the published study", "",
            "Not yet. The archive that holds them is closed for its winter break and expects to be back [in the week of 4 January 2027](https://support.dataverse.harvard.edu/status). "
            "What will be computed then is in the [plan](extra_sources_plan.md).", "",
-           "## 7. Every source", "", "[`all_sources.md`](all_sources.md) lists every source that was ever tried and what became of it.", ""]
+           "## 8. Every source", "", "[`all_sources.md`](all_sources.md) lists every source that was ever tried and what became of it.", ""]
     text = "\n".join(out)
     if not a.blind:
         (ROOT / "docs" / "extra_sources.md").write_text(text)
