@@ -86,9 +86,20 @@ def test_the_gap_between_two_samples():
 def test_averages_over_years():
     t = pd.DataFrame(dict(gov_id=["S1"] * 4 + ["S2"], year=[2009, 2010, 2012, 2013, 2012], score=[1.0, 2.0, 4.0, 6.0, 9.0]))
     gov, year = pd.Series(["S1", "S2", "S3"]), pd.Series([2010, 2010, 2010])
-    assert later.average(t, "score", gov, year, (-1, 0), 1)[0] == 1.5
-    after = later.average(t, "score", gov, year, (1, 4), 2)
+    x = later.Table(t, "score", gov, year)
+    assert x.at(x.mean((-1, 0), 1))[0] == 1.5
+    after = x.at(x.mean((1, 4), 2))
     assert after[0] == 5.0 and np.isnan(after[1:]).all()                          # one year of four is not enough; an unknown place has none
+    late = later.Table(t, "score", gov, pd.Series([2030, 1980, 2010]))
+    assert np.isnan(late.at(late.mean((1, 3), 1))).all()                          # votes outside the years on file
+
+
+def test_the_average_change_of_the_state_is_taken_off(monkeypatch):
+    monkeypatch.setattr(later, "peer_group", lambda govs: np.array([0] * 9 + [1] * 2))
+    t = pd.DataFrame([dict(gov_id=f"M{i:02d}", year=y, n=10.0 + (y == 2011) * (i if i < 9 else 5)) for i in range(11) for y in (2010, 2011)])
+    x = later.Table(t, "n", pd.Series(["M00", "M08", "M09"]), pd.Series([2010] * 3))
+    got = x.at(x.less_peers(x.mean((1, 1), 1) - x.mean((0, 0), 1)))
+    assert got[:2].tolist() == [-4.0, 4.0] and np.isnan(got[2])                   # changes of 0 and 8 where the average is 4; two places are too few to compare with
 
 
 def test_percent_of_the_middle():

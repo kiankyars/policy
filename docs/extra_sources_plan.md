@@ -100,6 +100,20 @@ fresh votes together. A second row adds renewals: a lost renewal takes money awa
 2. The same for violent crimes and for property crimes, where the agency reported all twelve months of each year used.
 3. Officers in years 6 to 4 before against years 3 to 1 before, which should show nothing.
 
+## 4b. Alcohol sales and crime (added the same evening, before the table of crimes was built)
+
+**The question.** Does crime change after a place narrowly allows the sale of alcohol, or more kinds of it? The study asked this about deaths on the road
+and saw no change, but could have seen only a large one.
+
+**The votes.** Votes on alcohol sales in cities, towns, townships and counties that pass the screen, old and fresh, turned so that a positive margin always means
+the freer choice.
+
+**The numbers.** Violent crimes, and property crimes, per 1,000 residents and year: years 1 to 3 after the vote against years 3 to 1 before it, less the state's average
+change. Places count by their residents, 100,000 at most. Beside them stand the same for years 6 to 4 before against years 3 to 1 before, which should show nothing, and the
+study's two numbers on road deaths with the fresh votes added.
+
+**What decides.** Nothing. Like the study's own side questions these are hints. We say how small a change could have been seen.
+
 ## 5. The data of the published study
 
 Its authors find that home prices are 4.2% higher five to eight years after a school bond. With their method, our votes show a like gain, and all of it
@@ -140,8 +154,9 @@ goes with them is in the same commit.
 - **The interval of the gap** uses the error bars of the two numbers and how much they lean on the same places. In 400 simulations without any gap it raised
   a false alarm in 5% of them, as it should.
 - **Test scores:** a window counts if at least two of its four years are on file, and the base if one of its two is.
-- **Officers and crimes** are in percent of the average of before and after. A police force that is founded or closed then counts as 200 percent
-  and not as infinity. A window counts if two of its three years are on file. A place with several police agencies gets the one with the most officers.
+- **Officers and crimes after votes on police money** are in percent of the average of before and after. A police force that is founded or closed then counts
+  as 200 percent and not as infinity. As in the study, the average change of the state's places of the same kind is taken off. A window counts if two
+  of its three years are on file. A place with several police agencies gets the one with the most officers.
 - **A site that answers its robots file with an error of the 400 kind,** other than "not allowed" or "too many requests", is taken to have none, as the
   [standard for these files](https://www.rfc-editor.org/rfc/rfc9309.html) says. Before, only "not found" counted that way.
 - **The words of the report** were written before the results. `src/closecalls/extra/report.py` picks "agree" or "disagree" by the rule above.

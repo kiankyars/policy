@@ -1,4 +1,4 @@
-"""What came after: test scores after school bonds, officers and crimes after votes on police money.
+"""What came after: test scores after school bonds, officers and crimes after votes on police money, crimes after votes on alcohol sales.
 
     python -m closecalls.extra.later             winners picked by a coin: tries the code, shows how small an effect can be seen
     python -m closecalls.extra.later --unblind   the real votes
@@ -7,8 +7,9 @@ Sections 3 and 4 of docs/extra_sources_plan.md. The study's votes and the fresh 
 test_scores.py and police.py, which were written without sight of any vote. Fixed here, before the real run, where the plan leaves room:
 
 - A window counts if at least half of its years are on file (two of three for police, one of two before a vote on schools).
-- Changes in officers and crimes are in percent of the average of before and after. So a police force that is founded or
-  closed counts as 200 percent, not as infinity, and small towns do not outweigh the rest.
+- Changes in officers and crimes after a vote on police money are in percent of the average of before and after. So a police force that
+  is founded or closed counts as 200 percent, not as infinity, and small towns do not outweigh the rest.
+- From every change in officers and crimes the average change of the state's places of the same kind is taken off, as in the study.
 - A place with several police agencies gets the one with the most officers.
 """
 from __future__ import annotations
@@ -19,37 +20,54 @@ import numpy as np
 import pandas as pd
 
 from ..added import BONDS
-from ..analysis import RESULTS, credibility, run_jobs, sample_new_money
+from ..analysis import POWER, RESULTS, credibility, ready, run_jobs, sample_new_money
+from ..explore import alcohol as road_deaths_after_alcohol, flip
 from ..geo import ROOT
-from ..rd import scramble
+from ..panel import peer_group, window_table, winsor
+from ..rd import rd, scramble
 from .common import PRIVATE
 
 TABLES = ROOT / "data" / "interim" / "extra_outcomes"
 POLICE = r"\bpolic(?:e|ing)\b|\bsheriff|\blaw[ -]?enforcement"
 PUBLISHED = {"score_1to4": 0.04, "score_5to8": 0.09}               # Biasi, Lafortune and Schönholzer (2024), same unit
+AFTER, BEFORE, EARLIER = (1, 3), (-3, -1), (-6, -4)                # years around a vote on police money or alcohol
+NAMES = {"officers": "full-time officers", "violent": "violent crimes", "property": "property crimes"}
 
 
-def average(table: pd.DataFrame, value: str, gov_id: pd.Series, year: pd.Series, span, least: int) -> np.ndarray:
-    """Mean of `value` over the years year+span[0] .. year+span[1], missing where fewer than `least` of them are on file."""
-    wide = table.pivot(index="gov_id", columns="year", values=value)
-    row, years = wide.index.get_indexer(gov_id), range(span[0], span[1] + 1)
-    grid, got = wide.to_numpy(float), []
-    for k in years:
-        col = wide.columns.get_indexer(year + k)
-        got.append(np.where((row >= 0) & (col >= 0), grid[np.maximum(row, 0), np.maximum(col, 0)], np.nan))
-    got = np.array(got)
-    n = np.isfinite(got).sum(axis=0)
-    return np.where(n >= least, np.nansum(got, axis=0) / np.maximum(n, 1), np.nan)
+class Table:
+    """One yearly number as places by years, and the votes whose places and years are looked up in it."""
+
+    def __init__(self, t: pd.DataFrame, value: str, gov_id: pd.Series, year: pd.Series, min_peers: int = 8):
+        wide = t.pivot(index="gov_id", columns="year", values=value)
+        first, last = min(wide.columns.min(), year.min()), max(wide.columns.max(), year.max())
+        wide = wide.reindex(columns=range(int(first), int(last) + 1))
+        self.x, self.govs, self.min_peers = wide.to_numpy(float), wide.index, min_peers
+        self.row, self.col = wide.index.get_indexer(gov_id), (year - first).to_numpy(int)
+
+    def mean(self, span: tuple[int, int], least: int) -> np.ndarray:
+        """For every place and year, the average over the years year+span[0] .. year+span[1] where at least `least` are on file."""
+        return window_table(self.x, *span, least)
+
+    def less_peers(self, change: np.ndarray) -> np.ndarray:
+        """Take off the average change of the state's places of the same kind in the same years; missing where fewer than eight have one."""
+        kind, out = peer_group(self.govs), np.full(change.shape, np.nan)
+        for k in np.unique(kind):
+            d = change[kind == k]
+            n = np.isfinite(d).sum(axis=0)
+            out[kind == k] = d - np.where(n >= self.min_peers, np.nansum(d, axis=0) / np.maximum(n, 1), np.nan)
+        return out
+
+    def at(self, values: np.ndarray) -> np.ndarray:
+        """What `values` holds for each vote's place and year."""
+        return np.where(self.row >= 0, values[np.maximum(self.row, 0), self.col], np.nan)
 
 
 def scores(v: pd.DataFrame) -> pd.DataFrame:
     """Test scores in the spread between districts. A school year is named by its autumn; the base is that of the vote and the one before."""
     t = pd.read_parquet(TABLES / "test_scores.parquet")
-    t = t[t["score"].notna()]
-    year = v["date"].dt.year - (v["date"].dt.month < 7)
-    take = lambda span, least: average(t, "score", v["gov_id"], year, span, least)
-    base = take((-1, 0), 1)
-    return v.assign(score_1to4=take((1, 4), 2) - base, score_5to8=take((5, 8), 2) - base, score_before=take((-3, -2), 1) - base)
+    t = Table(t[t["score"].notna()], "score", v["gov_id"], v["date"].dt.year - (v["date"].dt.month < 7))
+    base = t.mean((-1, 0), 1)
+    return v.assign(score_1to4=t.at(t.mean((1, 4), 2) - base), score_5to8=t.at(t.mean((5, 8), 2) - base), score_before=t.at(t.mean((-3, -2), 1) - base))
 
 
 def percent(after: np.ndarray, before: np.ndarray) -> np.ndarray:
@@ -57,16 +75,42 @@ def percent(after: np.ndarray, before: np.ndarray) -> np.ndarray:
     return np.where(middle > 0, 100 * (after - before) / np.where(middle > 0, middle, 1), np.nan)
 
 
-def police(v: pd.DataFrame) -> pd.DataFrame:
+def agencies() -> pd.DataFrame:
+    """One police agency per place: the one with the most officers."""
     t = pd.read_parquet(TABLES / "police.parquet")
     size = t.groupby(["gov_id", "agency"])["officers"].mean().fillna(0).sort_values(ascending=False).reset_index().drop_duplicates("gov_id")
-    t = t.merge(size[["gov_id", "agency"]], on=["gov_id", "agency"])
-    staff, full = t[t["officers_reported"].astype(bool)], t[t["months_reported"].eq(12)]
-    cols = {}
-    for name, table, value in (("officers", staff, "officers"), ("violent", full, "violent"), ("property", full, "property")):
-        after, before, early = (average(table, value, v["gov_id"], v["date"].dt.year, span, 2) for span in ((1, 3), (-3, -1), (-6, -4)))
-        cols[f"{name}_after"], cols[f"{name}_early"] = percent(after, before), percent(early, before)
+    return t.merge(size[["gov_id", "agency"]], on=["gov_id", "agency"])
+
+
+def police(v: pd.DataFrame) -> pd.DataFrame:
+    """Officers and crimes, in percent of the average of before and after."""
+    t = agencies()
+    staff, full, cols = t[t["officers_reported"].astype(bool)], t[t["months_reported"].eq(12)], {}
+    for name, d in (("officers", staff), ("violent", full), ("property", full)):
+        x = Table(d, name, v["gov_id"], v["date"].dt.year)
+        before = x.mean(BEFORE, 2)
+        cols[f"{name}_after"], cols[f"{name}_early"] = (x.at(x.less_peers(percent(x.mean(span, 2), before))) for span in (AFTER, EARLIER))
     return v.assign(**cols)
+
+
+def crimes_after_alcohol(v: pd.DataFrame) -> list[dict]:
+    """Crimes per 1,000 residents after a vote on alcohol sales, turned so that a positive margin is the freer choice.
+    As in the study's question on road deaths, places count by their residents, 100,000 at most."""
+    a = v[v["usable"] & v["mechanism"].eq("alcohol")]
+    a = flip(a, a["title"].fillna("").str.contains("yes=prohibits", regex=False)).assign(people=lambda d: np.exp(d["log_pop"]).clip(upper=100_000) / 1000)
+    t = agencies()
+    t = t[t["months_reported"].eq(12) & (t["population"] >= 100)]
+    rows = []
+    for name in ("violent", "property"):
+        x = Table(t.assign(rate=1000 * t[name] / t["population"]), "rate", a["gov_id"], a["date"].dt.year)
+        before = x.mean(BEFORE, 2)
+        for span, when in ((AFTER, "years 1 to 3"), (EARLIER, "years 6 to 4 before (should be zero)")):
+            d = ready(a.assign(y=winsor(x.at(x.less_peers(x.mean(span, 2) - before)))), "y", ["people"])
+            r = rd(d.assign(w=d["w"] * d["people"]), "y")
+            level, people = x.at(before), a["people"].fillna(0).to_numpy()
+            rows.append(dict(sample="votes on alcohol sales", what=f"{NAMES[name]} per 1,000 residents, {when}", **r, smallest_detectable=POWER * r["se"],
+                             usual=float(np.average(level[np.isfinite(level)], weights=people[np.isfinite(level)]))))
+    return rows
 
 
 def groups(v: pd.DataFrame) -> dict:
@@ -89,12 +133,13 @@ def estimates(v: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         tests.append(credibility(d, heads, {"score_1to4": "score_before", "score_5to8": "score_before"}).assign(sample=who))
     for who in ("new money for police", "new or renewed money for police"):
         d = police(g[who])
-        for y in ("officers", "violent", "property"):
-            what = {"officers": "full-time officers", "violent": "violent crimes", "property": "property crimes"}[y]
+        for y, what in NAMES.items():
             jobs += [(d, dict(sample=who, what=f"{what}, years 1 to 3"), dict(y=f"{y}_after")), (d, dict(sample=who, what=f"{what}, years 6 to 4 before (should be zero)"), dict(y=f"{y}_early"))]
         if who == "new money for police":
             tests.append(credibility(d, [("Full-time officers, years 1 to 3", "officers_after", [])], {"officers_after": "officers_early"}).assign(sample=who))
-    t = run_jobs(jobs)
+    deaths = [dict(sample="votes on alcohol sales", what=f"{r['outcome'][0].lower()}{r['outcome'][1:]}, {r['when']}", **{k: x for k, x in r.items() if k not in ("question", "outcome", "when")})
+              for r in road_deaths_after_alcohol(v)]
+    t = pd.concat([run_jobs(jobs), pd.DataFrame(crimes_after_alcohol(v) + deaths)], ignore_index=True)
     t["holds_published"] = np.where(t["published"].notna() & t["lo"].notna(), (t["lo"] <= t["published"]) & (t["published"] <= t["hi"]), None)
     return t, pd.concat(tests, ignore_index=True)
 

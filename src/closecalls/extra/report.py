@@ -17,6 +17,8 @@ from .fresh import GAP
 from .later import PUBLISHED
 from .sources import NAMES
 
+ALCOHOL = "votes on alcohol sales"
+
 PLACES = {"school_district": "school districts", "municipality": "cities, towns and villages", "county": "counties", "township": "townships"}
 CUTS = {"source": "List", "state": "State", "gov_type": "Kind of place", "kind": "Kind of measure"}
 
@@ -101,12 +103,16 @@ def later_part(read) -> list[str]:
         out += [f"- {change_words(f'After a narrowly passed school bond, {years}', r, '')} The published study finds +{PUBLISHED[y]:.2f}; our interval {'holds' if r.holds_published in (True, 'True') else 'leaves out'} that. "
                 f"The five tests: {good('school bonds', 'Test scores, ' + years)}."]
     cells = lambda d, digits: [[r.sample, r.what, f"{num(r.est, digits=digits)} ({interval(r, digits=digits)})", f"{r.smallest_detectable:.{digits}f}", f"{r.eff_left + r.eff_right:,.0f}"] for r in d.itertuples() if r.est == r.est]
-    scores, police = t["what"].str.startswith("test scores"), ~t["what"].str.startswith("test scores")
+    scores, police, alcohol = t["what"].str.startswith("test scores"), t["sample"].str.endswith("police"), t["sample"].eq(ALCOHOL)
     heads = ["Votes", "What", "Effect and 95% interval", "Smallest effect it could see", "Votes used"]
     r = row("new money for police", "full-time officers, years 1")
+    crime = row(ALCOHOL, "violent crimes per 1,000 residents, years 1")
     return out + ["", "In the spread between the districts of a state. 0.1 would lift a middle district past about 4 in 100 others.", "", table(cells(t[scores], 2), heads), "",
                   "## 4. Police", "", f"{change_words('Full-time officers in years 1 to 3 after a narrowly passed tax or bond for police', r, ' percent')} The five tests: {good('new money for police', 'Full-time officers, years 1 to 3')}.", "",
-                  table(cells(t[police], 1), heads), "", "In percent of the average of before and after.", ""]
+                  table(cells(t[police], 1), heads), "", "In percent of the average of before and after, less the state's average change.", "",
+                  "## 5. Alcohol sales", "", f"{change_words('Violent crimes per 1,000 residents and year in years 1 to 3 after a place narrowly allowed the sale of alcohol, or more kinds of it', crime, '')} The usual number is "
+                  f"{crime.usual:.1f}. Added late and meant as a hint: nothing is decided here.", "",
+                  table([[c[1], f"{r.usual:.1f}", *c[2:]] for c, r in zip(cells(t[alcohol], 2), t[alcohol & t["est"].notna()].itertuples())], ["What", "Usual number", *heads[2:]]), ""]
 
 
 def main(argv=None) -> str:
@@ -119,10 +125,10 @@ def main(argv=None) -> str:
            "*Written by `python -m closecalls.extra.report` from the tables in `data/results/extra/" + folder.name + "`. What is computed, and what decides, was written down in [`extra_sources_plan.md`](extra_sources_plan.md) before "
            "the data were collected. All of it was added after the study's results were known. The study's own votes and numbers are unchanged. Intervals are 95%.*", "",
            *fresh_part(read), *records_part(read), *later_part(read),
-           "## 5. The data of the published study", "",
+           "## 6. The data of the published study", "",
            "Not yet. The archive that holds them is closed for its winter break and expects to be back [in the week of 4 January 2027](https://support.dataverse.harvard.edu/status). "
            "What will be computed then is in the [plan](extra_sources_plan.md).", "",
-           "## 6. Every source", "", "[`all_sources.md`](all_sources.md) lists every source that was ever tried and what became of it.", ""]
+           "## 7. Every source", "", "[`all_sources.md`](all_sources.md) lists every source that was ever tried and what became of it.", ""]
     text = "\n".join(out)
     if not a.blind:
         (ROOT / "docs" / "extra_sources.md").write_text(text)
