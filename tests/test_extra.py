@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from closecalls.extra import common, fresh, later, side, web
+from closecalls.extra import common, fresh, later, rules, side, web
 
 from conftest import needs_govs
 
@@ -170,3 +170,52 @@ def test_a_yes_that_forbids_alcohol_is_turned_around(monkeypatch, tmp_path):
                       "title": ["Sale of all alcohol"] * 39 + ["Prohibit the sale [yes=prohibits]"]})
     side.crashes(v)
     assert sorted(seen[0]["margin"]) == [-3.0] + [3.0] * 39
+
+
+# ------------------------------------------------------------------ rules that places chose
+@needs_govs
+def test_who_can_be_a_look_alike():
+    from closecalls.geo import load_govs
+    g = load_govs().drop_duplicates("gov_id")
+    a, b, c, d, other = g[(g["state"] == "OH") & (g["kind"] == "municipality")]["gov_id"].head(5)
+    t = pd.DataFrame({"gov_id": [a, b, c, d], "state": "OH", "adopted": 1, "full": [1, 1, 0, 1],
+                      "date": pd.to_datetime(["2015-06-10", "2016-03-01", "2020-01-15", None])})
+    q = rules.candidates("parking", t)
+    first = q[(q["date"] == "2015-06-01") & (q["adopted"] == 0)].set_index("gov_id")["free_years"]
+    assert a not in first and b not in first                    # has the rule itself; takes it up within the years counted
+    assert c in first and 4 < first[c] < 5                      # takes it up later: fine for three years, not for five
+    assert d not in first and first[other] == 99                # on the list without a date: nobody knows since when
+    assert q[q["adopted"] == 1].set_index("gov_id")["strict"].to_dict() == {a: True, b: True, c: False}
+
+
+def test_dealing_the_rule_out_anew_keeps_the_numbers():
+    q = pd.DataFrame({"state": ["OH"] * 10 + ["PA"] * 10, "gov_type": "municipality", "date": pd.Timestamp("2015-06-01"), "adopted": [1, 1, 1] + [0] * 7 + [1] + [0] * 9})
+    new = rules.deal_anew(q, 1)
+    assert new.groupby("state")["adopted"].sum().to_dict() == {"OH": 3, "PA": 1} and not new["adopted"].equals(q["adopted"])
+
+
+def test_the_words_for_a_rule():
+    say = lambda n, q, before: rules.reading(dict(n_matched=n, q=q, p_before=before))
+    assert say(12, np.nan, np.nan) == "too few to say"
+    assert say(80, 0.2, 0.5) == say(80, np.nan, 0.5) == "no clear difference"
+    assert say(80, 0.01, 0.5) == "a hint"
+    assert say(80, 0.01, 0.01) == "a difference, but its own check fails"
+
+
+def test_a_local_smoke_free_law_needs_a_state_without_one(monkeypatch, tmp_path):
+    pd.DataFrame({"state": ["CA", "MA"], "restaurants_date": ["1995-01-01", "2004-07-05"], "bars_date": ["1998-01-01", "2004-07-05"]}).to_csv(tmp_path / "smoke_free_states.csv", index=False)
+    monkeypatch.setattr(rules, "FOLDERS", [tmp_path])
+    t = pd.DataFrame({"state": ["CA", "CA", "MA", "TX"], "date": pd.to_datetime(["1994-06-01", "1996-06-01", "2000-01-01", "2010-01-01"])})
+    assert rules.smoke_free(t).index.tolist() == [0, 2, 3]
+
+
+@needs_govs
+def test_home_values_for_rules_are_those_of_the_study():
+    from closecalls.outcomes_wide import home_values, read
+    if read("hpi_area", ["gov_id"]) is None or read("zhvi_city", ["gov_id"]) is None:
+        pytest.skip("the outcome tables are not built")
+    ids = read("hpi_area", ["gov_id"])["gov_id"].drop_duplicates().sample(300, random_state=1).to_list()
+    q = pd.DataFrame({"gov_id": ids, "date": pd.to_datetime(["2005-06-01", "2015-11-01", "2021-08-01"] * 100)})
+    study, mine = home_values(q, neighbors=False), rules.homes(q, {3, 5})
+    for c in mine:
+        np.testing.assert_allclose(mine[c], study[c], equal_nan=True)

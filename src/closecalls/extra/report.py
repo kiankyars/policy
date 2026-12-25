@@ -127,6 +127,29 @@ def side_part(read) -> list[str]:
             "In percent, from the year before the vote to three years after it, less the state's average change. The numbers come by ZIP area, which is often wider than the place that voted. So an effect inside a small place would show up weaker here.", ""]
 
 
+def rules_part(read) -> list[str]:
+    t = read("rules")
+    say = lambda r, a="": f"{num(r[f'est{a}'], digits=2 if r['scale'] else 1)} ({num(r[f'lo{a}'], digits=2 if r['scale'] else 1)} to {num(r[f'hi{a}'], digits=2 if r['scale'] else 1)})"
+    t["scale"] = ~t["outcome"].str.contains("percent")                                   # new homes and test scores come in small units
+    t["who"] = t["who"].fillna("")
+    main = [[r["name"], r["outcome"], *(["", "", ""] if r["est"] != r["est"] else [say(r), say(r, "_before"), num(r["smallest_detectable"], digits=2 if r["scale"] else 1).lstrip("+")]), f"{r['n_matched']:,} of {r['chose']:,}",
+             "" if r["q"] != r["q"] else f"{r['q']:.2f}", r["reading"]] for r in t[t["decides"]].to_dict("records")]
+    rest = [[r["name"] + (f", {r['who']}" if r["who"] else ""), r["outcome"], say(r), say(r, "_before"), f"{r['n_matched']:,}"] for r in t[~t["decides"] & t["est"].notna()].to_dict("records")]
+    plain = [[r["name"], say(r), f"{num(r['unmatched_est'], digits=2 if r['scale'] else 1)} ({num(r['unmatched_lo'], digits=2 if r['scale'] else 1)} to {num(r['unmatched_hi'], digits=2 if r['scale'] else 1)})"] for r in t[t["decides"] & t["est"].notna()].to_dict("records")]
+    hints = t[t["reading"].eq("a hint")]
+    casino = t[t["rule"].eq("casino_refused") & t["decides"]].iloc[0]
+    return ["## 7. Rules that places chose without a vote we could use", "",
+            "There is no coin flip here. Places that took up a rule are compared with up to three places of the same state and kind that did not, and that had a similar size, similar home values and a similar trend. "
+            "In this study that method gave the same answer as close votes only on an easy test. So nothing here is a finding.", "",
+            ("None of the eight rules shows a clear difference." if hints.empty else "**Hints:** " + "; ".join(f"{r.name.lower()}, {r.outcome}: {say(r._asdict())}" for r in hints.itertuples()) + "."), "",
+            table(main, ["Rule", "What was measured", "Difference and 95% interval", "The same before the rule (should be zero)", "Smallest difference it could see", "Places with a look-alike", "q-value", "Reading"]), "",
+            f"The casinos test the method. Over a thousand places in Pennsylvania refused them, and hardly any were built, so refusing should make no difference: {say(casino)}. "
+            + ("It does not." if casino["lo"] <= 0 <= casino["hi"] else "**It seems to, so the method does not work well here, and the other rows deserve little trust.**"), "",
+            "How much the look-alikes matter: the same number when all places of the state and kind are compared.", "",
+            table(plain, ["Rule", "Next to look-alikes", "Next to all others"]), "", "Also computed:", "",
+            table(rest, ["Rule", "What was measured", "Difference and 95% interval", "The same before the rule (should be zero)", "Places with a look-alike"]), ""]
+
+
 def main(argv=None) -> str:
     ap = argparse.ArgumentParser()
     ap.add_argument("--blind", action="store_true")
@@ -136,11 +159,11 @@ def main(argv=None) -> str:
     out = ["# The extra sources: what they show", "",
            "*Written by `python -m closecalls.extra.report` from the tables in `data/results/extra/" + folder.name + "`. What is computed, and what decides, was written down in [`extra_sources_plan.md`](extra_sources_plan.md) before "
            "the data were collected. All of it was added after the study's results were known. The study's own votes and numbers are unchanged. Intervals are 95%.*", "",
-           *fresh_part(read), *records_part(read), *later_part(read), *side_part(read),
-           "## 7. The data of the published study", "",
+           *fresh_part(read), *records_part(read), *later_part(read), *side_part(read), *rules_part(read),
+           "## 8. The data of the published study", "",
            "Not yet. The archive that holds them is closed for its winter break and expects to be back [in the week of 4 January 2027](https://support.dataverse.harvard.edu/status). "
            "What will be computed then is in the [plan](extra_sources_plan.md).", "",
-           "## 8. Every source", "", "[`all_sources.md`](all_sources.md) lists every source that was ever tried and what became of it.", ""]
+           "## 9. Every source", "", "[`all_sources.md`](all_sources.md) lists every source that was ever tried and what became of it.", ""]
     text = "\n".join(out)
     if not a.blind:
         (ROOT / "docs" / "extra_sources.md").write_text(text)
