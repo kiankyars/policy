@@ -54,6 +54,14 @@ def test_refuses_tiny_samples():
     assert np.isnan(rd(d, "y")["est"])
 
 
+def test_no_estimate_where_no_bandwidth_can_be_chosen(capsys):
+    r = np.random.default_rng(0)
+    few = pd.DataFrame(dict(margin=np.r_[-r.choice([1.0, 1.5, 2.0, 2.5], 22), r.choice([1.0, 1.5, 2.0, 2.5, 30.0], 22)], y=r.normal(size=44), gov_id=range(44), w=1.0))
+    got = rd(few, "y")
+    capsys.readouterr()
+    assert np.isnan(got["est"]) and got["n_left"] == 22
+
+
 def test_fdr_matches_hand_calculation():
     q = fdr(pd.Series([0.01, 0.04, 0.03, np.nan]))
     assert q[:3].round(4).tolist() == [0.03, 0.04, 0.04]

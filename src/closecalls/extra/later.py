@@ -11,6 +11,10 @@ test_scores.py and police.py, which were written without sight of any vote. Fixe
   is founded or closed counts as 200 percent, not as infinity, and small towns do not outweigh the rest.
 - From every change in officers and crimes the average change of the state's places of the same kind is taken off, as in the study.
 - A place with several police agencies gets the one with the most officers.
+- A force that closes leaves the FBI's tables, and so does one that only stops reporting. The deciding number uses the forces on file. Beside it stands
+  the same number with every force counted as closed that leaves the tables for good while others in its state stay.
+- Rates per resident after votes on alcohol: places count by their residents, 3,000 at most. With the study's 100,000 some fifteen places carry the
+  number, and in trials its interval was too narrow.
 """
 from __future__ import annotations
 
@@ -20,16 +24,20 @@ import numpy as np
 import pandas as pd
 
 from ..added import BONDS
-from ..analysis import POWER, RESULTS, credibility, ready, run_jobs, sample_new_money
+from ..analysis import POWER, RESULTS, ready, run_jobs, sample_new_money
 from ..explore import alcohol as road_deaths_after_alcohol, flip
 from ..geo import ROOT
 from ..panel import peer_group, window_table, winsor
 from ..rd import rd, scramble
 from .common import PRIVATE
+from .fair import five_tests
 
 TABLES = ROOT / "data" / "interim" / "extra_outcomes"
 ALCOHOL = "votes on alcohol sales"
-POLICE = r"\bpolic(?:e|ing)\b|\bsheriff|\blaw[ -]?enforcement"
+POLICE = r"\bpolic(?:e|ing)\b(?! jur)|\bsheriff|\blaw[ -]?enforcement"         # a Police Jury is a parish government in Louisiana
+FORBIDS, TAG = r"\bprohibit|\bforbid|\bban(?:ned|ning)?\b|\brepeal", "yes=prohibits"
+TURNED = {"la_sos-2e3d496e22", "la_sos-2fc9e2ecb5"}                # two votes of the study whose titles forbid sales, without the tag
+CAP = 3000                                                         # residents: how much one place can count in a rate per resident
 PUBLISHED = {"score_1to4": 0.04, "score_5to8": 0.09}               # Biasi, Lafortune and Schönholzer (2024), same unit
 AFTER, BEFORE, EARLIER = (1, 3), (-3, -1), (-6, -4)                # years around a vote on police money or alcohol
 NAMES = {"officers": "full-time officers", "violent": "violent crimes", "property": "property crimes"}
@@ -71,6 +79,16 @@ def scores(v: pd.DataFrame) -> pd.DataFrame:
     return v.assign(score_1to4=t.at(t.mean((1, 4), 2) - base), score_5to8=t.at(t.mean((5, 8), 2) - base), score_before=t.at(t.mean((-3, -2), 1) - base))
 
 
+def freer(a: pd.DataFrame) -> pd.DataFrame:
+    """Votes on alcohol, turned so that a positive margin is the freer choice. A question that forbids must say so in its title with a tag."""
+    title = a["title"].fillna("")
+    tagged = title.str.contains(TAG, regex=False)
+    unclear = a[title.str.contains(FORBIDS, case=False, regex=True) & ~tagged & ~title.str.contains("yes=", regex=False)]
+    if len(unclear):
+        raise ValueError(f"{len(unclear)} votes on alcohol speak of forbidding but do not say what a yes does, for example {unclear['source'].iloc[0]}: {unclear['title'].iloc[0]}")
+    return flip(a, tagged)
+
+
 def percent(after: np.ndarray, before: np.ndarray) -> np.ndarray:
     middle = (after + before) / 2
     return np.where(middle > 0, 100 * (after - before) / np.where(middle > 0, middle, 1), np.nan)
@@ -83,11 +101,19 @@ def agencies() -> pd.DataFrame:
     return t.merge(size[["gov_id", "agency"]], on=["gov_id", "agency"])
 
 
+def with_closed(staff: pd.DataFrame) -> pd.DataFrame:
+    """Zero officers for a force from the year after its last report, in years in which the FBI has reports from its state, if it has been gone for three years or more."""
+    state, last = staff["gov_id"].str[1:3], staff.groupby("gov_id")["year"].max()
+    years = {s: np.sort(y.unique()) for s, y in staff["year"].groupby(state)}
+    rows = [(g, y, 0.0) for g, end in last.items() if years[g[1:3]][-1] >= end + 3 for y in years[g[1:3]] if y > end]
+    return pd.concat([staff[["gov_id", "year", "officers"]], pd.DataFrame(rows, columns=["gov_id", "year", "officers"])], ignore_index=True)
+
+
 def police(v: pd.DataFrame) -> pd.DataFrame:
     """Officers and crimes, in percent of the average of before and after."""
     t = agencies()
     staff, full, cols = t[t["officers_reported"].astype(bool)], t[t["months_reported"].eq(12)], {}
-    for name, d in (("officers", staff), ("violent", full), ("property", full)):
+    for name, d in (("officers", staff), ("with_closed", with_closed(staff).rename(columns={"officers": "with_closed"})), ("violent", full), ("property", full)):
         x = Table(d, name, v["gov_id"], v["date"].dt.year)
         before = x.mean(BEFORE, 2)
         cols[f"{name}_after"], cols[f"{name}_early"] = (x.at(x.less_peers(percent(x.mean(span, 2), before))) for span in (AFTER, EARLIER))
@@ -95,10 +121,8 @@ def police(v: pd.DataFrame) -> pd.DataFrame:
 
 
 def crimes_after_alcohol(v: pd.DataFrame) -> list[dict]:
-    """Crimes per 1,000 residents after a vote on alcohol sales, turned so that a positive margin is the freer choice.
-    As in the study's question on road deaths, places count by their residents, 100,000 at most."""
-    a = v[v["usable"] & v["mechanism"].eq("alcohol")]
-    a = flip(a, a["title"].fillna("").str.contains("yes=prohibits", regex=False)).assign(people=lambda d: np.exp(d["log_pop"]).clip(upper=100_000) / 1000)
+    """Crimes per 1,000 residents after a vote on alcohol sales. Places count by their residents, 3,000 at most."""
+    a = freer(v[v["usable"] & v["mechanism"].eq("alcohol")]).assign(people=lambda d: np.exp(d["log_pop"]).clip(upper=CAP) / 1000)
     t = agencies()
     t = t[t["months_reported"].eq(12) & (t["population"] >= 100)]
     rows = []
@@ -131,13 +155,13 @@ def estimates(v: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         for y, what in (("score_1to4", "test scores, years 1 to 4"), ("score_5to8", "test scores, years 5 to 8"), ("score_before", "test scores, years 3 to 2 before (should be zero)")):
             jobs.append((d, dict(sample=who, what=what, published=PUBLISHED.get(y, np.nan) if who == "school bonds" else np.nan), dict(y=y)))
         heads = [("Test scores, years 1 to 4", "score_1to4", []), ("Test scores, years 5 to 8", "score_5to8", [])]
-        tests.append(credibility(d, heads, {"score_1to4": "score_before", "score_5to8": "score_before"}).assign(sample=who))
+        tests.append(five_tests(d, heads, {"score_1to4": "score_before", "score_5to8": "score_before"}).assign(sample=who))
     for who in ("new money for police", "new or renewed money for police"):
         d = police(g[who])
-        for y, what in NAMES.items():
+        for y, what in (NAMES | {"with_closed": "full-time officers, forces that left the tables counted as closed"}).items():
             jobs += [(d, dict(sample=who, what=f"{what}, years 1 to 3"), dict(y=f"{y}_after")), (d, dict(sample=who, what=f"{what}, years 6 to 4 before (should be zero)"), dict(y=f"{y}_early"))]
         if who == "new money for police":
-            tests.append(credibility(d, [("Full-time officers, years 1 to 3", "officers_after", [])], {"officers_after": "officers_early"}).assign(sample=who))
+            tests.append(five_tests(d, [("Full-time officers, years 1 to 3", "officers_after", [])], {"officers_after": "officers_early"}).assign(sample=who))
     deaths = [dict(sample=ALCOHOL, what=f"{r['outcome'][0].lower()}{r['outcome'][1:]}, {r['when']}", **{k: x for k, x in r.items() if k not in ("question", "outcome", "when")})
               for r in road_deaths_after_alcohol(v)]
     t = pd.concat([run_jobs(jobs), pd.DataFrame(crimes_after_alcohol(v) + deaths)], ignore_index=True)
@@ -154,7 +178,8 @@ def all_votes(unblind: bool) -> pd.DataFrame:
     if not unblind:
         v = scramble(v)
         v["passed"] = v["margin"] >= 0
-    return v
+    v["title"] = v["title"].fillna("") + np.where(v["vote_id"].isin(TURNED), f" [{TAG}]", "")
+    return v[~(v["mechanism"].eq("alcohol") & v["title"].str.startswith("A yes ends it"))].reset_index(drop=True)      # a town closes its own liquor store: neither freer nor stricter
 
 
 def main(argv=None):

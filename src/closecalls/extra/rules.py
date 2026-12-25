@@ -9,6 +9,7 @@ close in size, home values and trend. Fixed here, before the real run, where the
 
 - Cities, towns, townships and villages only, and school districts for the school week. A county's rule often holds only outside its cities.
 - A place that has the rule already, takes it up within the years counted, or is on the list without a date, is nobody's look-alike.
+- So is a place that the list names with a part of the rule only: a smoke-free law for offices, a network of a union of towns, a mere ceiling on parking.
 - A smoke-free law counts if both restaurants and bars were smoke-free, from the later of the two days, and if the state had no such law of
   its own within the three years that follow.
 - The first school year with four days is year 1, so the last one with five days is the base.
@@ -36,6 +37,7 @@ from .later import TABLES
 
 FOLDERS = [ROOT / "data" / "extra" / "rules", PRIVATE / "rules"]
 CELL = ["state", "gov_type", "date"]
+UNSURE = "has a shop with this town as its place"        # New Jersey: refused by one of the state's lists, but another one has a shop there. On neither side.
 
 
 @dataclass
@@ -64,6 +66,7 @@ class Rule:
     pick: str | None = None                       # a column that must be 1 for the rule in its strict sense; the rest is shown as "a smaller reform"
     by_state: bool = False
     listed: bool = False                          # the list names every place of the state, yes or no
+    zero_is_no: bool = False                      # the list also names places that turned the rule down or have not decided
 
 
 RULES = {
@@ -71,7 +74,7 @@ RULES = {
     "casino_refused": Rule("A small casino refused", [HOME3, HOME5], listed=True),
     "smoke_free": Rule("Bars and restaurants smoke-free", [HOME3, SHOPS]),
     "parking": Rule("No parking spaces required", [HOMES, HOME3], pick="full"),
-    "zoning_reform": Rule("Zoning opened for more homes", [HOMES, HOME3]),
+    "zoning_reform": Rule("Zoning opened for more homes", [HOMES, HOME3], zero_is_no=True),
     "below_market_homes": Rule("Some new homes must be sold or rented below market price", [HOMES, HOME3], pick="required"),
     "public_broadband": Rule("A public broadband network", [HOME3, JOBS]),
     "four_day_week": Rule("School four days a week", [SCORES, HOME3], kinds=("school_district",), listed=True),
@@ -82,7 +85,8 @@ def read_list(rule: str) -> pd.DataFrame:
     f = next(p / f"{rule}.csv.gz" for p in FOLDERS if (p / f"{rule}.csv.gz").exists())
     t = pd.read_csv(f, dtype={"gov_id": str}, low_memory=False)
     t["date"] = pd.to_datetime(t["date"], errors="coerce")
-    return t[t["gov_id"].notna()]
+    unsure = t["detail"].astype(str).str.contains(UNSURE, regex=False)
+    return t[t["gov_id"].notna() & ~unsure]
 
 
 def smoke_free(t: pd.DataFrame) -> pd.DataFrame:
@@ -94,18 +98,18 @@ def smoke_free(t: pd.DataFrame) -> pd.DataFrame:
 
 
 def adopters(rule: str, t: pd.DataFrame) -> pd.DataFrame:
-    """One row per place: when it first took up the rule (missing where the list has no date), and whether in its strict sense."""
-    if rule == "smoke_free":
-        t = smoke_free(t)
+    """One row per place: when it took up the rule, in its strict sense if it ever did, else in a smaller one (missing where the list has no date)."""
     yes = t[t["adopted"].eq(1) & t["gov_id"].str[0].isin(["M", "S"])]
+    if rule == "smoke_free":
+        yes = smoke_free(yes)
     strict = yes[RULES[rule].pick].fillna(0).eq(1) if RULES[rule].pick else pd.Series(True, index=yes.index)
-    return yes.assign(strict=strict).sort_values("date").drop_duplicates("gov_id")[["gov_id", "date", "strict"]]
+    return yes.assign(strict=strict).sort_values(["strict", "date"], ascending=[False, True]).drop_duplicates("gov_id")[["gov_id", "date", "strict"]]
 
 
 def candidates(rule: str, t: pd.DataFrame) -> pd.DataFrame:
     """Every place that could be compared: those with the rule on their own date, and at each such date the other places of the same state and kind."""
     r = RULES[rule]
-    yes = adopters(rule, t)
+    yes, any_rule = adopters(rule, t), t[t["adopted"].eq(1)].groupby("gov_id")["date"].agg(since="min", undated=lambda d: d.isna().any())
     g = load_govs().drop_duplicates("gov_id")
     g = g[g["kind"].isin(r.kinds)][["gov_id", "state", "kind", "county_fips"]].rename(columns={"kind": "gov_type", "county_fips": "county"})
     g["county"] = g["county"].fillna(g["gov_id"])
@@ -114,8 +118,9 @@ def candidates(rule: str, t: pd.DataFrame) -> pd.DataFrame:
     d = yes[yes["date"].notna()].merge(g, on="gov_id")
     d["date"] = d["date"].dt.to_period("M").dt.to_timestamp()                            # look-alikes are taken at the same month
     others = d[["state", "gov_type", "date"]].drop_duplicates().merge(g, on=["state", "gov_type"])
-    others = others[~others["gov_id"].isin(set(yes.loc[yes["date"].isna(), "gov_id"]))]
-    since = others["gov_id"].map(yes.dropna(subset=["date"]).set_index("gov_id")["date"])
+    partly = set() if r.listed or r.zero_is_no else set(t.loc[t["adopted"].ne(1), "gov_id"])
+    others = others[~others["gov_id"].isin(set(any_rule.index[any_rule["undated"]]) | partly)]
+    since = others["gov_id"].map(any_rule["since"])                                      # the first rule of any size, also one that came with the state's law
     others["free_years"] = ((since - others["date"]).dt.days / 365.25).fillna(99.0)      # years until the place takes up the rule itself
     others = others[others["free_years"] > 2.9]
     return pd.concat([d.assign(adopted=1), others.assign(adopted=0, strict=False)], ignore_index=True)

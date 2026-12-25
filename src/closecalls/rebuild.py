@@ -5,6 +5,7 @@
     python -m closecalls.rebuild votes       every vote file, into data/votes and data/interim/votes
     python -m closecalls.rebuild outcomes    home values, permits, population, budgets, traits, road deaths
     python -m closecalls.rebuild results     every table in data/results/real, docs/results.md and the data of the web page
+    python -m closecalls.rebuild extra       the extra sources: their files, vote lists and tables, then every check in data/results/extra/real, docs/extra_sources.md and the data of the web page
 
 Downloads are skipped where the file is already there; a few lists first ask the site which files it has. A source that fails does not
 stop the others; failures are listed at the end, and the exit code is then 1.
@@ -23,9 +24,13 @@ VOTES = sorted(f.stem for f in (HERE / "votes").glob("*.py") if 'if __name__ == 
 OUTCOMES = ["home_values", "permits_population", "schools", "ma_finance", "local_finance", "local_finance_ca", "local_finance_ny",
             "local_finance_pa", "baseline", "crashes"]        # the later ones read what the earlier ones wrote
 
+EXTRA = sorted(f.stem for f in (HERE / "extra").glob("*.py") if 'if __name__ == "__main__":' in f.read_text() and "save_extra(" in f.read_text())
+EXTRA_TABLES = ["test_scores", "police", "zip_outcomes", "tx_crashes", "rules_lists_a", "rules_lists_b"]
+
 REAL = "--unblind"
 RESULTS = [("analysis", REAL), ("method_test", REAL), ("explore", REAL), ("after_a_loss", REAL), ("look_alike_schools", REAL), ("added", REAL),
            ("school_tests", REAL), ("published_recipe",), ("report",), ("site_data",)]                                   # `added` reads what `analysis` wrote; the last two read all
+CHECKS = [("extra.fresh", REAL), ("extra.later", REAL), ("extra.side", REAL), ("extra.rules", REAL), ("extra.second_records", REAL), ("extra.report",), ("extra.all_sources",), ("site_data",)]
 
 
 def run(*args: str) -> bool:
@@ -58,8 +63,12 @@ def main(step: str) -> list[str]:
         return [n for n in VOTES if not run(f"closecalls.votes.{n}")]
     if step == "outcomes":
         return [n for n in OUTCOMES if not run(f"closecalls.outcomes.{n}", "build")]
-    if step == "results":
-        return [n for n, *flags in RESULTS if not run(f"closecalls.{n}", *flags)]
+    if step in ("results", "extra"):
+        if step == "extra":
+            bad = [f"{n} {what}" for n in EXTRA + EXTRA_TABLES for what in ("fetch", "build") if not run(f"closecalls.extra.{n}", what)]
+        else:
+            bad = []
+        return bad + [n for n, *flags in (RESULTS if step == "results" else CHECKS) if not run(f"closecalls.{n}", *flags)]
     raise SystemExit(__doc__)
 
 

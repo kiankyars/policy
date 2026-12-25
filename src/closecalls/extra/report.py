@@ -6,11 +6,12 @@
 from __future__ import annotations
 
 import argparse
+import re
 
 import pandas as pd
 
 from ..analysis import RESULTS
-from ..geo import ROOT
+from ..geo import ROOT, load_govs
 from ..power_note import table
 from ..report import clear, credible, interval, num
 from .fresh import GAP
@@ -18,6 +19,7 @@ from .later import ALCOHOL, PUBLISHED
 from .sources import NAMES
 
 PLACES = {"school_district": "school districts", "municipality": "cities, towns and villages", "county": "counties", "township": "townships"}
+NEAR_ENOUGH = 0.012                                 # what the study can see: its own bar for "agrees" (docs/deviations.md)
 CUTS = {"source": "List", "state": "State", "gov_type": "Kind of place", "kind": "Kind of measure", "label": "New or renewed"}
 
 
@@ -25,65 +27,108 @@ def percent(r, y="hv") -> str:
     return f"{num(r.est, y)} ({interval(r, y)})"
 
 
-def agree_words(fresh, study, gap) -> str:
-    """The sentence that the plan's deciding number earns."""
-    head = "**The fresh votes agree with the study.**" if not clear(gap) else "**The fresh votes disagree with the study.**"
-    end = (f" The gap between the two is {percent(gap)}. Its interval holds zero. A true gap of less than about {num(gap.smallest_detectable, 'hv').lstrip('+')} would probably have gone unnoticed."
-           if not clear(gap) else f" The gap between the two is {percent(gap)}, and its interval leaves out zero.")
+def missing(r) -> bool:
+    return any(x != x for x in (r.est, r.lo, r.hi))
+
+
+def agree_words(fresh, study, gap, failed: list[str] = ()) -> str:
+    """The sentence that the plan's deciding number earns. "Agree" needs a gap known well enough; a failed test takes the weight off either word."""
+    if missing(fresh) or missing(study) or missing(gap):
+        raise ValueError("no number for the fresh votes, the study or the gap: nothing can be said")
+    words = "disagree with the study" if clear(gap) else "agree with the study" if max(-gap.lo, gap.hi) <= NEAR_ENOUGH else "do not contradict the study, but they are too few to confirm it"
+    head = f"**The fresh votes fail one of the study's own tests ({', '.join(failed)}), so they decide nothing.** Taken as they are, they {words}." if failed else f"**The fresh votes {words}.**"
+    end = "leaves out zero." if clear(gap) else f"holds zero. A true gap of {num(gap.smallest_detectable, 'hv').lstrip('+')} would have been noticed four times in five, a smaller one less often."
     return (f"{head} On their own, {fresh.eff_left + fresh.eff_right:,.0f} close votes that played no part in the study say that a narrow yes to a new tax or bond changes home values "
-            f"after three years by {percent(fresh)}. The study says {percent(study)}.{end}")
+            f"after three years by {percent(fresh)}. The study says {percent(study)}. The gap between the two is {percent(gap)}, and its interval {end}")
 
 
 def change_words(what: str, r, unit: str, y: str = "") -> str:
+    if missing(r):
+        return f"{what}: too few votes to say."
     said = f"{num(r.est, y, 2 if not y else None)}{unit} (95% interval {interval(r, y, 2 if not y else None)})"
     return f"{what}: {'higher' if clear(r) > 0 else 'lower' if clear(r) < 0 else 'no clear change'}, {said}."
 
 
-def verdicts(t, by: str = "headline") -> list[str]:
+def judged(t):
     t = t[t["verdict"].ne("not judged") & t["verdict"].notna() & t["verdict"].ne("")]
-    return [f"- {name}: {credible(g)}" for name, g in t.groupby(by, sort=False)]
+    if t.empty:
+        raise ValueError("the five tests are missing")
+    return t
+
+
+def verdicts(t, by: str = "headline") -> list[str]:
+    return [f"- {name}: {credible(g)}" for name, g in judged(t).groupby(by, sort=False)]
+
+
+def left_out(records) -> list[str]:
+    """Lists and counties that hold too few defeats."""
+    r = records[records["verdict"].str.startswith("set aside")]
+    if r.empty:
+        return ["Every list and every county in them shows its defeats.", ""]
+    say = lambda x: f"{NAMES.get(x.source, x.source)}{'' if x.record == 'whole list' else f', {county(x.record)}'}: {x.lost:.0f} defeats in {x.measures:,.0f} questions, {x.close_passed:.0f} of {x.close_days:.0f} close votes won"
+    return ["Left out because the record seems to lack defeats: " + "; ".join(say(x) for x in r.itertuples()) + f". With {len(records)} lists and counties to look at, a few would look like this by chance.", ""]
+
+
+def county(code: str) -> str:
+    g = load_govs()
+    g = g[g["kind"].eq("county") & g["county_fips"].eq(str(code).zfill(5))]
+    return re.sub(r"^County Of (.*)$", r"\1 County", g["name"].iloc[0].title()) if len(g) else f"county {code}"
 
 
 def fresh_part(read) -> list[str]:
-    n, count, tests, bonds, parts, loss = (read(f"fresh_{x}") for x in ("numbers", "count", "tests", "school_tests", "parts", "after_a_loss"))
+    n, count, tests, bonds, parts, loss, records = (read(f"fresh_{x}") for x in ("numbers", "count", "tests", "school_tests", "parts", "after_a_loss", "records"))
     row = lambda what, sample, spec="home values, 3 years": next(n[n["what"].eq(what) & n["sample"].eq(sample) & n["spec"].eq(spec)].itertuples())
     every, school = "all new taxes and bonds", "school bonds"
     c = count.set_index("source")
     last = c.columns[-2:]
-    c = c[c[last[0]] > 0].sort_values(last[1], ascending=False)
+    c = c.sort_values([last[1], last[0]], ascending=False)
     lines = [[NAMES.get(s, s), *[f"{x:,}" for x in r]] for s, r in zip(c.index, c.to_numpy())]
     lines.append(["**All**", *[f"**{x:,}**" for x in c.sum()]])
     specs = n.loc[n["sample"].ne(GAP), "spec"].unique()
     cell = lambda what, sample, spec: next((percent(r, r.y) for r in n[n["what"].eq(what) & n["sample"].eq(sample) & n["spec"].eq(spec)].itertuples()), "")
     kinds = [(w, s) for w in (every, school) for s in specs if cell(w, "study", s)]
     t = loss.set_index("places")
-    return ["## 1. Votes the study has never seen", "", agree_words(row(every, "fresh"), row(every, "study"), row(every, GAP)), "",
-            f"Old and fresh votes together say {percent(row(every, 'together'))}. For school bonds alone the fresh votes say {percent(row(school, 'fresh'))}, the study {percent(row(school, 'study'))}, "
-            f"both together {percent(row(school, 'together'))}. Spending on building in the first year after a narrowly passed school bond, in percent of a year's budget: "
-            f"{num(row(school, 'fresh', 'building, year 1').est, '', 0)} on the fresh votes ({interval(row(school, 'fresh', 'building, year 1'), '', 0)}), {num(row(school, 'study', 'building, year 1').est, '', 0)} on the study's "
-            f"({interval(row(school, 'study', 'building, year 1'), '', 0)}).", "",
-            "Where the fresh votes come from, and how many each step leaves:", "", table(lines, ["List", *[x[0].upper() + x[1:] for x in c.columns]]), "",
+    say = lambda what, sample, spec="home values, 3 years": "too few votes to say" if missing(r := row(what, sample, spec)) else percent(r, r.y)
+    built = "building, year 1"
+    return ["## 1. Votes the study has never seen", "", agree_words(row(every, "fresh"), row(every, "study"), row(every, GAP), judged(tests).query("verdict == 'fails'")["check"].tolist()), "",
+            f"Old and fresh votes together: {say(every, 'together')}.", "",
+            f"School bonds alone. Fresh votes: {say(school, 'fresh')}. The study: {say(school, 'study')}. Both together: {say(school, 'together')}.", "",
+            f"Spending on building in the first year after a narrowly passed school bond, in percent of a year's budget. Fresh votes: {say(school, 'fresh', built)}. The study: {say(school, 'study', built)}. "
+            f"Both together: {say(school, 'together', built)}.", "",
+            "Where the fresh votes come from, and how many each step leaves:", "", table(lines, ["List", *[x[0].upper() + x[1:] for x in c.columns]]), "", *left_out(records),
             table([[w, s, *[cell(w, k, s) for k in ("fresh", "study", "together", GAP)]] for w, s in kinds], ["Votes", "What", "Fresh", "Study", "Together", "Gap"]), "",
-            "Home values in percent, building in percent of a year's budget.", "",
-            "The five tests of the study on the fresh votes:", "", *verdicts(tests), *[x.replace("- ", "- school bonds, ", 1) for x in verdicts(bonds[~bonds["check"].str.startswith("the figure itself") & ~bonds["check"].str.contains(", votes of ")], "figure")], "",
+            "Home values in percent, building in percent of a year's budget. In trials with winners drawn by lot, the interval of the fresh votes left out zero in 7 of 100 instead of 5. So it is a little too narrow.", "",
+            "The five tests of the study on the fresh votes. The one that looks at some fifteen facts about the places at once raises too many false alarms in small samples. "
+            "So wherever it raised one, the winners were drawn by lot 500 times to see how often chance does as much:", "", *verdicts(tests), *[x.replace("- ", "- school bonds, ", 1) for x in verdicts(bonds[~bonds["check"].str.startswith("the figure itself") & ~bonds["check"].str.contains(", votes of ")], "figure")], "",
             f"**After a narrow loss.** Of {t.loc['all', 'lost']:,.0f} fresh taxes and bonds that lost by less than five points, {t.loc['all', 'won_within_3_years']:.0%} were followed by a win for the same purpose within "
             f"three years ({t.loc['school districts', 'won_within_3_years']:.0%} in school districts, {t.loc['cities, towns and counties', 'won_within_3_years']:.0%} elsewhere).", "",
             "By list, state, kind and label. Questions that do not say whether they are new count as new, as in the study. These are small samples that decide nothing; one in twenty leaves out zero by chance alone.", "",
             table([[CUTS[r.by], NAMES.get(r.group, PLACES.get(r.group, r.group)), percent(r), f"{r.eff_left + r.eff_right:,.0f}"] for r in parts[parts["est"].notna()].itertuples()], ["Cut", "Votes", "Home values, 3 years", "Votes used"]), ""]
 
 
+def second_table(a) -> str:
+    part = lambda x: "" if x != x else f"{x:.0%}"
+    return table([[NAMES.get(r.source, r.source), f"{r.votes:,.0f}", f"{r.other_winner:.0f}", f"{r.of_them_wrong_winner:.0f}", f"{r.other_winner_not_traced:.0f}", part(r.within_a_tenth), part(r.within_a_point), f"{r.close:,.0f}", f"{r.close_other_winner:.0f}"]
+                  for r in a.itertuples()],
+                 ["List", "Votes with a second record", "Other winner", "Of these, our list is wrong", "Not traced", "Yes share within 0.1 point", "Within 1 point", "Votes within 5 points of the line", "Other winner there"])
+
+
 def records_part(read) -> list[str]:
     a, m = read("second_records"), read("second_records_main").set_index("votes_used")
     a = a.sort_values("votes", ascending=False)
+    extra, a = a[~a["in_study"].astype(bool)], a[a["in_study"].astype(bool)]
     total, wrong = int(a["votes"].sum()), int(a["other_winner"].sum())
-    bad = a[(a["of_them_wrong_winner"] > 0.01 * a["votes"]) & (a["votes"] >= 30)]
+    enough = a[a["votes"] >= 30]
+    bad = enough[enough["of_them_wrong_winner"] > 0.01 * enough["votes"]]
+    open_ = enough[(enough["of_them_wrong_winner"] + enough["other_winner_not_traced"] > 0.01 * enough["votes"]) & ~enough.index.isin(bad.index)]
     moved = m[m["worth_saying"].astype(bool)]
     out = ["## 2. Are the study's vote lists right?", "",
            f"**{total:,} votes of the study were found in a second record.** The winner is the same in {'every one' if not wrong else f'{1 - wrong / total:.1%}'} of them. "
-           + (f"Lists with more than one wrong winner in a hundred: {', '.join(NAMES.get(s, s) for s in bad['source'])}." if len(bad) else "No list has more than one wrong winner in a hundred."), "",
-           table([[NAMES.get(r.source, r.source), f"{r.votes:,.0f}", f"{r.other_winner:.0f}", f"{r.of_them_wrong_winner:.0f}", f"{r.within_a_tenth:.0%}", f"{r.within_a_point:.0%}", f"{r.close:,.0f}", f"{r.close_other_winner:.0f}"]
-                  for r in a.itertuples()],
-                 ["List", "Votes with a second record", "Other winner", "Of these, our list is wrong", "Yes share within 0.1 point", "Within 1 point", "Votes within 5 points of the line", "Other winner there"]), "",
+           + (f"Lists with more than one wrong winner in a hundred: {', '.join(NAMES.get(s, s) for s in bad['source'])}." if len(bad) else "" if len(open_) else "No list has more than one wrong winner in a hundred.")
+           + (f" Not settled, because the differences could not all be traced: {', '.join(NAMES.get(s, s) for s in open_['source'])}." if len(open_) else "")
+           + " (Lists with fewer than 30 such votes are not judged.)", "",
+           second_table(a), "",
+           *(["The extra lists, held against other records in the same way:", "", second_table(extra), ""] if len(extra) else []),
            "What this does to the main number, in percent:", "",
            table([[name[0].upper() + name[1:], percent(r, "raw"), "" if i == 0 else num(r.moves_by, "raw", 2)] for i, (name, r) in enumerate(m.iterrows())], ["Votes used", "Home values, 3 years", "Moves by"]), "",
            f"{int(m['votes_that_differ'].iloc[0]):,} votes differ by more than 0.1 point between the two records. "
@@ -94,23 +139,26 @@ def records_part(read) -> list[str]:
 def later_part(read) -> list[str]:
     t, tests, crashes = read("later"), read("later_tests"), read("side_crashes")
     row = lambda who, what: next(t[t["sample"].eq(who) & t["what"].str.startswith(what)].itertuples())
-    good = lambda who, head: credible(tests[tests["sample"].eq(who) & tests["headline"].eq(head) & tests["verdict"].ne("not judged")])
+    good = lambda who, head: credible(judged(tests[tests["sample"].eq(who) & tests["headline"].eq(head)]))
     out = ["## 3. Test scores", ""]
     for years, y in (("years 1 to 4", "score_1to4"), ("years 5 to 8", "score_5to8")):
         r = row("school bonds", f"test scores, {years}")
-        out += [f"- {change_words(f'After a narrowly passed school bond, {years}', r, '')} The published study finds +{PUBLISHED[y]:.2f}; our interval {'holds' if r.holds_published in (True, 'True') else 'leaves out'} that. "
-                f"The five tests: {good('school bonds', 'Test scores, ' + years)}."]
+        held = "" if missing(r) else f" The published study finds +{PUBLISHED[y]:.2f}; our interval {'holds' if r.holds_published in (True, 'True') else 'leaves out'} that. The five tests: {good('school bonds', 'Test scores, ' + years)}."
+        out += [f"- {change_words(f'After a narrowly passed school bond, {years}', r, '')}{held}"]
     cells = lambda d, digits: [[r.sample, r.what, f"{num(r.est, digits=digits)} ({interval(r, digits=digits)})", f"{r.smallest_detectable:.{digits}f}", f"{r.eff_left + r.eff_right:,.0f}"] for r in d.itertuples() if r.est == r.est]
     scores, police, alcohol = t["what"].str.startswith("test scores"), t["sample"].str.endswith("police"), t["sample"].eq(ALCOHOL)
     heads = ["Votes", "What", "Effect and 95% interval", "Smallest effect it could see", "Votes used"]
     r = row("new money for police", "full-time officers, years 1")
     crime = row(ALCOHOL, "violent crimes per 1,000 residents, years 1")
     return out + ["", "In the spread between the districts of a state. 0.1 would lift a middle district past about 4 in 100 others.", "", table(cells(t[scores], 2), heads), "",
-                  "## 4. Police", "", f"{change_words('Full-time officers in years 1 to 3 after a narrowly passed tax or bond for police', r, ' percent')} The five tests: {good('new money for police', 'Full-time officers, years 1 to 3')}.", "",
-                  table(cells(t[police], 1), heads), "", "In percent of the average of before and after, less the state's average change.", "",
+                  "## 4. Police", "", f"{change_words('Full-time officers in years 1 to 3 after a narrowly passed tax or bond for police', r, ' percent')}" + ("" if missing(r) else f" The five tests: {good('new money for police', 'Full-time officers, years 1 to 3')}."), "",
+                  table(cells(t[police], 1), heads), "", "In percent of the average of before and after, less the state's average change. A force that closes leaves the FBI's tables, and so does one that only stops reporting. "
+                  "The row with closed forces counts each one that left for good as closed, so the truth should lie between the two rows on officers.", "",
                   "## 5. Alcohol sales", "", f"{change_words('Violent crimes per 1,000 residents and year in years 1 to 3 after a place narrowly allowed the sale of alcohol, or more kinds of it', crime, '')} The usual number is "
                   f"{crime.usual:.1f}. Added late and meant as a hint: nothing is decided here.", "",
                   table([[c[1], f"{r.usual:.1f}", *c[2:]] for c, r in zip(cells(t[alcohol], 2), t[alcohol & t["est"].notna()].itertuples())], ["What", "Usual number", *heads[2:]]), "",
+                  "For crimes, places count by their residents, 3,000 at most. The rows on road deaths repeat the study's own numbers with the fresh votes added, so there places count up to 100,000 residents as in the study. "
+                  "In trials with winners drawn by lot those intervals left out zero in 10 to 12 of 100, not 5, so they are too narrow.", "",
                   "Texas counts all crashes by city, not only the deadly ones. So there the question can be asked with more crashes, though with fewer votes. Years in which a city's police "
                   "clearly sent in too few reports are left out; the rows that count every year stand beside them.", "",
                   table([[c[1], f"{r.usual:.1f}", *c[2:]] for c, r in zip(cells(crashes, 2), crashes.itertuples())], ["What", "Usual number", *heads[2:]]), ""]

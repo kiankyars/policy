@@ -86,13 +86,13 @@ def one_per_day(df: pd.DataFrame) -> pd.DataFrame:
     return df.assign(_a=df["margin"].abs()).sort_values(["_a", "vote_id"]).drop_duplicates(["gov_id", "date"]).drop(columns="_a")
 
 
-def expected_split(margin: pd.Series) -> float:
+def expected_split(margin: pd.Series, near: float = NEAR) -> float:
     """The share of close votes that would pass if margins followed a smooth curve with the middle and spread seen here."""
     m = margin[margin.abs() < 35]
     if len(m) < 50:
         return 0.5
     mid, sd = m.median(), (m.quantile(0.84) - m.quantile(0.16)) / 2
-    below, line, above = norm.cdf([-NEAR, 0, NEAR], mid, sd)
+    below, line, above = norm.cdf([-near, 0, near], mid, sd)
     return float(np.clip((above - line) / (above - below), 0.35, 0.65))
 
 

@@ -224,4 +224,41 @@ goes with them is in the same commit.
   market. We tried this out on real home values with made-up lists in which whole counties leaned one way by lot. The study's error bars raised a
   false alarm in 30% to 50% of the tries. Error bars that let all places of a county move together did so in 4% to 10%, where 5% is right. So the rules get those. The
   study's own look-alike comparison does not change with them: +0.2% (−0.1% to +0.5%).
-- **The words of the report** were written before the results. `src/closecalls/extra/report.py` picks "agree" or "disagree" by the rule above.
+- **The words of the report** were written before the results. `src/closecalls/extra/report.py` picks them by the rules above and below.
+
+**Changed on the same evening after a review of the code.** An independent reviewer had read it and tried it on votes whose winners were drawn by lot. No result had been seen by then.
+
+- **"Agree" now asks for more.** Section 1 says: the fresh votes agree if the interval of the gap holds zero. With few fresh votes that interval is wide and nearly always holds zero.
+  In the reviewer's trials a true gap of 3% would have been called agreement seven times in ten. So the word is kept for the case in which the
+  whole interval also lies within 1.2 points of zero, the study's own bar for "agrees". If it holds zero and is wider, the fresh votes "do not contradict the study, but they are
+  too few to confirm it". "Disagree" stays as it was. If the fresh votes fail one of the five tests, they decide nothing, and that is said first; the numbers and a disagreement are
+  still shown at the top.
+- **The test that looks at some fifteen facts about the places at once** raises false alarms in small samples. On votes with winners by lot, at least one of the tests
+  had p < 0.01 in 34% of the tries with 500 questions, 19% with 1,000 and 10% with 2,000, and nearly all of these came from this one test. So wherever its p is
+  below 0.05, the winners are drawn by lot 500 times, and p is the share of draws that look at least as uneven. The first p is kept beside it.
+- **"A list enters only if it shows defeats"** had no code yet. Now each county within a list is held against its list, and then each list against the study's usable votes with the same mix of
+  taxes, renewals and other questions. It is set aside if it has less than a third of the usual share of defeats and chance would do that less than once in a hundred, or if its votes within five points
+  split between wins and defeats in a way that chance would give less than once in a hundred. The counts of what was set aside are in the report. Where two
+  lists hold the same vote, the copy from a list that passes stays.
+- **Very small sums are left out:** taxes and bonds of less than $10 per resident (for school districts 6.5 residents per pupil). The study's lists have few of
+  them: 1% of the bonds and 4% of the yearly taxes. In New Hampshire's town reports they are 70% of the yearly sums, and the middle one is under $4 per resident. A vote on such a sum cannot move home values and
+  would pull the result toward zero.
+- **What follows a narrow loss** (number 6) needs a list that would show a second try. That is now asked county by county, and in New Hampshire town by town, where mostly one report per town is on file.
+- **Turnout rules.** Where a law asks for a minimum turnout, a question can win its majority and fail. All questions under such a rule with too low or unknown turnout are left
+  out, whoever won. The code stops if a list has questions with enough yes votes that are marked as lost. So far none has.
+- **Percentages without a decimal** are refused by the code.
+- **Police:** in Louisiana the "Police Jury" governs a parish. Those votes are no longer taken for police money (395 of 1,920). A force that closes leaves the FBI's
+  tables, and so does one that only stops reporting. The number that decides uses the places whose force is still in the tables. Beside it stands a row that counts every force that left for good as closed.
+- **Crimes and road crashes after votes on alcohol:** places count by their residents, 3,000 at most, not 100,000. With the higher cap a few large cities carry the result: on votes with
+  winners by lot the interval left out zero in 15% of the tries. With 3,000 it is 5% to 7%, and the intervals are no wider.
+- **Which way an alcohol vote points.** Two Louisiana votes that forbid sales are turned around here, and four Minnesota votes on closing a town's own liquor store are left out (`docs/deviations.md`).
+- **Crash rates** use the study's joined population series, which has no jumps where a new census begins.
+- **Error bars of the fresh number.** With winners by lot they left out zero in 6.8% to 7.0% of the tries instead of 5%. They are the study's own and stay; the report says so.
+- **A list is named for wrong winners** only from 30 second records on.
+
+**Settled when the lists of rules arrived** (4d), before any of them was set beside an outcome.
+
+- **Cannabis shops in New Jersey:** 18 towns refuse shops according to one list of the state, while its list of licensed businesses has a shop there. They are left out, on both sides.
+- **A part of a rule.** The lists also name places that have only a part of the rule: smoke-free offices, a network that belongs to a union of towns, a mere ceiling on parking. Such a place is
+  nobody's look-alike. The list on zoning is different. It also names places that turned a reform down or have not decided yet, and these may be look-alikes.
+- **First a small step, then the full rule.** Then the day of the full rule counts.

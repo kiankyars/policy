@@ -8,10 +8,18 @@
 LISTS = {                                           # source: (rank, name for the reader)
     "in_referendums": (0, "Indiana, state election division"),
     "id_questions": (0, "Idaho, secretary of state"),
+    "ut_questions": (0, "Utah, state results site"),
+    "il_counties": (1, "Illinois, counties"),
     "mi_counties": (1, "Michigan, counties"),
     "fl_counties": (1, "Florida, counties"),
     "nj_counties": (1, "New Jersey, counties"),
     "nh_sb2": (1, "New Hampshire, town reports"),
+    "ne_counties": (1, "Nebraska, counties"),
+    "ia_measures": (0, "Iowa, state results site"),
+    "mi_library": (2, "Michigan, state library's list of library votes"),
+    "fl_taxwatch": (2, "Florida, list of a taxpayers' institute"),
+    "ny_dissolutions": (2, "New York, votes on ending a village"),
+    "az_pima": (1, "Arizona, Pima County"),
     "az_stifel": (3, "Arizona, list of a bank"),
 }
 STUDY = {
@@ -24,5 +32,6 @@ STUDY = {
     "ri_local": "Rhode Island, board of elections", "sc_elect": "South Carolina, state archive", "tx_brb": "Texas, bond review board", "tx_tabc": "Texas, alcohol commission",
     "va_elect": "Virginia, state archive", "wa_counties": "Washington, counties", "wa_sos": "Washington, secretary of state", "wi_dpi": "Wisconsin, education department",
 }
+BY_TOWN = {"nh_sb2"}                                # read from the yearly reports of single towns, of which we have only some
 RANK = {s: r for s, (r, _) in LISTS.items()}
 NAMES = STUDY | {s: name for s, (_, name) in LISTS.items()}

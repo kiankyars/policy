@@ -17,10 +17,10 @@ import pandas as pd
 
 from ..added import BONDS
 from ..analysis import POWER, RESULTS, ready, run_jobs, sample_new_money
-from ..explore import flip
+from ..outcomes_wide import read
 from ..panel import Series, winsor
 from ..rd import fdr, rd
-from .later import ALCOHOL, TABLES, all_votes
+from .later import ALCOHOL, CAP, TABLES, all_votes, freer
 
 ZIP = {"income_per_return": "income per tax return", "returns": "tax returns", "jobs": "jobs", "businesses": "businesses", "rent": "asking rents"}
 CRASHES = {"drinking_crashes": "crashes with a drinking driver", "injury_crashes": "crashes with someone hurt or killed"}
@@ -52,13 +52,16 @@ def who_lives_there(v: pd.DataFrame) -> pd.DataFrame:
 
 
 def crashes(v: pd.DataFrame) -> pd.DataFrame:
-    """Per 1,000 residents and year, in Texas cities, turned so that a positive margin is the freer choice. Places count by their residents, 100,000 at most.
+    """Per 1,000 residents and year, in Texas cities, turned so that a positive margin is the freer choice. Places count by their residents, 3,000 at most.
     Years in which a city's police sent in too few reports (`too_low`) are left out; the numbers with every year stand beside them."""
     a = v[v["usable"] & v["mechanism"].eq("alcohol") & v["state"].eq("TX")]
-    a = flip(a, a["title"].fillna("").str.contains("yes=prohibits", regex=False)).reset_index(drop=True)
+    a = freer(a).reset_index(drop=True)
     t = pd.read_parquet(TABLES / "tx_crashes.parquet")
+    people = read("population", ["gov_id", "year", "population_linked"])                                   # without the jumps where a new census begins
+    if people is not None:
+        t = t.merge(people, on=["gov_id", "year"], how="left").assign(population=lambda d: d["population_linked"].fillna(d["population"]))
     t = t[t["population"] >= 100]
-    a["people"] = a["gov_id"].map(t.groupby("gov_id")["population"].median()).clip(upper=100_000) / 1000
+    a["people"] = a["gov_id"].map(t.groupby("gov_id")["population"].median()).clip(upper=CAP) / 1000
     rows = []
     for (c, name), (years, d) in product(CRASHES.items(), (("", t[~t["too_low"]]), (EVERY_YEAR, t))):
         s = Series(d.assign(rate=1000 * d[c].astype(float) / d["population"]), "rate", "year", monthly=False, log=False)

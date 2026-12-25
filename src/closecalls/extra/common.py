@@ -78,8 +78,15 @@ def _as_counts(raw: pd.DataFrame, rounding: float) -> pd.DataFrame:
     return raw.assign(yes=yes, no=SCALE - yes)
 
 
-def save_extra(source: str, raw: pd.DataFrame, public: bool, percent_only: float | None = None) -> pd.DataFrame:
-    """Check, link and save. `percent_only` is the rounding error of the printed percentages, for sources without counts."""
+def save_extra(source: str, raw: pd.DataFrame, public: bool, percent_only: float | None = None, lost_above: str | None = None) -> pd.DataFrame:
+    """Check, link and save. `percent_only` is the rounding error of the printed percentages, for sources without counts.
+
+    Where a law asks for a minimum turnout, a question can win its majority and still fail. The checks throw such a vote out, while the ones that
+    simply lost on the same low turnout would stay, and the list would show too many defeats. So both must go: leave `passed` empty for every question
+    under such a rule whose turnout was too low, or not known, whoever won (votes/or_osba.py does so). `lost_above` says why, if there is another reason.
+    """
+    if percent_only is not None and percent_only > 0.0501:
+        raise ValueError("percentages without a decimal: too coarse for close votes (docs/extra_sources_plan.md, section 1)")
     bad = raw.loc[~raw["covers"].astype(str).str.fullmatch(r"all|\d{5}(\|\d{5})*"), "covers"].unique()
     if len(bad):
         raise ValueError(f"covers must be 'all' or county codes joined by '|': {bad[:5]}")
@@ -93,6 +100,11 @@ def save_extra(source: str, raw: pd.DataFrame, public: bool, percent_only: float
     if refs.duplicated().any():
         raise ValueError(f"source_ref must say which row it is: {refs[refs.duplicated()].iloc[:3].tolist()}")
     clean, rejected = finish(raw)
+    odd = rejected[rejected["reason"].astype(str).str.startswith("official result contradicts") & (rejected["margin"] >= 0)]
+    if len(odd) and not lost_above:
+        r = odd.iloc[0]
+        raise ValueError(f"{source}: {len(odd)} questions had enough yes votes and are marked as lost, for example {r['gov_name']}, {r['date']:%Y-%m-%d}, {r['yes']:.0f} to {r['no']:.0f}. "
+                         "Is there a turnout rule? See the note in common.save_extra. If not, say why with lost_above='...'.")
     covers = raw.assign(source_ref=refs).set_index("source_ref")["covers"]
     clean, rejected = (d.assign(covers=d["source_ref"].astype(str).map(covers)) for d in (clean, rejected))
     clean = link(clean)

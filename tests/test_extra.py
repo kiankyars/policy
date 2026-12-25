@@ -1,9 +1,11 @@
 """The extra sources: reading a site's rules, choosing the fresh votes, pairing two records of one vote, and before-and-after averages."""
+from dataclasses import replace
+
 import numpy as np
 import pandas as pd
 import pytest
 
-from closecalls.extra import common, fresh, later, rules, side, web
+from closecalls.extra import common, fair, fresh, later, rules, second_records, side, web
 from closecalls.geo import ROOT
 
 from conftest import needs_govs
@@ -47,7 +49,7 @@ def test_what_an_answer_to_robots_txt_means(monkeypatch, tmp_path, code, page, s
 
 def rows(*r):
     names = ["vote_id", "source", "gov_id", "date", "yes", "no", "is_money"]
-    d = pd.DataFrame([dict(zip(names, x)) for x in r])
+    d = pd.DataFrame([dict(zip(names, x)) for x in r]).assign(new_or_renewal="unknown", purpose="unknown", amount=np.nan, amount_kind="unknown")
     return d.assign(date=pd.to_datetime(d["date"]), yes_share=100 * d["yes"] / (d["yes"] + d["no"]))
 
 
@@ -68,9 +70,68 @@ def test_one_copy_stays_and_it_is_the_better_one(monkeypatch):
              ("c2", "county", "M1", "2010-11-02", 700.0, 300.0, True),            # a second question on the same ballot
              ("c3", "county", "M2", "2010-11-02", 510.0, 490.0, True), ("s3", "state", "M2", "2010-12-01", 510.0, 490.0, True))
     assert sorted(fresh.one_copy(v)["vote_id"]) == ["c2", "s1", "s3"]
+    known = v.assign(new_or_renewal=["renewal", "unknown", "new", "new", "new"], amount=[5.0, np.nan, 7.0, 8.0, 9.0], amount_kind=["rate_mills", *["principal"] * 4])
+    kept = fresh.one_copy(known).set_index("vote_id")
+    assert kept.loc["s1", ["new_or_renewal", "amount", "amount_kind"]].tolist() == ["renewal", 5.0, "rate_mills"]          # what only the other copy knew
+    assert kept.loc["s3", ["new_or_renewal", "amount"]].tolist() == ["new", 9.0]
+    assert sorted(fresh.one_copy(v, pd.Series([True, False, True, True, True]))["vote_id"]) == ["c1", "c2", "s3"]          # a list that lacks defeats gives way
     monkeypatch.setattr(fresh, "RANK", {"state": 0})
     with pytest.raises(ValueError, match="no rank for"):
         fresh.one_copy(v)
+
+
+def votes_on_file(n, seed, missing=0.0, **more):
+    """`n` made-up votes with margins as in life, of which a share of the defeats was never written down."""
+    r = np.random.default_rng(seed)
+    m = r.normal(6, 12, n)
+    d = pd.DataFrame(dict(vote_id=[f"{seed}-{i}" for i in range(n)], gov_id=[f"M{seed}{i}" for i in range(n)], date=pd.Timestamp("2010-11-02"), margin=m, passed=m >= 0,
+                          is_money=True, new_or_renewal="new", covers="all", source="x", usable=True)).assign(**more)
+    return d[d["passed"] | (r.random(n) >= missing)]
+
+
+def test_a_list_must_show_its_defeats():
+    study = votes_on_file(5000, 1)
+    lists = [votes_on_file(400, 2, source="whole"), votes_on_file(400, 3, 1.0, source="only wins"), votes_on_file(600, 4, 0.6, source="most defeats missing"),
+             *[votes_on_file(60, 10 + i, 1.0 if i == 0 else 0.0, source="counties", covers=f"2600{i}") for i in range(8)], votes_on_file(6, 30, 1.0, source="short")]
+    v = pd.concat(lists, ignore_index=True)
+    sound, log = fresh.shows_defeats(v, study)
+    assert sound.groupby(v["source"]).mean().round(1).to_dict() == {"whole": 1, "only wins": 0, "most defeats missing": 0, "counties": 0.9, "short": 1}
+    assert not sound[v["covers"].eq("26000")].any() and sound[v["covers"].eq("26001")].all()          # one clerk who writes down wins only
+    assert log.loc[log["verdict"].str.startswith("set aside"), "record"].tolist() == ["26000", "whole list", "whole list"]
+
+
+def test_small_sums_are_left_out(monkeypatch):
+    monkeypatch.setattr(fresh, "load_govs", lambda: pd.DataFrame(dict(gov_id=["M1", "S1"], kind=["municipality", "school_district"], population=[1000.0, 1000.0])))
+    v = pd.DataFrame([("M1", 9000.0, "annual_levy", True), ("M1", 11000.0, "annual_levy", True), ("S1", 11000.0, "principal", True), ("M1", 0.5, "rate_mills", True), ("M1", np.nan, "unknown", True),
+                      ("M1", 5.0, "principal", False)], columns=["gov_id", "amount", "amount_kind", "is_money"])
+    assert fresh.too_small(v).tolist() == [True, False, True, False, False, False]                    # a rate or an unknown sum stays; 1,000 pupils stand for 6,500 residents
+
+
+def test_a_second_try_must_have_been_visible(monkeypatch):
+    monkeypatch.setattr(fresh, "BY_TOWN", {"town reports"})
+    v = pd.DataFrame([("a", "county", "M1", "26001", "2010-05-01"), ("b", "county", "M2", "26001", "2014-05-01"), ("c", "county", "M3", "26003", "2010-05-01"), ("d", "county", "M3", "26003", "2012-05-01"),
+                      ("e", "town reports", "M4", "all", "2010-05-01"), ("f", "town reports", "M4", "all", "2014-05-01"),
+                      *[(f"g{y}", "town reports", "M5", "all", f"{y}-05-01") for y in range(2010, 2015)]], columns=["vote_id", "source", "gov_id", "covers", "date"]).assign(date=lambda d: pd.to_datetime(d["date"]))
+    lost = v[v["vote_id"].isin(["a", "c", "e", "g2010", "g2012"])]
+    assert dict(zip(lost["vote_id"], fresh.watched(lost, v))) == {"a": True, "c": False, "e": False, "g2010": True, "g2012": False}
+
+
+def test_the_shaky_test_is_judged_by_draws(monkeypatch):
+    monkeypatch.setattr(fair, "by_lot", lambda s, p: 0.2 if len(s) == 3 else 0.004)
+    t = pd.DataFrame(dict(headline=["a", "b", "c", "a"], check=[fair.TRAITS] * 3 + ["nothing before the vote"], p=[0.001, 0.02, 0.3, 0.001], verdict=["fails", "warning", "passes", "fails"]))
+    got = fair.settle(t, {"a": range(3), "b": range(4), "c": range(5)})
+    assert got["verdict"].tolist() == ["passes", "fails", "passes", "fails"] and got["p_plain"].tolist() == t["p"].tolist()
+
+
+@pytest.mark.parametrize("lean, low, high", [(0.0, 0.05, 1.0), (1.5, 0.0, 0.05)])
+def test_draws_see_a_real_difference(monkeypatch, lean, low, high):
+    r = np.random.default_rng(8)
+    n = 500
+    s = pd.DataFrame(dict(gov_id=[f"g{i}" for i in range(n)], date=pd.Timestamp("2010-11-02"), margin=r.uniform(-15, 15, n), votes_cast=1000.0))
+    s["log_price"] = r.normal(size=n) + lean * (s["margin"] >= 0)
+    p = fair._joint_job(fair.same_towns_job(s.assign(log_votes=1.0), {}))["p"]
+    monkeypatch.setattr(fair, "WORKERS", 1)
+    assert low <= fair.by_lot(s, p, 40) <= high
 
 
 def test_the_gap_between_two_samples():
@@ -109,8 +170,23 @@ def test_percent_of_the_middle():
 
 
 def test_words_for_police():
-    says = pd.Series(["Police and fire levy", "Sheriff's operations", "Law-enforcement tax", "Insurance policy", "Fire engine"]).str.contains(later.POLICE, case=False, regex=True)
-    assert says.tolist() == [True, True, True, False, False]
+    says = pd.Series(["Police and fire levy", "Sheriff's operations", "Law-enforcement tax", "Insurance policy", "Fire engine", "Vernon Police Jury -- 3 Mills, Library", "Police Jurors' pay",
+                      "Police Jury -- Sheriff's jail"]).str.contains(later.POLICE, case=False, regex=True)
+    assert says.tolist() == [True, True, True, False, False, False, False, True]                      # a Police Jury governs a parish
+
+
+def test_forces_that_leave_the_tables_for_good():
+    t = pd.DataFrame([(g, y, 5.0) for g, years in (("M1700001", (2010, 2011)), ("M1700002", (2010, 2011, 2012, 2013, 2014)), ("M1700003", (2010, 2011, 2012, 2013)), ("M1800001", (2010, 2011)))
+                      for y in years], columns=["gov_id", "year", "officers"])
+    got = later.with_closed(t).iloc[len(t):]
+    assert [tuple(x) for x in got.to_numpy()] == [("M1700001", 2012, 0.0), ("M1700001", 2013, 0.0), ("M1700001", 2014, 0.0)]       # gone for one year only, or with its whole state: not closed
+
+
+def test_a_vote_that_forbids_must_say_so():
+    v = pd.DataFrame(dict(source="x", title=["Sale of beer", "Prohibit the sale of beer [yes=prohibits]"], margin=[2.0, 2.0]))
+    assert later.freer(v)["margin"].tolist() == [2.0, -2.0]
+    with pytest.raises(ValueError, match="speak of forbidding"):
+        later.freer(v.assign(title=["Sale of beer", "Shall the sale of beer be prohibited"]))
 
 
 @needs_govs
@@ -135,10 +211,17 @@ def test_the_report_says_what_the_gap_decides():
     from closecalls.extra.report import agree_words, change_words
     row = lambda est, lo, hi, **more: N(est=est, lo=lo, hi=hi, eff_left=700, eff_right=800, **more)
     fresh, study = row(-0.007, -0.025, 0.012), row(0.0024, -0.0043, 0.0109)
-    same = agree_words(fresh, study, row(-0.009, -0.030, 0.010, smallest_detectable=0.029))
+    wide = agree_words(fresh, study, row(-0.009, -0.030, 0.010, smallest_detectable=0.029))
+    same = agree_words(fresh, study, row(-0.001, -0.011, 0.010, smallest_detectable=0.015))
     other = agree_words(fresh, study, row(-0.030, -0.050, -0.010, smallest_detectable=0.029))
-    assert "agree with" in same and "less than about 2.9%" in same and "1,500 close votes" in same
-    assert "disagree with" in other and "leaves out zero" in other and "unnoticed" not in other
+    assert "do not contradict" in wide and "too few to confirm" in wide and "2.9% would have been noticed four times in five" in wide and "1,500 close votes" in wide
+    assert "The fresh votes agree with" in same
+    assert "disagree with" in other and "leaves out zero" in other and "noticed" not in other
+    failed = agree_words(fresh, study, row(-0.030, -0.050, -0.010, smallest_detectable=0.029), ["no pile-up at the line"])
+    assert failed.startswith("**The fresh votes fail one of the study's own tests (no pile-up at the line), so they decide nothing.**") and "they disagree with" in failed
+    with pytest.raises(ValueError, match="nothing can be said"):
+        agree_words(fresh, study, row(np.nan, np.nan, np.nan, smallest_detectable=np.nan))
+    assert change_words("Scores", row(np.nan, np.nan, np.nan), "") == "Scores: too few votes to say."
     assert "no clear change" in change_words("Scores", row(0.05, -0.02, 0.12), "")
     assert "lower" in change_words("Scores", row(-0.05, -0.08, -0.02), "")
 
@@ -168,6 +251,7 @@ def test_a_yes_that_forbids_alcohol_is_turned_around(monkeypatch, tmp_path):
     t.to_parquet(tmp_path / "tx_crashes.parquet")
     seen = []
     monkeypatch.setattr(side, "TABLES", tmp_path)
+    monkeypatch.setattr(side, "read", lambda *a: None)
     monkeypatch.setattr(side, "rd", lambda d, y: seen.append(d) or dict(est=0.0, se=1.0, lo=-2.0, hi=2.0, p=1.0))
     v = pd.DataFrame({"gov_id": towns, "date": pd.to_datetime("2010-05-08"), "state": "TX", "mechanism": "alcohol", "usable": True, "margin": 3.0,
                       "title": ["Sale of all alcohol"] * 39 + ["Prohibit the sale [yes=prohibits]"]})
@@ -178,18 +262,23 @@ def test_a_yes_that_forbids_alcohol_is_turned_around(monkeypatch, tmp_path):
 
 # ------------------------------------------------------------------ rules that places chose
 @needs_govs
-def test_who_can_be_a_look_alike():
+def test_who_can_be_a_look_alike(monkeypatch):
     from closecalls.geo import load_govs
     g = load_govs().drop_duplicates("gov_id")
-    a, b, c, d, other = g[(g["state"] == "OH") & (g["kind"] == "municipality")]["gov_id"].head(5)
-    t = pd.DataFrame({"gov_id": [a, b, c, d], "state": "OH", "adopted": 1, "full": [1, 1, 0, 1],
-                      "date": pd.to_datetime(["2015-06-10", "2016-03-01", "2020-01-15", None])})
+    a, b, c, d, e, f, other = g[(g["state"] == "OH") & (g["kind"] == "municipality")]["gov_id"].head(7)
+    t = pd.DataFrame({"gov_id": [a, b, c, d, e, f, f], "state": "OH", "adopted": [1, 1, 1, 1, 0, 1, 1], "full": [1, 1, 0, 1, 0, 0, 1],
+                      "date": pd.to_datetime(["2015-06-10", "2016-03-01", "2020-01-15", None, None, "2001-05-01", "2018-09-20"])})
     q = rules.candidates("parking", t)
     first = q[(q["date"] == "2015-06-01") & (q["adopted"] == 0)].set_index("gov_id")["free_years"]
     assert a not in first and b not in first                    # has the rule itself; takes it up within the years counted
     assert c in first and 4 < first[c] < 5                      # takes it up later: fine for three years, not for five
     assert d not in first and first[other] == 99                # on the list without a date: nobody knows since when
-    assert q[q["adopted"] == 1].set_index("gov_id")["strict"].to_dict() == {a: True, b: True, c: False}
+    assert e not in first and f not in first                    # only a part of the rule; a smaller reform long before
+    chose = q[q["adopted"] == 1].set_index("gov_id")
+    assert chose["strict"].to_dict() == {a: True, b: True, c: False, f: True}
+    assert chose.at[f, "date"] == pd.Timestamp("2018-09-01")    # the day of the full reform, not of the smaller one before it
+    monkeypatch.setitem(rules.RULES, "parking", replace(rules.RULES["parking"], zero_is_no=True))
+    assert e in set(rules.candidates("parking", t).query("adopted == 0")["gov_id"])
 
 
 def test_dealing_the_rule_out_anew_keeps_the_numbers():
@@ -214,6 +303,19 @@ def test_a_local_smoke_free_law_needs_a_state_without_one(monkeypatch, tmp_path)
 
 
 @needs_govs
+def test_a_town_that_was_smoke_free_just_before_its_state_is_nobodys_look_alike(monkeypatch, tmp_path):
+    from closecalls.geo import load_govs
+    pd.DataFrame({"state": ["MA"], "restaurants_date": ["2004-07-05"], "bars_date": ["2004-07-05"]}).to_csv(tmp_path / "smoke_free_states.csv", index=False)
+    monkeypatch.setattr(rules, "FOLDERS", [tmp_path])
+    g = load_govs().drop_duplicates("gov_id")
+    a, b, other = g[(g["state"] == "MA") & (g["kind"] == "township")]["gov_id"].head(3)
+    t = pd.DataFrame({"gov_id": [a, b], "state": "MA", "adopted": 1, "date": pd.to_datetime(["2001-06-01", "2002-08-01"])})
+    q = rules.candidates("smoke_free", t)
+    assert q[q["adopted"] == 1]["gov_id"].tolist() == [a]           # b's law is too close to the state's to be counted
+    assert b not in set(q[q["adopted"] == 0]["gov_id"]) and other in set(q[q["adopted"] == 0]["gov_id"])
+
+
+@needs_govs
 def test_home_values_for_rules_are_those_of_the_study():
     from closecalls.outcomes_wide import home_values, read
     if read("hpi_area", ["gov_id"]) is None or read("zhvi_city", ["gov_id"]) is None:
@@ -235,3 +337,54 @@ def test_the_page_of_every_source_is_the_table():
     assert not d[["holds", "years", "why"]].stack().str.contains(r"\?|TODO|\bI\b").any()          # nothing left open, nothing from the notes
     links = d.loc[d["link"].ne(""), "link"]
     assert links.str.match(r"https?://[^\s|)]+$").all()
+
+
+@needs_govs
+def test_a_win_that_did_not_count_stops_the_list(monkeypatch, tmp_path):
+    monkeypatch.setattr(common, "PUBLIC", tmp_path)
+    from closecalls.geo import load_govs
+    g = load_govs().drop_duplicates("gov_id")
+    g = g[(g["state"] == "OR") & (g["kind"] == "municipality")].head(30)
+    raw = pd.DataFrame(dict(source="or_x", source_ref=[f"row {i}" for i in range(30)], state="OR", date="2006-05-16", gov_name=g["name"].str.replace("CITY OF ", "").to_numpy(), gov_type="municipality", county="",
+                            title="Levy for the library", mechanism="property_tax", purpose="parks_culture", new_or_renewal="new", yes=300, no=200, threshold=50.0, passed=True, passed_basis="official",
+                            amount=np.nan, amount_kind="unknown", covers="all"))
+    assert len(common.save_extra("or_x", raw, public=True)) == 30
+    raw.loc[3, "passed"] = False
+    with pytest.raises(ValueError, match="turnout rule"):
+        common.save_extra("or_x", raw, public=True)
+    assert len(common.save_extra("or_x", raw, public=True, lost_above="the city withdrew it")) == 29
+    with pytest.raises(ValueError, match="too coarse"):
+        common.save_extra("or_x", raw, public=True, percent_only=0.5)
+
+
+def test_second_records_are_counted_list_by_list(monkeypatch, tmp_path):
+    monkeypatch.setattr(second_records, "SECOND", tmp_path)
+    monkeypatch.setattr(second_records, "PRIVATE", tmp_path / "none")
+    names = ["vote_id", "margin", "points_apart", "same_winner"]
+    pd.DataFrame([("oh_sos-1", 2.0, 0.0, True), ("oh_sos-2", 3.0, 4.0, False), ("oh_sos-3", 9.0, 0.5, True), ("oh_sos-4", 1.0, 2.0, False)], columns=names).to_csv(tmp_path / "a.csv", index=False)
+    pd.DataFrame([("oh_sos-1", 2.0, 3.0, False), ("oh_sos-2", 3.0, 0.0, True)], columns=names).to_csv(tmp_path / "b.csv", index=False)
+    pd.DataFrame([("nj_counties-1", True), ("nj_counties-2", False)], columns=["vote_id", "same_winner"]).to_csv(tmp_path / "winners_only.csv", index=False)
+    pd.DataFrame([("oh_sos-1", "both right (different questions)")], columns=["vote_id", "finding"]).to_csv(tmp_path / "b_traced.csv", index=False)
+    pd.DataFrame([("oh_sos-2", "second right")], columns=["vote_id", "finding"]).to_csv(tmp_path / "a_traced.csv", index=False)
+    t = second_records.by_list(second_records.pairs(), second_records.traced()).set_index("source")
+    ohio = t.loc["oh_sos"]
+    assert (ohio["votes"], ohio["other_winner"], ohio["of_them_wrong_winner"], ohio["other_winner_not_traced"], ohio["close"]) == (4, 2, 1, 1, 3)      # the last vote was never looked up
+    assert ohio["within_a_tenth"] == 0.25 and ohio["in_study"]
+    assert t.loc["nj_counties", ["votes", "other_winner", "with_share"]].tolist() == [2, 1, 0] and not t.loc["nj_counties", "in_study"]
+
+
+def test_the_draws_stop_early_only_when_the_answer_is_clear(monkeypatch):
+    s = pd.DataFrame(dict(gov_id=["a", "b"], date=pd.Timestamp("2010-11-02"), margin=[1.0, -1.0], votes_cast=[10.0, 10.0]))
+    asked = []
+
+    class Here:                                                    # runs in this process, so the stand-in below is seen
+        def __init__(self, n): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def map(self, f, x): return [f(i) for i in x]
+
+    monkeypatch.setattr(fair, "ProcessPoolExecutor", Here)
+    monkeypatch.setattr(fair, "_draw", lambda a: [asked.append(k) or k / 500 for k in a[1]])                   # draw k gives p = k / 500
+    assert fair.by_lot(s, 0.03) == 17 / 101 and sorted(asked) == list(range(100))                              # draws 0 to 15 are as extreme: enough
+    asked.clear()
+    assert fair.by_lot(s, 0.02) == 12 / 501 and sorted(asked) == list(range(500))

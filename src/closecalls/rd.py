@@ -49,7 +49,12 @@ def rd(df: pd.DataFrame, y: str, x: str = "margin", covs=None, cluster: str | No
         kw["fuzzy"] = d[dose].to_numpy(float)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        r = rdrobust(d[y].to_numpy(float), d[x].to_numpy(float), **kw)
+        try:
+            r = rdrobust(d[y].to_numpy(float), d[x].to_numpy(float), **kw)
+        except Exception as e:
+            if "Not enough variability" not in str(e):
+                raise
+            return out                                                  # too few votes near the line to choose a bandwidth
     hh = float(np.ravel(r.bws.loc["h"])[0])
     out.update(est=float(r.coef.iloc[0, 0]), se=float(r.se.iloc[2, 0]), lo=float(r.ci.iloc[2, 0]),
                hi=float(r.ci.iloc[2, 1]), p=float(r.pv.iloc[2, 0]), h=hh, b=float(np.ravel(r.bws.loc["b"])[0]),
