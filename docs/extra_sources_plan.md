@@ -136,6 +136,35 @@ are rare. The Texas Department of Transportation counts all crashes, and those w
   choice, less the average change of the state's cities. Cities count by their residents, 100,000 at most.
 - The same for years 6 to 4 before, which should show nothing.
 
+## 4d. Rules that places chose without a vote we could use (added the same evening, before any of these lists was collected or set beside an outcome)
+
+**The question.** The idea behind this study was to compare similar places that made different choices. Close votes can answer only for choices that were put
+to voters and counted. About thirty of the sources set aside are lists of places that adopted a rule. Most have no dates. Eight rules have a date
+or a common deadline, enough places and at least three years behind them. How did these places do, compared with look-alikes that did not adopt the rule?
+
+| Rule | List | Who says no | Deciding number | Also shown |
+|---|---|---|---|---|
+| Cannabis shops allowed | the states' lists of New Jersey (deadline 21 August 2021) and New York (31 December 2021); for Michigan a newspaper's list (first licenses 1 November 2019) | every other place of the state | home values, 3 years | 5 years; each state alone |
+| A small casino refused | Pennsylvania's gaming board (deadline 31 December 2017) | every other place of the state | home values, 3 years | 5 years |
+| Bars and restaurants smoke-free | American Nonsmokers' Rights Foundation, with dates | places not on the list, in states without such a law at the time | home values, 3 years | businesses, 3 years |
+| No parking spaces required, in the whole place and for all uses | Parking Reform Network, with dates | places not on the list | new homes, years 1 to 3 | home values, 3 years; the same for smaller reforms |
+| Zoning opened for more homes | Othering and Belonging Institute, Berkeley, with dates | places not on the list | new homes, years 1 to 3 | home values, 3 years |
+| Some new homes must be sold or rented below market price | Grounded Solutions Network, with years | places not on the list | new homes, years 1 to 3 | home values, 3 years |
+| A public broadband network | Institute for Local Self-Reliance, with years | places not on the list | home values, 3 years | jobs, 3 years |
+| School four days a week | Missouri's districts, by school year | every other district of the state | test scores, years 1 to 4 | home values, 3 years |
+
+**How.** With the study's own look-alike method and its basic matching: same state, same kind of government, same date, up to three look-alikes that are close in size, home values
+and the trend of the three years before. For new homes, jobs and test scores their own level or trend before the rule takes the place of the trend in home values. A place that adopts
+the rule within the years counted is nobody's look-alike. Where a list names only places that said yes, some of the others may have the rule without being listed.
+That pulls a result toward zero.
+
+**Checks.** Every number comes with the same comparison over the two years before the matched trend begins (for new homes: years 6 to 4 before), which should show nothing. The casinos test
+the method itself: over a thousand places refused them, but hardly any were ever built, so refusing should make no difference to home values.
+
+**What decides.** Nothing. In this study look-alikes gave the same answer as close votes only on an easy test, and here there are no close votes to hold them against. A number is
+called *a hint* if its q-value among the eight deciding numbers is below 0.05 and its own check shows nothing (p above 0.05). Otherwise we say that no clear difference
+shows, and how large a difference could have been seen. Fewer than 30 matched places: too few to say.
+
 ## 5. The data of the published study
 
 Its authors find that home prices are 4.2% higher five to eight years after a school bond. With their method, our votes show a like gain, and all of it

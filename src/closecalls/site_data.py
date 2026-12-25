@@ -94,6 +94,12 @@ def close_votes(v: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def fresh(blind: bool) -> list[dict]:
+    """The main test on votes that the study never used, beside the study's own numbers. See docs/extra_sources.md."""
+    t = pd.read_csv(RESULTS / "extra" / ("blind" if blind else "real") / "fresh_numbers.csv")
+    return records(t.loc[t["spec"].eq("home values, 3 years") & t["sample"].isin(["study", "fresh", "together"]), ["what", "sample", *SHOWN]])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--blind", action="store_true", help="fill the page with scrambled results, to test it")
@@ -104,6 +110,7 @@ def main() -> None:
     for name, (rows, columns) in WANTED.items():
         got = pd.read_csv(folder / f"{name}.csv")
         data[name] = records(got.loc[rows(got), columns])
+    data["fresh"] = fresh(a.blind)
     (SITE / "results.json").write_text(json.dumps(data, separators=(",", ":")))
     print((SITE / "results.json").stat().st_size // 1024, "KB of results")
     if not a.blind:
