@@ -161,15 +161,18 @@ def test_a_yes_that_forbids_alcohol_is_turned_around(monkeypatch, tmp_path):
     from closecalls.geo import load_govs
     g = load_govs().drop_duplicates("gov_id")
     towns = g[(g["state"] == "TX") & (g["kind"] == "municipality")]["gov_id"].head(40).tolist()
-    t = pd.DataFrame([(town, year, 5000, 10, 20) for town in towns for year in range(2003, 2020)], columns=["gov_id", "year", "population", "drinking_crashes", "injury_crashes"])
+    t = pd.DataFrame([(town, year, 5000, 10, 20, False) for town in towns for year in range(2003, 2020)],
+                     columns=["gov_id", "year", "population", "drinking_crashes", "injury_crashes", "too_low"])
+    t.loc[t["gov_id"].eq(towns[0]) & t["year"].between(2011, 2013), ["drinking_crashes", "injury_crashes", "too_low"]] = 0, 0, True
     t.to_parquet(tmp_path / "tx_crashes.parquet")
     seen = []
     monkeypatch.setattr(side, "TABLES", tmp_path)
     monkeypatch.setattr(side, "rd", lambda d, y: seen.append(d) or dict(est=0.0, se=1.0, lo=-2.0, hi=2.0, p=1.0))
     v = pd.DataFrame({"gov_id": towns, "date": pd.to_datetime("2010-05-08"), "state": "TX", "mechanism": "alcohol", "usable": True, "margin": 3.0,
                       "title": ["Sale of all alcohol"] * 39 + ["Prohibit the sale [yes=prohibits]"]})
-    side.crashes(v)
-    assert sorted(seen[0]["margin"]) == [-3.0] + [3.0] * 39
+    names = side.crashes(v)["what"]
+    assert sorted(seen[0]["margin"]) == [-3.0] + [3.0] * 38           # the first town has no trustworthy count after its vote
+    assert names[2].endswith("every year counted") and sorted(seen[2]["margin"]) == [-3.0] + [3.0] * 39
 
 
 # ------------------------------------------------------------------ rules that places chose

@@ -18,7 +18,7 @@ from .later import ALCOHOL, PUBLISHED
 from .sources import NAMES
 
 PLACES = {"school_district": "school districts", "municipality": "cities, towns and villages", "county": "counties", "township": "townships"}
-CUTS = {"source": "List", "state": "State", "gov_type": "Kind of place", "kind": "Kind of measure"}
+CUTS = {"source": "List", "state": "State", "gov_type": "Kind of place", "kind": "Kind of measure", "label": "New or renewed"}
 
 
 def percent(r, y="hv") -> str:
@@ -68,7 +68,7 @@ def fresh_part(read) -> list[str]:
             "The five tests of the study on the fresh votes:", "", *verdicts(tests), *[x.replace("- ", "- school bonds, ", 1) for x in verdicts(bonds[~bonds["check"].str.startswith("the figure itself") & ~bonds["check"].str.contains(", votes of ")], "figure")], "",
             f"**After a narrow loss.** Of {t.loc['all', 'lost']:,.0f} fresh taxes and bonds that lost by less than five points, {t.loc['all', 'won_within_3_years']:.0%} were followed by a win for the same purpose within "
             f"three years ({t.loc['school districts', 'won_within_3_years']:.0%} in school districts, {t.loc['cities, towns and counties', 'won_within_3_years']:.0%} elsewhere).", "",
-            "By list, state and kind. These are small samples that decide nothing; one in twenty leaves out zero by chance alone.", "",
+            "By list, state, kind and label. Questions that do not say whether they are new count as new, as in the study. These are small samples that decide nothing; one in twenty leaves out zero by chance alone.", "",
             table([[CUTS[r.by], NAMES.get(r.group, PLACES.get(r.group, r.group)), percent(r), f"{r.eff_left + r.eff_right:,.0f}"] for r in parts[parts["est"].notna()].itertuples()], ["Cut", "Votes", "Home values, 3 years", "Votes used"]), ""]
 
 
@@ -111,7 +111,8 @@ def later_part(read) -> list[str]:
                   "## 5. Alcohol sales", "", f"{change_words('Violent crimes per 1,000 residents and year in years 1 to 3 after a place narrowly allowed the sale of alcohol, or more kinds of it', crime, '')} The usual number is "
                   f"{crime.usual:.1f}. Added late and meant as a hint: nothing is decided here.", "",
                   table([[c[1], f"{r.usual:.1f}", *c[2:]] for c, r in zip(cells(t[alcohol], 2), t[alcohol & t["est"].notna()].itertuples())], ["What", "Usual number", *heads[2:]]), "",
-                  "Texas counts all crashes by city, not only the deadly ones. So there the question can be asked with more crashes, though with fewer votes:", "",
+                  "Texas counts all crashes by city, not only the deadly ones. So there the question can be asked with more crashes, though with fewer votes. Years in which a city's police "
+                  "clearly sent in too few reports are left out; the rows that count every year stand beside them.", "",
                   table([[c[1], f"{r.usual:.1f}", *c[2:]] for c, r in zip(cells(crashes, 2), crashes.itertuples())], ["What", "Usual number", *heads[2:]]), ""]
 
 

@@ -213,6 +213,8 @@ goes with them is in the same commit.
   years and only agencies with a full year of reports.
 - **A site that answers its robots file with an error of the 400 kind,** other than "not allowed" or "too many requests", is taken to have none, as the
   [standard for these files](https://www.rfc-editor.org/rfc/rfc9309.html) says. Before, only "not found" counted that way.
+- **Road crashes in Texas (4c):** 901 of 27,302 city-years are marked in the table, because the city's police clearly sent in too few reports. The marks
+  come from the counts alone. The numbers leave these years out, and the ones with every year stand beside them.
 - **Rules that places chose (4d):** only cities, towns, townships and villages count, and school districts for the school week. A county's rule often holds only outside its
   cities. A place that has the rule already, takes it up within the years counted, or is listed without a date is nobody's look-alike. A smoke-free law
   counts from the day on which both restaurants and bars were smoke-free, and only if the state had no such law of its own within the three years that follow. The

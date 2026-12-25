@@ -148,7 +148,8 @@ def by_part(fresh: pd.DataFrame) -> pd.DataFrame:
     s = sample_new_money(fresh)
     cuts = [(col, g, s[s[col].eq(g)]) for col in ("source", "state", "gov_type") for g in s[col].value_counts().index]
     bond = s["mechanism"].isin(BONDS)
-    cuts += [("kind", "bonds", s[bond]), ("kind", "taxes", s[~bond])]
+    new = s["new_or_renewal"].eq("new")
+    cuts += [("kind", "bonds", s[bond]), ("kind", "taxes", s[~bond]), ("label", "known to be new", s[new]), ("label", "not known whether new or renewed", s[~new])]
     return run_jobs([(d, dict(by=by, group=g), dict(y="hv_3", covs=ADJ)) for by, g, d in cuts])
 
 

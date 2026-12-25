@@ -1,10 +1,28 @@
-"""The extra lists: what each one is called in the report, and which copy stays where two of them hold the same vote.
+"""What each list is called in the report, and for the extra lists which copy stays where two of them hold the same vote.
 
     0  the state's own record, whole counts
-    1  a county's official report
+    1  a county's or a town's official report
     2  a list kept by an association or a library, with counts
     3  percentages only
 """
-LISTS = {}                                          # source: (rank, name for the reader)
+LISTS = {                                           # source: (rank, name for the reader)
+    "in_referendums": (0, "Indiana, state election division"),
+    "id_questions": (0, "Idaho, secretary of state"),
+    "mi_counties": (1, "Michigan, counties"),
+    "fl_counties": (1, "Florida, counties"),
+    "nj_counties": (1, "New Jersey, counties"),
+    "nh_sb2": (1, "New Hampshire, town reports"),
+    "az_stifel": (3, "Arizona, list of a bank"),
+}
+STUDY = {
+    "ar_sos": "Arkansas, secretary of state", "ca_ceda": "California, elections data archive", "co_clarity": "Colorado, counties and associations",
+    "ct_local": "Connecticut, state archive", "ga_sos": "Georgia, secretary of state", "ia_doe": "Iowa, education department", "la_sos": "Louisiana, secretary of state",
+    "landvote": "LandVote", "ma_dls": "Massachusetts, revenue department", "ma_local": "Massachusetts, state ballots", "ma_sos_overrides": "Massachusetts, votes the revenue department lacks",
+    "mi_treasury": "Michigan, treasury", "mn_sos": "Minnesota, secretary of state", "nc_sbe": "North Carolina, board of elections", "nd_leg": "North Dakota, article on school bonds",
+    "nd_sos": "North Dakota, secretary of state", "nj_doe": "New Jersey, education department", "nm_sos": "New Mexico, secretary of state", "ny_nysed": "New York, education department",
+    "oh_counties": "Ohio, twelve counties", "oh_osba": "Ohio, school boards association", "oh_sos": "Ohio, secretary of state", "or_osba": "Oregon, school boards association",
+    "ri_local": "Rhode Island, board of elections", "sc_elect": "South Carolina, state archive", "tx_brb": "Texas, bond review board", "tx_tabc": "Texas, alcohol commission",
+    "va_elect": "Virginia, state archive", "wa_counties": "Washington, counties", "wa_sos": "Washington, secretary of state", "wi_dpi": "Wisconsin, education department",
+}
 RANK = {s: r for s, (r, _) in LISTS.items()}
-NAMES = {s: name for s, (_, name) in LISTS.items()}
+NAMES = STUDY | {s: name for s, (_, name) in LISTS.items()}

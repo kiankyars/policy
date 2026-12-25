@@ -10,6 +10,7 @@ places of the same kind is taken off every change, and the 1 percent most extrem
 from __future__ import annotations
 
 import argparse
+from itertools import product
 
 import numpy as np
 import pandas as pd
@@ -23,7 +24,7 @@ from .later import ALCOHOL, TABLES, all_votes
 
 ZIP = {"income_per_return": "income per tax return", "returns": "tax returns", "jobs": "jobs", "businesses": "businesses", "rent": "asking rents"}
 CRASHES = {"drinking_crashes": "crashes with a drinking driver", "injury_crashes": "crashes with someone hurt or killed"}
-BEFORE = "years before (should be zero)"
+BEFORE, EVERY_YEAR = "years before (should be zero)", ", every year counted"
 
 
 def zip_changes(v: pd.DataFrame) -> pd.DataFrame:
@@ -51,21 +52,22 @@ def who_lives_there(v: pd.DataFrame) -> pd.DataFrame:
 
 
 def crashes(v: pd.DataFrame) -> pd.DataFrame:
-    """Per 1,000 residents and year, in Texas cities, turned so that a positive margin is the freer choice. Places count by their residents, 100,000 at most."""
+    """Per 1,000 residents and year, in Texas cities, turned so that a positive margin is the freer choice. Places count by their residents, 100,000 at most.
+    Years in which a city's police sent in too few reports (`too_low`) are left out; the numbers with every year stand beside them."""
     a = v[v["usable"] & v["mechanism"].eq("alcohol") & v["state"].eq("TX")]
     a = flip(a, a["title"].fillna("").str.contains("yes=prohibits", regex=False)).reset_index(drop=True)
     t = pd.read_parquet(TABLES / "tx_crashes.parquet")
     t = t[t["population"] >= 100]
     a["people"] = a["gov_id"].map(t.groupby("gov_id")["population"].median()).clip(upper=100_000) / 1000
     rows = []
-    for c, name in CRASHES.items():
-        s = Series(t.assign(rate=1000 * t[c].astype(float) / t["population"]), "rate", "year", monthly=False, log=False)
+    for (c, name), (years, d) in product(CRASHES.items(), (("", t[~t["too_low"]]), (EVERY_YEAR, t))):
+        s = Series(d.assign(rate=1000 * d[c].astype(float) / d["population"]), "rate", "year", monthly=False, log=False)
         level = s.window_mean(a["gov_id"], a["date"], -3, -1, need=2)
         for after, when in (((1, 3), "years 1 to 3"), ((-6, -4), f"three {BEFORE}")):
             d = ready(a.assign(y=winsor(s.window_change(a["gov_id"], a["date"], (-3, -1), after, need=2))), "y", ["people"])
             r = rd(d.assign(w=d["w"] * d["people"]), "y")
             ok = np.isfinite(level) & a["people"].notna()
-            rows.append(dict(sample=f"{ALCOHOL}, Texas", what=f"{name} per 1,000 residents, {when}", **r, smallest_detectable=POWER * r["se"], usual=float(np.average(level[ok], weights=a.loc[ok, "people"]))))
+            rows.append(dict(sample=f"{ALCOHOL}, Texas", what=f"{name} per 1,000 residents, {when}{years}", **r, smallest_detectable=POWER * r["se"], usual=float(np.average(level[ok], weights=a.loc[ok, "people"]))))
     return pd.DataFrame(rows)
 
 
