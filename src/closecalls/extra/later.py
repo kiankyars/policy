@@ -148,6 +148,7 @@ def groups(v: pd.DataFrame) -> dict:
 
 
 def estimates(v: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    freer(v[v["usable"] & v["mechanism"].eq("alcohol")])                 # stops here, before the long part, if a title does not say what a yes does
     g = groups(v)
     jobs, tests = [], []
     for who in ("school bonds", "other new school taxes"):

@@ -213,7 +213,7 @@ goes with them is in the same commit.
   years and only agencies with a full year of reports.
 - **A site that answers its robots file with an error of the 400 kind,** other than "not allowed" or "too many requests", is taken to have none, as the
   [standard for these files](https://www.rfc-editor.org/rfc/rfc9309.html) says. Before, only "not found" counted that way.
-- **Road crashes in Texas (4c):** 901 of 27,302 city-years are marked in the table, because the city's police clearly sent in too few reports. The marks
+- **Road crashes in Texas (4c):** 897 of 27,298 city-years are marked in the table, because the city's police clearly sent in too few reports. The marks
   come from the counts alone. The numbers leave these years out, and the ones with every year stand beside them.
 - **Rules that places chose (4d):** only cities, towns, townships and villages count, and school districts for the school week. A county's rule often holds only outside its
   cities. A place that has the rule already, takes it up within the years counted, or is listed without a date is nobody's look-alike. A smoke-free law
@@ -260,5 +260,13 @@ goes with them is in the same commit.
 
 - **Cannabis shops in New Jersey:** 18 towns refuse shops according to one list of the state, while its list of licensed businesses has a shop there. They are left out, on both sides.
 - **A part of a rule.** The lists also name places that have only a part of the rule: smoke-free offices, a network that belongs to a union of towns, a mere ceiling on parking. Such a place is
-  nobody's look-alike. The list on zoning is different. It also names places that turned a reform down or have not decided yet, and these may be look-alikes.
+  nobody's look-alike. The list on zoning is different. It also names places that turned a reform down or have not decided yet, and these may be look-alikes. A place that only
+  passed a plan, or a reform of another kind, is on neither side.
 - **First a small step, then the full rule.** Then the day of the full rule counts.
+- **A county's smoke-free law** often holds in the cities of the county too. Such a city has the rule from that day. It is nobody's look-alike, and its own later law is not new.
+- **Public networks:** the ones that serve homes decide. A third of the owners' networks reach only public buildings or businesses. They are shown apart.
+- **Parking cuts that only let car chargers count as parking spaces** are not a reform of parking. New Jersey asked them of every town. They are left out, on both sides.
+- **Homes below market price: no list.** The host of the network's map does not let programs read its rules, and we take that as a no. So seven rules remain, and seven deciding numbers.
+- **The trial without real answers was not blind.** The code can be tried with the rule dealt out by lot. A second reviewer found, on made-up data, that a part of the real
+  difference showed in that trial: places that took up the rule soon afterwards were dropped only if the lot had not picked them. This was repaired before the code was run on
+  any of the lists. A made-up difference of 5% no longer shows in the trial and is found in the real mode.

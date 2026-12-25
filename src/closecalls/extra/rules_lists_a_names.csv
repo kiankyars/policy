@@ -1,0 +1,35 @@
+state,county,name,gov_id,leaves_open,why
+NJ,Atlantic,Egg Habor City,M3420350,,misprint for Egg Harbor City
+NJ,Bergen,South Hacksensack,M3468970,,misprint for South Hackensack
+NJ,Essex,South Orange,M3469270,,the government is called South Orange Village
+NJ,Hudson,Frenchtown,M3425350,,printed under Hudson; the only Frenchtown lies in Hunterdon County
+NJ,Mercer,Highstown Borough,M3431620,,misprint for Hightstown
+NY,Cayuga,Village of Morava,M3648296,,misprint for Moravia
+NY,Suffolk,Village of The Branch,M3677519,,the census calls it Branch
+NY,Westchester,Town of Mount Kisco,,,town and village are one government; the village has its own row
+NY,Westchester,Town of Scarsdale,,,town and village are one government; the village has its own row
+MI,Jackson,Henriette Township,M2637700,,misprint for Henrietta
+MI,Monroe,"Estrel Beach, Village of",M2626460,,misprint for Estral Beach
+MI,Washtenaw,"Manchester, Village of",M2650660,,the village has since become a city
+MI,Oakland,Orchard Lake,M2661020,,the city is called Orchard Lake Village
+MI,Oakland,Southfeild Township,M2674920,,misprint for Southfield
+MI,Wayne,Browstown Charter Township,M2611220,,misprint for Brownstown
+MI,Wayne,Grosse Pointe Shores,M2682453,,the city is called Village of Grosse Pointe Shores
+MI,Huron,Rubicon Townshihp,M2670140,,misprint for Township
+MI,Midland,Edenwille Township,M2624830,,misprint for Edenville
+MI,Midland,Mt Haley Township Ordinance,M2655940,,one word too many
+MI,Allegan,Village of Douglas,M2622740,,the village is a city today
+MI,Mason,Edin Township,M2624820,,misprint for Eden
+MI,Chippewa,Drummond Island Township,M2623080,,the census calls it Drummond
+MI,Lapeer,Imlay,M2640320,,Imlay Township has its own row and Imlay City is the only other place of that name
+MI,Ottawa,Hart,,,there is no Hart in Ottawa County; the city in Oceana County has its own row
+MI,Iron,Iron,,M2640980;M2641000,could be the city or the township of Iron River
+MI,Marquette,Charter Township,,M2614540,a name is missing; it stands where Champion Township would stand and Marquette Township has its own row
+PA,Adams,Huntingdon Township,M4236424,,misprint for Huntington
+PA,Allegheny,Mt. Lebanon Township,M4251794,,the municipality of Mount Lebanon
+PA,Allegheny,Town of McCandless,M4245900,,the census calls it a township
+PA,Berks,Borough of Sinking Springs,M4270880,,misprint for Sinking Spring
+PA,Clinton,East Keating Township,,,not in the census list of governments
+PA,Cumberland,North Newtown Township,M4255248,,misprint for North Newton
+PA,Erie,Summitt Township,M4275208,,misprint for Summit
+PA,Philadelphia,City of Philadelphia,M4260000,,the census has no county of that name

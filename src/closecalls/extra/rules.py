@@ -9,9 +9,12 @@ close in size, home values and trend. Fixed here, before the real run, where the
 
 - Cities, towns, townships and villages only, and school districts for the school week. A county's rule often holds only outside its cities.
 - A place that has the rule already, takes it up within the years counted, or is on the list without a date, is nobody's look-alike.
-- So is a place that the list names with a part of the rule only: a smoke-free law for offices, a network of a union of towns, a mere ceiling on parking.
+- So is a place that the list names with a part of the rule only: a smoke-free law for offices, a network of a union of towns, a mere ceiling on parking,
+  a cut in parking that only counts car chargers, a plan for new zoning that is no rule yet.
 - A smoke-free law counts if both restaurants and bars were smoke-free, from the later of the two days, and if the state had no such law of
-  its own within the three years that follow.
+  its own within the three years that follow. A county's law that holds in its cities too counts as theirs: such a city is nobody's look-alike, and
+  its own later law is not new.
+- A public network counts if it serves homes. Networks for public buildings and businesses alone are shown apart.
 - The first school year with four days is year 1, so the last one with five days is the base.
 - Neighbors share a housing market, and places that chose a rule often lie close together. So the intervals let all places of a county move together.
 """
@@ -38,6 +41,7 @@ from .later import TABLES
 FOLDERS = [ROOT / "data" / "extra" / "rules", PRIVATE / "rules"]
 CELL = ["state", "gov_type", "date"]
 UNSURE = "has a shop with this town as its place"        # New Jersey: refused by one of the state's lists, but another one has a shop there. On neither side.
+CHARGERS = "only for chargers of electric cars"          # asked of every town by New Jersey's law. No reform of parking, but the town is nobody's look-alike.
 
 
 @dataclass
@@ -65,8 +69,9 @@ class Rule:
     kinds: tuple[str, ...] = ("municipality", "township")
     pick: str | None = None                       # a column that must be 1 for the rule in its strict sense; the rest is shown as "a smaller reform"
     by_state: bool = False
+    rest: str = "smaller reforms"                 # what the others are called
     listed: bool = False                          # the list names every place of the state, yes or no
-    zero_is_no: bool = False                      # the list also names places that turned the rule down or have not decided
+    says_no: tuple[str, ...] = ()                 # answers in the list that are a real no, so that the place may be a look-alike
 
 
 RULES = {
@@ -74,19 +79,19 @@ RULES = {
     "casino_refused": Rule("A small casino refused", [HOME3, HOME5], listed=True),
     "smoke_free": Rule("Bars and restaurants smoke-free", [HOME3, SHOPS]),
     "parking": Rule("No parking spaces required", [HOMES, HOME3], pick="full"),
-    "zoning_reform": Rule("Zoning opened for more homes", [HOMES, HOME3], zero_is_no=True),
-    "below_market_homes": Rule("Some new homes must be sold or rented below market price", [HOMES, HOME3], pick="required"),
-    "public_broadband": Rule("A public broadband network", [HOME3, JOBS]),
+    "zoning_reform": Rule("Zoning opened for more homes", [HOMES, HOME3], says_no=("refused", "not decided")),
+    "public_broadband": Rule("A public broadband network", [HOME3, JOBS], pick="serves_homes", rest="networks that serve no homes"),
     "four_day_week": Rule("School four days a week", [SCORES, HOME3], kinds=("school_district",), listed=True),
 }
 
 
 def read_list(rule: str) -> pd.DataFrame:
-    f = next(p / f"{rule}.csv.gz" for p in FOLDERS if (p / f"{rule}.csv.gz").exists())
-    t = pd.read_csv(f, dtype={"gov_id": str}, low_memory=False)
+    """One list, from the public folder, the private one, or both (cannabis shops: Michigan's part is not shared)."""
+    t = pd.concat([pd.read_csv(p / f"{rule}.csv.gz", dtype={"gov_id": str}, low_memory=False) for p in FOLDERS if (p / f"{rule}.csv.gz").exists()], ignore_index=True)
     t["date"] = pd.to_datetime(t["date"], errors="coerce")
-    unsure = t["detail"].astype(str).str.contains(UNSURE, regex=False)
-    return t[t["gov_id"].notna() & ~unsure]
+    says = lambda words: t["detail"].astype(str).str.contains(words, regex=False)
+    t.loc[says(CHARGERS), "adopted"] = 0
+    return t[t["gov_id"].notna() & ~says(UNSURE)]
 
 
 def smoke_free(t: pd.DataFrame) -> pd.DataFrame:
@@ -97,11 +102,21 @@ def smoke_free(t: pd.DataFrame) -> pd.DataFrame:
     return t[~late]
 
 
-def adopters(rule: str, t: pd.DataFrame) -> pd.DataFrame:
+def from_the_county(t: pd.DataFrame, g: pd.DataFrame) -> pd.DataFrame:
+    """A county's law that also holds in its cities and towns, as one row for each of them."""
+    if "whole_county" not in t:
+        return pd.DataFrame(columns=["gov_id", "adopted", "date"]).astype({"date": "datetime64[ns]"})
+    law = t[t["whole_county"].eq(1)].merge(load_govs().drop_duplicates("gov_id")[["gov_id", "county_fips"]], on="gov_id")
+    return law[["county_fips", "adopted", "date"]].merge(g[["gov_id", "county"]], left_on="county_fips", right_on="county")[["gov_id", "adopted", "date"]]
+
+
+def adopters(rule: str, t: pd.DataFrame, county: pd.DataFrame) -> pd.DataFrame:
     """One row per place: when it took up the rule, in its strict sense if it ever did, else in a smaller one (missing where the list has no date)."""
     yes = t[t["adopted"].eq(1) & t["gov_id"].str[0].isin(["M", "S"])]
     if rule == "smoke_free":
         yes = smoke_free(yes)
+        had = pd.to_datetime(yes["gov_id"].map(county[county["adopted"].eq(1)].groupby("gov_id")["date"].min().to_dict()))
+        yes = yes[~(had < yes["date"])]
     strict = yes[RULES[rule].pick].fillna(0).eq(1) if RULES[rule].pick else pd.Series(True, index=yes.index)
     return yes.assign(strict=strict).sort_values(["strict", "date"], ascending=[False, True]).drop_duplicates("gov_id")[["gov_id", "date", "strict"]]
 
@@ -109,21 +124,24 @@ def adopters(rule: str, t: pd.DataFrame) -> pd.DataFrame:
 def candidates(rule: str, t: pd.DataFrame) -> pd.DataFrame:
     """Every place that could be compared: those with the rule on their own date, and at each such date the other places of the same state and kind."""
     r = RULES[rule]
-    yes, any_rule = adopters(rule, t), t[t["adopted"].eq(1)].groupby("gov_id")["date"].agg(since="min", undated=lambda d: d.isna().any())
     g = load_govs().drop_duplicates("gov_id")
     g = g[g["kind"].isin(r.kinds)][["gov_id", "state", "kind", "county_fips"]].rename(columns={"kind": "gov_type", "county_fips": "county"})
     g["county"] = g["county"].fillna(g["gov_id"])
     if r.listed:
         g = g[g["gov_id"].isin(t["gov_id"])]
+    county = from_the_county(t, g)
+    yes, known = adopters(rule, t, county), pd.concat([t, county], ignore_index=True)
+    any_rule = known[known["adopted"].eq(1)].groupby("gov_id")["date"].agg(since="min", undated=lambda d: d.isna().any())
     d = yes[yes["date"].notna()].merge(g, on="gov_id")
     d["date"] = d["date"].dt.to_period("M").dt.to_timestamp()                            # look-alikes are taken at the same month
     others = d[["state", "gov_type", "date"]].drop_duplicates().merge(g, on=["state", "gov_type"])
-    partly = set() if r.listed or r.zero_is_no else set(t.loc[t["adopted"].ne(1), "gov_id"])
+    a_no = known["answer"].isin(r.says_no) if r.says_no else pd.Series(False, index=known.index)
+    partly = set() if r.listed else set(known.loc[known["adopted"].ne(1) & ~a_no, "gov_id"])
     others = others[~others["gov_id"].isin(set(any_rule.index[any_rule["undated"]]) | partly)]
     since = others["gov_id"].map(any_rule["since"])                                      # the first rule of any size, also one that came with the state's law
     others["free_years"] = ((since - others["date"]).dt.days / 365.25).fillna(99.0)      # years until the place takes up the rule itself
     others = others[others["free_years"] > 2.9]
-    return pd.concat([d.assign(adopted=1), others.assign(adopted=0, strict=False)], ignore_index=True)
+    return pd.concat([d.assign(adopted=1, free_years=99.0), others.assign(adopted=0, strict=False)], ignore_index=True)
 
 
 def homes(q: pd.DataFrame, years: set[int]) -> dict:
@@ -178,8 +196,12 @@ def deal_anew(q: pd.DataFrame, seed: int) -> pd.DataFrame:
     return q.assign(adopted=(rank <= q.groupby(CELL)["adopted"].transform("sum")).astype(int), strict=True)
 
 
-def compare(d: pd.DataFrame, o: Outcome) -> dict:
-    d = d[(d["adopted"] == 1) | (d["free_years"] > o.years - 0.1)]
+def compare(d: pd.DataFrame, o: Outcome, seed: int | None = None) -> dict:
+    """With a seed, who has the rule is dealt out anew. That comes after the places that take it up within the years counted are dropped: dropping only
+    those among the undrawn would let a part of the real difference show in the trial."""
+    d = d[d["free_years"] > o.years - 0.1]
+    if seed is not None:
+        d = deal_anew(d, seed)
     m, _ = match_att(d[d["adopted"] == 1], d[d["adopted"] == 0], o.y, o.match, CELL, extra=(o.early,), area="county")
     out = dict(chose=int((d["adopted"] == 1).sum()), n_matched=m["n_matched"], n_twins=m.get("n_twins", 0))
     if "est" not in m:
@@ -203,14 +225,12 @@ def reading(r) -> str:
 def one_rule(key: str, blind: bool, seed: int) -> list[dict]:
     r = RULES[key]
     q = with_outcomes(candidates(key, read_list(key)), r)
-    if blind:
-        q = deal_anew(q, seed)
     groups = [("", q[(q["adopted"] == 0) | q["strict"]])]
-    if r.pick and not blind:
-        groups.append(("smaller reforms", q[(q["adopted"] == 0) | ~q["strict"]]))
+    if r.pick:
+        groups.append((r.rest, q[(q["adopted"] == 0) | ~q["strict"]]))
     if r.by_state:
         groups += [(s, q[q["state"].eq(s)]) for s in sorted(q["state"].unique())]
-    return [dict(rule=key, name=r.name, who=who, outcome=o.name, decides=i == 0 and who == "", **compare(d, o)) for who, d in groups for i, o in enumerate(r.outcomes)]
+    return [dict(rule=key, name=r.name, who=who, outcome=o.name, decides=i == 0 and who == "", **compare(d, o, seed if blind else None)) for who, d in groups for i, o in enumerate(r.outcomes)]
 
 
 def results(blind: bool, seed: int = 20261225, workers: int = 3) -> pd.DataFrame:

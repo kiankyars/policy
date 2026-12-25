@@ -9,6 +9,7 @@ LISTS = {                                           # source: (rank, name for th
     "in_referendums": (0, "Indiana, state election division"),
     "id_questions": (0, "Idaho, secretary of state"),
     "ut_questions": (0, "Utah, state results site"),
+    "al_counties": (0, "Alabama, secretary of state"),
     "il_counties": (1, "Illinois, counties"),
     "mi_counties": (1, "Michigan, counties"),
     "fl_counties": (1, "Florida, counties"),

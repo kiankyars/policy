@@ -277,14 +277,45 @@ def test_who_can_be_a_look_alike(monkeypatch):
     chose = q[q["adopted"] == 1].set_index("gov_id")
     assert chose["strict"].to_dict() == {a: True, b: True, c: False, f: True}
     assert chose.at[f, "date"] == pd.Timestamp("2018-09-01")    # the day of the full reform, not of the smaller one before it
-    monkeypatch.setitem(rules.RULES, "parking", replace(rules.RULES["parking"], zero_is_no=True))
-    assert e in set(rules.candidates("parking", t).query("adopted == 0")["gov_id"])
+    monkeypatch.setitem(rules.RULES, "parking", replace(rules.RULES["parking"], says_no=("refused",)))
+    said = lambda what: set(rules.candidates("parking", t.assign(answer=what)).query("adopted == 0")["gov_id"])
+    assert e in said("refused") and e not in said("a plan")     # turned it down: a real no; only planned it: neither
 
 
 def test_dealing_the_rule_out_anew_keeps_the_numbers():
     q = pd.DataFrame({"state": ["OH"] * 10 + ["PA"] * 10, "gov_type": "municipality", "date": pd.Timestamp("2015-06-01"), "adopted": [1, 1, 1] + [0] * 7 + [1] + [0] * 9})
     new = rules.deal_anew(q, 1)
     assert new.groupby("state")["adopted"].sum().to_dict() == {"OH": 3, "PA": 1} and not new["adopted"].equals(q["adopted"])
+
+
+def test_the_trial_with_dealt_out_rules_shows_nothing_of_the_real_difference():
+    r = np.random.default_rng(5)
+    n = 600
+    q = pd.DataFrame({"gov_id": [f"M{i}" for i in range(n)], "state": "OH", "gov_type": "municipality", "county": [f"c{i % 60}" for i in range(n)], "date": pd.Timestamp("2015-06-01"), "size": r.normal(size=n), "w": 1.0})
+    q["adopted"], q["strict"] = (r.random(n) < 0.5).astype(int), True
+    q["free_years"] = np.where(q["adopted"] == 1, 99.0, np.where(r.random(n) < 0.2, 3.5, 99.0))              # some of the others take the rule up after three and a half years
+    q["y"], q["early"] = 0.05 * q["adopted"] + 0.05 * (q["free_years"] == 3.5) + r.normal(0, 0.02, n), r.normal(0, 0.02, n)
+    o = rules.Outcome("home values", "y", "early", ["size"], 5)
+    real, trials = rules.compare(q, o), [rules.compare(q, o, seed)["est"] for seed in range(12)]
+    assert 4 < real["est"] < 6 and real["n_matched"] > 200
+    assert abs(np.mean(trials)) < 0.4
+
+
+@needs_govs
+def test_a_countys_smoke_free_law_holds_in_its_towns(monkeypatch, tmp_path):
+    from closecalls.geo import load_govs
+    pd.DataFrame({"state": ["WV"], "restaurants_date": [None], "bars_date": [None]}).to_csv(tmp_path / "smoke_free_states.csv", index=False)
+    monkeypatch.setattr(rules, "FOLDERS", [tmp_path])
+    g = load_govs().drop_duplicates("gov_id")
+    g = g[(g["state"] == "WV") & (g["kind"] == "municipality")]
+    inside = g[g["county_fips"] == g["county_fips"].value_counts().index[0]]
+    fips, (own_later, other) = inside["county_fips"].iloc[0], inside["gov_id"].head(2)
+    outside, free = g.loc[g["county_fips"] != fips, "gov_id"].head(2)
+    t = pd.DataFrame({"gov_id": [f"C{fips}", own_later, outside], "state": "WV", "adopted": 1, "whole_county": [1, 0, 0], "date": pd.to_datetime(["2008-03-01", "2012-05-01", "2007-02-01"])})
+    q = rules.candidates("smoke_free", t)
+    assert q[q["adopted"] == 1]["gov_id"].tolist() == [outside]      # the town inside the county already had the rule when it passed its own law
+    look_alikes = set(q[q["adopted"] == 0]["gov_id"])
+    assert free in look_alikes and not {own_later, other} & look_alikes
 
 
 def test_the_words_for_a_rule():

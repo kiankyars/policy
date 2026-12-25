@@ -1,7 +1,6 @@
 """The estimator must recover effects we planted, and must not find effects we did not."""
 import numpy as np
 import pandas as pd
-import pytest
 
 from closecalls.rd import influence, joint, per_unit, fdr, government_day_weights, rd, scramble
 
