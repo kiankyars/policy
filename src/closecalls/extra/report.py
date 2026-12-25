@@ -153,7 +153,8 @@ def later_part(read) -> list[str]:
     return out + ["", "In the spread between the districts of a state. 0.1 would lift a middle district past about 4 in 100 others.", "", table(cells(t[scores], 2), heads), "",
                   "## 4. Police", "", f"{change_words('Full-time officers in years 1 to 3 after a narrowly passed tax or bond for police', r, ' percent')}" + ("" if missing(r) else f" The five tests: {good('new money for police', 'Full-time officers, years 1 to 3')}."), "",
                   table(cells(t[police], 1), heads), "", "In percent of the average of before and after, less the state's average change. A force that closes leaves the FBI's tables, and so does one that only stops reporting. "
-                  "The row with closed forces counts each one that left for good as closed, if its crimes are no longer printed either. So the truth should lie between the two rows on officers.", "",
+                  "The row with closed forces counts each one that left for good as closed, if its crimes are no longer printed either. So the truth should lie between the two rows on officers. "
+                  "The FBI's books of 2004 to 2009 are closed to programs. So outside California officers can be followed only after votes of 1997 to 2001 and 2012 to 2017. The rows on the years before a vote also hold votes of other years.", "",
                   "## 5. Alcohol sales", "", f"{change_words('Violent crimes per 1,000 residents and year in years 1 to 3 after a place narrowly allowed the sale of alcohol, or more kinds of it', crime, '')} The usual number is "
                   f"{crime.usual:.1f}. Added late and meant as a hint: nothing is decided here.", "",
                   table([[c[1], f"{r.usual:.1f}", *c[2:]] for c, r in zip(cells(t[alcohol], 2), t[alcohol & t["est"].notna()].itertuples())], ["What", "Usual number", *heads[2:]]), "",

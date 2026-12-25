@@ -266,6 +266,7 @@ goes with them is in the same commit.
 - **Closed police forces:** of about 2,300 forces that leave the list of officers for good, about 1,000 are still in the list of crimes. They have not closed. The row that counts closed forces now takes only
   those that are gone from both.
 - **The FBI's books of 2004 to 2009** stand on a server that is closed to programs. So outside California only votes of 1997 to 2001 and of 2012 to 2017 can tell something about officers.
+  The check on the years before a vote stays as planned. It also takes in votes of other years, for which only the years before are on file.
 
 **Settled when the lists of rules arrived** (4d), before any of them was set beside an outcome.
 

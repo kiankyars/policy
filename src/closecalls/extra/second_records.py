@@ -2,7 +2,7 @@
 
     python -m closecalls.extra.second_records              how often the two records agree, list by list
     python -m closecalls.extra.second_records --unblind    also the study's main number with the second record's votes put in
-    python -m closecalls.extra.second_records --pairs      find the pairs again, for all lists of the study and all new ones
+    python -m closecalls.extra.second_records --pairs      find the pairs again, for all lists of the study and all new ones, or only for the new lists named after it
 
 common.compare finds the pairs by place, day and kind of question or by the amount, and never by looking at the yes share. They lie in
 data/extra/second_source, or in data/interim/extra/second_source where one of the two lists may not be passed on. Some second records
@@ -27,7 +27,7 @@ APART = 0.1                                       # points: more than rounding
 WORTH_SAYING = 0.4                                # percent: half of the main number's error bar, fixed in the plan
 
 
-def find_pairs() -> None:
+def find_pairs(only: list[str] | None = None) -> None:
     """Each list of the study beside each new list of the same states, and lists beside each other, the study's or new ones, where two of them cover the
     same votes. The second record is the one from the better source. New Jersey's pairs with LandVote were read by eye: its counties seldom print the amount."""
     link = ["gov_id", "linked", "link_how"]
@@ -39,6 +39,8 @@ def find_pairs() -> None:
         jobs += [(f"{a}_vs_{b}", ours, d, not shared) for a, ours in study[study["state"].isin(d["state"].unique())].groupby("source") if (a, b) != ("landvote", "nj_counties")]
         jobs += [(f"{a}_vs_{b}", ours, d, not shared or not (PUBLIC / f"{a}.csv.gz").exists()) for a, ours in new[new["state"].isin(d["state"].unique())].groupby("source") if LISTS[a][0] > LISTS[b][0]]
     for name, ours, other, private in jobs:
+        if only and not set(only) & set(name.split("_vs_")):
+            continue
         compare(ours, other.drop(columns=link, errors="ignore"), name, private=private)
 
 
@@ -107,10 +109,10 @@ def main_number(p: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--unblind", action="store_true")
-    ap.add_argument("--pairs", action="store_true")
+    ap.add_argument("--pairs", nargs="*", metavar="LIST")
     a = ap.parse_args(argv)
-    if a.pairs:
-        return find_pairs()
+    if a.pairs is not None:
+        return find_pairs(a.pairs)
     folder = RESULTS / "extra" / "real"
     folder.mkdir(parents=True, exist_ok=True)
     p, t = pairs(), traced()

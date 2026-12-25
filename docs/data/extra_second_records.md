@@ -12,6 +12,9 @@
 
 - `ma_dls_town_reports.csv`: Massachusetts tax votes beside the yearly reports that the towns printed themselves, read on archive.org. The votes were drawn by lot.
 - `ny_nysed_districts_and_radio.csv`: New York school budgets beside the pages of two school districts and the election pages of WXXI, a radio station in Rochester.
+- `ct_local_town_returns.csv`: Connecticut's town votes beside the towns' own yearly reports, returns and council papers. The votes were drawn by lot.
+- `ri_local_newspaper.csv`: one vote in Rhode Island beside the count that a newspaper, The Day, printed.
+- `tx_brb_comptroller.csv`: the bond votes of the Texas Bond Review Board beside the [list of local bond elections](https://assets.comptroller.texas.gov/bradi/HB103DataExport.csv) of the state's comptroller. That list names the winner and no counts, and holds few votes from before 2015. The study had already used it to look up some doubtful cases.
 - `nj_counties_school_boards_association.csv`: the new list of New Jersey's counties beside the results that the state's School Boards Association lists. The association's own site turns programs away, so these results come from what a search engine shows of it.
 
 **Who was right.** The files named `*_traced.csv` cover pairs that differ. For each one an agent looked at both originals, or at a third source, and wrote down who was right and how this is known. `study right` and `second right` speak for themselves, `cannot tell` means that no better source was found, and `both right` that the two rows are different questions or different counts of the same one.

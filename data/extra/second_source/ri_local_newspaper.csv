@@ -1,0 +1,2 @@
+gov_id,date,source_ref,title,yes,no,yes_share,passed,amount,vote_id,source,gov_name,threshold,margin,source_ref_2,title_2,yes_2,no_2,yes_share_2,passed_2,amount_2,how,points_apart,same_winner
+M4470880,2016-11-08,2016/tiverton.json contest 720,TIVERTON CASINO,4334.0,3967.0,52.21057703891098,True,,ri_local-721d50d457,ri_local,Tiverton,50.0,2.2105770389109765,The Day: Tiverton 2016-11-08 4305-3939,TIVERTON CASINO,4305,3939,52.219796215429405,True,,one question in each,0.009219176518428185,True
