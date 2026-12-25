@@ -114,6 +114,28 @@ study's two numbers on road deaths with the fresh votes added.
 
 **What decides.** Nothing. Like the study's own side questions these are hints. We say how small a change could have been seen.
 
+## 4c. Who lives and works there, and road crashes in Texas (added the same evening, before any of these data were downloaded)
+
+The first search had set these sources aside, because no question of the study needed them. Here are the questions that go with them. They decide nothing. Like the study's
+own side questions they are hints.
+
+**Incomes, jobs, businesses and rents.** Do richer people move in after a yes? Do jobs, shops or rents change? The data are open and come by ZIP area: income tax returns
+(IRS, 1998 to 2023 without 1999, 2000 and 2003), jobs and businesses (Census Bureau, ZIP Code Business Patterns, from 1994), and asking rents (Zillow, from 2015).
+A place gets the average of its ZIP areas, weighted by where its residents live, as with home values. The five numbers are income per tax return, the
+number of tax returns (which stands for households), jobs, businesses and rents. Years without a file are filled in by a straight line between their neighbors.
+
+- The change from the year before the vote to three years after it, in percent, less the average change of the state's places of the same kind, adjusted for the change
+  over the three years before the vote. New taxes and bonds, old and fresh votes together, and school bonds alone.
+- The same for the three years before the vote without the adjustment, which should show nothing.
+- Ten comparisons, so the smallest q-value (the share of false alarms to expect among such findings) is given beside them.
+
+**Road crashes in Texas.** The study asked whether deaths on the road change after a place allows alcohol, and could have seen only a very large change, because deaths
+are rare. The Texas Department of Transportation counts all crashes, and those with a driver who had been drinking, by city, from 2003. Texas holds a large part of the votes on alcohol.
+
+- Crashes with a drinking driver, and all crashes with an injury, per 1,000 residents and year: years 1 to 3 after the vote against years 3 to 1 before it, positive margin = the freer
+  choice, less the average change of the state's cities. Cities count by their residents, 100,000 at most.
+- The same for years 6 to 4 before, which should show nothing.
+
 ## 5. The data of the published study
 
 Its authors find that home prices are 4.2% higher five to eight years after a school bond. With their method, our votes show a like gain, and all of it
@@ -157,6 +179,9 @@ goes with them is in the same commit.
 - **Officers and crimes after votes on police money** are in percent of the average of before and after. A police force that is founded or closed then counts
   as 200 percent and not as infinity. As in the study, the average change of the state's places of the same kind is taken off. A window counts if two
   of its three years are on file. A place with several police agencies gets the one with the most officers.
+- **Officers and crimes come from the FBI's printed yearly tables** and from California's own files, not from the FBI's bulk files as section 4 says. The FBI's data
+  site refuses to show its robots file, and our rule takes that as a no. The printed tables stand on another site of the FBI, which lets programs in. They hold fewer
+  years and only agencies with a full year of reports.
 - **A site that answers its robots file with an error of the 400 kind,** other than "not allowed" or "too many requests", is taken to have none, as the
   [standard for these files](https://www.rfc-editor.org/rfc/rfc9309.html) says. Before, only "not found" counted that way.
 - **The words of the report** were written before the results. `src/closecalls/extra/report.py` picks "agree" or "disagree" by the rule above.
