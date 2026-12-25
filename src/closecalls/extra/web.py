@@ -21,6 +21,7 @@ from ..geo import RAW
 DIR = RAW / "extra"
 AGENT = "natural-experiments-research/0.1"
 NAMES = ("*", "claude-user")
+SHUT = "*" * 1000                                 # "do not give this to an AI" (Content-Signal: ai-input=no) outweighs any "Allow: /" beside it
 PAUSE = 2.0                                       # seconds between two requests to one host, unless its rules ask for more
 
 
@@ -54,7 +55,7 @@ def _parse(text: str) -> list[tuple[set[str], list[tuple[bool, str]], float]]:
             open_ = False
             pause = max(pause, float(re.sub(r"[^\d.]", "", value) or 0))
         elif key == "content-signal" and re.search(r"ai-input\s*=\s*no", value, re.I):
-            rules.append((False, "/"))
+            rules.append((False, SHUT))
     return groups + ([(names, rules, pause)] if names else [])
 
 
@@ -76,7 +77,9 @@ def rules(host: str) -> tuple[list, str]:
     text = f.read_text(encoding="utf8", errors="replace") if f.exists() else ""
     if code == "200" and not re.search(r"<html|<!doctype", text[:2000], re.I):
         return _parse(text), "read"
-    if code in ("404", "410") or code == "200":                       # 200 with a web page: the site has no such file
+    # 200 with a web page, or "bad request" from a file store: the site has no such file. RFC 9309 (2.3.1.3) reads every answer from 400 to 499
+    # that way. We are stricter: 401, 403 and 429 count as a no.
+    if code in ("400", "404", "410") or code == "200":
         return [], "none"
     return [], f"no answer ({code} {kind})"
 
@@ -129,7 +132,7 @@ def get(url: str, out: Path, *args: str, pause: float | None = None, seconds: in
     if code != 200 or size < least:
         part.unlink(missing_ok=True)
         raise ValueError(f"{code}, {size} bytes from {url} {kind[:120]}")
-    if size < 400_000 and re.search(rb"(captcha|cf-challenge|Just a moment\.\.\.|awsWafCookie|_Incapsula_Resource|Radware Bot Manager)", part.read_bytes()[:60_000], re.I):
+    if size < 400_000 and re.search(rb"(captcha|cf-challenge|Just a moment\.\.\.|awsWafCookie|_Incapsula_Resource|Radware Bot Manager|request is being verified)", part.read_bytes()[:60_000], re.I):
         part.unlink()
         raise Refused(f"a check for browsers at {url}")
     part.rename(out)

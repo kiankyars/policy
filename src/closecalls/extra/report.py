@@ -1,0 +1,134 @@
+"""Write docs/extra_sources.md from the tables in data/results/extra, in words that were fixed before any result was seen.
+
+    python -m closecalls.extra.report             from data/results/extra/real
+    python -m closecalls.extra.report --blind     from the scrambled results, printed only, to test it
+"""
+from __future__ import annotations
+
+import argparse
+
+import pandas as pd
+
+from ..analysis import RESULTS
+from ..geo import ROOT
+from ..power_note import table
+from ..report import clear, credible, interval, num
+from .fresh import GAP
+from .later import PUBLISHED
+from .sources import NAMES
+
+PLACES = {"school_district": "school districts", "municipality": "cities, towns and villages", "county": "counties", "township": "townships"}
+CUTS = {"source": "List", "state": "State", "gov_type": "Kind of place", "kind": "Kind of measure"}
+
+
+def percent(r, y="hv") -> str:
+    return f"{num(r.est, y)} ({interval(r, y)})"
+
+
+def agree_words(fresh, study, gap) -> str:
+    """The sentence that the plan's deciding number earns."""
+    head = "**The fresh votes agree with the study.**" if not clear(gap) else "**The fresh votes disagree with the study.**"
+    end = (f" The gap between the two is {percent(gap)}. Its interval holds zero. A true gap of less than about {num(gap.smallest_detectable, 'hv').lstrip('+')} would probably have gone unnoticed."
+           if not clear(gap) else f" The gap between the two is {percent(gap)}, and its interval leaves out zero.")
+    return (f"{head} On their own, {fresh.eff_left + fresh.eff_right:,.0f} close votes that played no part in the study say that a narrow yes to a new tax or bond changes home values "
+            f"after three years by {percent(fresh)}. The study says {percent(study)}.{end}")
+
+
+def change_words(what: str, r, unit: str, y: str = "") -> str:
+    said = f"{num(r.est, y, 2 if not y else None)}{unit} (95% interval {interval(r, y, 2 if not y else None)})"
+    return f"{what}: {'higher' if clear(r) > 0 else 'lower' if clear(r) < 0 else 'no clear change'}, {said}."
+
+
+def verdicts(t, by: str = "headline") -> list[str]:
+    t = t[t["verdict"].ne("not judged") & t["verdict"].notna() & t["verdict"].ne("")]
+    return [f"- {name}: {credible(g)}" for name, g in t.groupby(by, sort=False)]
+
+
+def fresh_part(read) -> list[str]:
+    n, count, tests, bonds, parts, loss = (read(f"fresh_{x}") for x in ("numbers", "count", "tests", "school_tests", "parts", "after_a_loss"))
+    row = lambda what, sample, spec="home values, 3 years": next(n[n["what"].eq(what) & n["sample"].eq(sample) & n["spec"].eq(spec)].itertuples())
+    every, school = "all new taxes and bonds", "school bonds"
+    c = count.set_index("source")
+    last = c.columns[-2:]
+    c = c[c[last[0]] > 0].sort_values(last[1], ascending=False)
+    lines = [[NAMES.get(s, s), *[f"{x:,}" for x in r]] for s, r in zip(c.index, c.to_numpy())]
+    lines.append(["**All**", *[f"**{x:,}**" for x in c.sum()]])
+    specs = n.loc[n["sample"].ne(GAP), "spec"].unique()
+    cell = lambda what, sample, spec: next((percent(r, r.y) for r in n[n["what"].eq(what) & n["sample"].eq(sample) & n["spec"].eq(spec)].itertuples()), "")
+    kinds = [(w, s) for w in (every, school) for s in specs if cell(w, "study", s)]
+    t = loss.set_index("places")
+    return ["## 1. Votes the study has never seen", "", agree_words(row(every, "fresh"), row(every, "study"), row(every, GAP)), "",
+            f"Old and fresh votes together say {percent(row(every, 'together'))}. For school bonds alone the fresh votes say {percent(row(school, 'fresh'))}, the study {percent(row(school, 'study'))}, "
+            f"both together {percent(row(school, 'together'))}. Spending on building in the first year after a narrowly passed school bond, in percent of a year's budget: "
+            f"{num(row(school, 'fresh', 'building, year 1').est, '', 0)} on the fresh votes ({interval(row(school, 'fresh', 'building, year 1'), '', 0)}), {num(row(school, 'study', 'building, year 1').est, '', 0)} on the study's "
+            f"({interval(row(school, 'study', 'building, year 1'), '', 0)}).", "",
+            "Where the fresh votes come from, and how many each step leaves:", "", table(lines, ["List", *[x[0].upper() + x[1:] for x in c.columns]]), "",
+            table([[w, s, *[cell(w, k, s) for k in ("fresh", "study", "together", GAP)]] for w, s in kinds], ["Votes", "What", "Fresh", "Study", "Together", "Gap"]), "",
+            "Home values in percent, building in percent of a year's budget.", "",
+            "The five tests of the study on the fresh votes:", "", *verdicts(tests), *[x.replace("- ", "- school bonds, ", 1) for x in verdicts(bonds[~bonds["check"].str.startswith("the figure itself") & ~bonds["check"].str.contains(", votes of ")], "figure")], "",
+            f"**After a narrow loss.** Of {t.loc['all', 'lost']:,.0f} fresh taxes and bonds that lost by less than five points, {t.loc['all', 'won_within_3_years']:.0%} were followed by a win for the same purpose within "
+            f"three years ({t.loc['school districts', 'won_within_3_years']:.0%} in school districts, {t.loc['cities, towns and counties', 'won_within_3_years']:.0%} elsewhere).", "",
+            "By list, state and kind. These are small samples that decide nothing; one in twenty leaves out zero by chance alone.", "",
+            table([[CUTS[r.by], NAMES.get(r.group, PLACES.get(r.group, r.group)), percent(r), f"{r.eff_left + r.eff_right:,.0f}"] for r in parts[parts["est"].notna()].itertuples()], ["Cut", "Votes", "Home values, 3 years", "Votes used"]), ""]
+
+
+def records_part(read) -> list[str]:
+    a, m = read("second_records"), read("second_records_main").set_index("votes_used")
+    a = a.sort_values("votes", ascending=False)
+    total, wrong = int(a["votes"].sum()), int(a["other_winner"].sum())
+    bad = a[(a["of_them_wrong_winner"] > 0.01 * a["votes"]) & (a["votes"] >= 30)]
+    moved = m[m["worth_saying"].astype(bool)]
+    out = ["## 2. Are the study's vote lists right?", "",
+           f"**{total:,} votes of the study were found in a second record.** The winner is the same in {'every one' if not wrong else f'{1 - wrong / total:.1%}'} of them. "
+           + (f"Lists with more than one wrong winner in a hundred: {', '.join(NAMES.get(s, s) for s in bad['source'])}." if len(bad) else "No list has more than one wrong winner in a hundred."), "",
+           table([[NAMES.get(r.source, r.source), f"{r.votes:,.0f}", f"{r.other_winner:.0f}", f"{r.of_them_wrong_winner:.0f}", f"{r.within_a_tenth:.0%}", f"{r.within_a_point:.0%}", f"{r.close:,.0f}", f"{r.close_other_winner:.0f}"]
+                  for r in a.itertuples()],
+                 ["List", "Votes with a second record", "Other winner", "Of these, our list is wrong", "Yes share within 0.1 point", "Within 1 point", "Votes within 5 points of the line", "Other winner there"]), "",
+           "What this does to the main number, in percent:", "",
+           table([[name[0].upper() + name[1:], percent(r, "raw"), "" if i == 0 else num(r.moves_by, "raw", 2)] for i, (name, r) in enumerate(m.iterrows())], ["Votes used", "Home values, 3 years", "Moves by"]), "",
+           f"{int(m['votes_that_differ'].iloc[0]):,} votes differ by more than 0.1 point between the two records. "
+           + ("**That moves the main number by more than half of its error bar.**" if len(moved) else "That does not move the main number by more than half of its error bar (0.4 points), the mark set in the plan."), ""]
+    return out
+
+
+def later_part(read) -> list[str]:
+    t, tests = read("later"), read("later_tests")
+    row = lambda who, what: next(t[t["sample"].eq(who) & t["what"].str.startswith(what)].itertuples())
+    good = lambda who, head: credible(tests[tests["sample"].eq(who) & tests["headline"].eq(head) & tests["verdict"].ne("not judged")])
+    out = ["## 3. Test scores", ""]
+    for years, y in (("years 1 to 4", "score_1to4"), ("years 5 to 8", "score_5to8")):
+        r = row("school bonds", f"test scores, {years}")
+        out += [f"- {change_words(f'After a narrowly passed school bond, {years}', r, '')} The published study finds +{PUBLISHED[y]:.2f}; our interval {'holds' if r.holds_published in (True, 'True') else 'leaves out'} that. "
+                f"The five tests: {good('school bonds', 'Test scores, ' + years)}."]
+    cells = lambda d, digits: [[r.sample, r.what, f"{num(r.est, digits=digits)} ({interval(r, digits=digits)})", f"{r.smallest_detectable:.{digits}f}", f"{r.eff_left + r.eff_right:,.0f}"] for r in d.itertuples() if r.est == r.est]
+    scores, police = t["what"].str.startswith("test scores"), ~t["what"].str.startswith("test scores")
+    heads = ["Votes", "What", "Effect and 95% interval", "Smallest effect it could see", "Votes used"]
+    r = row("new money for police", "full-time officers, years 1")
+    return out + ["", "In the spread between the districts of a state. 0.1 would lift a middle district past about 4 in 100 others.", "", table(cells(t[scores], 2), heads), "",
+                  "## 4. Police", "", f"{change_words('Full-time officers in years 1 to 3 after a narrowly passed tax or bond for police', r, ' percent')} The five tests: {good('new money for police', 'Full-time officers, years 1 to 3')}.", "",
+                  table(cells(t[police], 1), heads), "", "In percent of the average of before and after.", ""]
+
+
+def main(argv=None) -> str:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--blind", action="store_true")
+    a = ap.parse_args(argv)
+    folder = RESULTS / "extra" / ("blind" if a.blind else "real")
+    read = lambda name: pd.read_csv(folder / f"{name}.csv")
+    out = ["# The extra sources: what they show", "",
+           "*Written by `python -m closecalls.extra.report` from the tables in `data/results/extra/" + folder.name + "`. What is computed, and what decides, was written down in [`extra_sources_plan.md`](extra_sources_plan.md) before "
+           "the data were collected. All of it was added after the study's results were known. The study's own votes and numbers are unchanged. Intervals are 95%.*", "",
+           *fresh_part(read), *records_part(read), *later_part(read),
+           "## 5. The data of the published study", "",
+           "Not yet. The archive that holds them is closed for its winter break and expects to be back [in the week of 4 January 2027](https://support.dataverse.harvard.edu/status). "
+           "What will be computed then is in the [plan](extra_sources_plan.md).", "",
+           "## 6. Every source", "", "[`all_sources.md`](all_sources.md) lists every source that was ever tried and what became of it.", ""]
+    text = "\n".join(out)
+    if not a.blind:
+        (ROOT / "docs" / "extra_sources.md").write_text(text)
+    print(text)
+    return text
+
+
+if __name__ == "__main__":
+    main()

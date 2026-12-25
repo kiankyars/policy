@@ -170,7 +170,7 @@ def main(argv=None) -> str:
            f"Permits are homes per 1,000 people and year. The usual level is about {fact('usual level'):.0f}. The Census Bureau spreads what a census finds over the ten years before it. In a reviewer's "
            "simulations this hid 17 to 39% of a real effect on population, so the true range is wider than the interval.", "", "On other home-value data and samples:", "",
            table([[r.index_, num(r.est, r.y), interval(r, r.y), inside(r)] for r in value.rename(columns={"index": "index_"}).itertuples()], ["Home values, 3 years", "Effect", "95% interval", "Votes used"]), "",
-           LATER + " Smaller samples, and the vote lists whose websites ask AI crawlers to stay away (see [`conduct.md`](conduct.md)). In percent.", "",
+           LATER + " Smaller samples, and the vote lists whose websites turn away AI training crawlers (see [`conduct.md`](conduct.md)). In percent.", "",
            added_table(added[added["topic"].eq("Home values, 3 years")], "Home values, 3 years"), "",
            "With what other places of the same kind in the county did held constant:", "",
            added_table(extra("Home values, 3 years, neigh"), "Home values, 3 years, neighbors held constant"), ""]
@@ -245,6 +245,7 @@ def main(argv=None) -> str:
                 "The full equation finds the published gain on our votes too, but all of it hangs on Los Angeles. The method counts pupils, so this one district holds a tenth of the weight. It passed four bonds from "
                 "2002 to 2008, none of them close, and its home prices rose 40% from 2002 to 2010, against about 14% in the other districts of California. Without it the gain is gone. The intervals with Los Angeles in are "
                 "too narrow: when a reviewer swapped the price histories of similar districts, so that there was nothing to find, 44 of 54 results looked significant with Los Angeles in and 3 of 60 without. "
+                "The authors write that their own estimates also hold without weights; on our votes the gain does not. "
                 "We have not tested this on the study's own data.", "",
                 table([[name, *[cell(name, when) for when in t["when"].unique()]] for name in t["recipe"].unique()], ["Recipe", *[w.capitalize() for w in t["when"].unique()]]), ""]
     gap = lambda r, tag: "" if getattr(r, tag) != getattr(r, tag) else f"{num(getattr(r, tag), 'hv')} ({num(getattr(r, tag + '_lo'), 'hv')} to {num(getattr(r, tag + '_hi'), 'hv')})"

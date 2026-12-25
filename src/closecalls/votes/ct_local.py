@@ -4,7 +4,7 @@ Sources
   2003 to 2015  the Secretary of the State's yearly "Questions on the ballot and returns" (PDF, one per November), listed at
                 https://portal.ct.gov/sots/election-services/ballotquestions/ballot-question-archives. fetch() downloads them.
   2016 to 2025  the state's results site, https://electionhistory.ct.gov (also East Haddam's other votes from 2004 on). The site's
-                robots.txt turns away AI crawlers by name, so nothing here downloads from it: SITE_CSV below is the address of
+                robots.txt turns away AI training crawlers by name, so nothing here downloads from it: SITE_CSV below is the address of
                 its own "download" button, to be opened by a person and saved as electionhistory_2025.csv.
   2025 wording  the site has none for 2025; typed into the label table from the towns' sample ballots, in ballot order
                 (https://portal.ct.gov/sots/election-services/town-ballots/2025-general-election-sample-ballots). The order

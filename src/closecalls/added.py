@@ -21,8 +21,8 @@ from .rd import rd
 BONDS = ["bond", "debt_exclusion"]
 SCHOOL_TAXES = ["rev_property_tax", "rev_local_or_state", "rev_parent_government", "rev_sales_tax", "rev_utility_tax", "rev_income_tax", "rev_other_tax"]
 PERIODS = ((1980, 2002), (2003, 2009), (2010, 2016), (2017, 2023))
-# Vote lists whose websites let programs in but ask AI crawlers, Anthropic's among them, to stay away: see docs/conduct.md.
-ASK_AI_TO_STAY_AWAY = {"results pages of Virginia, South Carolina and Connecticut": ["va_elect", "sc_elect", "ct_local"],
+# Vote lists whose websites let programs in but turn away AI training crawlers by name, Anthropic's among them: see docs/conduct.md.
+NAME_AI_TRAINING_CRAWLERS = {"results pages of Virginia, South Carolina and Connecticut": ["va_elect", "sc_elect", "ct_local"],
                        "nor the lists of LandVote and the Ohio School Boards Association": ["va_elect", "sc_elect", "ct_local", "landvote", "oh_osba"]}
 
 
@@ -42,7 +42,7 @@ def estimates(s: pd.DataFrame) -> pd.DataFrame:
     topic = "Home values, 3 years"
     jobs = [(s[school & bond], dict(topic=topic, sample="school bonds alone", unit="%"), hv),
             (s[~(school & bond)], dict(topic=topic, sample="everything but school bonds", unit="%"), hv)]
-    jobs += [(s[~s["source"].isin(lists)], dict(topic=topic, sample=f"without the {name}" if i == 0 else name, unit="%"), hv) for i, (name, lists) in enumerate(ASK_AI_TO_STAY_AWAY.items())]
+    jobs += [(s[~s["source"].isin(lists)], dict(topic=topic, sample=f"without the {name}" if i == 0 else name, unit="%"), hv) for i, (name, lists) in enumerate(NAME_AI_TRAINING_CRAWLERS.items())]
     near = dict(y="hv_3", covs=[*ADJ, "near_3", "alone_3"])
     jobs += [(g, dict(topic="Home values, 3 years, neighboring places held constant", sample=name, unit="%"), near) for name, g in (("taxes alone", s[~bond]), ("bonds alone", s[bond]), ("Louisiana alone", s[s["state"].eq("LA")]))]
     for y, name in (("any_tax_after", "local tax revenue"), ("any_spend_after", "total spending"), ("any_capital_after", "building and equipment")):

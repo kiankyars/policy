@@ -131,6 +131,17 @@ reach, and why.
 - No logins, no accounts, no accepting of terms, no way around checks for browsers. A source that is closed stays closed and is listed as such.
 - Whoever collects the votes does not see any outcome. The code is tried on scrambled votes and committed before the real ones are run.
 
-## Done differently
+## Done differently, and choices the plan left open
 
-Nothing yet.
+Fixed on 25 December 2026, before any of the new lists was complete and before any of them was compared with an outcome. The code that
+goes with them is in the same commit.
+
+- **Special districts are left out of the fresh votes.** Fire, library and park districts have no home values, budgets or test scores of their own in our data.
+- **The interval of the gap** uses the error bars of the two numbers and how much they lean on the same places. In 400 simulations without any gap it raised
+  a false alarm in 5% of them, as it should.
+- **Test scores:** a window counts if at least two of its four years are on file, and the base if one of its two is.
+- **Officers and crimes** are in percent of the average of before and after. A police force that is founded or closed then counts as 200 percent
+  and not as infinity. A window counts if two of its three years are on file. A place with several police agencies gets the one with the most officers.
+- **A site that answers its robots file with an error of the 400 kind,** other than "not allowed" or "too many requests", is taken to have none, as the
+  [standard for these files](https://www.rfc-editor.org/rfc/rfc9309.html) says. Before, only "not found" counted that way.
+- **The words of the report** were written before the results. `src/closecalls/extra/report.py` picks "agree" or "disagree" by the rule above.

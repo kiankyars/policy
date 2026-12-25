@@ -15,8 +15,9 @@ Ohio and Oregon, three associations in Colorado, and one article on North Dakota
 
 ## One decision that readers may see differently
 
-Some sites let programs in but tell AI crawlers, Anthropic's among them, to stay away. Our program is not a crawler that collects text for
-training, and it used its own name. But it was written and run by an AI model made by Anthropic. We did not treat these sites alike:
+Some sites let programs in but turn away, by name, the crawlers that gather text to train AI models, Anthropic's (ClaudeBot) among them. Our
+program gathers nothing for training, and it used its own name. But it was written and run by an AI model made by Anthropic. We did not treat
+these sites alike:
 
 | Site | What was taken | What became of it |
 |---|---|---|
@@ -31,6 +32,12 @@ training, and it used its own name. But it was written and run by an AI model ma
 We kept the first five because they are public records or published lists and because we train nothing with them. A stricter reader would
 leave them out. **The main result does not depend on them.** Without the first three lists it is +0.2% (−0.4% to +1.1%), and without all five
 it is +0.3% (−0.5% to +1.2%).
+
+**A correction, 25 December 2026.** Earlier versions of this page said that these sites tell *AI* to stay away. That was too strong. Their files
+name the crawlers that gather text for training. They do not name the programs with which Anthropic fetches a page
+[because a person asked](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web) or for search. Idaho's results
+site uses the same list of names and says what it means: "search engines and AI search/answer bots may crawl; AI model-training crawlers may
+not". The later check on [extra sources](extra_sources_plan.md) therefore reads such sites like any other, at their pace, and uses New Mexico's older votes too.
 
 ## Where the agents slipped
 

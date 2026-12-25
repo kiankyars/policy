@@ -1,0 +1,83 @@
+"""Are the study's vote lists right? Each vote that a second, independent record also holds, side by side.
+
+    python -m closecalls.extra.second_records              how often the two records agree, list by list
+    python -m closecalls.extra.second_records --unblind    also the study's main number with the second record's votes put in
+
+The pairs were made by common.compare while the extra sources were read, and never by looking at the yes share. They lie in
+data/extra/second_source, or in data/interim/extra/second_source where one of the two lists may not be passed on. Files named
+*_parts hold counts that cover only part of a government and are left out here. Plan: docs/extra_sources_plan.md, section 2.
+"""
+from __future__ import annotations
+
+import argparse
+
+import numpy as np
+import pandas as pd
+
+from ..analysis import ADJ, RESULTS, run_jobs, sample_new_money
+from ..geo import ROOT
+from .common import PRIVATE, SECOND
+
+APART = 0.1                                       # points: more than rounding
+WORTH_SAYING = 0.4                                # percent: half of the main number's error bar, fixed in the plan
+
+
+def pairs() -> pd.DataFrame:
+    files = [f for folder in (SECOND, PRIVATE / "second_source") for f in sorted(folder.glob("*.csv")) if not f.stem.endswith(("_traced", "_parts", "summary"))]
+    p = pd.concat([pd.read_csv(f, low_memory=False).assign(pair=f.stem) for f in files], ignore_index=True)
+    return p.assign(differ=~p["same_winner"].astype("boolean").fillna(True).astype(bool))
+
+
+def traced() -> pd.DataFrame:
+    """What looking at both originals showed, for the pairs that did not agree."""
+    files = [f for folder in (SECOND, PRIVATE / "second_source") for f in sorted(folder.glob("*_traced.csv"))]
+    return pd.concat([pd.read_csv(f).assign(pair=f.stem.removesuffix("_traced")) for f in files], ignore_index=True) if files else pd.DataFrame(columns=["vote_id", "finding", "pair"])
+
+
+def by_list(p: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
+    """One line per list of the study. A vote with several second records counts once, by its worst one."""
+    not_a_pair = {(v, k) for v, k, f in zip(t["vote_id"], t["pair"], t["finding"]) if str(f).startswith(("both right", "both partial"))}
+    p = p[[(v, k) not in not_a_pair for v, k in zip(p["vote_id"], p["pair"])]]
+    one = p.sort_values(["differ", "points_apart"], ascending=False).drop_duplicates("vote_id")
+    near = one[one["margin"].abs() < 5]
+    f = lambda d: pd.Series(dict(votes=len(d), other_winner=int(d["differ"].sum()), within_a_tenth=(d["points_apart"] <= APART).mean(), within_a_point=(d["points_apart"] <= 1).mean()))
+    out = one.groupby("source")[["differ", "points_apart"]].apply(f)
+    out = out.join(near.groupby("source").agg(close=("vote_id", "size"), close_other_winner=("differ", "sum")))
+    wrong = t[t["finding"].eq("second right")].merge(p[["vote_id", "pair", "source", "differ"]], on=["vote_id", "pair"]).drop_duplicates("vote_id")
+    out["study_found_wrong"] = wrong.groupby("source").size()
+    out["of_them_wrong_winner"] = wrong[wrong["differ"]].groupby("source").size()
+    return out.fillna(0).reset_index()
+
+
+def main_number(p: pd.DataFrame) -> pd.DataFrame:
+    """The study's main number as it stands, with the second record's share where the two differ, and without the votes on which they differ."""
+    v = pd.read_parquet(ROOT / "data" / "interim" / "wide.parquet")
+    s = sample_new_money(v)
+    one = p[p["points_apart"] > APART].sort_values("points_apart").drop_duplicates("vote_id").set_index("vote_id")
+    hit = s["vote_id"].isin(one.index)
+    other = s["vote_id"].map(one["yes_share_2"]) - s["threshold"]
+    kw = dict(y="hv_3", covs=ADJ)
+    t = run_jobs([(s, dict(votes_used="as in the study"), kw), (s.assign(margin=np.where(hit, other, s["margin"])), dict(votes_used="the second record where the two differ"), kw),
+                  (s[~hit], dict(votes_used="without the votes on which the two differ"), kw)])
+    t[["est", "se", "lo", "hi"]] *= 100
+    return t.assign(votes_that_differ=int(hit.sum()), moves_by=t["est"] - t["est"].iloc[0], worth_saying=(t["est"] - t["est"].iloc[0]).abs() > WORTH_SAYING)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--unblind", action="store_true")
+    a = ap.parse_args(argv)
+    folder = RESULTS / "extra" / "real"
+    folder.mkdir(parents=True, exist_ok=True)
+    p, t = pairs(), traced()
+    out = by_list(p, t)
+    out.to_csv(folder / "second_records.csv", index=False)
+    print(out.round(3).to_string())
+    if a.unblind:
+        m = main_number(p)
+        m.to_csv(folder / "second_records_main.csv", index=False)
+        print(m.round(3).to_string())
+
+
+if __name__ == "__main__":
+    main()

@@ -211,7 +211,7 @@ the same rule picks 18 of the 24 pairs. Five of the other six lose a tie in clos
 | Change | Reason |
 |---|---|
 | Consumer prices come from the OECD's copy of the US index, and California's 1995 votes from the Secretary of State's own reports. | The first copies came from other people's repositories. They were replaced by the original sources and compared. |
-| New Mexico's votes start in November 2014. | An older table came from a site that asks AI crawlers to stay away, so it was left out. Five other lists from sites or hosts with such a rule were kept: see [`conduct.md`](conduct.md). |
+| New Mexico's votes start in November 2014. | An older table came from a site that turns away the crawlers that gather text to train AI models, so it was left out. Five other lists from sites or hosts with such a rule were kept: see [`conduct.md`](conduct.md). |
 | Home values from the federal index (FHFA) start from the calendar year before the vote, not three months before it. | That index is yearly. It stands behind 10,057 of the 12,210 votes in the primary number. |
 | The planned question on school taxes and test scores was not analyzed. What school taxes do to budgets is reported. | The test-score files require accepting terms of use, which only a person can do. |
 | Crime, which the plan names among the data, was not used. | The plan asks no question about it. |
@@ -290,13 +290,15 @@ The headlines of the page and the README were written after the results were vis
     other of the 25 largest districts changes little (4.4 to 5.1).
   - The interval around +4.8% is also too narrow. The reviewer swapped the price histories of similar districts, so that there was nothing to find: 44
     of 54 results looked significant with Los Angeles in, and 3 of 60 without.
-  - The paper does not say how it dates a vote held in autumn. We date votes by calendar year. By school year the same equation gives +2.8% (-0.2 to
-    5.9), and -2.7% (-4.6 to -0.7) without Los Angeles.
+  - The authors write that their own estimates "remain robust when we do not use weights" (footnote 27). On our votes the gain is gone when every
+    district counts alike.
+  - The paper names a school year by its spring and groups votes by district and year, but does not say into which year a November vote falls. We date votes
+    by calendar year. By school year the same equation gives +2.8% (-0.2 to 5.9), and -2.7% (-4.6 to -0.7) without Los Angeles.
   - So on our data the gain does not come from close votes but from one large district. We have not seen the authors' data and cannot say whether the
     same holds there.
 - **Numbers that reviewers asked for** (`added.py`): school bonds alone, everything but school bonds, taxes against bonds, budgets without school
   bonds, the wrong-signed accounts cut by period and state, local taxes in percent of those taxes, and the main result without the lists whose
-  websites ask AI crawlers to stay away. They explain the results and decide nothing. One of them leaves out zero: everything but school bonds gives
+  websites turn away AI training crawlers. They explain the results and decide nothing. One of them leaves out zero: everything but school bonds gives
   +0.9% (0.05 to 2.2, p = 0.04) on home values. Those are for the most part the same votes as "taxes alone".
 - **What goes with a win at the next try** (`after_a_loss.py`): the same table by kind of place, and a comparison among similar first losses.
 - **The look-alike test turned out to be easy.** Its two deciding rows compare matched towns with the close votes. We had not planned

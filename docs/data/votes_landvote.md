@@ -17,4 +17,4 @@
 - The same votes appear in state sources (Massachusetts, North Carolina, Georgia, California and others) and must be counted once, by place and date.
 - Titles are the site's summaries, not the ballot's words.
 
-**Terms.** Copyright Trust for Public Land, all rights reserved, with no license to pass the data on; the file is therefore private and stays out of git. Cite as "Trust for Public Land, LandVote, 2026, www.landvote.org". The robots file of the table's host (Quickbase) names Anthropic's crawler among those it turns away and lets other programs in.
+**Terms.** Copyright Trust for Public Land, all rights reserved, with no license to pass the data on; the file is therefore private and stays out of git. Cite as "Trust for Public Land, LandVote, 2026, www.landvote.org". The robots file of the table's host (Quickbase) names Anthropic's training crawler (ClaudeBot) among those it turns away and lets other programs in.

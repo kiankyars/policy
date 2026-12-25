@@ -22,6 +22,7 @@ from ..votes.common import without_names
 PUBLIC = ROOT / "data" / "extra" / "votes"          # committed: public election records
 PRIVATE = ROOT / "data" / "interim" / "extra"       # not committed: the source gives no license to pass the list on
 SECOND = ROOT / "data" / "extra" / "second_source"  # the study's votes beside a second record of the same vote
+NOT_SHARED = {"co_clarity", "landvote", "nd_leg", "oh_osba", "oh_sos", "or_osba"}      # lists that we may not pass on
 NEARLY_ALL = 0.995
 SCALE = 10_000                                      # percentages without counts are carried as votes out of 10,000
 
@@ -119,8 +120,9 @@ def save_extra(source: str, raw: pd.DataFrame, public: bool, percent_only: float
 
 
 # ------------------------------------------------------------------ the same vote in two records
-def compare(ours: pd.DataFrame, other: pd.DataFrame, name: str, days: int = 0) -> pd.DataFrame:
-    """The study's votes beside a second record of the same votes. Saves the pairs to data/extra/second_source/<name>.csv.
+def compare(ours: pd.DataFrame, other: pd.DataFrame, name: str, private: bool = False) -> pd.DataFrame:
+    """The study's votes beside a second record of the same votes. Saves the pairs to data/extra/second_source/<name>.csv, or to
+    data/interim/extra/second_source where one of the two lists may not be passed on (`private`, or a list named in NOT_SHARED).
 
     `other` needs state, date, gov_name, gov_type, county (may be empty), title, source_ref, and yes and no or yes_share; passed and
     amount if known. A pair is safe where place, day and kind of question (money or not) single out one question in each record, or
@@ -144,14 +146,17 @@ def compare(ours: pd.DataFrame, other: pd.DataFrame, name: str, days: int = 0) -
     same = (x > 0) & np.isclose(x, y, rtol=0.002)
     alone = same & (same.groupby(m["vote_id"]).transform("sum") == 1) & (same.groupby(m["source_ref_2"]).transform("sum") == 1)
     m.loc[alone & m["how"].eq(""), "how"] = "same amount"
+    # The Massachusetts revenue list has no preservation surcharges: such a question on the same day is another one.
+    m.loc[m["source"].eq("ma_dls") & m["title_2"].astype(str).str.contains("Community Preservation"), "how"] = ""
     m = m[m["how"].ne("")].drop(columns=["_money", "_n", "_n_2"])
     m["points_apart"] = (m["yes_share"] - m["yes_share_2"]).abs()
     met = np.where(np.isclose(m["threshold"], 50), m["yes_share_2"] > 50, m["yes_share_2"] >= m["threshold"] - 0.005)
     m["passed_2"] = m["passed_2"].astype("boolean").where(m["passed_2"].notna(), pd.Series(met, index=m.index).where(m["yes_share_2"].notna()).astype("boolean"))
     m["same_winner"] = m["passed"].astype("boolean") == m["passed_2"]
-    SECOND.mkdir(parents=True, exist_ok=True)
+    folder = PRIVATE / "second_source" if private or NOT_SHARED & {*m["source"], *b.get("source", [])} else SECOND
+    folder.mkdir(parents=True, exist_ok=True)
     m = m.sort_values(["date", "gov_id", "vote_id"])
-    m.to_csv(SECOND / f"{name}.csv", index=False)
+    m.to_csv(folder / f"{name}.csv", index=False)
     s = m["points_apart"].dropna()
     print(f"{name}: {len(m):,} votes found in both; same winner {m['same_winner'].mean():.2%} ({(~m['same_winner'].fillna(True)).sum()} differ); "
           f"share within 0.1 point {(s <= 0.1).mean():.1%}, within 1 point {(s <= 1).mean():.1%}, {(s > 1).sum()} further apart")

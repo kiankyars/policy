@@ -33,7 +33,7 @@ def rd(df: pd.DataFrame, y: str, x: str = "margin", covs=None, cluster: str | No
     left, right = int((d[x] < 0).sum()), int((d[x] >= 0).sum())
     out = dict(y=y, n=len(d), n_left=left, n_right=right, est=np.nan, se=np.nan, lo=np.nan, hi=np.nan, p=np.nan,
                h=np.nan, b=np.nan, eff_left=0, eff_right=0)
-    if min(left, right) < min_side:
+    if min(left, right) < min_side or d[y].nunique() < 2:              # an outcome that is the same everywhere has no jump
         return out
     kw = dict(c=0, p=1, kernel="triangular", all=True)
     if covs:

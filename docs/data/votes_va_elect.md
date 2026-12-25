@@ -20,4 +20,4 @@
 - One bond in five has no amount, because old labels were cut short.
 - Advisory questions (monuments, light rail and others) are left out.
 
-**Terms.** Public election records. The site's robots file is the same as that of New Mexico's statistics database: it names AI crawlers, Anthropic's among them, tells them to stay away, and lets all other programs in. [`conduct.md`](../conduct.md) says why this list was kept. Our program opened about 500 pages there.
+**Terms.** Public election records. The site's robots file is the same as that of New Mexico's statistics database: it turns away, by name, crawlers that gather text to train AI models, Anthropic's among them, and lets all other programs in. [`conduct.md`](../conduct.md) says why this list was kept. Our program opened about 500 pages there.

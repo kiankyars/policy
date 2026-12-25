@@ -48,7 +48,7 @@ On other home-value data and samples:
 | As planned, official results only | −0.5% | −1.8% to +0.8% | 3,556 |
 | As planned, adding the lists set aside for missing defeats (Massachusetts town elections) | +0.1% | −0.5% to +0.9% | 14,704 |
 
-*Added after the results were visible.* Smaller samples, and the vote lists whose websites ask AI crawlers to stay away (see [`conduct.md`](conduct.md)). In percent.
+*Added after the results were visible.* Smaller samples, and the vote lists whose websites turn away AI training crawlers (see [`conduct.md`](conduct.md)). In percent.
 
 | Home values, 3 years | Effect and 95% interval | p | Votes used |
 | --- | --- | --- | --- |
@@ -430,7 +430,7 @@ The figure for years 1 to 6 is our average of the first study's six yearly figur
 
 Added after the results were visible: the second study's method on our votes. First parts of it, changed one step at a time, then its full equation, which also has terms for every other bond vote of the same district. Percent, unless index points are named.
 
-The full equation finds the published gain on our votes too, but all of it hangs on Los Angeles. The method counts pupils, so this one district holds a tenth of the weight. It passed four bonds from 2002 to 2008, none of them close, and its home prices rose 40% from 2002 to 2010, against about 14% in the other districts of California. Without it the gain is gone. The intervals with Los Angeles in are too narrow: when a reviewer swapped the price histories of similar districts, so that there was nothing to find, 44 of 54 results looked significant with Los Angeles in and 3 of 60 without. We have not tested this on the study's own data.
+The full equation finds the published gain on our votes too, but all of it hangs on Los Angeles. The method counts pupils, so this one district holds a tenth of the weight. It passed four bonds from 2002 to 2008, none of them close, and its home prices rose 40% from 2002 to 2010, against about 14% in the other districts of California. Without it the gain is gone. The intervals with Los Angeles in are too narrow: when a reviewer swapped the price histories of similar districts, so that there was nothing to find, 44 of 54 results looked significant with Los Angeles in and 3 of 60 without. The authors write that their own estimates also hold without weights; on our votes the gain does not. We have not tested this on the study's own data.
 
 | Recipe | Three years before | Years 1 to 4 | Years 5 to 8 |
 | --- | --- | --- | --- |

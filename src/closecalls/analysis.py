@@ -293,19 +293,19 @@ def same_towns_job(s, tag, traits=None):
 PRE = {"hv_3": "hv_-3", "permits_1to3": "permits_before", "pop_y5": "pop_y-3", "any_spend_after": "sch_spend_y-3", "any_tax_after": "sch_tax_y-3"}
 
 
-def credibility(v):
+def credibility(v, headlines=None, before=None):
     """The plan's sinking checks, one line each per headline number, with the bar fixed before the unblinding: p < 0.01 sinks it.
 
     Two dozen separate checks at the 5% level fail somewhere two times in three on pure noise, so traits are tested together,
     and so are the fake thresholds. Those are judged by the sums of mirrored lines; the six single lines are printed without a verdict.
     """
-    s = sample_new_money(v)
+    s, before = sample_new_money(v), before or PRE
     s = s.assign(log_votes=np.log(s["votes_cast"].astype(float)))
     single, several, rows, side_of = [], [], [], {}
-    for name, y, cov in HEADLINES:
+    for name, y, cov in headlines or HEADLINES:
         r = rd(ready(s, y, cov), y, covs=cov)
         has, h, side_of[name] = s[s[y].notna()], r["h"], np.sign(r["est"])
-        single.append((s, dict(headline=name, check="nothing before the vote"), dict(y=PRE[y])))
+        single.append((s, dict(headline=name, check="nothing before the vote"), dict(y=before[y])))
         single.append((s.assign(has=s[y].notna().astype(float)), dict(headline=name, check="chance of having data"), dict(y="has")))
         several.append(same_towns_job(has, dict(headline=name, check="same kind of places on both sides")))
         fake = []
