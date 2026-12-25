@@ -410,6 +410,16 @@ def test_second_records_are_counted_list_by_list(monkeypatch, tmp_path):
     assert t.loc["nj_counties", ["votes", "other_winner", "with_share"]].tolist() == [2, 1, 0] and not t.loc["nj_counties", "in_study"]
 
 
+def test_the_second_records_that_are_put_into_the_main_number():
+    p = pd.DataFrame([("same", "x", 0.0, True, 51.0), ("slip", "x", 2.0, True, 53.0), ("other question", "x", 9.0, False, 44.0), ("study right", "x", 5.0, False, 46.0), ("turnout rule", "x", 0.0, False, 55.0),
+                      ("winner only", "x", np.nan, False, np.nan), ("two records", "x", 1.0, True, 52.0), ("two records", "y", 4.0, False, 47.0)], columns=["vote_id", "pair", "points_apart", "same_winner", "yes_share_2"])
+    p["differ"] = ~p["same_winner"]
+    t = pd.DataFrame([("other question", "x", "both right (another question)"), ("study right", "x", "study right"), ("two records", "y", "second right"), ("turnout rule", "x", "second right")], columns=["vote_id", "pair", "finding"])
+    got = second_records.differing(p, t)
+    assert {*got.index} == {"slip", "turnout rule", "winner only", "two records"}
+    assert got[["slip", "two records"]].tolist() == [53.0, 47.0] and got[["turnout rule", "winner only"]].isna().all()
+
+
 def test_the_draws_stop_early_only_when_the_answer_is_clear(monkeypatch):
     s = pd.DataFrame(dict(gov_id=["a", "b"], date=pd.Timestamp("2010-11-02"), margin=[1.0, -1.0], votes_cast=[10.0, 10.0]))
     asked = []

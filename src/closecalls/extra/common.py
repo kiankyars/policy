@@ -9,13 +9,12 @@ covers   "all" where the source shows the votes of the whole government; else th
 """
 from __future__ import annotations
 
-import re
 from functools import lru_cache
 
 import numpy as np
 import pandas as pd
 
-from ..geo import ROOT, STATE_FIPS, link, load_govs
+from ..geo import ROOT, STATE_FIPS, link
 from ..schema import finish, report
 from ..votes.common import without_names
 
@@ -40,18 +39,6 @@ def county_shares() -> dict[str, dict[str, float]]:
     return out
 
 
-@lru_cache(maxsize=1)
-def _listed_counties() -> dict[str, set[str]]:
-    """Counties in which a district was ever listed, for districts that closed before the census the tracts come from."""
-    g = load_govs()
-    fips = {(r.state, re.sub(r" (COUNTY|PARISH)$", "", str(r.name).upper())): r.county_fips for r in g[g["kind"].eq("county")].itertuples()}
-    out: dict[str, set[str]] = {}
-    for r in g[g["kind"].eq("school_district")].itertuples():
-        names = str(r.counties if isinstance(r.counties, str) else r.county or "").upper().split("|")
-        out.setdefault(r.gov_id, set()).update(fips.get((r.state, re.sub(r" (COUNTY|PARISH)$", "", n)), n) for n in names if n and n != "NAN")
-    return out
-
-
 def share_covered(gov_id, covers: str) -> float:
     """Share of the government's residents who live in the counties whose votes were counted; NaN where that is not known."""
     if covers == "all":
@@ -63,8 +50,7 @@ def share_covered(gov_id, covers: str) -> float:
         return float(gov_id[1:] in counties)
     if gov_id in county_shares():
         return sum(w for c, w in county_shares()[gov_id].items() if c in counties)
-    listed = _listed_counties().get(gov_id)
-    return np.nan if not listed else float(listed <= counties)
+    return np.nan                                     # for example a school district that has closed: nobody knows here which counties it reached into
 
 
 def _as_counts(raw: pd.DataFrame, rounding: float) -> pd.DataFrame:
@@ -165,6 +151,9 @@ def compare(ours: pd.DataFrame, other: pd.DataFrame, name: str, private: bool = 
     met = np.where(np.isclose(m["threshold"], 50), m["yes_share_2"] > 50, m["yes_share_2"] >= m["threshold"] - 0.005)
     m["passed_2"] = m["passed_2"].astype("boolean").where(m["passed_2"].notna(), pd.Series(met, index=m.index).where(m["yes_share_2"].notna()).astype("boolean"))
     m["same_winner"] = m["passed"].astype("boolean") == m["passed_2"]
+    if m.empty:
+        print(f"{name}: no vote found in both")
+        return m
     folder = PRIVATE / "second_source" if private or NOT_SHARED & {*m["source"], *b.get("source", [])} else SECOND
     folder.mkdir(parents=True, exist_ok=True)
     m = m.sort_values(["date", "gov_id", "vote_id"])

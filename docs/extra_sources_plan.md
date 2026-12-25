@@ -23,7 +23,7 @@ Four rules are new, because these sources differ from the study's:
 
 - **A list enters only if it shows defeats as well as wins.**
 - **Counts must cover the whole government.** A county's report leaves out voters across the county line. A question stays only if the
-  counties counted hold at least 99.5% of the government's residents.
+  counties counted hold at least 99.5% of the government's residents. Where this is not known, as for school districts that have closed, it is left out.
 - **A question that the study may already have is left out.** That is any money question of the same government within seven days of a money
   question in the study's lists, and any question with the same counts within 45 days. This throws away a few votes that are truly new, and
   that is the safe side. If two extra lists hold the same vote, one copy stays: counts before percentages, the state's record before the county's.
@@ -59,6 +59,9 @@ differ by more than one point, a sample is traced to the official report to see 
 **What decides.** The main number is computed twice more: with the second record's share put in wherever the two differ by more than 0.1
 point, and without the votes on which they differ. If either moves it by more than half of its error bar (0.4 points), this goes next to
 the main number everywhere. A list with more than 1 in 100 wrong winners is named in the README.
+
+Two details were settled later, still before this was computed. Where a look at both originals showed that the study is right, or that the two rows are different questions, the study's
+row stays. And some votes have the same share in both records and still another winner, because a law or a charter also asks for a minimum turnout. They are left out in both versions.
 
 ## 3. Test scores
 

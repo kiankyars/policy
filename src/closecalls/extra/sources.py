@@ -12,6 +12,7 @@ LISTS = {                                           # source: (rank, name for th
     "al_counties": (0, "Alabama, secretary of state"),
     "il_counties": (1, "Illinois, counties"),
     "oh_more_counties": (1, "Ohio, more counties"),
+    "or_counties": (1, "Oregon counties"),
     "mi_counties": (1, "Michigan, counties"),
     "fl_counties": (1, "Florida, counties"),
     "nj_counties": (1, "New Jersey, counties"),
