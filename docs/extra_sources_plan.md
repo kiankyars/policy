@@ -1,0 +1,136 @@
+# The extra sources: what we will compute, and what decides
+
+*Written on 25 December 2026, after the study's results were known and before any of the data below was collected or compared with an
+outcome. The commit that adds this file is the timestamp. Anything done differently later is listed at the end of this file.*
+
+The study used 31 lists of votes. The first search had found many more sources. Some were open but small, some were set aside, and some
+could not be reached. This file says how they will be used now. **The study's main number, its votes and its rules stay as they are.**
+Everything here is an addition, made after the fact, and is called that wherever it is reported.
+
+What had been looked at when this was written: sample files of these sources, to see whether a program can read them, with vote counts
+only. No vote in them had been compared with a home value, a test score or anything else that came after it.
+
+## 1. Votes the study has never seen
+
+**The question.** Does the main result hold on votes that played no part in it?
+
+**The votes.** County and state records in Michigan, Illinois, Indiana, Iowa, Nebraska, Idaho, Utah, Arizona, South Dakota, Ohio, Alabama,
+Kentucky, Mississippi, Florida, Georgia, Oklahoma, New Jersey, New Hampshire, Vermont, New York, Oregon, New Mexico, California and others
+found on the way. They go through the same code as the study's lists: the same columns, the same checks, the same words for kinds and
+purposes, the same linking to places, the same screen for lists that are missing defeats.
+
+Four rules are new, because these sources differ from the study's:
+
+- **A list enters only if it shows defeats as well as wins.**
+- **Counts must cover the whole government.** A county's report leaves out voters across the county line. A question stays only if the
+  counties counted hold at least 99.5% of the government's residents.
+- **A question that the study may already have is left out.** That is any money question of the same government within seven days of a money
+  question in the study's lists, and any question with the same counts within 45 days. This throws away a few votes that are truly new, and
+  that is the safe side. If two extra lists hold the same vote, one copy stays: counts before percentages, the state's record before the county's.
+- **Lists that print percentages without counts** enter if the percentages have at least one decimal.
+
+**The numbers.** All with the study's own functions and settings.
+
+1. Home values three years after the vote, adjusted for the trend before it, on the fresh votes alone.
+2. The gap between that number and the study's, with an interval that allows for places that appear in both.
+3. The same number on old and fresh votes together.
+4. The same three for school bonds alone.
+5. School bonds: spending on building in the first and second year, in percent of a year's budget.
+6. Of the fresh taxes and bonds that lost by less than five points: the share followed by a win for the same purpose within three years.
+
+**What decides.** Number 2. If its 95% interval holds zero, the fresh votes *agree*, and we say how large a gap could have gone unnoticed. If
+it leaves out zero, they *disagree*, and that goes to the top of the README and of the page. The five tests of the study are run on the fresh votes as well, with the same bars: p < 0.01
+in any of them makes a number "not credible", p < 0.05 is a warning.
+
+**What we expect to be able to see.** Roughly 3,000 to 4,000 usable votes, so an interval about three times as wide as the study's. The
+smallest effect that can be seen is worked out on scrambled votes and written down before the real ones are run.
+
+## 2. Are the study's vote lists right?
+
+**The question.** How often does a second, independent record of the same vote give the same winner and the same yes share?
+
+**The pairs.** County canvass reports against state lists, state files against associations' lists, and so on. A pair counts where the place,
+the day and the kind of question (money or not) single out one question in each record, or where the amounts do. The yes share is never used to find
+a partner, because that would hide the errors we are looking for.
+
+**The numbers.** For each list: votes with a second record, share with the same winner, share within 0.1 point and within 1 point. Of those that
+differ by more than one point, a sample is traced to the official report to see which record is right.
+
+**What decides.** The main number is computed twice more: with the second record's share put in wherever the two differ by more than 0.1
+point, and without the votes on which they differ. If either moves it by more than half of its error bar (0.4 points), this goes next to
+the main number everywhere. A list with more than 1 in 100 wrong winners is named in the README.
+
+## 3. Test scores
+
+**The question.** Do test scores change after a narrowly passed school bond? The study had planned to look at school taxes and test
+scores but had no data that a program may use without accepting terms.
+
+**The data.** The federal government's own files of the share of pupils who reach their state's standard in reading and in math, by
+school district, school years 2009-10 to 2018-19 and 2020-21 (EDFacts, in the copies of the Urban Institute, whose license is open), and later years
+if they are open too. The Stanford archive (SEDA) is better, but it asks its users to agree to terms, and that is a person's decision.
+
+**The measure.** The share is turned into a normal score, so that a step means the same at the top and in the middle. The average of
+the state's districts that year is subtracted (weighted by pupils tested), and the result is divided by the spread between
+districts in that state and year. Reading and math are averaged. Where a small group's share is given only as a range, its middle is used;
+ranges wider than 20 points are left out.
+
+**The numbers.** The base is the average of the school year of the vote and the one before it. (Schools cannot build within a few months.) The school year
+runs from July to June.
+
+1. Years 1 to 4 after the school year of the vote, against the base. School bonds, old and fresh votes together.
+2. Years 5 to 8, in the same way.
+3. The same two for new or increased school taxes that are not bonds.
+4. Years 3 to 2 before the vote against the base, which should show nothing.
+
+**What decides.** Numbers 1 and 2. The published study by Biasi, Lafortune and Schönholzer finds +0.04 for years 1 to 4 and +0.09 for years 5 to 8, in the same unit,
+with another method. We say whether our intervals hold zero and whether they hold those figures. The five tests apply.
+
+## 4. Police
+
+**The question.** What does a narrowly passed police tax buy? The plan names crime among the data and asks no question about it. This is the question that goes with it.
+
+**The data.** The FBI's yearly counts of officers by agency (1960 to 2025) and its counts of reported crimes (1985 to 2025).
+
+**The votes.** Taxes and bonds, new or increased, of cities, towns, townships and counties whose text names police, sheriff or law enforcement. Old and
+fresh votes together. A second row adds renewals: a lost renewal takes money away, so there too a yes means more money than a no.
+
+**The numbers.**
+
+1. Full-time officers, average of years 1 to 3 after the vote against years 3 to 1 before it, in percent. **This one decides.**
+2. The same for violent crimes and for property crimes, where the agency reported all twelve months of each year used.
+3. Officers in years 6 to 4 before against years 3 to 1 before, which should show nothing.
+
+## 5. The data of the published study
+
+Its authors find that home prices are 4.2% higher five to eight years after a school bond. With their method, our votes show a like gain, and all of it
+comes from one district, Los Angeles. Whether the same is true of their own data can only be seen there. The data are at the Harvard
+Dataverse ([doi:10.7910/DVN/HCRJYJ](https://doi.org/10.7910/DVN/HCRJYJ)). The archive is closed for its winter break and expects to be back
+[in the week of 4 January 2027](https://support.dataverse.harvard.edu/status).
+
+**The numbers,** once it is back, with the authors' own files and their own weights:
+
+1. Their estimate for years 5 to 8, reproduced.
+2. The same without Los Angeles.
+3. The same without each of the other 24 largest districts, one at a time.
+4. The same with every district counting alike.
+
+**What decides.** If number 2 is less than half of number 1 while no row of number 3 is, their gain rests on Los Angeles too. Otherwise it does not, and we say so in the same place where
+we now say that ours does.
+
+## 6. Every source, and what became of it
+
+A table will list every source that was ever tried: used in the study, used in one of the checks above, not needed for any question we ask, or out of
+reach, and why.
+
+## Rules for collecting
+
+- The site's robots file is read before the first request and kept. Its rules for every program and for Claude-User are followed, and so is the pause it asks
+  for. **A correction to what we wrote before:** several sites name only crawlers that gather text for training models. We had read that as "AI stay
+  away" and left some of them out. The newer version of the same file says it in words: AI search and answer bots may read, crawlers for model
+  training may not. Nothing here trains a model, so these sites are used, with the same care as all others.
+- No logins, no accounts, no accepting of terms, no way around checks for browsers. A source that is closed stays closed and is listed as such.
+- Whoever collects the votes does not see any outcome. The code is tried on scrambled votes and committed before the real ones are run.
+
+## Done differently
+
+Nothing yet.
