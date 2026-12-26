@@ -138,6 +138,12 @@ def _words(page: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"(?s)<[^>]+>", " ", page)))
 
 
+def _is_check(page: str) -> bool:
+    """Did a check for browsers come in place of the page? One guard (Incapsula) also ends every complete page with its script, so there the words decide."""
+    marks, words = {m.group().lower() for m in CHECK.finditer(page[:60_000])}, len(_words(page))
+    return bool(marks - {"_incapsula_resource"}) or bool(marks) and words < 1000 or "captcha" in page[:60_000].lower() and words < 1500
+
+
 def ban(words: str) -> str:
     """The first sentence of a site's terms that keeps programs out, or nothing."""
     for m in BAN.finditer(words):
@@ -225,7 +231,7 @@ def get(url: str, out: Path, *args: str, pause: float | None = None, seconds: in
     if code != 200 or size < least:
         part.unlink(missing_ok=True)
         raise ValueError(f"{code}, {size} bytes from {url} {kind[:120]}")
-    if size < 400_000 and (CHECK.search(start := part.read_bytes()[:60_000].decode("utf-8", "replace")) or "captcha" in start.lower() and len(_words(part.read_text(encoding="utf-8", errors="replace"))) < 1500):
+    if size < 400_000 and _is_check(part.read_text(encoding="utf-8", errors="replace")):
         part.unlink()
         no.write_text(f"a check for browsers at {url}")
         raise Refused(f"a check for browsers at {url}")

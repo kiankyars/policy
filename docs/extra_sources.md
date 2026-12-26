@@ -383,6 +383,8 @@ The study's votes alone: −0.10 (−0.21 to −0.02). The fresh votes alone: �
 
 **Small and large districts.** With fewer than 1,078 pupils tested, the middle size, the number is −0.19 (−0.36 to −0.08). With more it is 0.00 (−0.08 to +0.08). So the lower scores come from small districts.
 
+**New passing marks.** When a state sets a new passing mark, the typical district moves even if nothing happened in its schools. A reader pointed this out after the result was known ([plan](extra_sources_plan.md), "The test scores and new passing marks"). New passing marks do not explain it: less the average change of the state's districts the number is −0.11 (−0.21 to −0.03). In the years before the vote it is −0.03 (−0.13 to +0.05). Compared only with districts of about the same size: −0.11 (−0.21 to −0.04); without districts that had 200 or fewer pupils tested: −0.10 (−0.19 to −0.04); without districts whose enrollment jumped by more than a quarter in one year: −0.11 (−0.21 to −0.04).
+
 **Year by year:**
 
 | When | Effect and 95% interval | Votes used |

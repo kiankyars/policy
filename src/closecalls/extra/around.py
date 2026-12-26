@@ -12,10 +12,13 @@ break the two unexpected numbers had looked in this direction first.
   its county too, so "the place less the rest" does not depend on it.
 - bins and lines: the average change in home values by distance from the line, in steps of one point, made like the study's own picture.
 - scores: the county's other districts, and districts below and above the middle size.
+- marks: the scores less the average change of the state's districts, because a new passing mark moves the typical district (same plan, "The test scores
+  and new passing marks").
 """
 from __future__ import annotations
 
 import sys
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -25,7 +28,7 @@ from ..analysis import ADJ, POWER, bins, lines, ready, run_jobs, sample_new_mone
 from ..geo import ROOT
 from ..outcomes import home_values
 from ..outcomes_wide import BASE_M, BASE_Y, MIN_COVERAGE
-from ..panel import Series, county_of
+from ..panel import Series, county_of, peer_group, window_table
 from ..rd import rd
 from .common import PRIVATE
 from .fresh import OUT
@@ -134,6 +137,50 @@ def test_scores() -> pd.DataFrame:
     return pd.concat(rows, ignore_index=True)
 
 
+def like_size(x: Table, change: np.ndarray, size: np.ndarray) -> np.ndarray:
+    """`change` less the average change of the state's districts on the same side of its middle size."""
+    out, kind = np.full(change.shape, np.nan), peer_group(x.govs)
+    for k in np.unique(kind):
+        rows = np.flatnonzero(kind == k)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)                     # a year without any district
+            small = size[rows] < np.nanmedian(size[rows], axis=0)
+        for side in (small, ~small & np.isfinite(size[rows])):
+            d = np.where(side, change[rows], np.nan)
+            n = np.isfinite(d).sum(axis=0)
+            less = d - np.where(n >= x.min_peers, np.nansum(d, axis=0) / np.maximum(n, 1), np.nan)
+            out[rows] = np.where(np.isfinite(less), less, out[rows])
+    return out
+
+
+def passing_marks() -> pd.DataFrame:
+    """Test scores in years 1 to 4 once the average change of the state's districts is taken off, and without districts whose scores jump for other reasons."""
+    v = all_votes(True)
+    v = scores(v[v["gov_type"].eq("school_district") & v["mechanism"].isin(BONDS)].reset_index(drop=True))
+    t, year = pd.read_parquet(TABLES / "test_scores.parquet"), v["date"].dt.year - (v["date"].dt.month < 7)
+    x = Table(t[t["score"].notna()], "score", v["gov_id"], year)
+    size = t.pivot(index="gov_id", columns="year", values="tested").reindex(index=x.govs).reindex(columns=range(x.first, x.first + x.x.shape[1])).to_numpy(float)
+    base, before = x.mean((-1, 0), 1), window_table(size, -1, 0, 1)
+    after, earlier = x.mean((1, 4), 2) - base, x.mean((-3, -2), 1) - base
+    v["less_state"], v["less_state_before"], v["less_alike"], v["pupils"] = x.at(x.less_peers(after)), x.at(x.less_peers(earlier)), x.at(like_size(x, after, before)), x.at(before)
+    e = pd.read_parquet(ROOT / "data" / "interim" / "outcomes" / "school_enrollment.parquet", columns=["gov_id", "year", "enrollment"]).drop_duplicates(["gov_id", "year"])
+    e = Table(e[e["enrollment"].gt(0)], "enrollment", v["gov_id"], year)
+    jump = np.zeros(e.x.shape)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        jump[:, 1:] = np.abs(e.x[:, 1:] / e.x[:, :-1] - 1) > 0.25
+    v["jumped"] = e.at(np.column_stack([jump[:, j:j + 5].max(axis=1) for j in range(jump.shape[1])]))
+    s, when = sample_new_money(v), "years 1 to 4 after"
+    s = s[s["score_1to4"].notna()]
+    big, calm = s["pupils"].gt(200), s["jumped"].ne(1)
+    return run_jobs([
+        (s, dict(what="as planned", when=when), dict(y="score_1to4")),
+        (s, dict(what="less the average change of the state's districts", when=when), dict(y="less_state")),
+        (s, dict(what="less the average change of the state's districts", when="years 3 to 2 before (should be zero)"), dict(y="less_state_before")),
+        (s, dict(what="less the average change of the state's districts of about the same size", when=when), dict(y="less_alike")),
+        (s[big], dict(what="without districts with 200 or fewer pupils tested", when=when), dict(y="score_1to4")),
+        (s[calm], dict(what="without districts whose enrollment jumped by more than a quarter", when=when), dict(y="score_1to4"))])
+
+
 def write(name: str, t: pd.DataFrame) -> None:
     t.to_csv(OUT / "real" / f"around_{name}.csv", index=False)
     print(f"\n== {name}\n{t.round(4).to_string(max_colwidth=60)}", flush=True)
@@ -142,6 +189,7 @@ def write(name: str, t: pd.DataFrame) -> None:
 def main(parts=("homes", "scores")) -> None:
     if "scores" in parts:
         write("scores", test_scores())
+        write("marks", passing_marks())
     if "homes" not in parts:
         return
     study, fresh = pd.read_parquet(ROOT / "data" / "interim" / "wide.parquet"), pd.read_parquet(PRIVATE / "fresh_real.parquet")

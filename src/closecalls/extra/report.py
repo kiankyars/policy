@@ -383,6 +383,20 @@ def scores_next_door(t) -> list[str]:
             + (" So the lower scores come from small districts." if clear(small[1]) and not clear(large[1]) else ""), ""]
 
 
+def new_marks(t) -> list[str]:
+    """The scores less the average change of the state's districts. The two sentences were fixed in the plan before the rows were computed."""
+    say = lambda r: f"{num(r['est'], digits=2)} ({num(r['lo'], digits=2)} to {num(r['hi'], digits=2)})"
+    after = t[t["when"].eq("years 1 to 4 after")].set_index("what")
+    before = t[t["when"].str.contains("before")].iloc[0]
+    state, alike = (after.loc[f"less the average change of the state's districts{x}"] for x in ("", " of about the same size"))
+    large, calm = (next(r for n, r in after.iterrows() if w in n) for w in ("200 or fewer", "enrollment jumped"))
+    verdict = (f"New passing marks do not explain it: less the average change of the state's districts the number is {say(state)}." if clear(state) else
+               f"Less the average change of the state's districts the number is {say(state)}, which holds zero. So a part of the fall may come from new passing marks.")
+    rest = {"compared only with districts of about the same size": alike, "without districts that had 200 or fewer pupils tested": large, "without districts whose enrollment jumped by more than a quarter in one year": calm}
+    return ["**New passing marks.** When a state sets a new passing mark, the typical district moves even if nothing happened in its schools. A reader pointed this out after the result was known ([plan](extra_sources_plan.md), \"The test scores and new passing marks\"). "
+            + verdict + f" In the years before the vote it is {say(before)}. " + "; ".join(f"{w}: {say(r)}" for w, r in rest.items()).capitalize() + ".", ""]
+
+
 def by_pupils(t) -> str:
     """The same numbers with districts counted by the pupils tested, as the published study counts them."""
     d = t[t["what"].str.contains("counted by pupils")].set_index("when")
@@ -406,6 +420,7 @@ def scores_part(read) -> list[str]:
             f"The study's votes alone: {say(d.loc[chr(39).join(['the study', 's votes'])])}. The fresh votes alone: {say(d.loc['the fresh votes'])}; they are few. "
             f"The number of pupils tested changes by {num(pupils['est'], digits=1)} percent ({num(pupils['lo'], digits=1)} to {num(pupils['hi'], digits=1)}).", "",
             *scores_next_door(read("around_scores")),
+            *new_marks(read("around_marks")),
             "**Year by year:**", "", by_year(years, say, base=(-1, 0)), "",
             "Every row is measured from the average of the year of the vote and the year before it. Each row holds other votes: the later the year, the fewer and the older they are. So the table cannot tell a fall that passes from one that stays.", ""]
 

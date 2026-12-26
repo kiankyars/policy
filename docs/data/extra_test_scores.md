@@ -78,6 +78,12 @@ Ranges wider than 20 points are left out. That is every district with 15 pupils 
 - *The pass mark matters.* Wisconsin judged its tests of 2009-10 twice, by its old mark and by a stricter one
   ([note](https://dpi.wi.gov/wisedash/public/about-data/historical/WSAS)). The two sets of scores have a correlation of only 0.90 in math and 0.84 in reading. So a new test or a new mark moves
   districts up and down for no real reason.
+- *A new mark moves the typical district.* The average is zero when districts count by their pupils. Counted once each, as votes count them, they move together when a state sets a new mark: from the base
+  to years 1 to 4 by 0.10 or more in 91 of 399 cases (state and year of the vote), at most by -0.47 (Idaho, 2012). In Texas the share of pupils who reached the mark fell by about 30 points in 2017-18, in every
+  district with 300 and more pupils tested. That is a higher mark and not worse pupils. The typical district there moves by -0.13 to -0.26 after votes of 2013-14 to 2016-17. A reader pointed
+  this out after the results were known. With the average change of the state's districts taken off, the number of the report stays the same (−0.11).
+- *Districts that take in others.* Texas City took in La Marque in 2016-17, and its score fell from -0.38 to -1.11. Hallsville's enrollment went from 5,077 to 9,486 in 2018-19, and its score fell from +0.63 to
+  -1.22. The report shows the number without such jumps too.
 - *High schools.* Some districts have only high schools, or none, and in some years a state's high school test got much harder or easier. Then `score` jumps in Illinois, New Jersey, Massachusetts and
   Delaware. `score_same_grades` compares a district with what the state's shares, grade by grade, would give for its own grades. With it the lowest correlations above become 0.91 (MA),
   0.93 (DE), 0.92 (NJ) and 0.94 (IL). Utah and Kansas stay as they are. In most states the two hardly differ. The plan names `score`. The other is a side check.

@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from closecalls.extra import around, closer, fresh, report, rules
+from closecalls.extra import around, closer, fresh, later, report, rules
 from closecalls.extra.around import NAMES, ONE_WINDOW, OWN_WINDOW
 
 from conftest import needs_govs
@@ -219,3 +219,28 @@ def test_the_committed_tables_say_nothing_on_small_groups_of_unshared_lists():
         for name in ("fresh_records", "fresh_screen"):
             t = pd.read_csv(ROOT / "data" / "results" / "extra" / part / f"{name}.csv")
             assert unshared <= set(t["source"]) and t.loc[t["source"].isin(unshared) & t["close_days"].between(1, 4), "close_passed"].isna().all()
+
+
+@needs_govs
+def test_a_district_is_compared_with_others_of_its_size():
+    """Eight small districts fall by 1 and eight large ones by 3. Against the whole state each looks moved, against its like none does."""
+    govs = [f"SOH{i:05d}" for i in range(16)]
+    t = pd.DataFrame([dict(gov_id=g, year=y, score=(0.0 if y == 2010 else -1.0 if i < 8 else -3.0)) for i, g in enumerate(govs) for y in (2010, 2011)])
+    x = later.Table(t, "score", pd.Series(govs), pd.Series([2010] * 16))
+    change = x.mean((1, 1), 1) - x.mean((0, 0), 1)
+    size = np.repeat([[100.0] if i < 8 else [900.0] for i in range(16)], 2, axis=1).reshape(16, 2)
+    assert np.allclose(x.at(x.less_peers(change)), [1.0] * 8 + [-1.0] * 8)
+    assert np.allclose(x.at(around.like_size(x, change, size)), 0.0)
+    x.min_peers = 9
+    assert np.isnan(x.at(around.like_size(x, change, size))).all()                         # too few of one size to say
+
+
+@pytest.mark.parametrize("lo, hi, words", [(-0.21, -0.03, "New passing marks do not explain it"), (-0.21, 0.02, "a part of the fall may come from new passing marks")])
+def test_the_words_on_new_passing_marks_follow_the_plan(lo, hi, words):
+    after, row = "years 1 to 4 after", dict(est=-0.1, lo=-0.2, hi=-0.05)
+    t = pd.DataFrame([dict(what="less the average change of the state's districts", when=after, est=-0.1, lo=lo, hi=hi),
+                      dict(what="less the average change of the state's districts", when="years 3 to 2 before (should be zero)", est=0.0, lo=-0.1, hi=0.1),
+                      dict(what="less the average change of the state's districts of about the same size", when=after, **row),
+                      dict(what="without districts with 200 or fewer pupils tested", when=after, **row),
+                      dict(what="without districts whose enrollment jumped by more than a quarter", when=after, **row)])
+    assert words in report.new_marks(t)[0]

@@ -55,7 +55,7 @@ class Table:
         wide = t.pivot(index="gov_id", columns="year", values=value)
         first, last = min(wide.columns.min(), year.min()), max(wide.columns.max(), year.max())
         wide = wide.reindex(columns=range(int(first), int(last) + 1))
-        self.x, self.govs, self.min_peers = wide.to_numpy(float), wide.index, min_peers
+        self.x, self.govs, self.min_peers, self.first = wide.to_numpy(float), wide.index, min_peers, int(first)
         self.row, self.col = wide.index.get_indexer(gov_id), (year - first).to_numpy(int)
 
     def mean(self, span: tuple[int, int], least: int) -> np.ndarray:
