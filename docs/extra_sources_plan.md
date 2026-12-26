@@ -369,3 +369,20 @@ The interval for years 1 to 4 holds neither zero nor the +0.04 of the published 
 6. Does a yes change who is tested? The number of pupils tested, in percent, after a narrow yes.
 
 It is called *firm* by the same bar: below zero with an interval that leaves out zero in every run of 1 to 3 on both sets together (false lines, single states and single periods aside), and less than once in 100 draws by lot. Old and fresh votes apart are too few for that bar. For them we only say whether they point the same way.
+
+**The rest of the county** (26 December 2026, 05:24 UTC). Two readers had been asked to break the two numbers. They were still at work when this was written, but we had seen their notes. With their own code they got the same numbers. They had also looked at things that our checks do not cover:
+
+- In the fresh votes, home values in the *other* places of the county are lower too after a narrow yes: −1.6% (−3.0 to −0.5) for all its places, −1.0% (−2.4 to +0.1) for its places of the same kind. These places had not voted on the question. In the study's votes it is +0.6% (−0.1 to +1.5).
+- The gap in the fresh votes sits within one point of the line. From one to five points away, winners did a little better than losers.
+- The lower test scores come from small districts: −0.19 with fewer than some 1,100 pupils tested, 0.00 above that.
+
+So three checks are added. They are run with our own code, and we had computed none of them before this was written.
+
+1. **Homes in the rest of the county.** For every vote (those of whole counties aside) we take the homes of its county that lie outside the place that voted: the census tracts, or ZIP codes, that have at most 1% of their homes in the place, in every county that holds at least a tenth of the place's homes. What did
+   their prices do in the three years after the vote, less the state average that is taken off the place itself, and with their own trend before the vote held constant? A tax in one place can hardly lower the prices next door. So this number should be zero. Three rows for each index (FHFA by tract, Zillow by
+   ZIP code): the place itself, the rest of its county, and the place less the rest. For the fresh votes, the study's votes, and both together.
+2. **Where the gap sits.** The average change in home values by distance from the line, in steps of one point, for the fresh votes and for the study's.
+3. **Test scores.** The same question for the county's other districts, where at least two have scores. And the number for districts below and above the middle size.
+
+**What we say.** If homes in the rest of the county are lower too and the interval leaves out zero, we write that a part of the fall was not made by the votes. If the interval holds zero, we write that this check gives no clear sign of that. How large the part is we do not say, since the intervals are wide. The place less the
+rest of its county is shown next to the main number, whatever it says. The same holds for the test scores. Nothing here takes back what section 1 decides: the fresh votes disagree, and that stays at the top.
