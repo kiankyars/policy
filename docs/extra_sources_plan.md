@@ -370,7 +370,7 @@ The interval for years 1 to 4 holds neither zero nor the +0.04 of the published 
 
 It is called *firm* by the same bar: below zero with an interval that leaves out zero in every run of 1 to 3 on both sets together (false lines, single states and single periods aside), and less than once in 100 draws by lot. Old and fresh votes apart are too few for that bar. For them we only say whether they point the same way.
 
-**The rest of the county** (26 December 2026, 05:24 UTC). Two readers had been asked to break the two numbers. They were still at work when this was written, but we had seen their notes. With their own code they got the same numbers. They had also looked at things that our checks do not cover:
+**The rest of the county** (26 December 2026, 05:19 UTC). Two readers had been asked to break the two numbers. They were still at work when this was written, but we had seen their notes. With their own code they got the same numbers. They had also looked at things that our checks do not cover:
 
 - In the fresh votes, home values in the *other* places of the county are lower too after a narrow yes: −1.6% (−3.0 to −0.5) for all its places, −1.0% (−2.4 to +0.1) for its places of the same kind. These places had not voted on the question. In the study's votes it is +0.6% (−0.1 to +1.5).
 - The gap in the fresh votes sits within one point of the line. From one to five points away, winners did a little better than losers.
@@ -386,3 +386,7 @@ So three checks are added. They are run with our own code, and we had computed n
 
 **What we say.** If homes in the rest of the county are lower too and the interval leaves out zero, we write that a part of the fall was not made by the votes. If the interval holds zero, we write that this check gives no clear sign of that. How large the part is we do not say, since the intervals are wide. The place less the
 rest of its county is shown next to the main number, whatever it says. The same holds for the test scores. Nothing here takes back what section 1 decides: the fresh votes disagree, and that stays at the top.
+
+**Counted by pupils** (26 December 2026, 05:23 UTC). The first of these readers has reported, on the test scores. The arithmetic held. Two things in this plan were wrong. The published study's figure for years 5 to 8 is +0.08; the +0.09 written above is its figure for the eighth year alone. And its numbers are not quite in our unit: it
+counts districts by the number of pupils tested, in the spread between the districts of the whole country, while here every vote counts alike, in the spread between the districts of a state. Counted by pupils, the reader finds −0.03 (−0.14 to +0.05) for years 1 to 4. We repeat that with our own code, for both spans of
+years, and show it next to the planned number. The planned number stays the one that decides.
