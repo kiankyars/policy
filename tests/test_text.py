@@ -15,6 +15,7 @@ from closecalls.analysis import RESULTS
 from closecalls.geo import ROOT
 
 PAGE, README = "site/index.html", "README.md"
+NONE_SHOWN = {"AK": "Alaska", "CO": "Colorado", "IN": "Indiana", "ME": "Maine", "MT": "Montana", "PA": "Pennsylvania", "WY": "Wyoming"}      # all their votes stand in lists that may not be passed on
 T = lambda name: pd.read_csv(RESULTS / "real" / f"{name}.csv")
 signed = lambda x, d=1: f"{round(x, d) + 0.0:+.{d}f}" if round(x, d) else f"{0:.{d}f}"
 rng = lambda r, k=1, d=1, u="%": f"{signed(k * r.lo, d)}{u} to {signed(k * r.hi, d)}{u}"
@@ -49,8 +50,6 @@ def added(sample, topic="Home values, 3 years"):
 def test_the_main_result(says):
     r = primary("hv_3", "adjusted for prior trend")
     says(f"home values three years later: {signed(100 * r.est)}% (95% interval {rng(r, 100)})", PAGE)
-    says(f"Anything from {rng(r, 100)} fits the data", PAGE)
-    says(f"home values three years later differ by {signed(100 * r.est)}% (95% interval {rng(r, 100)})", README)
     says(f"home values three years later: {signed(100 * r.est)}% ({rng(r, 100)})", README)
     money = [round(300_000 * x, -2) for x in (r.est, r.lo, r.hi)]
     says(f"about ${money[0]:,.0f}, with a range from -${-money[1]:,.0f} to +${money[2]:,.0f}", PAGE)
@@ -301,9 +300,13 @@ def test_the_sample(says):
     says(f"{f['within_5']:,}"), says(f"In {f['within_5']:,} of them", README)
     says(f"We use {f['new_money']:,} votes on new local taxes and bonds in {f['states']} states", README)
     v = list(csv.DictReader((ROOT / "site" / "close_votes.csv").open()))
-    assert 0.68 < len(v) / f["within_2"] < 0.72                          # "three in ten are missing here"
+    later = [r for r in v if r["later"] == "1"]
+    assert 0.66 < (len(v) - len(later)) / f["within_2"] < 0.72           # the study's own votes: some lists may not be passed on
     says(f"A single ballot decided {sum(r['by'] == '1' for r in v)} of them, and {sum(r['by'] == '0' for r in v)} ended exactly on the line", PAGE)
-    assert not {"CO", "OR", "PA", "FL"} & {r["state"] for r in v}        # "every vote from twelve states, among them"
+    says(f"The {len(later):,} marked \u201cfound later\u201d are not in the study's numbers", PAGE)
+    assert not set(NONE_SHOWN) & {r["state"] for r in v}
+    names = sorted(NONE_SHOWN.values())
+    says(f"every vote from {', '.join(names[:-1])} and {names[-1]}", PAGE)
 
 
 def test_the_pairs(says):
@@ -338,12 +341,12 @@ def test_shares_that_need_the_linked_votes(says):
     says(f"in {c['state'].nunique()} states")
     names = dict(AL="Alabama", DE="Delaware", HI="Hawaii", IN="Indiana", KS="Kansas", KY="Kentucky", MD="Maryland", MS="Mississippi", MO="Missouri", SD="South Dakota", WV="West Virginia")
     assert c["state"].nunique() == 39 and not {"DC", *names} & set(c["state"]) and (c["state"].value_counts() < 12).sum() == 14      # "fourteen more have fewer than twelve"
-    says("Eleven states have none that we could use: " + ", ".join(list(names.values())[:-1]) + " and West Virginia. Fourteen more have fewer than twelve.", PAGE)
+    says("Eleven states have none: " + ", ".join(list(names.values())[:-1]) + " and West Virginia. Fourteen more have fewer than twelve. The later votes add some from six of the eleven.", PAGE)
     says(f"school districts hold {pc(c['gov_type'].eq('school_district').mean())}", PAGE), says(f"school districts {pc(c['gov_type'].eq('school_district').mean())}", README)
     assert round(3 * c["purpose"].eq("schools").mean()) == 2             # "two thirds are about schools"
     private = c["source"].isin(["co_clarity", "landvote", "nd_leg", "oh_osba", "oh_sos", "or_osba"])
-    says(f"{private.sum():,} of the {len(c):,} close votes, and all close votes of {private.groupby(c['state']).all().sum()} states", README)
-    says(f"They hold {pc(private.mean())} of the close votes", PAGE)
+    says(f"{private.sum():,} of the study's {len(c):,} close votes, and all close votes of {private.groupby(c['state']).all().sum()} states", README)
+    says(f"They hold {pc(private.mean())} of its close votes", PAGE)
     two = s[s["margin"].abs() <= 2]
     hidden = two["source"].isin(["co_clarity", "landvote", "nd_leg", "oh_osba", "oh_sos", "or_osba"]).groupby(two["state"]).mean()
     assert (hidden == 1).sum() == 12 and {"CO", "OR", "PA", "FL"} <= set(hidden.index[hidden == 1]) and hidden["OH"] > 0.5 and hidden["NJ"] > 0.5
@@ -376,5 +379,5 @@ def test_links_inside_the_repository_lead_somewhere():
 def test_the_page_links_to_one_version_of_this_repository():
     text = (ROOT / PAGE).read_text() + (ROOT / "site" / "pairs.json").read_text()
     links = re.findall(r"https://github\.com/kiankyars/policy/(?:blob|tree)/(\w+)/?([^\"#]*)", text)
-    assert len(links) == 8 and len({version for version, _ in links}) == 1 and len(links[0][0]) == 40
+    assert len(links) == 11 and len({version for version, _ in links}) == 1 and len(links[0][0]) == 40
     assert all((ROOT / path).exists() for _, path in links)

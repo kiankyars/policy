@@ -110,6 +110,19 @@ def fresh(blind: bool) -> list[dict]:
     return records(t.loc[t["spec"].eq("home values, 3 years") & t["sample"].isin(["study", "fresh", "together"]), ["what", "sample", *SHOWN]])
 
 
+def closer() -> list[dict]:
+    """The later votes looked at more closely: near the line and farther from it, homes in the rest of the county, and without the votes that may hold errors."""
+    line, homes, errors = (pd.read_csv(RESULTS / "extra" / "real" / f"{n}.csv") for n in ("closer_line", "around_homes", "closer_errors"))
+    line = line[line["sample"].eq("fresh votes") & line["check"].eq("plain difference")].set_index("detail")
+    homes = homes[homes["sample"].eq("fresh votes") & homes["window"].eq("chosen for each row") & homes["when"].eq("three years after")].set_index(["index", "what"])
+    index = {"Zillow": "Zillow, by ZIP code", "FHFA": "FHFA, by census tract"}
+    rows = {"Within one point of the line": line.loc["within one point"], "One to five points from it": line.loc["from one to five points"]}
+    rows |= {f"Rest of the county ({k})": homes.loc[(v, "homes in the rest of its county")] for k, v in index.items()}
+    rows |= {f"Place minus the rest ({k})": homes.loc[(v, "the place less the rest of its county")] for k, v in index.items()}
+    rows["Without errors and open cases"] = errors.set_index("detail").loc["also without those in which something is open"]
+    return [dict(name=k, **{c: round(float(r[c]), 5) for c in ("est", "lo", "hi")}) for k, r in rows.items()]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--blind", action="store_true", help="fill the page with scrambled results, to test it")
@@ -120,7 +133,7 @@ def main() -> None:
     for name, (rows, columns) in WANTED.items():
         got = pd.read_csv(folder / f"{name}.csv")
         data[name] = records(got.loc[rows(got), columns])
-    data["fresh"] = fresh(a.blind)
+    data["fresh"], data["closer"] = fresh(a.blind), [] if a.blind else closer()
     (SITE / "results.json").write_text(json.dumps(data, separators=(",", ":")))
     print((SITE / "results.json").stat().st_size // 1024, "KB of results")
     if not a.blind:

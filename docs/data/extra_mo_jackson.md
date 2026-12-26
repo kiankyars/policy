@@ -55,7 +55,7 @@ counts. In two more it has the count of one of the two boards only, and ours has
 to 240 here). No result hangs on that. The four without a page are two of the city of Grain Valley of April 2011 and two of 2025 and 2026. 10 lost, and the register has none of them. The closest one of all, Raytown's $7,200,000 for storm sewers of November 2022 (4,965 to
 3,712, 0.08 points above the line), is there with the same counts. It was issued 40 months after the vote.
 
-**One needed share is wrong.** We take two thirds for bonds voted on 3 November 2009. But for 2009 a law made that day a general election day for school bonds, so four sevenths was enough ([section 115.121](<https://house.mo.gov/billtracking/bills111/biltxt/intro/HB0694I.htm>), as a bill of 2011
+**One needed share is wrong.** We take two thirds for bonds voted on 3 November 2009. But for 2009 a law made that day a general election day for school bonds, so four sevenths was enough ([section 115.121](https://house.mo.gov/billtracking/bills111/biltxt/intro/HB0694I.htm), as a bill of 2011
 quotes it). The schools of Independence had [told their voters](https://www.slideserve.com/judah/presented-august-6-2009-powerpoint-ppt-presentation) so (as quoted by a web search). Their bonds (7,773 to 3,559, 68.6%) passed by 11.4 points and not by 1.9, so they are no close vote.
 Those of the Center schools (77.1%) passed by 20 points and not by 10. The list was not changed after the results were known. The report shows the main number with and without the vote of Independence ([With and without the errors](../extra_sources.md)).
 

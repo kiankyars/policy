@@ -79,7 +79,7 @@ bonds that are paid from revenue, and no defeats. We read the pages of 271 bonds
 all with the very same counts. Of the other seven, four are bonds of sewer districts, paid from fees, and three were voted before the register begins. 26 lost, and the register has none of them.
 
 The register also shows two mistakes of ours. We left out the bonds of the Hillsboro schools of November 2009 and of the De Soto 73 schools of August 2003, because the majority they needed was in doubt. Both were issued, after 58.2% and 66.3% yes. The law explains it: for
-2009 it made November a general election day for school bonds, and for 2003 August a primary election day for repairs after the storms of that spring. So four sevenths was enough ([section 115.121](<https://house.mo.gov/billtracking/bills111/biltxt/intro/HB0694I.htm>), as a bill of 2011 quotes it). Both votes stay
+2009 it made November a general election day for school bonds, and for 2003 August a primary election day for repairs after the storms of that spring. So four sevenths was enough ([section 115.121](https://house.mo.gov/billtracking/bills111/biltxt/intro/HB0694I.htm), as a bill of 2011 quotes it). Both votes stay
 out, because no list was changed after the results were known.
 
 It names the Fox schools' question of August 2012 (6,240 to 2,997) and that of the Rock Township ambulance district of November 2018 (22,896 to 12,509) as bonds too. Our list has only their names. They stay out as well: filling gaps from a list of bonds that passed
