@@ -1,7 +1,8 @@
 """One way to download: read the site's rules first, keep the pace it asks for, say who is asking, stop when refused.
 
-    get(url, out)          a file, once; a file that is already there is not asked for again
-    allowed(url)           what the rules say, without asking for the page
+    get(url, out)          a file, once; a file that is already there is not asked for again, and a site that has said no is left alone
+    allowed(url)           what the rules and the terms say, without asking for the page
+    terms(host)            what a private site's terms say about programs, looked for once
 
 Every request is written to data/raw/extra/requests.tsv. The rules are those of robots.txt (RFC 9309) for every program ("*")
 and for Claude-User, the name under which Claude reads a page for a person. A site that turns away only the crawlers that
@@ -10,11 +11,13 @@ gather text for training models (ClaudeBot, GPTBot, CCBot ...) lets us in: nothi
 from __future__ import annotations
 
 import fcntl
+import html
+import os
 import re
 import subprocess
 import time
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from ..geo import RAW
 
@@ -22,9 +25,26 @@ DIR = RAW / "extra"
 AGENT = "natural-experiments-research/0.1"
 NAMES = ("*", "claude-user")
 # Sites whose terms keep programs out, though their robots files do not say so. We found this out by reading the terms.
-TERMS = ("ecode360.com", "codepublishing.com", "municipal.codes", "scribd.com", "ballotready.org", "minnesota.publicradio.org", "patch.com", "news.yahoo.com")
+TERMS = ("ecode360.com", "codepublishing.com", "municipal.codes", "scribd.com", "ballotready.org", "minnesota.publicradio.org", "patch.com", "news.yahoo.com", "deseret.com",
+         "daytondailynews.com", "journal-news.com", "springfieldnewssun.com", "knoxpages.com", "richlandsource.com", "ashlandsource.com", "news5cleveland.com", "wcpo.com", "democratherald.com",
+         "gazettetimes.com", "pressofatlanticcity.com", "wtol.com", "10tv.com", "wkyc.com", "littletonindependent.net", "coloradocommunitymedia.com", "theeveningleader.com", "westmilfordmessenger.com",
+         "theintelligencer.net", "morningjournalnews.com", "heraldstaronline.com", "reviewonline.com", "salemnews.net", "sanduskyregister.com", "norwalkreflector.com", "advertiser-tribune.com",
+         "weirtondailytimes.com", "mariettatimes.com", "newsandsentinel.com", "signalcleveland.org", "signalakron.org", "communityimpact.com", "abc6onyourside.com", "local12.com", "wtov9.com",
+         "13abc.com", "cleveland19.com", "fox19.com", "wlwt.com", "lansingcitypulse.com", "nuggetnews.com", "iheart.com",
+         "nbc4i.com", "fox8.com", "wdtn.com", "wtrf.com", "wktn.com", "wjer.com", "mankatofreepress.com", "ksl.com")      # the last eight refuse to show theirs
+# Public bodies, whose records are open by law, and hosts of files that have no terms page of their own. For all others terms() looks for the terms first.
+FILES = re.compile(r"(^|\.)(archive\.org|clarityelections\.com|commoncrawl\.org|wikipedia\.org|googleapis\.com|amazonaws\.com|windows\.net|quartexcollections\.com|finalsite\.net|cloudfront\.net|arcgis\.com|electionsfl\.org)$")
+PUBLIC = re.compile(r"\.(gov|edu|mil|us)(:443)?$")
+BAN = re.compile(r"""\b(software|any|use|using|or|other|by)\s+(web\s+|software\s+|automated\s+)?["\u201c\u2018']?(robots?|bots?|spiders?|scrapers?|crawlers?|rover)\b|automated\s+(means|device|process|system|script|agent|quer|access|tool|program|software|data|collection)
+                     |automatic\s+(device|means|process|program)|(screen|data|database|web).?["\u201d]?\s?scrap|(may|will|shall|must)\s+not\s+(\w+\s+){0,4}scrape|\bscrap(es|ing),|caching,\s+scraping|spidering
+                     |data\s+mining,\s+(data\s+gathering|robots|scraping|or\s+similar)|mining,\s+scraping|systematic(ally)?\s+(retriev|collect|download|copy)|(extract|scrape),\s+(scrape|harvest)""", re.I | re.X)
+NOT_US = re.compile(r"password|votes?/ratings|digital engines|machine-readable instructions|add friends|vot(e|ing) by", re.I)      # sentences on something else
 SHUT = "*" * 1000                                 # "do not give this to an AI" (Content-Signal: ai-input=no) outweighs any "Allow: /" beside it
 PAUSE = 2.0                                       # seconds between two requests to one host, unless its rules ask for more
+REST = 60.0                                       # and after "too many requests" or "busy"
+
+
+CHECK = re.compile(r"cf-challenge|Just a moment\.\.\.|awsWafCookie|_Incapsula_Resource|Radware Bot Manager|request is being verified|Enable JavaScript and cookies to continue|Pardon Our Interruption", re.I)
 
 
 class Refused(Exception):
@@ -100,7 +120,54 @@ def allowed(url: str) -> tuple[bool, float, str]:
         pause = max([pause, *(wait for names, _, wait in groups if name in names)])
         if found and not max(found)[1]:
             return False, pause, f"the rules of {u.netloc} close {path[:80]} to {name}"
-    return True, pause, state
+    verdict, why = terms(u.netloc, pause)
+    return verdict == "open", pause, state if verdict == "open" else f"the terms of {u.netloc} keep programs out: {why}"
+
+
+def _words(page: str) -> str:
+    page = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", page)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"(?s)<[^>]+>", " ", page)))
+
+
+def ban(words: str) -> str:
+    """The first sentence of a site's terms that keeps programs out, or nothing."""
+    for m in BAN.finditer(words):
+        around = words[max(0, m.start() - 120): m.end() + 120]
+        if not NOT_US.search(around):
+            return around.strip()
+    return ""
+
+
+def terms(host: str, pause: float = PAUSE) -> tuple[str, str]:
+    """("open" or "closed", why): what a private site's terms say about programs. They are looked for once, behind the links of its home page, before anything else is taken.
+    A site that does not let us read its home page or its terms counts as closed; one that links to no terms, as open."""
+    name = host.removeprefix("www.")
+    f = DIR / "_terms" / f"{name}.txt"
+    if PUBLIC.search(host) or FILES.search(host):
+        return "open", "a public body or a host of files"
+    if not f.exists():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        verdict, page = ("open", "no link to terms found"), f.with_suffix(f".{os.getpid()}.html")
+        code, _ = _ask(f"https://{host}/", page, pause=pause, seconds=40)
+        home = page.read_text(encoding="utf-8", errors="replace") if page.exists() else ""
+        if code in (401, 403, 429) or CHECK.search(home[:60_000]) and len(_words(home)) < 3000:
+            verdict = "closed", f"the home page is refused ({code})"
+        links = [urljoin(f"https://{host}/", html.unescape(a)).split("#")[0] for a, b in re.findall(r"""(?is)<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", home)
+                 if re.search(r"terms.{0,3}(of|and|&|use|service|condition)|/terms|user.?agreement|visitor.?agreement|\btos\b|conditions of use|legal notice", a + " " + b, re.I) and not re.search(r"midterm|employ|advertis|/news/|/article|google\.com|column\.us|javascript:|mailto:", a, re.I)]
+        for u in list(dict.fromkeys(links))[:2]:
+            code, _ = _ask(u, page, pause=pause, seconds=40)
+            words = _words(page.read_text(encoding="utf-8", errors="replace")) if page.exists() else ""
+            if code in (401, 403, 429):
+                verdict = "closed", f"{u} is refused ({code})"
+            elif ban(words):
+                verdict = "closed", f"{u}: ... {ban(words)} ..."
+                break
+            elif verdict[0] == "open" and code == 200:
+                verdict = "open", f"{u} says nothing against programs"
+        page.unlink(missing_ok=True)
+        f.write_text("\t".join(verdict))
+    verdict, _, why = f.read_text().partition("\t")
+    return verdict, why
 
 
 def _log(host: str, url: str, code: int) -> None:
@@ -109,35 +176,47 @@ def _log(host: str, url: str, code: int) -> None:
         f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())}\t{host}\t{code}\t{url}\n")
 
 
+def _ask(url: str, out: Path, *args: str, pause: float, seconds: int) -> tuple[int, str]:
+    """One request at a time per host, also across programs, with the pause between two of them."""
+    host = urlsplit(url).netloc
+    (DIR / "_robots").mkdir(parents=True, exist_ok=True)
+    with open(DIR / "_robots" / f"{host}.lock", "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        last = float(f.read() or 0)
+        time.sleep(max(0.0, last + pause - time.time()))
+        code, kind = _curl(url, out, *args, seconds=seconds)
+        f.seek(0), f.truncate(), f.write(str(time.time() + (REST if code in (429, 503) else 0))), f.flush()
+        _log(host, url, code)
+    return code, kind
+
+
 def get(url: str, out: Path, *args: str, pause: float | None = None, seconds: int = 90, least: int = 1, again: bool = False) -> Path:
     """Download `url` to `out`. Raises Refused where the rules or the site say no, and ValueError for a missing or short file."""
     out = Path(out)
     if out.exists() and not again:
         return out
+    no = DIR / "_robots" / f"{urlsplit(url).netloc}.no"
+    if no.exists() and not FILES.search(urlsplit(url).netloc):        # a file host may refuse one file and serve the next; any other site is left at the first no
+        raise Refused(f"the site has said no before, so it is left alone: {no.read_text()}")
     ok, wait, why = allowed(url)
     if not ok:
         raise Refused(why)
-    host = urlsplit(url).netloc
     out.parent.mkdir(parents=True, exist_ok=True)
-    lock = DIR / "_robots" / f"{host}.lock"
-    with open(lock, "a+") as f:                                       # one request at a time per host, also across programs
-        fcntl.flock(f, fcntl.LOCK_EX)
-        f.seek(0)
-        last = float(f.read() or 0)
-        time.sleep(max(0.0, last + max(wait, pause or 0) - time.time()))
-        part = out.with_name(out.name + ".part")
-        code, kind = _curl(url, part, *args, seconds=seconds)
-        f.seek(0), f.truncate(), f.write(str(time.time())), f.flush()
-        _log(host, url, code)
+    part = out.with_name(out.name + ".part")
+    code, kind = _ask(url, part, *args, pause=max(wait, pause or 0), seconds=seconds)
     size = part.stat().st_size if part.exists() else 0
     if code in (401, 402, 403, 407, 429, 503) or (code == 202 and size == 0):
         part.unlink(missing_ok=True)
+        if code in (401, 403, 407):
+            no.write_text(f"{code} from {url}")
         raise Refused(f"{code} from {url}")
     if code != 200 or size < least:
         part.unlink(missing_ok=True)
         raise ValueError(f"{code}, {size} bytes from {url} {kind[:120]}")
-    if size < 400_000 and re.search(rb"(captcha|cf-challenge|Just a moment\.\.\.|awsWafCookie|_Incapsula_Resource|Radware Bot Manager|request is being verified)", part.read_bytes()[:60_000], re.I):
+    if size < 400_000 and (CHECK.search(start := part.read_bytes()[:60_000].decode("utf-8", "replace")) or "captcha" in start.lower() and len(_words(part.read_text(encoding="utf-8", errors="replace"))) < 1500):
         part.unlink()
+        no.write_text(f"a check for browsers at {url}")
         raise Refused(f"a check for browsers at {url}")
     part.rename(out)
     return out
