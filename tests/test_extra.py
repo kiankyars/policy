@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from closecalls.extra import common, fair, fresh, later, rules, second_records, side, web
+from closecalls.extra import common, fair, fresh, later, report, rules, second_records, side, web
 from closecalls.geo import ROOT
 
 from conftest import needs_govs
@@ -241,7 +241,6 @@ def test_the_report_says_what_the_gap_decides():
 
 def test_the_report_never_says_more_than_its_tables():
     from types import SimpleNamespace as N
-    from closecalls.extra import report
     say = lambda r: "so much"
     one = lambda name, reading: dict(name=name, outcome="home values", decides=True, reading=reading, scale=False)
     t = pd.DataFrame([one("Shops", "a hint"), one("Smoke", "a difference, but its own check fails"), one("Parking", "too few to say"), one("Schools", "no clear difference")])
@@ -458,6 +457,16 @@ def test_a_pair_starts_from_the_copy_that_the_study_kept():
     assert got["finding"].tolist() == ["study right", "", "", "", "second right"]                    # the study kept the better copy
     assert second_records.in_all(got).iloc[0].tolist() == [4, 2, 1, 1, 0]                             # one vote in three lists counts once
     assert second_records.in_all(got.assign(finding="")).iloc[0].tolist() == [4, 2, 0, 0, 2]          # nobody looked at the originals
+
+
+def test_votes_that_were_looked_up_one_by_one_are_counted_apart():
+    p = pd.DataFrame([("oh_osba-1", False), ("oh_osba-2", True), ("or_osba-1", False)], columns=["vote_id", "same_winner"]).assign(differ=lambda d: ~d["same_winner"], pair="x_looked_up")
+    p["source"], p["finding"] = p["vote_id"].str.split("-").str[0], ["second right", "study right", "cannot tell"]
+    asked = pd.DataFrame(dict(source=["oh_osba"] * 4 + ["or_osba"] * 2 + ["landvote"]))
+    t = second_records.looked_up(p, asked).set_index("source")
+    assert t.loc["oh_osba"].tolist() == [4, 2, 1, 1] and t.loc["or_osba"].tolist() == [2, 1, 1, 0] and t.loc["landvote"].tolist() == [1, 0, 0, 0]
+    said = report.looked_up_words(t.reset_index())[0]
+    assert "7 votes of the study" in said and "found it for 3, and the study has the wrong winner in 1 of these" in said and "In 1 more the winner differs too" in said
 
 
 def test_the_second_records_that_are_put_into_the_main_number():

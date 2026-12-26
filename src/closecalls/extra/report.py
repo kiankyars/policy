@@ -120,6 +120,15 @@ def second_table(a) -> str:
                  ["List", "Votes with a second record", "Other winner", "Of these, our list is wrong", "Not traced", "Yes share within 0.1 point", "Within 1 point", "Votes within 5 points of the line", "Other winner there"])
 
 
+def looked_up_words(t) -> list[str]:
+    """The votes nearest to the line, whose official count was looked for one by one."""
+    asked, found, other, wrong = (int(t[c].sum()) for c in ("asked", "found", "other_winner", "wrong_winner"))
+    each = "; ".join(f"{NAMES.get(r.source, r.source)}: found for {r.found} of {r.asked}, {r.wrong_winner} wrong" for r in t.itertuples())
+    return [f"**The nearest votes.** Right at the line a small slip can name the wrong winner. {asked} votes of the study within half a point of the line were counted only by an association or by LandVote. We looked for the official count "
+            f"of each. We found it for {found}, and the study has the wrong winner in {wrong} of these ({each})."
+            + (f" In {other - wrong} more the winner differs too, and it could not be settled who is right." if other > wrong else "") + " These votes were picked because they are close, so they are not in the numbers above.", ""]
+
+
 def records_part(read) -> list[str]:
     a, m = read("second_records"), read("second_records_main").set_index("votes_used")
     a = a.sort_values("votes", ascending=False)
@@ -141,7 +150,8 @@ def records_part(read) -> list[str]:
            table([[name[0].upper() + name[1:], percent(r, "raw"), "" if i == 0 else num(r.moves_by, "raw", 2)] for i, (name, r) in enumerate(m.iterrows())], ["Votes used", "Home values, 3 years", "Moves by"]), "",
            f"{int(differ['votes_changed'].iloc[0]):,} votes differ by more than 0.1 point between the two records. "
            + ("**That moves the main number by more than half of its error bar.**" if differ["worth_saying"].astype(bool).any() else "That does not move the main number by more than half of its error bar (0.4 points), the mark set in the plan."), "",
-           f"The school boards associations of Ohio and Oregon often print the count of election night. {int(alone.votes_changed):,} of their votes came within half a point of the line and have no second record. Without them the main number "
+           *looked_up_words(read("second_records_looked_up")),
+           f"The school boards associations of Ohio and Oregon often print the count of election night. {int(alone.votes_changed):,} of their votes came within half a point of the line, and nobody else confirms them. Without them the main number "
            + ("**moves by more than that mark.**" if alone.worth_saying else f"moves by {num(alone.moves_by, 'raw', 2)} points."), ""]
     return out
 

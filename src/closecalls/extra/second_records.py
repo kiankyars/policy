@@ -7,7 +7,9 @@
 common.compare finds the pairs by place, day and kind of question or by the amount, and never by looking at the yes share. They lie in
 data/extra/second_source, or in data/interim/extra/second_source where one of the two lists may not be passed on. Some second records
 were read by eye and are no lists: towns' yearly reports, school districts' own pages, an association's page. Their files stay as they are,
-and so do the notes in *_traced.csv, which say who was right where two records differ. Plan: docs/extra_sources_plan.md, section 2.
+and so do the notes in *_traced.csv, which say who was right where two records differ. Files named *_looked_up.csv hold votes that were picked
+because they are close, and whose official count was then looked for one by one (looked_up_summary.csv has them all, found or not). They go into the
+main number like all others, but are counted apart: picked votes do not show how often a list is wrong. Plan: docs/extra_sources_plan.md, section 2.
 """
 from __future__ import annotations
 
@@ -25,6 +27,7 @@ from .sources import LISTS, STUDY
 
 APART = 0.1                                       # points: more than rounding
 WORTH_SAYING = 0.4                                # percent: half of the main number's error bar, fixed in the plan
+LOOKED_UP = "_looked_up"
 EARLY, NEAREST = ["oh_osba", "or_osba"], 0.5      # lists that often print the count of election night; points from the line at which that may name the wrong winner
 
 
@@ -118,6 +121,13 @@ def by_list(p: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
     return out.reset_index().assign(in_study=lambda d: d["source"].isin(STUDY))
 
 
+def looked_up(p: pd.DataFrame, asked: pd.DataFrame) -> pd.DataFrame:
+    """The votes nearest to the line whose official count was looked for: how many, for how many it was found, and how many of these have another winner. `p` has the pairs that were found."""
+    p = p[~p["finding"].str.startswith("both right")].drop_duplicates("vote_id")
+    found = p.groupby("source").agg(found=("vote_id", "size"), other_winner=("differ", "sum"), wrong_winner=("finding", lambda f: int((f.eq("second right") & p.loc[f.index, "differ"]).sum())))
+    return asked.groupby("source").size().rename("asked").to_frame().join(found).fillna(0).astype(int).reset_index()
+
+
 def differing(p: pd.DataFrame) -> pd.Series:
     """The share of yes votes in the second record, by vote, wherever the two records differ. It is empty where both have the same share, or the second
     has none, and yet name another winner: then something else decided, such as a turnout rule. Left aside are pairs of which a look at the originals
@@ -155,13 +165,15 @@ def main(argv=None):
     folder = RESULTS / "extra" / "real"
     folder.mkdir(parents=True, exist_ok=True)
     p, t = pairs(), traced()
-    out = by_list(p, t)
+    picked = lambda d: d["pair"].str.endswith(LOOKED_UP)
+    out = by_list(p[~picked(p)], t)
     out.to_csv(folder / "second_records.csv", index=False)
     v = pd.read_parquet(ROOT / "data" / "interim" / "wide.parquet", columns=None if a.unblind else ["vote_id"])
     p = of_the_study(p[p["source"].isin(STUDY)], t, v["vote_id"])
-    total = in_all(p)
+    total, near = in_all(p[~picked(p)]), looked_up(p[picked(p)], pd.read_csv(PRIVATE / "second_source" / "looked_up_summary.csv"))
     total.to_csv(folder / "second_records_total.csv", index=False)
-    print(out.round(3).to_string(), total.to_string(index=False), sep="\n\n")
+    near.to_csv(folder / "second_records_looked_up.csv", index=False)
+    print(out.round(3).to_string(), total.to_string(index=False), near.to_string(index=False), sep="\n\n")
     if a.unblind:
         m = main_number(p, v)
         m.to_csv(folder / "second_records_main.csv", index=False)
