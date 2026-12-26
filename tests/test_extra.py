@@ -95,7 +95,9 @@ def test_terms_are_read_before_anything_is_taken(monkeypatch, tmp_path, answers,
     ("results.enr.clarityelections.com", 403, "", 2),                                                               # a file host: this file is missing, the next may be there
     ("www.example.gov", 429, "", 2), ("www.example.gov", 200, "votes", 2),
     ("www.example.gov", 200, "<p>Register of bonds.</p>" * 60 + '<script src="/_Incapsula_Resource?x=1"></script>', 2),        # the whole page came, with a guard's script at its end
-    ("www.example.gov", 200, '<script src="/_Incapsula_Resource?x=1"></script>Request unsuccessful.', 1)])                     # the guard's check in place of the page
+    ("www.example.gov", 200, '<script src="/_Incapsula_Resource?x=1"></script>Request unsuccessful.', 1),                      # the guard's check in place of the page
+    ("www.example.gov", 200, '<a href="/a">Reports</a>' * 12 + '<script src="https://www.google.com/recaptcha/api.js"></script>', 2),    # a short page with a menu and a guarded contact form
+    ("www.example.gov", 200, '<script src="https://www.google.com/recaptcha/api.js"></script>Are you a person?', 1)])
 def test_a_site_that_says_no_is_not_asked_again(monkeypatch, tmp_path, host, code, page, times):
     asked = []
     monkeypatch.setattr(web, "DIR", tmp_path)

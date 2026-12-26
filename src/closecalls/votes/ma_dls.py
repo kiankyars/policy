@@ -13,7 +13,6 @@ under-reported: 89% of those on file passed, against 42% of overrides. See the d
 from __future__ import annotations
 
 import sys
-from pathlib import Path
 
 import pandas as pd
 import requests

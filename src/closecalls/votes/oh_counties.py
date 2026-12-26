@@ -62,7 +62,7 @@ import numpy as np
 import pandas as pd
 
 from ..geo import ROOT
-from ..purpose import purpose_from_text, renewal_from_text
+from ..purpose import purpose_from_text
 from ..schema import computed_result
 from . import oh_counties_readers as read
 from .common import save

@@ -22,7 +22,7 @@ from .geo import ROOT
 from .outcomes_wide import BUDGET_YEARS, MONTHS, YEARS, build
 from .panel import county_of
 from .rd import fdr, government_day_weights, influence, joint, per_unit, rd, scramble
-from .screen import density_jump, density_p, one_per_day
+from .screen import density_jump, one_per_day
 
 RESULTS = ROOT / "data" / "results"
 PURPOSES = ["schools", "roads", "public_safety", "parks_culture", "water_sewer", "general", "health"]

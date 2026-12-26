@@ -120,7 +120,7 @@ def _mechanism(kind: str, comment: str, text: str) -> str:
 
 
 def _threshold(r) -> float:
-    rid, st, mech, com = r["id"], r["state"], r["mechanism"], r["comment"].lower()
+    rid, st, mech = r["id"], r["state"], r["mechanism"]
     if rid in WRONG:
         return WRONG[rid][0]
     if rid in OTHER_THRESHOLD:

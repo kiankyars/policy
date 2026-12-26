@@ -104,7 +104,6 @@ def _share(x: str):
 
 def county_lists() -> pd.DataFrame:
     out = []
-    add = lambda year, place, cells, share, result=None, yes=None, no=None: out.append((year, place, LABEL.sub("", cells[0]) if cells[0] else "", cells, share, result, yes, no))
     for year in range(2012, 2023):
         if year < 2020:
             f = next((DIR / "cci").glob(f"{year}*.pdf"))

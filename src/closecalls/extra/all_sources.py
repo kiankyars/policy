@@ -18,8 +18,8 @@ MEANS = {"S": "Votes, outcomes or links between places in the study itself.",
          "X": "New in December 2026. The study's numbers do not rest on them. See [`extra_sources.md`](extra_sources.md).",
          "H": "Read to check other data, to label a question or to trace a pair of towns.",
          "N": "We could read it. The last column says why we left it out.",
-         "P": "An account, a key, money, or terms that only a person can accept.",
-         "C": "A robots file (the rules that a site sets for programs), the terms or a check for browsers keep programs out, or the site refuses them. We did not try to get around that.",
+         "P": "An account, a key, money, terms that only a person can accept, a request to an office, or leave for something that this session may not do.",
+         "C": "A robots file (the rules that a site sets for programs), the terms or a check for browsers keep programs out, or the site refused them or gave no answer. We did not try to get around that.",
          "G": "Taken offline, or looked for and not found."}
 CARDS = (dict.fromkeys(("cannabis_shops", "casino_refused", "four_day_week"), "extra_rules_a")
          | dict.fromkeys(("smoke_free", "parking", "zoning_reform", "public_broadband"), "extra_rules_b") | {"oh_web_archive": "extra_oh_more_counties"})

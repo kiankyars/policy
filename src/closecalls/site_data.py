@@ -21,7 +21,7 @@ from .extra.sources import STUDY
 from .geo import ROOT, load_govs
 
 SITE = ROOT / "site"
-PUBLIC, LATER = ({f.name.split(".")[0] for f in (ROOT / folder).glob("*.csv.gz")} for folder in ("data/votes", "data/extra/votes"))
+PUBLIC, LATER = ({f.name.split(".")[0] for folder in folders for f in (ROOT / folder).glob("*.csv.gz")} for folders in (["data/votes"], ["data/extra/votes", "data/extra/votes_last"]))
 CLOSE = 2.0
 SHOWN = ["est", "lo", "hi"]
 # What the page draws from each table: the rows, and the columns beside the estimate. Everything else is in data/results/real.
@@ -137,7 +137,8 @@ def main() -> None:
     (SITE / "results.json").write_text(json.dumps(data, separators=(",", ":")))
     print((SITE / "results.json").stat().st_size // 1024, "KB of results")
     if not a.blind:
-        votes = (pd.read_parquet(ROOT / "data" / "interim" / f) for f in ("wide.parquet", "extra/fresh_real.parquet"))
+        interim = ROOT / "data" / "interim"
+        votes = pd.read_parquet(interim / "wide.parquet"), pd.concat([pd.read_parquet(f) for f in (interim / "extra" / "fresh_real.parquet", interim / "extra" / "last_real.parquet") if f.exists()], ignore_index=True)
         close_votes(*votes, known_wrong()).to_csv(SITE / "close_votes.csv", index=False)
         print((SITE / "close_votes.csv").stat().st_size // 1024, "KB of votes")
 

@@ -21,9 +21,9 @@ import pandas as pd
 from ..analysis import ADJ, RESULTS, run_jobs, sample_new_money
 from ..geo import ROOT
 from ..panel import load_votes
-from .common import PRIVATE, PUBLIC, SECOND, compare, county_shares
+from .common import LAST, PRIVATE, PUBLIC, SECOND, compare, county_shares
 from .fresh import load_extra
-from .sources import LISTS, STUDY
+from .sources import RANK, STUDY
 
 APART = 0.1                                       # points: more than rounding
 WORTH_SAYING = 0.4                                # percent: half of the main number's error bar, fixed in the plan
@@ -38,15 +38,15 @@ def find_pairs(only: list[str] | None = None) -> None:
     """Each list of the study beside each new list of the same states, and lists beside each other, the study's or new ones, where two of them cover the
     same votes. The second record is the one from the better source. New Jersey's pairs with LandVote were read by eye: its counties seldom print the amount."""
     link = ["gov_id", "linked", "link_how"]
-    study, new = load_votes(), load_extra()
+    study, new = load_votes(), load_extra((PUBLIC, PRIVATE, LAST))
     late = study["source"].eq("or_osba") & study["date"].dt.dayofweek.eq(2)                            # 45 votes in Oregon's list are dated a day late, on a Wednesday
     study["date"] = study["date"].where(~late, study["date"] - pd.Timedelta(days=1))
     jobs = [("landvote_vs_state_lists", study[study["source"].ne("landvote")], study[study["source"].eq("landvote")], False)]
     jobs += [(f"{a}_vs_{b}", study[study["source"].eq(a)], study[study["source"].eq(b)], False) for a, b in (("oh_osba", "oh_counties"), ("oh_osba", "oh_sos"), ("oh_sos", "oh_counties"))]
     for b, d in new.groupby("source"):
-        shared = (PUBLIC / f"{b}.csv.gz").exists()
+        shared = not (PRIVATE / f"{b}.csv.gz").exists()
         jobs += [(f"{a}_vs_{b}", ours, d, not shared) for a, ours in study[study["state"].isin(d["state"].unique())].groupby("source") if (a, b) != ("landvote", "nj_counties")]
-        jobs += [(f"{a}_vs_{b}", ours, d, not shared or not (PUBLIC / f"{a}.csv.gz").exists()) for a, ours in new[new["state"].isin(d["state"].unique())].groupby("source") if LISTS[a][0] > LISTS[b][0]]
+        jobs += [(f"{a}_vs_{b}", ours, d, not shared or (PRIVATE / f"{a}.csv.gz").exists()) for a, ours in new[new["state"].isin(d["state"].unique())].groupby("source") if RANK[a] > RANK[b]]
     for name, ours, other, private in jobs:
         if only and not set(only) & set(name.split("_vs_")):
             continue

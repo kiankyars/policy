@@ -141,7 +141,8 @@ def _words(page: str) -> str:
 def _is_check(page: str) -> bool:
     """Did a check for browsers come in place of the page? One guard (Incapsula) also ends every complete page with its script, so there the words decide."""
     marks, words = {m.group().lower() for m in CHECK.finditer(page[:60_000])}, len(_words(page))
-    return bool(marks - {"_incapsula_resource"}) or bool(marks) and words < 1000 or "captcha" in page[:60_000].lower() and words < 1500
+    few_links = len(re.findall(r"(?i)<a\b[^>]*\bhref", page)) < 10                              # a short page with a menu is a page, even if its contact form is guarded
+    return bool(marks - {"_incapsula_resource"}) or bool(marks) and words < 1000 or "captcha" in page[:60_000].lower() and words < 1500 and few_links
 
 
 def ban(words: str) -> str:

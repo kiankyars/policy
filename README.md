@@ -94,9 +94,9 @@ pupils per teacher, where 12.5 is usual.
 
 ## What the extra sources say
 
-While we made the study we had found 460 sources of local votes and other public data, and used 84 of them. Afterwards we went through all the others.
-[This table](docs/all_sources.md) says for each one what became of it: 69 more are used below, and 32 helped to check votes or labels. 144 are open
-but hold nothing that this study needs. 86 are closed to programs, 20 need a person who signs up, pays or asks for permission, and 25 are gone.
+While we made the study we had found 530 sources of local votes and other public data, and used 88 of them. Afterwards we went through all the others.
+[This table](docs/all_sources.md) says for each one what became of it: 76 more are used below, and 46 helped to check votes or labels. 155 are open
+but hold nothing that this study needs. 105 are closed to programs, 39 need a person who signs up, pays or asks for permission, and 21 are gone.
 
 What to compute, and what decides, was [written down first](docs/extra_sources_plan.md). The study's own results were known by then, and they are
 unchanged. All tables are in [`docs/extra_sources.md`](docs/extra_sources.md).

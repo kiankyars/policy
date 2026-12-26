@@ -40,6 +40,17 @@ LISTS = {                                           # source: (rank, name for th
     "ca_santa_cruz": (2, "California, a library's list for Santa Cruz County"),
     "ca_debtwatch": (3, "California, state treasurer"),
 }
+LAST = {                                            # read after the results of the lists above were known (last.py), and kept apart from them
+    "last_iowa": (1, "Iowa, more counties"),
+    "last_michigan": (1, "Michigan, more counties"),
+    "last_michigan_scans": (1, "Michigan, St. Clair and Oakland counties"),
+    "last_oregon": (1, "Oregon, more counties"),
+    "last_four_counties": (1, "Riley (Kansas), Adams (Illinois), Callaway (Missouri) and Gloucester (New Jersey) counties"),
+    "last_florida": (1, "Florida, more counties"),
+    "last_portland": (1, "Oregon, Portland's tax commission"),
+    "last_wisconsin": (1, "Wisconsin, counties"),
+    "last_ohio": (1, "Ohio, Morrow County"),
+}
 STUDY = {
     "ar_sos": "Arkansas, secretary of state", "ca_ceda": "California, elections data archive", "co_clarity": "Colorado, counties and associations",
     "ct_local": "Connecticut, state archive", "ga_sos": "Georgia, secretary of state", "ia_doe": "Iowa, education department", "la_sos": "Louisiana, secretary of state",
@@ -51,5 +62,5 @@ STUDY = {
     "va_elect": "Virginia, state archive", "wa_counties": "Washington, counties", "wa_sos": "Washington, secretary of state", "wi_dpi": "Wisconsin, education department",
 }
 BY_TOWN = {"nh_sb2"}                                # read from the yearly reports of single towns, of which we have only some
-RANK = {s: r for s, (r, _) in LISTS.items()}
-NAMES = STUDY | {s: name for s, (_, name) in LISTS.items()}
+RANK = {s: r for s, (r, _) in (LISTS | LAST).items()}
+NAMES = STUDY | {s: name for s, (_, name) in (LISTS | LAST).items()}
