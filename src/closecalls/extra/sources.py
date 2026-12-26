@@ -32,6 +32,7 @@ LISTS = {                                           # source: (rank, name for th
     "ia_counties": (1, "Iowa, counties"),
     "wv_counties": (1, "West Virginia, counties"),
     "mo_jackson": (1, "Missouri, Jackson County"),
+    "mo_st_charles": (1, "Missouri, St. Charles County"),
     "az_stifel": (3, "Arizona, list of a bank"),
     "ca_santa_cruz": (2, "California, a library's list for Santa Cruz County"),
     "ca_debtwatch": (3, "California, state treasurer"),
