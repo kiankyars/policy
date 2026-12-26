@@ -46,4 +46,6 @@ Arlington schools 2026 (716 to 747). Nearly all special elections. About 7 quest
 - Fire, cemetery and fair districts cannot be tested on a map. For the Pleasanton fire district (2016, 209 to 85) it is not known whether another county
   voted too.
 
-**Terms.** Public election records of Nebraska's counties. The two counties that refuse programs were left alone.
+**Terms.** Public election records of Nebraska's counties. The folder of county reports is run by the counties' software company and names no terms. The state's main site forbids
+programs in its terms, and the tax department's page points to them. So 42 sales taxes that had been labeled new with the help of that department's table of tax rates now rest on
+their ballot words alone: one is still new and 41 are unknown. So are seven others whose words do not say it either. The two counties that refuse programs were left alone.

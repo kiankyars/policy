@@ -26,7 +26,7 @@ a20,2026-11-03,Saunders,Saunders/2026_General_official_results.pdf,135,,,Wahoo,m
 a20,2026-11-03,Saunders,Saunders/2026_General_official_results.pdf,152,,,Wahoo,municipality,sales tax,City of Wahoo Continuation of Sales Tax,298,210,,renewal,three wards added
 a21,2026-11-03,Saunders,Saunders/2026_General_official_results.pdf,235,,,Ashland,municipality,sales tax,City of Ashland Sales Tax,381,263,,,two wards added
 a21,2026-11-03,Saunders,Saunders/2026_General_official_results.pdf,252,,,Ashland,municipality,sales tax,City of Ashland Sales Tax,406,286,,,two wards added
-a22,2026-11-03,Saunders,Saunders/2026_General_official_results.pdf,286,,,Yutan,municipality,sales tax,City of Yutan Sales Tax,256,273,,new,no local sales tax in force on that day (the state's table of rates)
+a22,2026-11-03,Saunders,Saunders/2026_General_official_results.pdf,286,,,Yutan,municipality,sales tax,City of Yutan Sales Tax,256,273,,,
 a23,2026-11-03,Sheridan,Sheridan/2026_General_official_results.pdf,8,,,Gordon-Rushville Public Schools,school_district,school bond,Gordon/Rushville School Bond,391,1077,,,
 a24,2026-11-03,Sheridan,Sheridan/2026_General_official_results.pdf,10,,,Rushville,municipality,sales tax,City of Rushville Sales Tax,219,79,,,
 a25,2026-11-03,Thurston,Thurston/2026_General_official_results.pdf,10,,,Pender,municipality,lottery,Village of Pender Proposition (lottery),221,160,,,
@@ -61,7 +61,7 @@ c1,2024-11-05,Buffalo,Buffalo/2024_General_unofficial_results.pdf,9,,,Centura Pu
 c1,2024-11-05,Hall,Hall/2024_General_official_results.pdf,10,,,Centura Public Schools,school_district,council,Centura Public Schools Proposition (nominate and elect at large),492,168,,,
 c2,2024-11-05,Buffalo,Buffalo/2024_General_unofficial_results.pdf,14,,,Pleasanton,municipality,lottery,Keno Lottery - Pleasanton Village,154,57,,,
 c3,2024-11-05,Clay,Clay/2024_General_official_results.pdf,6,,,Clay,county,townships,Discontinuance of Township Form of Government,1395,1565,,,
-c4,2024-11-05,Fillmore,Fillmore/2024_General_official_results.pdf,13,,,Shickley,municipality,sales tax,Shickley Sales Tax,106,75,,new,no local sales tax in force on that day (the state's table of rates)
+c4,2024-11-05,Fillmore,Fillmore/2024_General_official_results.pdf,13,,,Shickley,municipality,sales tax,Shickley Sales Tax,106,75,,,
 c5,2024-11-05,Frontier,Frontier/2024_General_official_results.pdf,7,,,McCook Public Schools,school_district,school bond,School District 17 Bond,12,15,,,
 c6,2024-11-05,Frontier,Frontier/2024_General_official_results.pdf,8,,,Curtis,municipality,sales tax,City of Curtis Sales Tax,245,115,,,
 c9,2024-11-05,Gage,Gage/2024_General_official_results.pdf,9,,,Blue Springs,municipality,council,Elect City Council At Large,71,40,,,
@@ -78,11 +78,11 @@ c19,2024-11-05,Merrick,Merrick/2024_General_official_results.pdf,8,,,Palmer,muni
 c20,2024-11-05,Merrick,Merrick/2024_General_official_results.pdf,8,,,Merrick,county,townships,Township,1039,1288,,,
 c21,2024-11-05,Nance,Nance/2024_General_official_results.pdf,10,,,Belgrade,municipality,lottery,Belgrade Village Lottery,52,8,,,
 c22,2024-11-05,Nemaha,Nemaha/2024_General_official_results.pdf,13,,,Johnson,municipality,bond,Johnson Fire Station Bond Question,113,78,,,
-c23,2024-11-05,Otoe,Otoe/2024_General_official_results.pdf,15,,,Talmage,municipality,sales tax,Village of Talmage - To Impose a Sales and Use Tax,36,48,,new,no local sales tax in force on that day (the state's table of rates)
+c23,2024-11-05,Otoe,Otoe/2024_General_official_results.pdf,15,,,Talmage,municipality,sales tax,Village of Talmage - To Impose a Sales and Use Tax,36,48,,new,
 c25,2024-11-05,Perkins,Perkins/2024_General_official_results.pdf,9,,,Elsie Cemetery District,special_district,levy override,Elsie Cemetery District Levy,131,56,,,
 c26,2024-11-05,Perkins,Perkins/2024_General_official_results.pdf,9,,,Venango Cemetery District,special_district,levy override,Venango Cemetery District Levy,78,28,,,
 c27,2024-11-05,Pierce,Pierce/2024_General_official_results.pdf,9,,,Randolph Public Schools,school_district,school bond,Randolph Public School Bond Issue,67,93,,,
-c28,2024-11-05,Richardson,Richardson/2024_General_official_results.pdf,10,,,Rulo,municipality,sales tax,Village of Rulo City Sales Tax,40,31,,new,no local sales tax in force on that day (the state's table of rates)
+c28,2024-11-05,Richardson,Richardson/2024_General_official_results.pdf,10,,,Rulo,municipality,sales tax,Village of Rulo City Sales Tax,40,31,,,
 c29,2024-11-05,Scotts Bluff,Scotts Bluff/2024_General_official_results.pdf,9,,,Scottsbluff,municipality,sales tax,Proposition No. 1: continuing the Sales and Use Tax,2979,1819,,renewal,"4,798 votes: too many for any other city of the county"
 c30,2024-11-05,Scotts Bluff,Scotts Bluff/2024_General_official_results.pdf,10,,,Scottsbluff,municipality,economic development,Proposition No. 2: continuing the (economic development) Program,3454,1169,,renewal,same ballot as Proposition No. 1
 c31,2024-11-05,Thayer,Thayer/2024_General_official_results.pdf,8,,,Hebron,municipality,lottery,Hebron Lottery,535,207,,,
@@ -99,9 +99,9 @@ d9,2024-05-14,Cuming,Cuming/2024_Primary_unofficial_results.pdf,5,,,Grant,townsh
 d10,2024-05-14,Cuming,Cuming/2024_Primary_unofficial_results.pdf,5,,,Blaine,township,levy override,Blaine Township Levy/Lid Override,16,8,,,
 d11,2024-05-14,Cuming,Cuming/2024_Primary_unofficial_results.pdf,6,,,Wisner,township,levy override,Wisner Township Levy/Lid Override,28,4,,,
 d12,2024-05-14,Cuming,Cuming/2024_Primary_unofficial_results.pdf,6,,,Lincoln,township,levy override,Lincoln Township Levy/Lid Override,34,38,,,
-d13,2024-05-14,Fillmore,Fillmore/2024_Primary_official_results.pdf,8,,,Grafton,municipality,sales tax,Village of Grafton Sales Tax,32,5,,new,no local sales tax in force on that day (the state's table of rates)
-d14,2024-05-14,Gage,Gage/2024_Primary_official_results.pdf,7,,,Adams,municipality,sales tax,Adams Sales Tax,81,67,,new,no local sales tax in force on that day (the state's table of rates)
-d15,2024-05-14,Gage,Gage/2024_Primary_official_results.pdf,7,,,Blue Springs,municipality,sales tax,Blue Springs Sales Tax,15,32,,new,no local sales tax in force on that day (the state's table of rates)
+d13,2024-05-14,Fillmore,Fillmore/2024_Primary_official_results.pdf,8,,,Grafton,municipality,sales tax,Village of Grafton Sales Tax,32,5,,,
+d14,2024-05-14,Gage,Gage/2024_Primary_official_results.pdf,7,,,Adams,municipality,sales tax,Adams Sales Tax,81,67,,,
+d15,2024-05-14,Gage,Gage/2024_Primary_official_results.pdf,7,,,Blue Springs,municipality,sales tax,Blue Springs Sales Tax,15,32,,,
 d16,2024-05-14,Gage,Gage/2024_Primary_official_results.pdf,7,,,Highland,township,levy override,Highland Township exceed growth,109,99,,,
 d17,2024-05-14,Gage,Gage/2024_Primary_official_results.pdf,7,,,Clatonia,municipality,lottery,Clatonia Keno Lottery,44,16,,,
 d19,2024-05-14,Holt,Holt/2024_Primary_official_results.pdf,6,,,Atkinson,township,levy override,Atkinson Township Levy,174,116,,,
@@ -114,16 +114,16 @@ d25,2024-05-14,Keith,Keith/2024_Primary_unofficial_results.pdf,6,,,Keith,county,
 d26,2024-05-14,Otoe,Otoe/2024_Primary_official_results.pdf,7,,,Dunbar Rural Fire Protection District,special_district,levy override,Dunbar Rural Fire Protection District Budget Override,70,14,,,
 d27,2024-05-14,Otoe,Otoe/2024_Primary_official_results.pdf,8,,,Conestoga Public Schools,school_district,school bond,Conestoga bonds and tax,7,2,,,
 d28,2024-05-14,Polk,Polk/2024_Primary_official_results.pdf,7,,,Twin River Public Schools,school_district,school bond,Twin River School Bond,3,34,,,
-d29,2024-05-14,Saunders,Saunders/2024_Primary_official_results.pdf,11,,,Prague,municipality,sales tax,Prague Sales & Use Tax,33,61,,new,no local sales tax in force on that day (the state's table of rates)
+d29,2024-05-14,Saunders,Saunders/2024_Primary_official_results.pdf,11,,,Prague,municipality,sales tax,Prague Sales & Use Tax,33,61,,,
 e1,2022-11-08,Buffalo,Buffalo/2022_General_official_results.pdf,17,,,Amherst,municipality,lottery,Keno - Amherst Village,67,38,,,
-e2,2022-11-08,Buffalo,Buffalo/2022_General_official_results.pdf,17,,,Shelton,municipality,sales tax,Shelton 1% Sales & Use Tax,151,173,,new,no local sales tax in force on that day (the state's table of rates)
+e2,2022-11-08,Buffalo,Buffalo/2022_General_official_results.pdf,17,,,Shelton,municipality,sales tax,Shelton 1% Sales & Use Tax,151,173,,,
 e3,2022-11-08,Butler,Butler/2022_General_official_results.pdf,19,,,Rising City,municipality,lottery,Village of Rising City Lottery,130,17,,,
-e4,2022-11-08,Dakota,Dakota/2022_General_official_results.pdf,10,,,Emerson,municipality,sales tax,Emerson Sales and Use Tax,54,28,,new,no local sales tax in force on that day (the state's table of rates)
-e4,2022-11-08,Dixon,Dixon/2022_General_official_results.pdf,61,,,Emerson,municipality,sales tax,Emerson Sales and Use Tax,63,38,,new,no local sales tax in force on that day (the state's table of rates)
+e4,2022-11-08,Dakota,Dakota/2022_General_official_results.pdf,10,,,Emerson,municipality,sales tax,Emerson Sales and Use Tax,54,28,,,
+e4,2022-11-08,Dixon,Dixon/2022_General_official_results.pdf,61,,,Emerson,municipality,sales tax,Emerson Sales and Use Tax,63,38,,,
 e5,2022-11-08,Dixon,Dixon/2022_General_official_results.pdf,38,,,Springbank,township,levy override,Springbank Township Levy,178,60,,,
 e6,2022-11-08,Dixon,Dixon/2022_General_official_results.pdf,46,,,Galena,township,levy override,Galena Township Levy,73,46,,,
 e7,2022-11-08,Fillmore,Fillmore/2022_General_official_results.pdf,17,,,Geneva,municipality,council,Geneva City Council At Large,362,487,,,
-e9,2022-11-08,Fillmore,Fillmore/2022_General_official_results.pdf,19,,,Fairmont,municipality,sales tax,Fairmont Sales and Use Tax,75,123,,new,no local sales tax in force on that day (the state's table of rates)
+e9,2022-11-08,Fillmore,Fillmore/2022_General_official_results.pdf,19,,,Fairmont,municipality,sales tax,Fairmont Sales and Use Tax,75,123,,,
 e10,2022-11-08,Frontier,Frontier/2022_General_official_results.pdf,14,,,Curtis,municipality,lottery,Curtis Lottery Special Issue,189,76,,,
 e11,2022-11-08,Frontier,Frontier/2022_General_official_results.pdf,14,,,Curtis,municipality,ordinance,Curtis Abortion Special Issue (adoption of the ordinance),78,187,,,
 e12,2022-11-08,Holt,Holt/2022_General_official_results.pdf,37,,,Chambers,township,levy override,Chambers Township Exceeding County Final Levy Allocation,141,55,,,
@@ -141,9 +141,9 @@ e22,2022-11-08,Otoe,Otoe/2022_General_official_results.pdf,17,,,Syracuse Rural F
 e23,2022-11-08,Otoe,Otoe/2022_General_official_results.pdf,17,,,Dunbar Rural Fire Protection District,special_district,levy override,Dunbar Rural Fire Protection District Levy Override,108,35,,,
 e24,2022-11-08,Perkins,Perkins/2022_General_unofficial_results.pdf,14,,,Grant,municipality,economic development,Economic Development (the Program),338,91,,,same number of ballots as the Grant city council race
 e25,2022-11-08,Pierce,Pierce/2022_General_official_results.pdf,22,,,Pierce,municipality,economic development,City of Pierce - Issue No. 1 (the Program),384,245,,,
-e27,2022-11-08,Richardson,Richardson/2022_General_official_results.pdf,13,,,Rulo,municipality,sales tax,Village of Rulo City Sales Tax,31,33,,new,no local sales tax in force on that day (the state's table of rates)
+e27,2022-11-08,Richardson,Richardson/2022_General_official_results.pdf,13,,,Rulo,municipality,sales tax,Village of Rulo City Sales Tax,31,33,,,
 e28,2022-11-08,Scotts Bluff,Scotts Bluff/2022_General_official_results.pdf,18,,,Scottsbluff,municipality,sales tax,Scottsbluff Proposition: increasing the Sales and Use Tax,1567,1716,,new,
-f1,2022-05-10,Dixon,Dixon/2022_Primary_official_results.pdf,7,,,Newcastle,municipality,sales tax,Newcastle Village Sales Tax,34,54,,new,no local sales tax in force on that day (the state's table of rates)
+f1,2022-05-10,Dixon,Dixon/2022_Primary_official_results.pdf,7,,,Newcastle,municipality,sales tax,Newcastle Village Sales Tax,34,54,,,
 f2,2022-05-10,Dixon,Dixon/2022_Primary_official_results.pdf,7,,,Newcastle,township,levy override,Newcastle Township Levy,57,103,,,
 f3,2022-05-10,Gage,Gage/2022_Primary_official_results.pdf,9,,,Beatrice,municipality,economic development,Beatrice Economic Development Question,1700,1214,,,
 f4,2022-05-10,Knox,Knox/2022_Primary_official_results.pdf,7,,,Verdigre,municipality,lottery,Verdigre Keno Election,148,52,,,
@@ -156,7 +156,7 @@ f10,2022-05-10,Knox,Knox/2022_Primary_official_results.pdf,8,,,Morton,township,l
 f11,2022-05-10,Knox,Knox/2022_Primary_official_results.pdf,8,,,Verdigre,township,levy override,Verdigre Township Levy Election,141,102,,,
 f12,2022-05-10,Nemaha,Nemaha/2022_Primary_official_results.pdf,13,,,Johnson County Central Public Schools,school_district,school bond,Johnson County Central School Bond,3,6,,,
 f13,2022-05-10,Perkins,Perkins/2022_Primary_official_results.pdf,11,,,Perkins County Hospital,special_district,levy override,Perkins County Hospital Levy Allocation,513,241,,,
-f14,2022-05-10,Richardson,Richardson/2022_Primary_official_results.pdf,7,,,Humboldt,municipality,sales tax,Humboldt Sales Tax,119,92,,new,no local sales tax in force on that day (the state's table of rates)
+f14,2022-05-10,Richardson,Richardson/2022_Primary_official_results.pdf,7,,,Humboldt,municipality,sales tax,Humboldt Sales Tax,119,92,,,
 f15,2022-05-10,Scotts Bluff,Scotts Bluff/2022_Primary_official_results.pdf,10,,,Gering,municipality,sales tax,Proposition No. 1: increasing the Sales and Use Tax,831,661,,new,same number of ballots as the Gering mayor's race
 g1,2020-11-03,Boone,Boone/2020_General_official_results.pdf,3,,,Boone,county,governance,Shall the county surveyor be elected,1949,890,,,
 g3,2020-11-03,Boyd,Boyd/2020_General_unofficial_results.pdf,2,,,Boyd,county,governance,Shall the county surveyor be elected,637,322,,,
@@ -178,7 +178,7 @@ h1,2020-11-03,Buffalo,Buffalo/2020_General_official_results.pdf,4,,,Buffalo,coun
 h2,2020-11-03,Buffalo,Buffalo/2020_General_official_results.pdf,12,,,Gibbon,municipality,bond,Construct and Issue Fire Station Bonds,470,235,,,same number of ballots as the Gibbon mayor's race
 h3,2020-11-03,Buffalo,Buffalo/2020_General_official_results.pdf,13,,,Gibbon,municipality,sales tax,Increase Sales & Use Tax (1.0% to 1.5%),367,340,,new,same number of ballots as the Gibbon mayor's race
 h4,2020-11-03,Buffalo,Buffalo/2020_General_official_results.pdf,13,,,Gibbon,municipality,sales tax,Increase Sales & Use Tax by additional 1/2% to 2%,317,393,,new,follows the Gibbon questions of the same report
-h5,2020-11-03,Buffalo,Buffalo/2020_General_official_results.pdf,15,,,Shelton,municipality,sales tax,Shelton Village Sales & Use Tax,185,277,,new,no local sales tax in force on that day (the state's table of rates)
+h5,2020-11-03,Buffalo,Buffalo/2020_General_official_results.pdf,15,,,Shelton,municipality,sales tax,Shelton Village Sales & Use Tax,185,277,,,
 h6,2020-11-03,Buffalo,Buffalo/2020_General_official_results.pdf,16,,,Shelton,municipality,economic development,Shelton Village Economic Development Program,206,245,,,
 h7,2020-11-03,Buffalo,Buffalo/2020_General_official_results.pdf,16,,,Shelton,municipality,economic development,Shelton Village - Finance Economic Development Program (for the sales tax),182,275,,,
 h8,2020-11-03,Clay,Clay/2020_General_official_results.pdf,18,,,Sutton,municipality,economic development,Sutton Issue #1 (the Program),492,313,,,
@@ -206,16 +206,16 @@ i7,2020-05-12,Dixon,Dixon/2020_Primary_unofficial_results.pdf,6,,,Clark,township
 i8,2020-05-12,Dixon,Dixon/2020_Primary_unofficial_results.pdf,6,,,Wakefield,township,levy override,Wakefield Township Levy,223,98,,,
 i9,2020-05-12,Knox,Knox/2020_Primary_official_results.pdf,5,,,Niobrara,township,levy override,Niobrara Township Levy,108,32,,,
 i10,2020-05-12,Custer,Custer/2020_Primary_official_results.pdf,8,,,Callaway,municipality,lottery,Village of Callaway - Lottery,139,44,,,
-i11,2020-05-12,Dixon,Dixon/2020_Primary_unofficial_results.pdf,6,,,Newcastle,municipality,sales tax,Newcastle Sales Tax,50,63,,new,no local sales tax in force on that day (the state's table of rates)
+i11,2020-05-12,Dixon,Dixon/2020_Primary_unofficial_results.pdf,6,,,Newcastle,municipality,sales tax,Newcastle Sales Tax,50,63,,,
 i12,2020-05-12,Fillmore,Fillmore/2020_Primary_official_results.pdf,5,,,Grafton,municipality,lottery,Grafton Lottery,30,4,,,
-i13,2020-05-12,Fillmore,Fillmore/2020_Primary_official_results.pdf,5,,,Milligan,municipality,sales tax,Milligan Sales Tax,72,12,,new,no local sales tax in force on that day (the state's table of rates)
+i13,2020-05-12,Fillmore,Fillmore/2020_Primary_official_results.pdf,5,,,Milligan,municipality,sales tax,Milligan Sales Tax,72,12,,,
 i14,2020-05-12,Gage,Gage/2020_Primary_official_results.pdf,6,,,Blue Springs,municipality,ordinance,Mandatory Garbage Pickup,38,27,,,
 i15,2020-05-12,Howard,Howard/2020_Primary_unofficial_results.pdf,9,,,Farwell,municipality,lottery,Village of Farwell Lottery,44,6,,,
-i16,2020-05-12,Richardson,Richardson/2020_Primary_unofficial_results.pdf,5,,,Humboldt,municipality,sales tax,Humboldt Sales Tax,138,140,,new,no local sales tax in force on that day (the state's table of rates)
+i16,2020-05-12,Richardson,Richardson/2020_Primary_unofficial_results.pdf,5,,,Humboldt,municipality,sales tax,Humboldt Sales Tax,138,140,,,
 i17,2020-05-12,Saunders,Saunders/2020_Primary_official_results.pdf,5,,,Mead,municipality,lottery,Mead Lottery Election,97,18,,,
 i19,2020-05-12,Webster,Webster/2020_Primary_official_results.pdf,5,,,Webster County Agricultural Association,special_district,levy override,Webster County Ag Association (tax levy),730,389,,,
 j1,2018-11-06,Custer,Custer/2018_General_official_results.pdf,6,,,Sargent,municipality,sales tax,City of Sargent - Sales Tax,110,102,,,
-j2,2018-11-06,Custer,Custer/2018_General_official_results.pdf,10,,,Ansley,municipality,sales tax,Village of Ansley - Sales Tax,123,51,,new,no local sales tax in force on that day (the state's table of rates)
+j2,2018-11-06,Custer,Custer/2018_General_official_results.pdf,10,,,Ansley,municipality,sales tax,Village of Ansley - Sales Tax,123,51,,,
 j3,2018-11-06,Platte,Platte/2018_General_official_results.pdf,8,,,Leigh Community Schools,school_district,school bond,Leigh Community School Bond,97,70,,,
 p1,2002-05-14,Platte,_other/platte_primary_2002.pdf,12,,,Columbus,municipality,sales tax,"Sales and Use Tax of one percent, commencing April 1, 2003",2105,1230,,renewal,
 p2,2002-05-14,Platte,_other/platte_primary_2002.pdf,12,,,Platte County Library Service,special_district,property tax,Continue to assess a mill levy to support the bookmobile and library services,1465,305,,renewal,
@@ -228,7 +228,7 @@ p8,2006-05-09,Platte,_other/platte_primary_2006.pdf,10,,,Columbus,municipality,e
 p9,2006-11-07,Platte,_other/platte_general_2006.pdf,13,,,Platte,county,property tax,Establish a County Museum and authorize the levy of a tax,4556,5660,,new,
 p10,2006-11-07,Platte,_other/platte_general_2006.pdf,14,,,Twin River Public Schools,school_district,school bond,Twin River Public Schools School Bond Election,101,207,3150000,,
 p12,2008-11-04,Platte,_other/platte_general_2008.pdf,10,,,Humphrey,municipality,sales tax,One and a half percent (1.5%) sales tax,156,169,,new,
-p13,2008-11-04,Platte,_other/platte_general_2008.pdf,12,,,Monroe,municipality,sales tax,Village of Monroe Sales and Use Tax Election,72,54,,new,no local sales tax in force on that day (the state's table of rates)
+p13,2008-11-04,Platte,_other/platte_general_2008.pdf,12,,,Monroe,municipality,sales tax,Village of Monroe Sales and Use Tax Election,72,54,,,
 p14,2010-05-11,Platte,_other/platte_primary_2010.pdf,6,,,Columbus,municipality,sales tax,"Sales and Use Tax of one percent, commencing April 1, 2011",2440,883,,renewal,
 p15,2010-11-02,Platte,_other/platte_general_2010.pdf,10,,,Humphrey,municipality,sales tax,One half percent (0.5%) increase in the sales and use tax,120,90,,new,
 p16,2010-11-02,Platte,_other/platte_general_2010.pdf,13,,,Monroe,township,levy override,Monroe Township property tax in excess of the limits,32,19,,,
@@ -248,8 +248,8 @@ p31,2020-11-03,Platte,_other/platte_general2020_sample.pdf,9,,,Platte County Lib
 p32,2020-11-03,Platte,_other/platte_general2020_sample.pdf,10,,,Humphrey,municipality,sales tax,Humphrey sales tax: increase by one-half of one percent,283,166,,new,
 q1,2016-11-08,Buffalo,_other/buffalo_2016_general.pdf,5,,,Amherst Public Schools,school_district,school bond,Amherst School Bond & Tax,304,339,,,
 q2,2016-11-08,Buffalo,_other/buffalo_2016_general.pdf,8,,,Shelton,municipality,sales tax,Shelton Sales & Use Tax,158,286,,,
-q3,2018-11-06,Buffalo,_other/buffalo_2018_general.pdf,4,,,Pleasanton,municipality,sales tax,Village of Pleasanton Sales and Use Tax,82,48,,new,no local sales tax in force on that day (the state's table of rates)
-q4,2018-11-06,Buffalo,_other/buffalo_2018_general.pdf,9,,,Shelton,municipality,sales tax,Village of Shelton Sales and Use Tax,106,230,,new,no local sales tax in force on that day (the state's table of rates)
+q3,2018-11-06,Buffalo,_other/buffalo_2018_general.pdf,4,,,Pleasanton,municipality,sales tax,Village of Pleasanton Sales and Use Tax,82,48,,,
+q4,2018-11-06,Buffalo,_other/buffalo_2018_general.pdf,9,,,Shelton,municipality,sales tax,Village of Shelton Sales and Use Tax,106,230,,,
 a8,2026-11-03,Gage,Gage/2026_General_official_results.pdf,10,,all,Freeman Public Schools,school_district,school bond,Freeman School Bond,422,518,,,"grand total of Gage, Johnson, Otoe and Lancaster counties, printed in the Gage report"
 s1,2026-05-12,Cass,_clarity/Cass/126289_summary.zip,,,,Waverly School District 145,school_district,school bond,Waverly School District 145 Bond Issue,285,424,,,
 s2,2026-05-12,Cass,_clarity/Cass/126289_summary.zip,,,,Eagle,municipality,tax use,Village of Eagle Sales and Use Tax: modification of the Terms,175,75,,,
@@ -293,7 +293,7 @@ c17,2024-11-05,Howard,Howard/2024_General_official_results.pdf,10,eye,,Palmer Pu
 a9,2026-11-03,Pawnee,Pawnee/2026_General_official_results.pdf,11,eye,,Johnson County Central Public Schools,school_district,school bond,Johnson County Central School Bond,8,14,,,
 c15,2024-11-05,Platte,Platte/2024_General_official_results.pdf,13,eye,,Humphrey Public Schools,school_district,school bond,Humphrey Public School Bond,633,699,,,
 b19,2026-05-12,Wayne,Wayne/2026_Primary_official_results.pdf,7,eye,,Pierce Public Schools,school_district,school bond,Pierce Public School Bond,8,28,,,headed School Bond Election; Pierce is the only district with a bond that day that reaches into the county
-e4,2022-11-08,Thurston,Thurston/2022_General_official_results.pdf,8,eye,,Emerson,municipality,sales tax,Emerson Sales and Use Tax,7,9,,new,no local sales tax in force on that day (the state's table of rates)
+e4,2022-11-08,Thurston,Thurston/2022_General_official_results.pdf,8,eye,,Emerson,municipality,sales tax,Emerson Sales and Use Tax,7,9,,,
 h13,2020-11-03,Wayne,Wayne/2020_General_unofficial_results.pdf,9,eye,,Wakefield,municipality,sales tax,Wakefield Proposition 1: continuing the Sales and Use Tax,112,25,,renewal,
 h14,2020-11-03,Wayne,Wayne/2020_General_unofficial_results.pdf,9,eye,,Wakefield,municipality,economic development,Wakefield Proposition 2: continuing the Program as amended,112,23,,renewal,
 c10,2024-11-05,Furnas,Furnas/2024_General_official_results.pdf,10,eye,,Oxford,municipality,tax use,Village of Oxford Sales Tax Modification,131,86,,,"asked together with the economic development plan, as in 2016, when the heading said reallocation"
@@ -308,7 +308,7 @@ deue26g7_1,2026-11-03,Deuel,Deuel/2026_General_official_results.pdf,7,eye,,Chapp
 dixo26g16_0,2026-11-03,Dixon,Dixon/2026_General_official_results.pdf,16,eye,,Concord,township,levy override,Concord Township Levy,104,51,,,
 dodg26g11_0,2026-11-03,Dodge,Dodge/2026_General_official_results.pdf,11,eye,,Fremont,municipality,sales tax,City of Fremont sales tax increase,3005,5121,,new,
 dodg26g13_1,2026-11-03,Dodge,Dodge/2026_General_official_results.pdf,13,eye,,Uehling,municipality,sales tax,Village of Uehling sales tax increase,50,46,,new,
-fran26g13_0,2026-11-03,Franklin,Franklin/2026_General_official_results.pdf,13,eye,,Naponee,municipality,sales tax,Naponee sales tax,21,28,,new,
+fran26g13_0,2026-11-03,Franklin,Franklin/2026_General_official_results.pdf,13,eye,,Naponee,municipality,sales tax,Naponee sales tax,21,28,,,
 fran26g14_1,2026-11-03,Franklin,Franklin/2026_General_official_results.pdf,14,eye,,Antelope,township,levy override,Antelope Township levy,32,29,,,
 fran26g17_2,2026-11-03,Franklin,Franklin/2026_General_official_results.pdf,17,eye,,Turkey Creek,township,levy override,Turkey Creek Township levy,36,38,,,
 furn26g10_0,2026-11-03,Furnas,Furnas/2026_General_official_results.pdf,10,,,Cambridge,municipality,bond,Bond election (Cambridge),260,173,,,city named after its number of ballots
@@ -322,9 +322,9 @@ scot26g15_2,2026-11-03,Scotts Bluff,Scotts Bluff/2026_General_official_results.p
 scot26g17_3,2026-11-03,Scotts Bluff,Scotts Bluff/2026_General_official_results.pdf,17,eye,,Morrill,municipality,sales tax,Village of Morrill sales tax,147,120,,,
 sewa26g6_0,2026-11-03,Seward,Seward/2026_General_official_results.pdf,6,eye,,Seward,county,property tax,Seward Blue River Historical District levy (0.1 cent per $100),3273,3803,,new,
 sewa26g6_1,2026-11-03,Seward,Seward/2026_General_official_results.pdf,6,eye,,Seward,county,property tax,Seward County Historical Society and Museum levy (0.1 cent per $100),3498,3593,,new,
-sewa26g16_2,2026-11-03,Seward,Seward/2026_General_official_results.pdf,16,eye,,Garland,municipality,sales tax,Village of Garland 1% sales tax,34,49,,new,no local sales tax in force on that day (the state's table of rates)
+sewa26g16_2,2026-11-03,Seward,Seward/2026_General_official_results.pdf,16,eye,,Garland,municipality,sales tax,Village of Garland 1% sales tax,34,49,,,
 siou26g10_0,2026-11-03,Sioux,Sioux/2026_General_official_results.pdf,10,eye,,Harrison,municipality,lottery,Harrison lottery,61,42,,,
-dawe26p2_0,2026-05-12,Dawes,Dawes/2026_Primary_official_results.pdf,2,,,Crawford,municipality,sales tax,Crawford 1/2% Sales Tax and Use Tax,105,156,,new,
+dawe26p2_0,2026-05-12,Dawes,Dawes/2026_Primary_official_results.pdf,2,,,Crawford,municipality,sales tax,Crawford 1/2% Sales Tax and Use Tax,105,156,,,
 perk26p15_0,2026-05-12,Perkins,Perkins/2026_Primary_official_results.pdf,15,,,Madrid Cemetery District,special_district,levy override,Madrid Cemetery District Levy,62,23,,,
 ceda24g3_1,2024-11-05,Cedar,Cedar/2024_General_official_results.pdf,3,eye,,Cedar,county,lottery,Resolution 24-6 (county lottery),3185,1477,,,
 colf24g9_0,2024-11-05,Colfax,Colfax/2024_General_official_results.pdf,9,eye,,Clarkson Public Schools,school_district,school bond,Clarkson Public Schools bond,310,209,,,
@@ -348,21 +348,21 @@ kimb24g4_1,2024-11-05,Kimball,Kimball/2024_General_official_results.pdf,4,,,Kimb
 kimb24g7_2,2024-11-05,Kimball,Kimball/2024_General_official_results.pdf,7,,,Dix Rural Cemetery District,special_district,levy override,Dix Rural Cemetery District Property Tax Levy (1 cent above the limit),92,62,,renewal,
 sali24g8_0,2024-11-05,Saline,Saline/2024_General_official_results.pdf,8,eye,,Friend,municipality,sales tax,City of Friend sales tax,312,266,,,
 sali24g8_1,2024-11-05,Saline,Saline/2024_General_official_results.pdf,8,eye,,Friend,municipality,bond,City of Friend municipal building bond,394,188,,,
-sewa24g13_0,2024-11-05,Seward,Seward/2024_General_official_results.pdf,13,eye,,Garland,municipality,sales tax,Village of Garland sales tax,53,55,,new,no local sales tax in force on that day (the state's table of rates)
+sewa24g13_0,2024-11-05,Seward,Seward/2024_General_official_results.pdf,13,eye,,Garland,municipality,sales tax,Village of Garland sales tax,53,55,,,
 sewa24g14_1,2024-11-05,Seward,Seward/2024_General_official_results.pdf,14,eye,,Utica,municipality,economic development,Village of Utica LB840 (economic development),355,61,,,
-thom24g7_0,2024-11-05,Thomas,Thomas/2024_General_official_results.pdf,7,eye,,Thedford,municipality,sales tax,Thedford sales tax,80,28,,new,
+thom24g7_0,2024-11-05,Thomas,Thomas/2024_General_official_results.pdf,7,eye,,Thedford,municipality,sales tax,Thedford sales tax,80,28,,,
 webs24g7_0,2024-11-05,Webster,Webster/2024_General_official_results.pdf,7,eye,,Red Cloud,municipality,lottery,Red Cloud lottery,265,141,,,
 ante22g19_2,2022-11-08,Antelope,Antelope/2022_General_official_results.pdf,19,eye,,Neligh,municipality,sales tax,City of Neligh Increase City Sales Tax,192,344,,new,
 ante22g22_3,2022-11-08,Antelope,Antelope/2022_General_official_results.pdf,22,eye,,Orchard,municipality,tax use,Orchard LB840 Sales Tax Distribution,85,36,,,
 brow22g6_0,2022-11-08,Brown,Brown/2022_General_official_results.pdf,6,eye,,Brown,county,levy override,Brown County Tax Levy,760,466,,,
 brow22g12_1,2022-11-08,Brown,Brown/2022_General_official_results.pdf,12,eye,,Ainsworth,municipality,levy override,City Tax Levy (Ainsworth),342,266,,,same number of ballots as the Ainsworth mayor's race
-ceda22g21_0,2022-11-08,Cedar,Cedar/2022_General_official_results.pdf,21,eye,,Wynot,municipality,sales tax,Village of Wynot sales tax,52,40,,new,no local sales tax in force on that day (the state's table of rates)
+ceda22g21_0,2022-11-08,Cedar,Cedar/2022_General_official_results.pdf,21,eye,,Wynot,municipality,sales tax,Village of Wynot sales tax,52,40,,,
 cust22g16_0,2022-11-08,Custer,Custer/2022_General_official_results.pdf,16,eye,,Callaway,municipality,bond,Village of Callaway pool bond,154,108,,,
 cust22g17_1,2022-11-08,Custer,Custer/2022_General_official_results.pdf,17,eye,,Callaway,municipality,economic development,Village of Callaway economic development program,183,75,,,
 cust22g17_2,2022-11-08,Custer,Custer/2022_General_official_results.pdf,17,eye,,Callaway,municipality,sales tax,Village of Callaway sales tax,172,89,,,
 fran22g17_0,2022-11-08,Franklin,Franklin/2022_General_official_results.pdf,17,eye,,North Franklin,township,levy override,North Franklin Township levy,47,62,,,
 hall22g14_0,2022-11-08,Hall,Hall/2022_General_official_results.pdf,14,eye,,Grand Island,municipality,economic development,Grand Island economic development program,7533,3431,,,
-hitc22g15_0,2022-11-08,Hitchcock,Hitchcock/2022_General_official_results.pdf,15,eye,,Trenton,municipality,sales tax,Village of Trenton sales tax,94,80,,new,no local sales tax in force on that day (the state's table of rates)
+hitc22g15_0,2022-11-08,Hitchcock,Hitchcock/2022_General_official_results.pdf,15,eye,,Trenton,municipality,sales tax,Village of Trenton sales tax,94,80,,,
 merr22g13_0,2022-11-08,Merrick,Merrick/2022_General_official_results.pdf,13,eye,,Central City,municipality,lottery,Central City lottery,761,451,,,
 nanc22g10_0,2022-11-08,Nance,Nance/2022_General_official_results.pdf,10,eye,,Genoa,municipality,council,Genoa council at large,201,52,,,
 nanc22g11_1,2022-11-08,Nance,Nance/2022_General_official_results.pdf,11,eye,,Genoa,municipality,economic development,Genoa economic development program,162,107,,,
@@ -379,7 +379,7 @@ webs22g10_1,2022-11-08,Webster,Webster/2022_General_unofficial_results.pdf,10,ey
 burt20g10_0,2020-11-03,Burt,Burt/2020_General_official_results.pdf,10,eye,,Tekamah,municipality,bond,Tekamah City Pool bond,690,238,,,
 ceda20g7_1,2020-11-03,Cedar,Cedar/2020_General_official_results.pdf,7,eye,,Hartington,municipality,sales tax,Hartington sales tax,500,359,,,
 ceda20g7_2,2020-11-03,Cedar,Cedar/2020_General_official_results.pdf,7,eye,,Hartington,municipality,economic development,Hartington economic development program,500,339,,,
-ceda20g8_3,2020-11-03,Cedar,Cedar/2020_General_official_results.pdf,8,eye,,Fordyce,municipality,sales tax,Fordyce sales tax,56,29,,new,no local sales tax in force on that day (the state's table of rates)
+ceda20g8_3,2020-11-03,Cedar,Cedar/2020_General_official_results.pdf,8,eye,,Fordyce,municipality,sales tax,Fordyce sales tax,56,29,,,
 fran20g9_0,2020-11-03,Franklin,Franklin/2020_General_official_results.pdf,9,eye,,Upland,municipality,sales tax,Upland sales tax,37,23,,,
 fran20g9_1,2020-11-03,Franklin,Franklin/2020_General_official_results.pdf,9,eye,,Lincoln,township,levy override,Lincoln Township levy,30,37,,,
 gage20g11_0,2020-11-03,Gage,Gage/2020_General_official_results.pdf,11,eye,,Adams,municipality,lottery,Adams keno,215,92,,,
@@ -387,15 +387,15 @@ gran20g4_0,2020-11-03,Grant,Grant/2020_General_official_results.pdf,4,eye,,Hyann
 hami20g11_0,2020-11-03,Hamilton,Hamilton/2020_General_official_results.pdf,11,eye,,Giltner,municipality,lottery,Giltner keno,187,55,,,
 howa20g9_0,2020-11-03,Howard,Howard/2020_General_unofficial_results.pdf,9,eye,,St. Paul,municipality,sales tax,St. Paul sales tax,526,550,,,
 loga20g2_0,2020-11-03,Logan,Logan/2020_General_official_results.pdf,2,eye,all,Stapleton Public Schools,school_district,school bond,Stapleton Public Schools bond,298,175,,,the report prints the votes of Lincoln County (70-33) and McPherson County (10-7) as well
-webs20g10_0,2020-11-03,Webster,Webster/2020_General_unofficial_results.pdf,10,eye,,Guide Rock,municipality,sales tax,Guide Rock 1 1/2% sales tax,60,49,,new,
+webs20g10_0,2020-11-03,Webster,Webster/2020_General_unofficial_results.pdf,10,eye,,Guide Rock,municipality,sales tax,Guide Rock 1 1/2% sales tax,60,49,,,
 haye20p3_0,2020-05-12,Hayes,Hayes/2020_Primary_unofficial_results.pdf,3,,,Hayes Center,municipality,lottery,Hayes Center Village Lottery Question,47,19,,,
 kimb20p4_0,2020-05-12,Kimball,Kimball/2020_Primary_unofficial_results.pdf,4,,,Kimball County Agricultural Society,special_district,levy override,Kimball County Agricultural Society Property Tax Levy (1.15 cents above the limit),758,518,,,
 kimb20p5_1,2020-05-12,Kimball,Kimball/2020_Primary_unofficial_results.pdf,5,,,Kimball,county,levy override,"Plains Historical Society Property Tax Levy (1/4 cent above the limit, whole county)",675,598,,renewal,"the same levy, approved in November 2014, ended in fiscal year 2019-2020"
 kimb20p5_2,2020-05-12,Kimball,Kimball/2020_Primary_unofficial_results.pdf,5,,,Dix Rural Cemetery District,special_district,levy override,Dix Rural Cemetery District Property Tax Levy (1 cent above the limit),80,40,,renewal,"the same levy, approved in May 2016, was still running"
 nuck20p3_0,2020-05-12,Nuckolls,Nuckolls/2020_Primary_unofficial_results.pdf,3,,,Nuckolls County Agricultural Society,special_district,levy override,Nuckolls Co. Ag Society Levy - By Petition,947,241,,,
 burt18g10_0,2018-11-06,Burt,Burt/2018_General_official_results.pdf,10,,,Oakland,municipality,sales tax,Oakland Proposition 1 (Modify Sales & Use Tax),291,290,,new,the city had asked under the same heading in May 2016: 1.5 instead of 1%
-ceda18g3_0,2018-11-06,Cedar,Cedar/2018_General_official_results.pdf,3,eye,,Laurel,municipality,sales tax,Laurel sales tax,279,109,,new,no local sales tax in force on that day (the state's table of rates)
-ceda18g4_1,2018-11-06,Cedar,Cedar/2018_General_official_results.pdf,4,eye,,Coleridge,municipality,sales tax,Coleridge sales tax,102,71,,new,no local sales tax in force on that day (the state's table of rates)
+ceda18g3_0,2018-11-06,Cedar,Cedar/2018_General_official_results.pdf,3,eye,,Laurel,municipality,sales tax,Laurel sales tax,279,109,,,
+ceda18g4_1,2018-11-06,Cedar,Cedar/2018_General_official_results.pdf,4,eye,,Coleridge,municipality,sales tax,Coleridge sales tax,102,71,,,
 furn18g7_0,2018-11-06,Furnas,Furnas/2018_General_unofficial_results.pdf,7,eye,,Cambridge,municipality,bond,Cambridge Special Bond,234,189,,,
 furn18g7_1,2018-11-06,Furnas,Furnas/2018_General_unofficial_results.pdf,7,eye,,Cambridge,municipality,tax,Cambridge Special Tax,230,194,,,the heading does not say which tax
 gage18g4_0,2018-11-06,Gage,Gage/2018_General_official_results.pdf,4,eye,,Beatrice,municipality,sales tax,Beatrice sales tax,2148,1871,,,
@@ -435,7 +435,7 @@ saun16g4_1,2016-11-08,Saunders,Saunders/2016_General_official_results.pdf,4,,,Ce
 sher16g2_0,2016-11-08,Sheridan,Sheridan/2016_General_unofficial_results.pdf,2,,,Gordon,municipality,sales tax,City of Gordon Sales Tax (additional one half percent),260,354,,new,
 sher16p1_0,2016-05-10,Sheridan,Sheridan/2016_Primary_unofficial_results.pdf,1,,all,Heart of the Hills Rural Fire District,special_district,levy override,Heart of the Hills Levy (.05 cents per 100 dollars above the limit),45,38,,,
 webs16g9_0,2016-11-08,Webster,Webster/2016_General_official_results.pdf,9,,,Blue Hill,municipality,tax,Blue Hill Tax Increase,251,92,,new,the heading does not say which tax
-burt14g18_0,2014-11-04,Burt,Burt/2014_General_official_results.pdf,18,,,Decatur,municipality,sales tax,Village of Decatur - Sales Tax,93,77,,new,
+burt14g18_0,2014-11-04,Burt,Burt/2014_General_official_results.pdf,18,,,Decatur,municipality,sales tax,Village of Decatur - Sales Tax,93,77,,,
 burt14g19_1,2014-11-04,Burt,Burt/2014_General_official_results.pdf,19,,all,Tekamah-Herman Community Schools,school_district,school bond,Tekamah-Herman School Bond,348,1227,,,the total includes Washington County (34-219)
 burt14p6_0,2014-05-13,Burt,Burt/2014_Primary_official_results.pdf,6,,,Bell Creek,township,levy override,Bell Creek Levy Issue,28,18,,,
 burt14p6_1,2014-05-13,Burt,Burt/2014_Primary_official_results.pdf,6,,,Everett,township,levy override,Everett Levy Issue,19,13,,,
@@ -444,7 +444,7 @@ burt14p6_3,2014-05-13,Burt,Burt/2014_Primary_official_results.pdf,6,,,Oakland,to
 burt14p7_4,2014-05-13,Burt,Burt/2014_Primary_official_results.pdf,7,,,Quinnebaugh,township,levy override,Quinnebaugh Levy Issue,8,3,,,
 burt14p7_5,2014-05-13,Burt,Burt/2014_Primary_official_results.pdf,7,,,Silver Creek,township,levy override,Silver Creek Levy Issue,18,9,,,
 burt14p7_6,2014-05-13,Burt,Burt/2014_Primary_official_results.pdf,7,,,Summit,township,levy override,Summit Levy Issue,49,38,,,
-clay14p2_0,2014-05-13,Clay,Clay/2014_Primary_official_results.pdf,2,,,Fairfield,municipality,sales tax,Fairfield City Sales & Use Tax,70,46,,new,
+clay14p2_0,2014-05-13,Clay,Clay/2014_Primary_official_results.pdf,2,,,Fairfield,municipality,sales tax,Fairfield City Sales & Use Tax,70,46,,,
 cumi14g11_0,2014-11-04,Cuming,Cuming/2014_General_unofficial_results.pdf,11,,,Bancroft,municipality,sales tax,Bancroft Sales Tax 1,97,80,,,
 cumi14g11_1,2014-11-04,Cuming,Cuming/2014_General_unofficial_results.pdf,11,,,Bancroft,municipality,sales tax,Bancroft Sales Tax 2,114,58,,,
 cumi14g11_2,2014-11-04,Cuming,Cuming/2014_General_unofficial_results.pdf,11,,,Cuming,township,levy override,Cuming Township Levy Override,34,32,,,
@@ -460,7 +460,7 @@ dixo14p4_3,2014-05-13,Dixon,Dixon/2014_Primary_unofficial_results.pdf,4,,,Otterc
 dixo14p4_4,2014-05-13,Dixon,Dixon/2014_Primary_unofficial_results.pdf,4,eye,,Ponca,township,levy override,Ponca Township Levy,118,64,,,
 dixo14p4_5,2014-05-13,Dixon,Dixon/2014_Primary_unofficial_results.pdf,4,,,Silvercreek,township,levy override,Silvercreek Township Levy,59,16,,,
 fill14g11_0,2014-11-04,Fillmore,Fillmore/2014_General_official_results.pdf,11,,,Fillmore,county,bond,General Obligation Bond Election,1035,1195,,,voted in every precinct of the county
-gosp14g4_0,2014-11-04,Gosper,Gosper/2014_General_official_results.pdf,4,,,Elwood,municipality,sales tax,Sales & Use Tax Village of Elwood,150,125,,new,
+gosp14g4_0,2014-11-04,Gosper,Gosper/2014_General_official_results.pdf,4,,,Elwood,municipality,sales tax,Sales & Use Tax Village of Elwood,150,125,,,
 holt14p4_0,2014-05-13,Holt,Holt/2014_Primary_unofficial_results.pdf,4,,,Atkinson,municipality,sales tax,"Atkinson 1/2% Sales Tax (additional, for the waste water treatment plant)",261,117,,new,
 jeff14g5_0,2014-11-04,Jefferson,Jefferson/2014_General_unofficial_results.pdf,5,,,Fairbury,municipality,sales tax,"Proposed Increase of local Sales & Use Tax Rate, City of Fairbury",527,516,,new,
 jeff14g5_1,2014-11-04,Jefferson,Jefferson/2014_General_unofficial_results.pdf,5,,,Jefferson,county,bond,Jefferson County Highway Obligation Bond Election,1273,1163,,,
@@ -527,7 +527,7 @@ burt18p8_4,2018-05-15,Burt,Burt/2018_Primary_official_results.pdf,8,eye,,Quinneb
 burt18p8_5,2018-05-15,Burt,Burt/2018_Primary_official_results.pdf,8,eye,,Silver Creek,township,levy override,"Silver Creek Township Levy, 14 cents per $100",16,5,,,
 burt18p8_6,2018-05-15,Burt,Burt/2018_Primary_official_results.pdf,8,eye,,Summit,township,levy override,"Summit Township Levy, 15 cents per $100",38,41,,,
 burt22p6_0,2022-05-10,Burt,Burt/2022_Primary_official_results.pdf,6,eye,,Silver Creek,township,levy override,Silver Creek Township Levy,16,13,,,
-butl20p7_0,2020-05-12,Butler,Butler/2020_Primary_official_results.pdf,7,eye,,Rising City,municipality,sales tax,Village of Rising City sales tax,91,20,,new,no local sales tax in force on that day (the state's table of rates)
+butl20p7_0,2020-05-12,Butler,Butler/2020_Primary_official_results.pdf,7,eye,,Rising City,municipality,sales tax,Village of Rising City sales tax,91,20,,,
 ceda18p5_0,2018-05-15,Cedar,Cedar/2018_Primary_official_results.pdf,5,eye,,Randolph,municipality,sales tax,City of Randolph sales tax,158,44,,,
 dixo24p3_0,2024-05-14,Dixon,Dixon/2024_Primary_unofficial_results.pdf,3,eye,,Dixon,county,bond,Dixon County bond,725,1022,,,
 dixo24p3_1,2024-05-14,Dixon,Dixon/2024_Primary_unofficial_results.pdf,3,eye,,Emerson,township,levy override,Emerson Township Levy,84,34,,,
@@ -598,7 +598,7 @@ fran26p11_12,2026-05-12,Franklin,Franklin/2026_Primary_official_results.pdf,11,e
 fran26p11_13,2026-05-12,Franklin,Franklin/2026_Primary_official_results.pdf,11,eye,,Moline Cemetery District,special_district,levy override,Moline Cemetery District Levy Election,11,5,,,
 fran26p11_14,2026-05-12,Franklin,Franklin/2026_Primary_official_results.pdf,11,eye,,Naponee Cemetery District,special_district,levy override,Naponee Cemetery District Levy Election,15,10,,,
 fran26p11_15,2026-05-12,Franklin,Franklin/2026_Primary_official_results.pdf,11,eye,,Upland Cemetery District,special_district,levy override,Upland Cemetery District Levy Election,16,13,,,
-furn16g5_0,2016-11-08,Furnas,Furnas/2016_General_unofficial_results.pdf,5,eye,,Edison,municipality,sales tax,Village of Edison sales tax,37,19,,new,no local sales tax in force on that day (the state's table of rates)
+furn16g5_0,2016-11-08,Furnas,Furnas/2016_General_unofficial_results.pdf,5,eye,,Edison,municipality,sales tax,Village of Edison sales tax,37,19,,,
 furn16g5_1,2016-11-08,Furnas,Furnas/2016_General_unofficial_results.pdf,5,eye,,Oxford,municipality,tax use,Village of Oxford reallocation of the sales tax,141,81,,,
 furn20p3_0,2020-05-12,Furnas,Furnas/2020_Primary_unofficial_results.pdf,3,eye,,Beaver City,municipality,sales tax,Beaver City continuance of the sales tax,99,45,,renewal,
 furn20p3_1,2020-05-12,Furnas,Furnas/2020_Primary_unofficial_results.pdf,3,eye,,Beaver City,municipality,economic development,Beaver City economic development,93,50,,renewal,
@@ -622,8 +622,8 @@ york24p15_0,2024-05-14,York,York/2024_Primary_official_results.pdf,25,eye,,Heart
 york24p15_0,2024-05-14,York,York/2024_Primary_official_results.pdf,30,eye,,Heartland Community Schools,school_district,school bond,Heartland School Bond,351,192,,,
 york24p15_0,2024-05-14,Hamilton,Hamilton/2024_Primary_official_results.pdf,6,eye,,Heartland Community Schools,school_district,school bond,Heartland School Bond,60,48,,,
 hami24p6_1,2024-05-14,Hamilton,Hamilton/2024_Primary_official_results.pdf,6,eye,,Giltner Public Schools,school_district,school bond,Giltner Public Schools bond,161,222,,,
-hami24p6_2,2024-05-14,Hamilton,Hamilton/2024_Primary_official_results.pdf,6,eye,,Giltner,municipality,sales tax,Village of Giltner sales tax,50,163,,new,no local sales tax in force on that day (the state's table of rates)
-hami24p6_3,2024-05-14,Hamilton,Hamilton/2024_Primary_official_results.pdf,6,eye,,Aurora,municipality,sales tax,City of Aurora sales tax,326,824,,new,no local sales tax in force on that day (the state's table of rates)
+hami24p6_2,2024-05-14,Hamilton,Hamilton/2024_Primary_official_results.pdf,6,eye,,Giltner,municipality,sales tax,Village of Giltner sales tax,50,163,,,
+hami24p6_3,2024-05-14,Hamilton,Hamilton/2024_Primary_official_results.pdf,6,eye,,Aurora,municipality,sales tax,City of Aurora sales tax,326,824,,,
 york24g5_0,2024-11-05,York,York/2024_General_official_results.pdf,5,eye,,York Public Schools,school_district,school bond,York County SD School Bond,1,3,,,
 york24g5_0,2024-11-05,York,York/2024_General_official_results.pdf,14,eye,,York Public Schools,school_district,school bond,York County SD School Bond,50,66,,,
 york24g5_0,2024-11-05,York,York/2024_General_official_results.pdf,22,eye,,York Public Schools,school_district,school bond,York County SD School Bond,2,6,,,
@@ -645,7 +645,7 @@ kear24p7_0,2024-05-14,Kearney,Kearney/2024_Primary_official_results.pdf,7,eye,,A
 kear24p7_0,2024-05-14,Phelps,Phelps/2024_Primary_official_results.pdf,5,eye,,Axtell Community Schools,school_district,school bond,Axtell school bond,41,45,,,
 merr20p4_0,2020-05-12,Merrick,Merrick/2020_Primary_official_results.pdf,4,eye,,Palmer,municipality,lottery,Village of Palmer lottery,106,44,,,
 merr20p4_1,2020-05-12,Merrick,Merrick/2020_Primary_official_results.pdf,4,eye,,Palmer,municipality,ordinance,Village of Palmer Ordinance No. 271,109,43,,,
-merr20p4_2,2020-05-12,Merrick,Merrick/2020_Primary_official_results.pdf,4,eye,,Palmer,municipality,sales tax,Village of Palmer sales tax,98,54,,new,no local sales tax in force on that day (the state's table of rates)
+merr20p4_2,2020-05-12,Merrick,Merrick/2020_Primary_official_results.pdf,4,eye,,Palmer,municipality,sales tax,Village of Palmer sales tax,98,54,,,
 d28,2024-05-14,Nance,Nance/2024_Primary_official_results.pdf,5,eye,,Twin River Public Schools,school_district,school bond,Twin River School Bond,359,152,,,
 d28,2024-05-14,Platte,Platte/2024_Primary_official_results.pdf,5,eye,,Twin River Public Schools,school_district,school bond,Twin River School Bond,105,154,,,
 d28,2024-05-14,Merrick,Merrick/2024_Primary_official_results.pdf,4,eye,,Twin River Public Schools,school_district,school bond,Twin River School Bond,56,182,,,
@@ -660,13 +660,13 @@ perk16g3_2,2016-11-08,Perkins,Perkins/2016_General_official_results.pdf,3,eye,,V
 phel20p4_0,2020-05-12,Phelps,Phelps/2020_Primary_official_results.pdf,4,eye,,Bertrand,municipality,bond,Village of Bertrand Proposition 1: bonds,166,78,,,
 d4,2024-05-14,Platte,Platte/2024_Primary_official_results.pdf,5,eye,,Columbus Public Schools,school_district,school bond,Columbus Public District 1 School Bond,1641,2437,,,
 red 16p2_0,2016-05-10,Red Willow,Red Willow/2016_Primary_official_results.pdf,2,eye,,McCook,municipality,economic development,McCook economic development program amendment,965,554,,,
-sali20p6_0,2020-05-12,Saline,Saline/2020_Primary_unofficial_results.pdf,6,eye,,Dorchester,municipality,sales tax,Village of Dorchester sales tax,73,68,,new,no local sales tax in force on that day (the state's table of rates)
+sali20p6_0,2020-05-12,Saline,Saline/2020_Primary_unofficial_results.pdf,6,eye,,Dorchester,municipality,sales tax,Village of Dorchester sales tax,73,68,,,
 sali26p7_0,2026-05-12,Saline,Saline/2026_Primary_official_results.pdf,7,eye,,Saline,county,lottery,County lottery,1406,441,,,
 sewa22p13_0,2022-05-10,Seward,Seward/2022_Primary_official_results.pdf,13,eye,,Seward,municipality,sales tax,City of Seward: sales tax increased by one half percent,1172,893,,new,
 sewa24p5_0,2024-05-14,Seward,Seward/2024_Primary_official_results.pdf,5,eye,,Utica,municipality,bond,Village of Utica swimming pool bond,116,201,,,
 sewa26p13_0,2026-05-12,Seward,Seward/2026_Primary_official_results.pdf,13,eye,,Staplehurst,municipality,lottery,Village of Staplehurst keno,38,10,,,
 sher26p9_0,2026-05-12,Sheridan,Sheridan/2026_Primary_official_results.pdf,9,eye,,Hay Springs,municipality,sales tax,City of Hay Springs sales tax,48,41,,,
-sher24p5_0,2024-05-14,Sherman,Sherman/2024_Primary_official_results.pdf,5,eye,,Rockville,municipality,sales tax,Village of Rockville sales tax,6,19,,new,no local sales tax in force on that day (the state's table of rates)
+sher24p5_0,2024-05-14,Sherman,Sherman/2024_Primary_official_results.pdf,5,eye,,Rockville,municipality,sales tax,Village of Rockville sales tax,6,19,,,
 thur16g3_0,2016-11-08,Thurston,Thurston/2016_General_unofficial_results.pdf,3,eye,,Pender,township,levy override,Pender Township levy,256,291,,,
 thur20p5_0,2020-05-12,Thurston,Thurston/2020_Primary_unofficial_results.pdf,5,eye,,Umo N Ho N Nation Public Schools,school_district,school bond,Umo Ho Nation school bond,51,16,,,
 thur20p5_1,2020-05-12,Thurston,Thurston/2020_Primary_unofficial_results.pdf,5,eye,,Rosalie,municipality,levy override,Village of Rosalie levy,38,2,,,
@@ -677,11 +677,11 @@ thur24p5_2,2024-05-14,Thurston,Thurston/2024_Primary_official_results.pdf,5,eye,
 wash24p6_0,2024-05-14,Washington,Washington/2024_Primary_official_results.pdf,6,eye,,Blair,municipality,sales tax,Half-Cent Sales Tax (city not named),581,820,,,named after its number of ballots
 wash24p6_1,2024-05-14,Washington,Washington/2024_Primary_official_results.pdf,6,eye,,Blair,municipality,economic development,Economic Development Program (city not named),805,596,,,named after its number of ballots
 wayn24p6_0,2024-05-14,Wayne,Wayne/2024_Primary_official_results.pdf,6,eye,,Wayne,municipality,sales tax,City of Wayne sales tax,313,545,,,
-thom22g6_c0,2022-11-08,Thomas,Thomas/2022_General_official_results.pdf,6,,all,Halsey,municipality,sales tax,Village of Halsey Sales Tax,24,9,,new,the total includes Blaine County (2-0); no local sales tax in force on that day (the state's table of rates)
+thom22g6_c0,2022-11-08,Thomas,Thomas/2022_General_official_results.pdf,6,,all,Halsey,municipality,sales tax,Village of Halsey Sales Tax,24,9,,,the total includes Blaine County (2-0)
 furn20g8_c0,2020-11-03,Furnas,Furnas/2020_General_official_results.pdf,8,,,Arapahoe,municipality,sales tax,Special Issue 1 (for the sales tax),286,227,,,only Arapahoe's two wards have as many early votes
 furn20g8_c1,2020-11-03,Furnas,Furnas/2020_General_official_results.pdf,8,,,Arapahoe,municipality,economic development,Special Issue 2 (for the economic development plan),330,179,,,same ballots as Special Issue 1
 furn20g8_c2,2020-11-03,Furnas,Furnas/2020_General_official_results.pdf,8,,,Arapahoe,municipality,sales tax,Special Issue 3 (for the sales tax),282,223,,,same ballots as Special Issue 1
-hook26g7_c0,2026-11-03,Hooker,Hooker/2026_General_official_results.pdf,7,,,Hooker,county,sales tax,Hooker County Sales Tax,41,73,,new,no local sales tax in force on that day (the state's table of rates)
+hook26g7_c0,2026-11-03,Hooker,Hooker/2026_General_official_results.pdf,7,,,Hooker,county,sales tax,Hooker County Sales Tax,41,73,,,
 nema12g3_c0,2012-11-06,Nemaha,Nemaha/2012_General_official_results.pdf,3,,,Nemaha,county,weed board,Weed Control Duties,1829,1062,,,
 perk12g4_c0,2012-11-06,Perkins,Perkins/2012_General_unofficial_results.pdf,4,,,Elsie Cemetery District,special_district,levy override,Elsie Cemetery,133,59,,,
 whee20p2_c0,2020-05-12,Wheeler,Wheeler/2020_Primary_unofficial_results.pdf,2,,,Bartlett,municipality,lottery,"Nebraska County and City Lottery Act, Village of Bartlett",39,10,,,
@@ -693,7 +693,7 @@ dodg26g10_c0,2026-11-03,Washington,Washington/2026_General_official_results.pdf,
 fran26g15_c0,2026-11-03,Franklin,Franklin/2026_General_official_results.pdf,15,eye,,Grant,township,levy override,Grant Township Levy,22,20,,,
 furn22g10_c0,2022-11-08,Furnas,Furnas/2022_General_official_results.pdf,10,eye,,Beaver City,municipality,tax use,Beaver City Tax Use and Use Tax Question,177,38,,,
 furn24g6_c0,2024-11-05,Furnas,Furnas/2024_General_official_results.pdf,6,eye,,Furnas,county,weed board,Dissolution of Furnas County Weed Board,1363,727,,,
-gree20g7_c0,2020-11-03,Greeley,Greeley/2020_General_unofficial_results.pdf,7,eye,,Spalding,municipality,sales tax,Spalding Sales Tax,142,103,,new,no local sales tax in force on that day (the state's table of rates)
+gree20g7_c0,2020-11-03,Greeley,Greeley/2020_General_unofficial_results.pdf,7,eye,,Spalding,municipality,sales tax,Spalding Sales Tax,142,103,,,
 nuck26p7_c0,2026-05-12,Nuckolls,Nuckolls/2026_Primary_official_results.pdf,7,eye,,Nuckolls County Agricultural Society,special_district,levy override,Nuckolls County Ag Society,416,169,,,
 plat26g27_c0,2026-11-03,Platte,Platte/2026_General_official_results.pdf,27,eye,,Platte,county,townships,Township Discontinuance in Platte County,3294,7863,,,
 thom24g6_c0,2024-11-05,Thomas,Thomas/2024_General_official_results.pdf,6,eye,,Thedford Public Schools,school_district,request authority,THS Property Tax Request,151,128,,,
@@ -719,7 +719,7 @@ perk14p5_c0,2014-05-13,Perkins,Perkins/2014_Primary_official_results.pdf,5,eye,,
 hitc14g6_c0,2014-11-04,Hitchcock,Hitchcock/2014_General_official_results.pdf,6,eye,,Hitchcock County Agricultural Society,special_district,levy override,"Hitchcock County Fair Board/Agricultural Society: levy above the limit, not to exceed .012638 cents per $100",601,461,,,
 hitc14p3_c0,2014-05-13,Hitchcock,Hitchcock/2014_Primary_official_results.pdf,3,eye,,Culbertson Rural Fire District,special_district,levy override,Culbertson Rural Fire Question,111,38,,,the heading does not name the levy
 hitc14p3_c1,2014-05-13,Hitchcock,Hitchcock/2014_Primary_official_results.pdf,3,eye,,Hitchcock County Agricultural Society,special_district,levy override,Hitchcock Agricultural Society Question,238,367,,,the heading does not name the levy
-ceda14g5_c0,2014-11-04,Cedar,Cedar/2014_General_official_results.pdf,5,eye,,Fordyce,municipality,sales tax,Fordyce Village Sales Tax,27,29,,new,no local sales tax in force on that day (the state's table of rates)
+ceda14g5_c0,2014-11-04,Cedar,Cedar/2014_General_official_results.pdf,5,eye,,Fordyce,municipality,sales tax,Fordyce Village Sales Tax,27,29,,,
 ceda24p5_c0,2024-05-14,Cedar,Cedar/2024_Primary_official_results.pdf,5,eye,,Laurel,municipality,sales tax,Proposal for the Increase in Local Sales and Use Tax Rate Laurel,146,198,,new,
 ceda24p5_c1,2024-05-14,Cedar,Cedar/2024_Primary_official_results.pdf,5,eye,,Hartington,municipality,bond,Skylon Ballroom bonds and tax,231,357,,,the report does not name the city; the ballroom stands in Hartington
 ceda24p5_c2,2024-05-14,Cedar,Cedar/2024_Primary_official_results.pdf,5,eye,,Hartington,municipality,bond,City Shop bonds and tax,345,239,,,the report does not name the city; as many ballots as the Skylon Ballroom question

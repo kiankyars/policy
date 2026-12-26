@@ -35,9 +35,9 @@ money of the sales tax but sets no tax: other. So is a change in what a sales ta
 bond. A heading that says only "tax" is an other_tax. Townships in Nebraska keep the local roads, but the headings do not say what a township levy
 is for: unknown.
 
-New or renewal: where the words say so, or an earlier question of the same government does. Bonds are new unless the words say otherwise. A sales tax
-is also new where the city had none in force on the day of the vote (the state's "Nebraska Tax Rate Chronologies, Table 5", revenue.nebraska.gov).
-Levies above the limit run for five years at most and are asked again and again, but the headings do not say so: unknown.
+New or renewal: where the words say so, or an earlier question of the same government does. Bonds are new unless the words say otherwise. A heading
+that says only "sales tax" is unknown. Levies above the limit run for five years at most and are asked again and again, but the headings do not say
+so: unknown.
 """
 from __future__ import annotations
 

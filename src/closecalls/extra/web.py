@@ -42,7 +42,7 @@ NO_LINK = re.compile(r"midterm|employ|advertis|/news/|/article|google\.com|colum
 BAN = re.compile(r"""\b(software|any|use|using|or|other|by)\s+(web\s+|software\s+|automated\s+)?["\u201c\u2018']?(robots?|bots?|spiders?|scrapers?|crawlers?|rover)\b|automated\s+(means|device|process|system|script|agent|quer|access|tool|program|software|data|collection)
                      |automatic\s+(device|means|process|program)|(screen|data|database|web).?["\u201d]?\s?scrap(e|ing)|(may|will|shall|must)\s+not\s+(\w+\s+){0,4}scrape|\bscrap(es|ing),|caching,\s+scraping|spidering
                      |data\s+mining,\s+(data\s+gathering|robots|scraping|or\s+similar)|mining,\s+scraping|systematic(ally)?\s+(retriev|collect|download|copy)|(extract|scrape),\s+(scrape|harvest)""", re.I | re.X)
-NOT_US = re.compile(r"password|votes?/ratings|digital engines|machine-readable instructions|add friends|vot(e|ing) by|systems? of records|telephone dialing|collection policy", re.I)      # sentences on something else
+NOT_US = re.compile(r"password|votes?/ratings|digital engines|machine-readable instructions|add friends|vot(e|ing) by|systems? of records|telephone dialing|collection policy|automated tools in a manner that unreasonably", re.I)      # sentences on something else
 SHUT = "*" * 1000                                 # "do not give this to an AI" (Content-Signal: ai-input=no) outweighs any "Allow: /" beside it
 PAUSE = 2.0                                       # seconds between two requests to one host, unless its rules ask for more
 REST = 60.0                                       # and after "too many requests" or "busy"
@@ -158,7 +158,7 @@ def terms(host: str, pause: float = PAUSE) -> tuple[str, str]:
         verdict, page = ("open", "no link to terms found"), f.with_suffix(f".{os.getpid()}.html")
         code, _ = _ask(f"https://{host}/", page, pause=pause, seconds=40)
         home = page.read_text(encoding="utf-8", errors="replace") if page.exists() else ""
-        if code in (401, 403, 429) and not PUBLIC.search(host) or CHECK.search(home[:60_000]) and len(_words(home)) < 3000:
+        if code in (401, 403, 429) and not PUBLIC.search(host) or CHECK.search(home[:60_000]) and len(_words(home)) < 1000:
             verdict = "closed", f"the home page is refused ({code})"
         links = [urljoin(f"https://{host}/", html.unescape(a)).split("#")[0] for a, b in re.findall(r"""(?is)<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", home)
                  if LINK.search(a + " " + b) and not NO_LINK.search(a)]

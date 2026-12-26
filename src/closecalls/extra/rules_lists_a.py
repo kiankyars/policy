@@ -59,7 +59,6 @@ PGCB = "https://pgcb.beta.pa.gov/files/legislation"
 SHEET = "https://docs.google.com/spreadsheets/d/1zfoLZhi2vQzgQzxpFho7NEdvOeiWbWtdrF1A0CjeWN4/gviz/tq?tqx=out:csv&gid=1635909390&headers=0&tq=select%20"
 FILES = {
     "nj/government_relations.html": "https://www.nj.gov/cannabis/government-relations/",
-    "nj/headynj_list.html": "https://headynj.com/politics/crc-releases-list-of-pro-cannabis-new-jersey-towns/",
     "nj/permitted.html": "https://www.nj.gov/cannabis/businesses/permitted/index.shtml",
     "ny/2026-local-opt-out-data.xlsx": "https://cannabis.ny.gov/2026-local-opt-out-data",
     "ny/ocm-local-opt-out-data.xlsx": "https://cannabis.ny.gov/ocm-local-opt-out-data",
@@ -183,18 +182,13 @@ def nj_shops() -> set[str]:
 
 
 def new_jersey() -> pd.DataFrame:
-    t, first = nj_table("nj/government_relations.html"), nj_table("nj/headynj_list.html")
+    t = nj_table("nj/government_relations.html")
     shops = t["5"].eq("Yes")
-    since_first = shops & ~t["gov_id"].isin(first.loc[first["5"].eq("Yes"), "gov_id"])
     classes = t[list("12346")].apply(lambda r: ", ".join(r.index[r.eq("Yes")]), axis=1)
-    t["adopted"] = shops.astype(int)
-    t["date"] = pd.Series("2021-08-21", t.index).mask(since_first, "")
-    t["date_kind"] = pd.Series("common deadline", t.index).mask(since_first, "own date")
+    t = t.assign(adopted=shops.astype(int), date="2021-08-21", date_kind="common deadline")
     t["detail"] = (shops.map({True: "shops (class 5) allowed", False: "shops (class 5) refused"})
-                   + classes.map(lambda c: f"; other classes allowed: {c}" if c else "")
-                   + since_first.map({True: "; not so in the state's first list of 14 May 2024 (changed since, or missed there), day unknown", False: ""}))
+                   + classes.map(lambda c: f"; other classes allowed: {c}" if c else ""))
     notes = {i: "the state's list of licences has a shop with this town as its place" for i in nj_shops() - set(t.loc[shops, "gov_id"])}
-    notes |= {i: "the state's first list of 14 May 2024 still had it as open to all classes" for i in set(first["gov_id"]) - set(t["gov_id"])}
     return whole_state("cannabis_shops", "NJ", t, notes,
                        adopted=0, date="2021-08-21", date_kind="common deadline", detail="not on the state's list: no cannabis business allowed",
                        source_ref="government_relations.html, not listed")

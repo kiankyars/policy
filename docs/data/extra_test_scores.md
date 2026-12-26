@@ -56,7 +56,7 @@ Why a state and year is left out:
 - *Not in the source.* No rows at all: AL and WY 2009, KS 2013, NV 2014, AK 2015, MD and NM 2017, VT 2017 and 2018, WA and DC 2020. No math: VA 2017. No reading in 2020 for
   the states from OK to WY in the alphabet. That is a fault of the portal's file.
 - *Districts cannot be compared.* Nebraska's math of 2009: each district used its own tests, and the first state test came in spring 2011
-  ([report](https://www.education.ne.gov/wp-content/uploads/2017/07/Complete_NeSA_2011_Technical_Report.pdf), section 1.2). Virginia's math of 2016: the portal warns that the shares for
+  ([law](https://nebraskalegislature.gov/laws/statutes.php?statute=79-760.03), point 6). Virginia's math of 2016: the portal warns that the shares for
   grades 5 to 8 "are too low".
 
 Ranges wider than 20 points are left out. That is every district with 15 pupils tested or fewer.
