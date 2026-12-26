@@ -21,7 +21,7 @@ import pandas as pd
 from ..analysis import ADJ, RESULTS, run_jobs, sample_new_money
 from ..geo import ROOT
 from ..panel import load_votes
-from .common import PRIVATE, PUBLIC, SECOND, compare
+from .common import PRIVATE, PUBLIC, SECOND, compare, county_shares
 from .fresh import load_extra
 from .sources import LISTS, STUDY
 
@@ -29,6 +29,7 @@ APART = 0.1                                       # points: more than rounding
 WORTH_SAYING = 0.4                                # percent: half of the main number's error bar, fixed in the plan
 LOOKED_UP = "_looked_up"
 EARLY, NEAREST = ["oh_osba", "or_osba"], 0.5      # lists that often print the count of election night; points from the line at which that may name the wrong winner
+FILLED_IN, WIDER = ["oh_osba", "or_osba", "tx_brb", "mi_treasury", "landvote", "nd_leg"], 3.0      # lists that can lack one county's votes; points from the line up to which that was looked into
 
 
 def find_pairs(only: list[str] | None = None) -> None:
@@ -140,21 +141,31 @@ def differing(p: pd.DataFrame) -> pd.Series:
     return p["yes_share_2"].where(p["points_apart"] > APART)
 
 
+def may_lack_a_county(s: pd.DataFrame, confirmed: pd.Series, shares: dict[str, dict[str, float]]) -> pd.Series:
+    """Close votes that nobody else confirms, from lists that others fill in, in places with more than 5% of their residents in a second county.
+    Before 2005 the school districts of Michigan ran their own elections and counted all their voters."""
+    several = s["gov_id"].map(lambda g: max(shares[g].values()) < 0.95 * sum(shares[g].values()) if g in shares else False).astype(bool)
+    own_count = s["source"].eq("mi_treasury") & (pd.to_datetime(s["date"]).dt.year < 2005)
+    return s["source"].isin(FILLED_IN) & (s["margin"].abs() <= WIDER) & several & ~own_count & ~s["vote_id"].isin(confirmed)
+
+
 def main_number(p: pd.DataFrame, v: pd.DataFrame) -> pd.DataFrame:
     """The study's main number as it stands, with the second record's share where the two differ, without the votes on which they differ, and without
-    the nearest votes of the two school boards associations that nobody else confirms."""
+    the votes whose winner is less certain and that nobody else confirms: the nearest ones of the two school boards associations, and close ones that may lack a county."""
     s = sample_new_money(v)
     shares = differing(p)
     hit = s["vote_id"].isin(shares.index)
     alone = s["source"].isin(EARLY) & (s["margin"].abs() <= NEAREST) & ~s["vote_id"].isin(p["vote_id"])
+    lacking = may_lack_a_county(s, p["vote_id"], county_shares())
     other = s["vote_id"].map(shares) - s["threshold"]
     kw = dict(y="hv_3", covs=ADJ)
     second = s.assign(margin=np.where(hit, other, s["margin"]))
     t = run_jobs([(s, dict(votes_used="as in the study"), kw), (second[second["margin"].notna()], dict(votes_used="the second record where the two differ"), kw),
                   (s[~hit], dict(votes_used="without the votes on which the two differ"), kw),
-                  (s[~alone], dict(votes_used="without the nearest votes that only a school boards association counts"), kw)])
+                  (s[~alone], dict(votes_used="without the nearest votes that only a school boards association counts"), kw),
+                  (s[~lacking], dict(votes_used="without close votes that may lack a county and that nobody else confirms"), kw)])
     t[["est", "se", "lo", "hi"]] *= 100
-    return t.assign(votes_changed=[0, int(hit.sum()), int(hit.sum()), int(alone.sum())], moves_by=t["est"] - t["est"].iloc[0], worth_saying=(t["est"] - t["est"].iloc[0]).abs() > WORTH_SAYING)
+    return t.assign(votes_changed=[0, int(hit.sum()), int(hit.sum()), int(alone.sum()), int(lacking.sum())], moves_by=t["est"] - t["est"].iloc[0], worth_saying=(t["est"] - t["est"].iloc[0]).abs() > WORTH_SAYING)
 
 
 def main(argv=None):

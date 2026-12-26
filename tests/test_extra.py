@@ -470,6 +470,13 @@ def test_votes_that_were_looked_up_one_by_one_are_counted_apart():
     assert "looked up 1 votes" in several and "found it for 0" in several
 
 
+def test_votes_that_may_lack_a_county():
+    shares = {"A": {"39001": 0.8, "39003": 0.2}, "B": {"39001": 0.96, "39003": 0.04}, "M": {"26001": 0.6, "26003": 0.4}}
+    s = pd.DataFrame([("1", "oh_osba", "A", 1.0, "2015-11-03"), ("2", "oh_osba", "B", 1.0, "2015-11-03"), ("3", "oh_osba", "A", 3.5, "2015-11-03"), ("4", "oh_osba", "A", -1.0, "2015-11-03"), ("5", "oh_sos", "A", 1.0, "2015-11-03"),
+                      ("6", "mi_treasury", "M", 1.0, "2004-06-14"), ("7", "mi_treasury", "M", -3.0, "2005-05-03"), ("8", "tx_brb", "not known", 1.0, "2015-11-03")], columns=["vote_id", "source", "gov_id", "margin", "date"])
+    assert s.loc[second_records.may_lack_a_county(s, pd.Series(["4"]), shares), "vote_id"].tolist() == ["1", "7"]      # 4 is confirmed by a second record
+
+
 def test_the_second_records_that_are_put_into_the_main_number():
     p = pd.DataFrame([("same", "x", 0.0, True, 51.0), ("slip", "x", 2.0, True, 53.0), ("other question", "x", 9.0, False, 44.0), ("study right", "x", 5.0, False, 46.0), ("turnout rule", "x", 0.0, False, 55.0),
                       ("winner only", "x", np.nan, False, np.nan), ("two records", "x", 1.0, True, 52.0), ("two records", "y", 4.0, False, 47.0)], columns=["vote_id", "pair", "points_apart", "same_winner", "yes_share_2"])
