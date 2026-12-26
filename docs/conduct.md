@@ -102,6 +102,9 @@ analysis was frozen. [`deviations.md`](deviations.md) says how, what followed, a
   Common Crawl, whose own terms apply. The code that reads them is here, and [each has a data card](data/) that says where
   to get it. Together they hold 2,916 of the 10,107 close votes, and all close votes of 18 states. Single votes from them appear in our
   correction files and on the pair cards.
+- Four of the lists collected for the extra checks are not shared here either: Indiana's (the state's terms say "not for republication"), a bank's list of votes in Arizona, a
+  Florida institute's list, and the result files of Ohio counties that we could read only at Common Crawl. The code that reads them is here. Two lists of rules, on cannabis shops in
+  Michigan and on public internet networks, stay out for the same reason, and so does what we used of Florida's state site to check other lists.
 - Most of the Texas alcohol votes also come from Common Crawl. We share them because the commission's own site sets no limit on reuse.
 - A few servers answer a request for their robots file with an error message instead of a file: the California Secretary of State's
   file server and Washington's online voters' guide, among others. That was read as "no robots file".
