@@ -115,15 +115,18 @@ def drawn(lot) -> int:
 
 def last_words(read) -> tuple[str, list[str]]:
     """(what the last votes add to the sentence at the top, their own part). The words were fixed in the plan ("The last votes") before any of them was read."""
-    n, count, tests = (read(f"last_{x}") for x in ("numbers", "count", "tests"))
+    n, count, tests, lot = (read(f"last_{x}") for x in ("numbers", "count", "tests", "lot"))
+    by_chance = lot["as_far_from_zero"].iloc[0]
     row = lambda sample, spec="home values, 3 years": next(n[n["sample"].eq(sample) & n["spec"].eq(spec)].itertuples())
     alone, gap, both, both_gap, every = (row(x) for x in ("last", "gap: last less study", "fresh and last", "gap: fresh and last less study", "all three"))
     c = count.set_index("source")
     c = c.sort_values([c.columns[-1], c.columns[-2]], ascending=False)
     lines = [[NAMES[s], *[f"{x:,}" for x in r]] for s, r in zip(c.index, c.to_numpy())] + [["**All**", *[f"**{x:,}**" for x in c.sum()]]]
     ours = c.sum()
-    lone = (f"Alone these votes are too few to say: {percent(alone)}. They could only have seen a change of about {num(alone.smallest_detectable, 'hv').lstrip('+')}." if not clear(alone) else
-            f"Alone these votes say {percent(alone)}, {'below' if alone.est < 0 else 'above'} zero. They are few, so this decides nothing.")
+    rare = by_chance <= 0.05
+    lone = (f"Alone these votes say {percent(alone)}, {'below' if alone.est < 0 else 'above'} zero. They are few, so this decides nothing." if clear(alone) and rare else
+            f"Alone these votes are too few to say: {percent(alone)}. They could only have seen a change of about {num(alone.smallest_detectable, 'hv').lstrip('+')}.")
+    lone += f" When a coin picks the winners, {100 * by_chance:.0f} of 100 draws give a number this far from zero" + (", so the interval says too much here." if clear(alone) and not rare else ".")
     top = "" if clear(both_gap) else f" With [the last votes](#the-last-votes), which were read after this result was known, the two sets no longer clearly disagree: the gap is then {percent(both_gap)}."
     text = ["### The last votes", "",
             f"After these results were known, we found open archives of counties that nobody had read ([plan](extra_sources_plan.md), \"The last votes\"). They gave {ours.iloc[0]:,} questions. {ours.iloc[-2]:,} are new taxes and bonds that no other list has, and {ours.iloc[-1]:,} of these came within five points. "
@@ -134,7 +137,7 @@ def last_words(read) -> tuple[str, list[str]]:
                    ["The study, the fresh and the last votes together", percent(every), percent(row("all three", "home values, 3 years before (should be zero)")), ""]],
                   ["Votes", "Home values, 3 years", "3 years before (should be zero)", "Less the study"]), "",
             f"{lone} " + ("With them the fresh votes still disagree with the study." if clear(both_gap) else "With them the gap between the fresh votes and the study's holds zero, so the two sets no longer clearly disagree.")
-            + f" The five tests of the study, on the last votes: {'; '.join(said(g) for _, g in judged(tests).groupby('headline', sort=False))}.", "",
+            + f" The five tests of the study, on the last votes: {'; '.join(said(g) for _, g in judged(tests).groupby('headline', sort=False))}. With so few votes such a test can fail by chance, so they decide nothing here.", "",
             table(lines, ["List", *[x[0].upper() + x[1:] for x in c.columns]]), "", *left_out(read("last_records"))]
     return top, text
 

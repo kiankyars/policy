@@ -113,8 +113,9 @@ lower too. And measured against them the place that voted shows no clear change 
 
 But we cannot explain the fall either. Two readers held the 60 votes that move the number most against their originals. In five something was wrong,
 though never the winner, and in 19 something could not be settled. Ten more such votes turned up beside them. Without all of these the number is still
-−2.0% (−3.8% to −0.8%). Chance alone gives a number this far from zero about once in 2,000 tries. Only new votes can settle it: the plan names about
-1,100 close votes of 2023 and 2024 whose three years are over at the end of 2027, and says what would count as a yes and as a no.
+−2.0% (−3.8% to −0.8%). [A second program](replication/later_votes.py) that shares no code with ours gives the same number. Chance alone gives a
+number this far from zero about once in 2,000 tries. Only new votes can settle it: the plan names about 1,100 close votes of 2023 and 2024 whose three
+years are over at the end of 2027, and says what would count as a yes and as a no.
 
 **Did children learn more?** Not that we can see. In the four years after a narrowly passed school bond test scores are lower, by 0.11 of the usual
 spread between the districts of a state (−0.22 to −0.04). [Biasi, Lafortune and Schönholzer](https://docs.iza.org/dp16713.pdf) find them 0.04 higher.

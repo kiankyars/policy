@@ -377,18 +377,19 @@ def test_the_last_votes_are_a_set_of_their_own(monkeypatch):
                                               "gap: last less study": "1 beside 100", "gap: fresh and last less study": "11 beside 100"}
 
 
-@pytest.mark.parametrize("gap, alone, at_the_top, words", [
-    ((-0.05, -0.01), (-0.04, 0.05), False, ("still disagree", "too few to say")),
-    ((-0.05, 0.01), (-0.04, 0.05), True, ("no longer clearly disagree", "too few to say")),
-    ((-0.05, -0.01), (0.01, 0.09), False, ("still disagree", "above zero"))])
-def test_what_the_last_votes_may_change(monkeypatch, gap, alone, at_the_top, words):
+@pytest.mark.parametrize("gap, alone, by_chance, at_the_top, words", [
+    ((-0.05, -0.01), (-0.04, 0.05), 0.8, False, ("still disagree", "too few to say")),
+    ((-0.05, 0.01), (-0.04, 0.05), 0.8, True, ("no longer clearly disagree", "too few to say")),
+    ((-0.05, -0.01), (0.01, 0.09), 0.01, False, ("still disagree", "above zero")),
+    ((-0.05, -0.01), (0.01, 0.09), 0.08, False, ("still disagree", "too few to say", "the interval says too much here"))])
+def test_what_the_last_votes_may_change(monkeypatch, gap, alone, by_chance, at_the_top, words):
     """The plan: the sentence at the top changes only if the gap of the fresh and the last votes together holds zero."""
     from closecalls.extra import report
     limits = {"last": alone, "gap: fresh and last less study": gap}
     rows = [dict(sample=s, spec=spec, y="hv_3", est=sum(limits.get(s, (-0.02, 0.02))) / 2, lo=limits.get(s, (-0.02, 0.02))[0], hi=limits.get(s, (-0.02, 0.02))[1], smallest_detectable=0.1)
             for s in ("last", "fresh", "fresh and last", "study", "all three", "gap: last less study", "gap: fresh and last less study")
             for spec in ("home values, 3 years", "home values, 3 years before (should be zero)")]
-    tables = {"last_numbers": pd.DataFrame(rows), "last_count": pd.DataFrame({"source": ["last_iowa"], "in the list": [9], "new": [5], "close": [2]}), "last_tests": pd.DataFrame({"headline": []}),
+    tables = {"last_numbers": pd.DataFrame(rows), "last_count": pd.DataFrame({"source": ["last_iowa"], "in the list": [9], "new": [5], "close": [2]}), "last_tests": pd.DataFrame({"headline": []}), "last_lot": pd.DataFrame({"as_far_from_zero": [by_chance]}),
               "last_records": pd.DataFrame({"verdict": ["shows its defeats"]}),
               "fresh_numbers": pd.DataFrame([dict(what="all new taxes and bonds", sample=report.GAP, spec="home values, 3 years", y="hv_3", est=-0.03, lo=-0.05, hi=-0.01)])}
     monkeypatch.setattr(report, "judged", lambda t: t)

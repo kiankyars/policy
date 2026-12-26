@@ -13,14 +13,15 @@ import argparse
 import pandas as pd
 
 from .. import repairs
-from ..analysis import ADJ, HEADLINES, run_jobs, sample_new_money
+from ..analysis import ADJ, HEADLINES, ready, run_jobs, sample_new_money
 from ..geo import ROOT
 from ..panel import load_votes
-from ..rd import government_day_weights, scramble
+from ..rd import government_day_weights, rd, scramble
 from ..screen import screen
 from .common import LAST, PRIVATE
 from .fair import five_tests
 from .fresh import CLOSE, OUT, gap, load_extra, may_be_known, one_copy, shows_defeats, too_small, with_outcomes
+from .why import by_lot
 
 WHAT = "all new taxes and bonds"
 
@@ -81,6 +82,8 @@ def main(argv=None):
         last["passed"] = last["margin"] >= 0
     last.to_parquet(PRIVATE / f"last_{folder.name}.parquet", index=False)
     out("last_numbers", numbers(study, fresh, last))
+    s = sample_new_money(last)
+    out("last_lot", by_lot(s, rd(ready(s, "hv_3", ADJ), "hv_3", covs=ADJ)))                  # with so few votes the interval alone says too much
     out("last_tests", five_tests(last, HEADLINES[:1]))
 
 
