@@ -370,6 +370,7 @@ On 25 and 26 December 2026, about 15,600 votes of the study were held against a 
   45 votes in Oregon's list stand one day late, one of 2011 stands on a Monday, and a vote of Stookey Township, Illinois (2004), stands on 1 June and was on 16 March.
 - **Votes given to another place of the same name.** Smithfield, a former village in Ohio (five questions), and LaMoure and Willow, two cities in North Dakota (four), were linked to townships. None of the nine has a home
   value on file and none came within five points, so no number changes. The bond vote of Mascoutah, Illinois (2001), was held by the city and is linked to the township. One vote of 1998 under "Monroe" in Oregon probably belongs to Molalla River schools.
+- **A win that had no effect.** Barling, Arkansas, voted 1,082 to 546 on 6 November 2012 to allow alcohol, and a court [threw the vote out](https://talkbusiness.net/2014/02/barling-board-seeks-support-to-change-arkansas-liquor-law/). The list has it as passed. It was far from the line.
 
 The files in [`data/extra/second_source/`](../data/extra/second_source/) name every difference in lists that we may share, and who was right where that could be found out.
 

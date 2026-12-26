@@ -10,6 +10,8 @@
 
 **Checks.** The number of elections equals the commission's printed count in every whole year that has one. Its separate table of petitions for 2004 to 2019 has the same elections, dates and results. About 90 questions were compared with county or city records or news: the winner was always the same, and 13 wrong counts were corrected, one by 20 points (a slipped digit), the others by up to 2.3. More like them must remain.
 
+Later the votes were also set beside the commission's [list of places with alcohol sales](extra_second_records.md). It can judge 604 of them. 583 fit the winner given here, and for the other 21 the commission's own report has the same winner as this list.
+
 **What is missing or weak.**
 - About 450 elections of 1970 to 1993 and 38 of 2017. The State Library's web archive has them, but stops programs after a dozen files. What is lost does not depend on the result: of the 121 votes to allow sales that survive in the cut years 54 passed, and the whole years' printed results would give 53.
 - A few failures never reached the commission. On 28 election days Collin County's own results show one (Melissa, May 2007), against 7 failures and 35 passes that did. St. Paul, May 2013, is another.

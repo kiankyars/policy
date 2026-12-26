@@ -18,4 +18,6 @@
 - In a few library votes yes lowers the tax; the title says so.
 - Fire dues and township alcohol votes belong to areas that are not governments; they are stored as special districts without an id.
 
+- Barling's vote of November 2012 to allow alcohol (1,082 to 546) stands here as passed. A court threw it out in early 2013. Found when the votes on alcohol were set beside the state's [lists of places with alcohol sales](extra_second_records.md); no other winner was in doubt there.
+
 **Terms.** Public election records.

@@ -1,0 +1,8 @@
+vote_id,source_ref_2,finding,evidence
+mo_st_charles-fd674a51e6,"auditor.mo.gov, bonds 5544, 5647, 5648, 5679",ours right,"The county's report (2434.pdf) prints 23,876 to 9,180 and adds 6 and 3 provisional votes. The register has the count without them."
+mo_st_charles-0acaccbc16,"auditor.mo.gov, bonds 6465",ours right,"The county's report (407.pdf) has 11,823 no and 9 provisional, together 11,832. The register has one more."
+mo_st_charles-6064f22057,"auditor.mo.gov, bonds 6465",ours right,"The county's report (407.pdf) has 19,207 yes and 8 provisional, together 19,215. The register has one more."
+mo_jackson-f491c2968c,"auditor.mo.gov, bonds 5760, 5852, 5853, 6085",ours right,The register has the part of the Jackson County board alone. The Kansas City board counted 95 to 42 more (summary_89).
+mo_jackson-d80eaefa4f,"auditor.mo.gov, bonds 7061",ours right,The register has the part of the Kansas City board alone. The Jackson County board counted 206 to 56 more.
+mo_jackson-87235561d1,"auditor.mo.gov, bonds 6607, 6874",cannot tell,"The two boards print 1,694 to 729 and 952 to 378, together 2,646 to 1,107. The Jackson County board's paper is marked unofficial."
+mo_jackson-0697bf88f4,"auditor.mo.gov, bonds 6092",cannot tell,"The board's summary has 610 to 240, the register twelve and six more. The one bond of this vote is the only other record. Same winner, 5.10 or 4.99 points above two thirds."

@@ -24,9 +24,10 @@
 
 **What to watch.** The words are short. For 17 of the 49 nothing says whether the tax was new. The counts include the provisional votes where the report adds them.
 
-**Second record.** Missouri's State Auditor keeps a [register](https://auditor.mo.gov/Bonds/Index) of the general obligation bonds that local governments have issued since 1999. The page of each bond names the day of the election and the votes. It has no
-bonds that are paid from revenue, and no defeats. We read the pages of 271 bonds: those of every government in our three Missouri lists within three years after each of its bond votes, won or lost
-(`src/closecalls/extra/mo_auditor_bonds.py`; the pairs are in [mo_lists_vs_auditor.csv](../../data/extra/second_source/mo_lists_vs_auditor.csv)). In this list 20 bonds that needed more than half passed. The register has 19 of them, 14 with
-the very same counts and five with up to ten votes more or fewer. The one without a page is the aquatic center of the city of St. Charles of August 2008. 6 lost, and the register has none of them.
+**Second record.** Missouri's State Auditor keeps a [register](https://auditor.mo.gov/Bonds/Index) of the general obligation bonds that local governments have issued since 1999. It has no bonds that are paid from revenue, and no defeats. The page of a bond
+names the day of the election and the votes, unless the bond only replaces an older one. We read the pages of 270 bonds, and 183 of them name a vote. They are the bonds that a government in our three Missouri lists registered within three years after one of its
+bond votes, won or lost, and nine more that we looked up for single votes (`src/closecalls/extra/mo_auditor_bonds.py`). The [pairs](../../data/extra/second_source/mo_lists_vs_auditor.csv) and a [note](../../data/extra/second_source/mo_lists_vs_auditor_traced.csv)
+on who was right where the counts differ are in the repository. In this list 20 bonds that needed more than half passed. The register has 19 of them, 14 with
+the very same counts and five with up to ten votes more or fewer. There ours are right: the county's paper has provisional votes that the register lacks, or the register is one vote off. The one without a page is the aquatic center of the city of St. Charles of August 2008. 6 lost, and the register has none of them.
 
 **Terms.** Official election results on a county's own site. Its robots file lets programs in, and nothing found there forbids passing the counts on.

@@ -16,7 +16,7 @@ a mark at the larger count, so the result is computed. Outside reports fit the b
 
 **Result.** 168 votes, none refused, 3 November 2009 to 7 April 2026. 118 are taxes or bonds: 49 bonds, 45 sales and use taxes, 21 property taxes, 3
 other taxes. 99 of them belong to the county, cities and school districts, and all 99 are linked to a government id. The other 19 belong to fire,
-water and library districts, which have no id. 18 of the 99 came within five points of the line (9 within two). 21.2% of the taxes and bonds lost, and
+water and library districts, which have no id. 18 of the 99 came within five points of the line (9 within two); with the right line for one bond of 2009 it is 17 (8), see "One needed share is wrong". 21.2% of the taxes and bonds lost, and
 27.4% of all. New 91, renewal 16, not known 11.
 
 **What was left out.** 222 of the 390 local questions in the two boards' files:
@@ -48,15 +48,20 @@ Two votes on the recall of an officer (September 2025 and September 2026) are no
 - For 15 of the 118 taxes and bonds the words of the ballot are not in the files (see "What to watch").
 - The study's list of park votes has no vote in common with this list.
 
-**Second record.** Missouri's State Auditor keeps a [register](https://auditor.mo.gov/Bonds/Index) of the general obligation bonds that local governments have issued since 1999. The page of each bond names the day of the election and the votes. It has no
-bonds that are paid from revenue, and no defeats. We read the pages of 271 bonds: those of every government in our three Missouri lists within three years after each of its bond votes, won or lost
-(`src/closecalls/extra/mo_auditor_bonds.py`; the pairs are in [mo_lists_vs_auditor.csv](../../data/extra/second_source/mo_lists_vs_auditor.csv)). In this list 37 bonds that needed more than half passed. The register has 33 of them, 29 with the very same
+**Second record.** Missouri's State Auditor keeps a [register](https://auditor.mo.gov/Bonds/Index) of the general obligation bonds that local governments have issued since 1999. It has no bonds that are paid from revenue, and no defeats. The page of a bond
+names the day of the election and the votes, unless the bond only replaces an older one. We read the pages of 270 bonds, and 183 of them name a vote. They are the bonds that a government in our three Missouri lists registered within three years after one of its
+bond votes, won or lost, and nine more that we looked up for single votes (`src/closecalls/extra/mo_auditor_bonds.py`). The [pairs](../../data/extra/second_source/mo_lists_vs_auditor.csv) and a [note](../../data/extra/second_source/mo_lists_vs_auditor_traced.csv)
+on who was right where the counts differ are in the repository. In this list 37 bonds that needed more than half passed. The register has 33 of them, 29 with the very same
 counts. In two more it has the count of one of the two boards only, and ours has both (Independence schools 2009, Hickman Mills schools 2016). Grandview's of April 2013 differs by one and two votes, and that of the Grain Valley schools of February 2011 by twelve and six (610
-to 240 here). No result hangs on that. The four without a page are two of the city of Grain Valley of April 2011 and two of 2025 and 2026. 10 lost, and the register has none of them. The closest one of all, Raytown's $7,200,000 for storm sewers of November 2022 (4,965 to
-3,712, 0.08 points above the line), is there with the same counts. It was issued 40 months after the vote.
+to 240 here). In these two we cannot tell who is right. The winner is the same either way, but by the register the Grain Valley vote lies 4.99 points above the line and by our list 5.10. The four without a page are two of the city of Grain Valley of April 2011 and two of 2025 and 2026. 10 lost, and the register has none of them. The closest one of all, Raytown's $7,200,000 for storm sewers of November 2022 (4,965 to
+3,712, 0.08 points above the line), is there with the same counts. It was issued 40 months after the vote. We looked for it
+because the vote was so close, so it is not among the pairs.
+
+The register also names four bond questions that we leave out because their words were not found: three of the Grain Valley schools (February 2014, 445 to 121; April 2019, 878 to 272; April 2023, 1,609 to 663) and one of the Lone Jack fire district (April 2024, 1,147 to 510).
+They stay out: filling gaps from a list of bonds that passed would add wins and no defeats.
 
 **One needed share is wrong.** We take two thirds for bonds voted on 3 November 2009. But for 2009 a law made that day a general election day for school bonds, so four sevenths was enough ([section 115.121](https://house.mo.gov/billtracking/bills111/biltxt/intro/HB0694I.htm), as a bill of 2011
-quotes it). The schools of Independence had [told their voters](https://www.slideserve.com/judah/presented-august-6-2009-powerpoint-ppt-presentation) so (as quoted by a web search). Their bonds (7,773 to 3,559, 68.6%) passed by 11.4 points and not by 1.9, so they are no close vote.
+quotes it). The schools of Independence had [told their voters](https://www.slideserve.com/judah/presented-august-6-2009-powerpoint-ppt-presentation) so (as quoted by a web search). Their bonds (7,773 to 3,559, 68.6%) passed by 11.5 points and not by 1.9, so they are no close vote.
 Those of the Center schools (77.1%) passed by 20 points and not by 10. The list was not changed after the results were known. The report shows the main number with and without the vote of Independence ([With and without the errors](../extra_sources.md)).
 
 **Defeats.** The summaries list every contest of the day, and 25 of the 118 taxes and bonds lost. Of the 109 questions without words, 21 had fewer yes
@@ -65,7 +70,7 @@ than no votes (19%); of the 168 in the list, 39 had (23%), and one was a tie. So
 **What is missing.** 21 questions of cities and school districts are within five points of half or of the bond line, but their words were not found.
 The larger ones: the Raytown schools in April 2008 (3,957 to 3,053), Raytown in April 2009 (1,505 to 1,142) and April 2014 (question 3, 1,168 to 754),
 Blue Springs in November 2013 (3,379 to 4,089), the Independence schools in August 2023 (3,480 to 1,480) and the Grain Valley schools in April 2024
-(3,034 to 2,120). The county's property tax for services to older people of November 2024 had 53.2% yes in the part of the Jackson County board; the
+(3,034 to 2,120). That last one was most likely a tax and not close: no bond in the auditor's register rests on it. The county's property tax for services to older people of November 2024 had 53.2% yes in the part of the Jackson County board; the
 part of Kansas City is not known. Kansas City's own questions are not here, because the city lies in four counties: Clay County's pages turn programs
 away, and Platte County's gave no answer.
 

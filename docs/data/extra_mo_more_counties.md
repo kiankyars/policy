@@ -73,9 +73,10 @@ June and November 2020 and April 2021, 28 questions, and one more of August 2012
 The other 18 are left out, whoever won. 7 of them had fewer yes than no votes (39%). In the Jefferson list it is 139 of 351 (40%). So the missing words no
 longer hide more defeats than wins.
 
-**Second record.** Missouri's State Auditor keeps a [register](https://auditor.mo.gov/Bonds/Index) of the general obligation bonds that local governments have issued since 1999. The page of each bond names the day of the election and the votes. It has no
-bonds that are paid from revenue, and no defeats. We read the pages of 271 bonds: those of every government in our three Missouri lists within three years after each of its bond votes, won or lost
-(`src/closecalls/extra/mo_auditor_bonds.py`; the pairs are in [mo_lists_vs_auditor.csv](../../data/extra/second_source/mo_lists_vs_auditor.csv)). In this list 64 bonds that needed more than half passed. The register has 57 of them,
+**Second record.** Missouri's State Auditor keeps a [register](https://auditor.mo.gov/Bonds/Index) of the general obligation bonds that local governments have issued since 1999. It has no bonds that are paid from revenue, and no defeats. The page of a bond
+names the day of the election and the votes, unless the bond only replaces an older one. We read the pages of 270 bonds, and 183 of them name a vote. They are the bonds that a government in our three Missouri lists registered within three years after one of its
+bond votes, won or lost, and nine more that we looked up for single votes (`src/closecalls/extra/mo_auditor_bonds.py`). The [pairs](../../data/extra/second_source/mo_lists_vs_auditor.csv) and a [note](../../data/extra/second_source/mo_lists_vs_auditor_traced.csv)
+on who was right where the counts differ are in the repository. In this list 64 bonds that needed more than half passed. The register has 57 of them,
 all with the very same counts. Of the other seven, four are bonds of sewer districts, paid from fees, and three were voted before the register begins. 26 lost, and the register has none of them.
 
 The register also shows two mistakes of ours. We left out the bonds of the Hillsboro schools of November 2009 and of the De Soto 73 schools of August 2003, because the majority they needed was in doubt. Both were issued, after 58.2% and 66.3% yes. The law explains it: for
@@ -85,8 +86,11 @@ out, because no list was changed after the results were known.
 It names the Fox schools' question of August 2012 (6,240 to 2,997) and that of the Rock Township ambulance district of November 2018 (22,896 to 12,509) as bonds too. Our list has only their names. They stay out as well: filling gaps from a list of bonds that passed
 would add wins and no defeats.
 
+For four bond votes of the De Soto 73 schools the register has the count of Jefferson County alone. So the 16 votes of these schools that we refused, because a few of their voters live across the county line, are probably whole. Five of them lie within five points of the line.
+They stay out as well, for the same reason: the results were known by then.
+
 **What is missing.**
-- The 18 questions above. One may have been close: the Grandview schools in August 2018 (793 to 588, 57.4%), if it was a bond. The Hillsboro fire
+- The 18 questions above. One would have been close as a bond: that of the Grandview schools in August 2018 (793 to 588, 57.4%). Most likely it was a tax, because no bond in the auditor's register rests on it. The Hillsboro fire
   district lost twice by a little (June 2020, 324 to 347; April 2021, 445 to 516).
 - Cass County from November 2012 to August 2018: 12 reports with names only, and no sample ballots.
 - One page of Jefferson's summary of November 1998, and the special election of June 2005 (the link leads to the results of April 2005).

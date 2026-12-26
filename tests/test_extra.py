@@ -556,7 +556,10 @@ def test_missouris_register_has_our_winners_and_none_of_our_losers():
     t = mo.by_list(mo.ours(), mo.second())
     assert (t["known"] / t["passed_"]).min() > 0.85 and t["lost"].min() >= 6 and (t["lost_but_registered"] == 0).all()
     p = pd.read_csv(mo.ROOT / "data" / "extra" / "second_source" / "mo_lists_vs_auditor.csv")
-    assert len(p) == 90 and p["same_winner"].all() and p["points_apart"].max() < 0.2
+    assert len(p) == 106 and p["same_winner"].all() and p["points_apart"].max() < 0.2 and p["vote_id"].is_unique
+    assert p["how"].str.startswith("the page names the question").sum() == 16
+    traced = pd.read_csv(mo.ROOT / "data" / "extra" / "second_source" / "mo_lists_vs_auditor_traced.csv")
+    assert set(p.loc[p["yes"].ne(p["yes_2"]) | p["no"].ne(p["no_2"]), "vote_id"]) == set(traced["vote_id"])                       # each difference has a note
     assert set(mo.second()["gov_name"]) >= {"Hillsboro R-III", "De Soto 73"}                                                      # passed, though we had left them out
 
 
@@ -732,3 +735,26 @@ def test_the_draws_stop_early_only_when_the_answer_is_clear(monkeypatch):
     assert fair.by_lot(s, 0.03) == 17 / 101 and sorted(asked) == list(range(100))                              # draws 0 to 15 are as extreme: enough
     asked.clear()
     assert fair.by_lot(s, 0.02) == 12 / 501 and sorted(asked) == list(range(500))
+
+
+def test_the_lists_of_places_with_alcohol_sales():
+    from closecalls.extra import tx_alcohol_status as tx
+    # the words of a question, what was legal before, and what a cell of the sheet says
+    assert tx.question("The legal sale of beer and wine for off-premise consumption only [yes=legalises x; dry before]") == ({"B-Off", "W-Off"}, True, False)
+    assert tx.was_legal("wet for beer only", {"B-On", "W-On"}) == ({"B-On", "B-Off"}, set(), set())
+    assert tx.sheet_codes("W: B-Off, W-Off;  PW: DS-Off, MB") == {"B-Off": "W", "W-Off": "W", "DS-Off": "PW", "MB": "PW"}
+    town = lambda name, date, codes, **more: dict(dict(id=f"{name} {date}", date=date, place=tx.place(name, "Young"), codes=set(codes), label=name, ending=False, whole=set(), part=set(), unknown=set()), **more)
+    sheet = [dict(row=1, county="Young", name="Graham", text="W: B-Off, W-Off", part=False, place=tx.place("Graham", "Young"), codes=tx.sheet_codes("W: B-Off, W-Off"))]
+    vote = town("Graham", "2012-11-06", ["B-Off", "W-Off"])
+    assert tx.judge(vote, sheet, [vote])["verdict"] == "allowed"
+    assert tx.judge(vote | dict(codes={"DS-Off"}), sheet, [])["verdict"] == "not allowed"
+    assert tx.judge(vote, sheet, [vote, town("Graham", "2016-11-08", ["B-Off", "W-Off"])])["reason"] == "another vote on the same kind of sale"
+    assert tx.judge(vote | dict(whole={"B-Off", "W-Off"}), sheet, [])["reason"] == "legal before the vote"
+    card, study = (ROOT / "docs" / "data" / "extra_second_records.md").read_text(), pd.read_csv(ROOT / "data" / "votes" / "tx_tabc.csv.gz", usecols=["vote_id", "margin"])
+    for name, votes in (("tx_tabc", study), ("ar_sos", pd.read_csv(ROOT / "data" / "votes" / "ar_sos.csv.gz", usecols=["vote_id", "margin"]))):
+        d, notes = (pd.read_csv(tx.OUT / f"{name}{end}.csv", keep_default_na=False) for end in ("", "_traced"))
+        told = d[d["fits"].ne("cannot tell")].merge(votes, on="vote_id", validate="one_to_one")
+        assert set(notes["vote_id"]) == set(d.loc[d["fits"].eq("no"), "vote_id"]) and not notes["finding"].eq("second right").any()
+        fit, near = told["fits"].eq("yes"), told["margin"].abs() < 5
+        assert f"can judge {len(told)} of the {len(d):,} votes: {fit.sum()} fit" in " ".join(card.split())
+        assert (f"{near.sum()} of 263 votes can be judged, and {(fit & near).sum()} fit" if name == "tx_tabc" else f"{near.sum()} of 15 votes can be judged, and all {(fit & near).sum()} fit") in " ".join(card.split())

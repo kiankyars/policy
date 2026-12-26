@@ -307,12 +307,12 @@ The extra lists, held against other records in the same way:
 
 | List | Votes with a second record | Other winner | Of these, our list is wrong | Not settled | Yes share in both records | Of these within 0.1 point | Within 1 point | Votes within 5 points of the line | Other winner there |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Missouri, Jefferson and Cass counties | 57 | 0 | 0 | 0 | 57 | 100% | 100% | 14 | 0 |
 | New Jersey, counties | 52 | 1 | 0 | 0 | 0 |  |  | 8 | 1 |
-| Missouri, Jefferson and Cass counties | 50 | 0 | 0 | 0 | 50 | 100% | 100% | 14 | 0 |
-| Missouri, Jackson County | 29 | 0 | 0 | 0 | 29 | 97% | 100% | 1 | 0 |
+| Missouri, Jackson County | 32 | 0 | 0 | 0 | 32 | 97% | 100% | 1 | 0 |
 | Arizona, list of a bank | 20 | 0 | 0 | 0 | 20 | 55% | 100% | 4 | 0 |
+| Missouri, St. Charles County | 17 | 0 | 0 | 0 | 17 | 100% | 100% | 1 | 0 |
 | California, state treasurer | 15 | 0 | 0 | 0 | 15 | 93% | 100% | 5 | 0 |
-| Missouri, St. Charles County | 11 | 0 | 0 | 0 | 11 | 100% | 100% | 0 | 0 |
 | Oregon, list of the cities' league | 9 | 0 | 0 | 0 | 9 | 89% | 100% | 3 | 0 |
 
 What this does to the study's main number, in percent:
@@ -334,6 +334,8 @@ No row moves the main number by more than half of its error bar (0.4 points), th
 **Places in several counties.** A list can lack the votes of one county. That can turn a winner farther from the line, too. So we also looked up 139 votes up to three points from the line, in places that reach into a second county. We found out who won for 59 of them, for 17 from the final count and for the others from later signs, such as a tax that was charged or not. The study has the wrong winner in 2 of these (California, elections data archive: 1 of 2, 0 wrong; LandVote: 2 of 2, 0 wrong; Michigan, treasury: 20 of 52, 0 wrong; North Dakota, article on school bonds: 2 of 4, 0 wrong; Ohio, school boards association: 9 of 29, 1 wrong; Oregon, school boards association: 7 of 14, 0 wrong; Texas, bond review board: 18 of 36, 1 wrong).
 
 All of these were picked because they are close, so they do not say how often a list is wrong. 38 of them also stand in the table above, because a state's tax table says who won.
+
+*Votes on alcohol.* Texas and Arkansas keep lists of the places in which alcohol may be sold. They name no vote, but they show whether a place has what the winner of a vote would have brought. Where no later vote is in the way, a vote can be judged by them. In Texas 583 of 604 such votes fit the study's winner, 81 of 83 within five points of the line. In Arkansas it is 31 of 36, and 9 of 9. (With the same winners dealt out at random about 460 and 25 would fit.) For the 26 that do not fit, the state's own report has the study's winner too. In 20 of them the list is behind or shows more than the vote could have brought, in 4 something later explains it, and 2 stay open. These votes are not in the counts above. [The card](data/extra_second_records.md) has the rules and the limits.
 
 The school boards associations of Ohio and Oregon often print the count of election night. 8 of their votes came within half a point of the line, and nobody else confirms them. Without them the main number moves by −0.01 points. 165 close votes lie in places of several counties, come from lists that can lack a county, and have no second record either. Without them it moves by +0.04 points.
 

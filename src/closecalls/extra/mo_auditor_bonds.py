@@ -10,11 +10,14 @@ bonds paid from revenue and no defeats. So it is a second record of votes that p
 Choices
 - A bond belongs to a government by the name of the issuer (mo_auditor_bonds_names.csv, made by hand). Some school districts stand there under a legal name
   that does not say the place, for example "Consolidated School District No. 6" for Fox C-6. Districts elsewhere can have the same one, so a page counts only
-  if it names one of the four counties of our lists, or the county next door that two of the school districts reach into.
+  if it names the government's own county, or the county next door that the Sunrise schools reach into.
 - Wanted are the pages of bonds registered within three years after a bond vote of the same government in our lists, won or lost, and those in ALSO.
 - One issue can hold bonds of several votes, and several issues can rest on one vote. Each vote (government, day, yes, no) counts once.
 - Pairs are made by government and day where each record has a single bond question that day, never by the shares. The amount of an issue is not that of a
-  question, so amounts are not used.
+  question, so amounts of issues are not used.
+- On days with several questions a reader paired those that the page itself names, by the number, the amount or the purpose of the question, again without
+  the shares (mo_auditor_bonds_by_hand.csv, 16 votes). Three votes of the register have no pair: two of St. Peters of 2006, which only the counts tell
+  apart, and Raytown's of November 2022, whose page was looked for because the vote was so close.
 """
 from __future__ import annotations
 
@@ -28,7 +31,7 @@ import pandas as pd
 
 from ..geo import ROOT
 from . import web
-from .common import compare
+from .common import SECOND, compare
 
 HERE = Path(__file__).with_suffix("")
 FOLDER, LISTS = web.DIR / "mo_auditor_bonds", ("mo_more_counties", "mo_jackson", "mo_st_charles")
@@ -40,7 +43,7 @@ ALSO = {3973: "Reorganized School District R-6, 1999: Festus R-VI or another pla
         4726: "De Soto 73, left out of our list because the share it needed is in doubt", 5886: "Hillsboro R-III, left out for the same reason", 5904: "the same", 5954: "the same"}
 BY_EYE = {4049: [dict(election=pd.Timestamp("1999-04-06"), yes=4700, no=3238)]}      # the text layer of this scan reads "41700j"
 COUNTY = re.compile(r"COUNT[YI]\S*\s*:?\s*(?:of\s+)?([A-Z][A-Za-z.,&' ]+?)(?:\s{2,}|\n|$)")
-OURS = r"Jefferson|Cass|Jackson|St\. (?:Charles|Francois)"
+NEXT_DOOR = {"Sunrise R-IX": "St. Francois"}
 MONTH = r"(January|February|March|April|May|June|July|August|September|October|November|December)"
 DAY = re.compile(MONTH + r"\s*(\d{1,2})\s*[.,]?\s*((?:19|20)\d\d)", re.I)
 ROMAN = re.compile(r"(?<![A-Za-z0-9.])(I{1,3}|IV|VI{0,3}|IX|X)\.(?=\s)")
@@ -125,12 +128,12 @@ def text(pdf: Path) -> str:
 
 def read() -> None:
     """Writes one line for each vote on each page, and one without a vote for bonds that replace older ones."""
-    out = []
+    out, home = [], ours(refused=True).drop_duplicates("gov_name").set_index("gov_name")["county"].to_dict()
     for r in wanted().itertuples():
         t = text(FOLDER / f"{r.bonds_pk}.pdf")
         c = COUNTY.search(t)
         county = c.group(1).strip() if c else ""
-        if county and not re.search(OURS, county):
+        if county and not any(x in county for x in (home[r.gov_name], NEXT_DOOR.get(r.gov_name, home[r.gov_name]))):
             print(f"{r.bonds_pk}: {r.issuer} is in {county} County, not {r.gov_name}")
             continue
         said = field(t, "DATE OF ELECTION", "METHOD OF SALE")
@@ -166,10 +169,25 @@ def by_list(a: pd.DataFrame, s: pd.DataFrame) -> pd.DataFrame:
                     ).groupby("list")[["passed_", "known", "same", "lost", "lost_but_registered"]].sum()
 
 
+def by_hand(a: pd.DataFrame, s: pd.DataFrame) -> pd.DataFrame:
+    """The pairs of days with several questions, each with the counts that the page gives for this very question."""
+    h = pd.read_csv(f"{HERE}_by_hand.csv")
+    m = a.merge(h, on="vote_id", validate="one_to_one").merge(s[["gov_name", "date", "yes", "no", "source_ref", "title"]], left_on=["gov_name", "date", "yes_2", "no_2"], right_on=["gov_name", "date", "yes", "no"],
+                                                               suffixes=("", "_2_"), validate="one_to_one")
+    assert len(m) == len(h), "a count typed by hand is not on the page"
+    share = 100 * m["yes_2"] / (m["yes_2"] + m["no_2"])
+    return m.assign(yes_share=100 * m["yes"] / (m["yes"] + m["no"]), source_ref_2=m["source_ref_2_"], title_2=m["title_2_"], yes_share_2=share, passed_2=True, vote_id_2="", amount_2=float("nan"),
+                    how="the page names the question: " + m["named_by"], same_winner=m["passed"].astype(bool)).assign(points_apart=lambda d: (d["yes_share"] - d["yes_share_2"]).abs())
+
+
 def pairs() -> pd.DataFrame:
-    a, s = ours(), second()
+    a, s, name = ours(), second(), "mo_lists_vs_auditor"
     print(by_list(a, s).to_string())
-    return compare(a[a["mechanism"].eq("bond")], s, "mo_lists_vs_auditor")
+    p = compare(a[a["mechanism"].eq("bond")], s, name)
+    p = pd.concat([p, by_hand(a, s)[p.columns]], ignore_index=True).sort_values(["date", "gov_id", "vote_id"])
+    p.to_csv(SECOND / f"{name}.csv", index=False)
+    print(len(p), "with the days of several questions; same winner in", int(p["same_winner"].sum()), "; same counts in", int((p["yes"].eq(p["yes_2"]) & p["no"].eq(p["no_2"])).sum()))
+    return p
 
 
 if __name__ == "__main__":

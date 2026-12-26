@@ -42,7 +42,8 @@ def fetch():
 
 
 def needed(date: str, mechanism: str, title: str) -> float:
-    """Percent of yes votes that a question needs."""
+    """Percent of yes votes that a question needs. A law gave two more days four sevenths: 3 November 2009 for school bonds and 5 August 2003 for repairs
+    after storms (section 115.121). We learned this after the results were known, so the rule here is unchanged and the cards name the votes it gets wrong."""
     if mechanism != "bond" or "revenue bonds" in title:
         return 50.0
     year, month = int(date[:4]), int(date[5:7])

@@ -445,6 +445,28 @@ def looked_up_words(t, also: int) -> list[str]:
             f"All of these were picked because they are close, so they do not say how often a list is wrong. {also} of them also stand in the table above, because a state's tax table says who won.", ""]
 
 
+def alcohol_lists() -> str:
+    """Votes on alcohol beside the lists of places with alcohol sales (tx_alcohol_status.py, ar_alcohol_status.py)."""
+    from .tx_alcohol_status import OUT
+    n, notes, dealt = {}, [], {}
+    for name in ("tx_tabc", "ar_sos"):
+        d = pd.read_csv(OUT / f"{name}.csv", keep_default_na=False).merge(pd.read_csv(ROOT / "data" / "votes" / f"{name}.csv.gz", usecols=["vote_id", "margin"]), on="vote_id", validate="one_to_one")
+        told = d[d["fits"].ne("cannot tell")]
+        near = told[told["margin"].abs() < 5]
+        n[name] = (len(d), len(told), int(told["fits"].eq("yes").sum()), len(near), int(near["fits"].eq("yes").sum()))
+        has, won = ~told["why"].str.contains("not legal by the list|not allowed by the list"), told["why"].str.endswith("the side for the sale")
+        assert (told["fits"].eq("yes") == (has == won)).all()
+        dealt[name] = len(told) * (has.mean() * won.mean() + (1 - has.mean()) * (1 - won.mean()))                # how many would fit if the same winners were dealt out at random
+        notes.append(pd.read_csv(OUT / f"{name}_traced.csv"))
+        assert set(notes[-1]["vote_id"]) == set(d.loc[d["fits"].eq("no"), "vote_id"])
+    found = pd.concat(notes)["finding"].value_counts()
+    assert "second right" not in found
+    (all_, told, fit, near, near_fit), (all2, told2, fit2, near2, near_fit2) = n["tx_tabc"], n["ar_sos"]
+    return (f"*Votes on alcohol.* Texas and Arkansas keep lists of the places in which alcohol may be sold. They name no vote, but they show whether a place has what the winner of a vote would have brought. Where no later vote is in the way, a vote can be judged by them. "
+            f"In Texas {fit} of {told} such votes fit the study's winner, {near_fit} of {near} within five points of the line. In Arkansas it is {fit2} of {told2}, and {near_fit2} of {near2}. (With the same winners dealt out at random about {dealt['tx_tabc']:.0f} and {dealt['ar_sos']:.0f} would fit.) For the {told - fit + told2 - fit2} that do not fit, the state's own report has the study's winner too. "
+            f"In {found['study right']} of them the list is behind or shows more than the vote could have brought, in {found['both right']} something later explains it, and {found['cannot tell']} stay open. These votes are not in the counts above. [The card](data/extra_second_records.md) has the rules and the limits.")
+
+
 def records_part(read) -> list[str]:
     a, m, t = read("second_records"), read("second_records_main").set_index("votes_used"), read("second_records_total").iloc[0].astype(int)
     a = a.sort_values("votes", ascending=False)
@@ -473,7 +495,7 @@ def records_part(read) -> list[str]:
             ("**One of these rows moves the main number by more than half of its error bar, the mark set in the plan.**" if m["worth_saying"].astype(bool).any() else "No row moves the main number by more than half of its error bar (0.4 points), the mark set in the plan.")
             + f" Of the wrong winners {int(winners.votes_changed)} are new taxes or bonds. {int(study.n - winners.n)} of these are left out because no final count is known. "
             "The last two rows, and the rule for two votes whose second record contradicts itself, were added after the results had been seen.", "",
-            *looked_up_words(read("second_records_looked_up"), int(t.looked_up_also_above)),
+            *looked_up_words(read("second_records_looked_up"), int(t.looked_up_also_above)), alcohol_lists(), "",
             f"The school boards associations of Ohio and Oregon often print the count of election night. {int(alone.votes_changed):,} of their votes came within half a point of the line, and nobody else confirms them. Without them the main number {moves(alone)}. "
             f"{int(lacking.votes_changed):,} close votes lie in places of several counties, come from lists that can lack a county, and have no second record either. Without them it {moves(lacking)}.", ""]
 
