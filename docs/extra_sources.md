@@ -2,7 +2,7 @@
 
 *Written by `python -m closecalls.extra.report` from the tables in `data/results/extra/real`. What is computed, and what decides, was written down in [`extra_sources_plan.md`](extra_sources_plan.md) before any of these votes was set beside what followed it. What was added after the first look at the results is named as such there and here. All of it came after the study's own results were known, and the study's votes and numbers are unchanged.*
 
-*How to read the numbers.* The line is the share of yes votes that a question needed to pass. A close vote is one near enough to the line to be used, for the main number of the fresh votes within five points. The range in brackets is the 95% interval: the true values that fit the data. If it holds zero, we cannot tell the number from none.
+*How to read the numbers.* The line is the share of yes votes that a question needed to pass. A close vote is one near enough to the line to be used, for the main number of the fresh votes within five points. This reach is called the window. The range in brackets is the 95% interval: the true values that fit the data. If it holds zero, we cannot tell the number from none. FHFA is the Federal Housing Finance Agency, whose index of home values we use beside Zillow's.
 
 ## 1. Votes the study has never seen
 
@@ -56,7 +56,7 @@ Home values in percent, building in percent of a year's budget. When the winners
 
 **After a narrow loss.** 1,030 fresh taxes and bonds lost by less than five points. For 585 of them the record shows the next three years (one per place and day, and only if nothing for the same purpose won that day). 43% of these were followed by a win for the same purpose within three years (60% in school districts, 30% elsewhere). Some lists have gaps, so a few wins may have been missed.
 
-**By list, state, kind and label.** Questions that do not say whether they are new count as new, as in the study. In the first column of numbers each row chose its own window around the line. Small groups get wide windows, and wide windows give smaller numbers here, so that column does not add up to the main number. In the second, added after the results were known, all rows have the window of the main number. These are small samples that decide nothing; one in twenty leaves out zero by chance alone.
+**By list, state, kind and label.** Questions that do not say whether they are new count as new, as in the study. In the first column of numbers each row chose its own window around the line. Small groups get wide windows, and wide windows give smaller numbers here, so that column does not add up to the main number. In the second, added after the results were known, all rows have the window of the main number. An empty cell means fewer than 30 votes on one side of the line, too few for a number. These are small samples that decide nothing; one in twenty leaves out zero by chance alone.
 
 | Cut | Votes | Own window | Window of the main number, 5.0 points | Votes used (own window) |
 | --- | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Home values in percent, building in percent of a year's budget. When the winners
 
 Nobody expected this number. So after it had been seen, and before any of these checks was run, a list of them was written down, with a bar for calling the number firm ([plan](extra_sources_plan.md), "After the new votes had disagreed"). The numbers by list, state and kind had been seen by then, too. The bar: below zero with an interval that leaves out zero in every row, and less than once in 100 draws by lot. **It does not clear the bar in every row.** In 16 of 17 rows the interval leaves out zero. It holds zero here: Zillow's city index alone, −2.6% (−6.5% to +0.4%). The number itself lies below zero in every row. When winners are drawn by lot, 1 of 2,000 draws gives a number this far from zero, and none gives an interval this far from it.
 
-The rows below use mostly the same votes, so they are not separate proofs. A reader who drew the winners by lot found that when chance alone makes the first number this large, about 8 in 10 of these rows leave out zero too. And all of them hold votes within one point of the line. Without those the number is +0.8% (−1.8% to +3.8%).
+The rows below use mostly the same votes, so they are not separate proofs. A reader who drew the winners by lot found that when chance alone makes the first number this large, about 8 in 10 of these rows leave out zero too (that reader's draws are not in this repository). And all of them hold votes within one point of the line. Without those the number is +0.8% (−1.8% to +3.8%).
 
 How large it is depends on how close a vote must be to count: −4.6% with the votes within 2.5 points of the line, −1.3% with those within 10.1.
 
@@ -159,6 +159,8 @@ This part was added after the result was known, because readers had noticed that
 | Won by 3 to 4 points | +0.5% (−0.8% to +1.9%) | 151 | 0.0% (−0.7% to +0.7%) | 718 |
 | Won by 4 to 5 points | 0.0% (−1.4% to +1.3%) | 156 | +0.6% (0.0% to +1.3%) | 670 |
 
+(One fresh vote was lost by exactly one point. This table counts it among the closest, the next one does not.)
+
 The same in single numbers:
 
 |  | Fresh votes | The study's votes |
@@ -173,7 +175,7 @@ So the whole difference comes from the votes within one point of the line. A tax
 
 ### With and without the errors
 
-Two readers held the 60 fresh votes that move the number most against their originals. In all 60 the place and the needed share are right. No winner is shown to be wrong, though for three of them it stayed open who won. In 5 something else is wrong: a tax that was not new, or home values that cannot be those of the place. In 19 more something could not be settled, mostly whether a tax was new or whether the home values fit. The vote that pulls most, Oak Park in Michigan in 2012, is one of those. Beside the 60, 9 more votes with something wrong and 2 open ones turned up, one of them in Missouri's register of bonds: a special law had lowered the share that the schools of Independence needed in November 2009. Another is the only winner known to be wrong. It is a pay agreement of the schools of Hampton Falls, New Hampshire. The town voted yes in March 2001, 446 to 340, but every school district around had to agree, and Seabrook said no. All of them are in [`readers_votes.csv`](../data/extra/readers_votes.csv). No list was changed. This is the number with and without them:
+When the number was known, two readers held the 60 fresh votes that move it most against their originals. In all 60 the place and the needed share are right. No winner is shown to be wrong, though for three of them it stayed open who won. In 5 something else is wrong: a tax that was not new, or home values that cannot be those of the place. In 19 more something could not be settled, mostly whether a tax was new or whether the home values fit. The vote that pulls most, Oak Park in Michigan in 2012, is one of those. Beside the 60, 9 more votes with something wrong and 2 open ones turned up, one of them in Missouri's register of bonds: a special law had lowered the share that the schools of Independence needed in November 2009. Another is the only one of these votes whose winner is known to be wrong. It is a pay agreement of the schools of Hampton Falls, New Hampshire. The town voted yes in March 2001, 446 to 340, but every school district around had to agree, and Seabrook said no. All of them are in [`readers_votes.csv`](../data/extra/readers_votes.csv). No list was changed. This is the number with and without them:
 
 | Fresh votes | Votes left out | Of these within 5 points, with home values | Home values, 3 years | Gap to the study |
 | --- | --- | --- | --- | --- |
@@ -193,7 +195,7 @@ A tax in one place can hardly lower the prices of homes next door. A reader who 
 
 By Zillow's index, homes in the rest of the county are lower too: −1.4% (−3.2% to −0.1%), though the interval only just leaves out zero. So a part of the fall was not made by the votes. By FHFA's index there is no clear sign of that: −0.5% (−1.9% to +0.8%). Measured against the rest of its county, the place that voted shows no clear change in either index.
 
-| Index | Homes | Fresh votes | The study's votes | All votes together |
+| Index | Homes | Fresh votes | The study's votes | Both together |
 | --- | --- | --- | --- | --- |
 | FHFA, by census tract | the place that voted | −1.1% (−3.1% to +0.4%) | +0.3% (−0.5% to +1.4%) | +0.1% (−0.8% to +1.0%) |
 |  | homes in the rest of its county | −0.5% (−1.9% to +0.8%) | +0.5% (−0.2% to +1.5%) | +0.3% (−0.4% to +1.1%) |
@@ -225,7 +227,7 @@ The test is small: only 449 of the 724 votes, and 1,011 of the 1,610, have home 
 
 ### The last votes
 
-After these results were known, we found open archives of counties that nobody had read ([plan](extra_sources_plan.md), "The last votes"). They gave 2,600 questions. 877 are new taxes and bonds that no other list has, and 223 of these came within five points. They are kept apart from the fresh votes, and the numbers above stay as they are.
+After these results were known, we found open archives, most of them of counties, that nobody had read ([plan](extra_sources_plan.md), "The last votes"). They gave 2,600 questions. 877 are new taxes and bonds that no other list has, and 223 of these came within five points. As in the study, a question that does not say whether the tax is new counts as new. They are kept apart from the fresh votes, and the numbers above stay as they are.
 
 | Votes | Home values, 3 years | 3 years before (should be zero) | Less the study |
 | --- | --- | --- | --- |
@@ -234,7 +236,14 @@ After these results were known, we found open archives of counties that nobody h
 | The fresh and the last votes together | −1.6% (−3.7% to −0.1%) | −0.1% (−1.2% to +1.0%) | −1.8% (−4.2% to −0.2%) |
 | The study, the fresh and the last votes together | +0.1% (−0.6% to +0.9%) | 0.0% (−0.5% to +0.5%) |  |
 
-Alone these votes are too few to say: +6.1% (−0.9% to +14.7%). They could only have seen a change of about 11.1%. When a coin picks the winners, 2.2 of 100 draws give a number this far from zero. With them the fresh votes still disagree with the study. The five tests of the study, on the last votes: passes all five. With so few votes such a test can fail by chance, so they decide nothing here.
+Alone these votes are too few to say: +6.1% (−0.9% to +14.7%). They could only have seen a change of about 11.1%. When a coin picks the winners, 2.2 of 100 draws give a number this far from zero, and 8.2 of 100 one this far when its interval counts too. With them the fresh votes still disagree with the study. The five tests of the study, on the last votes: passes all five. With so few votes such a test can fail by chance, so they decide nothing here.
+
+**How much hangs on a few votes.** Nobody had planned these checks. Readers computed them when the numbers were known ([plan](extra_sources_plan.md), "Four checks that nobody had planned").
+
+- *The later votes among themselves.* The last votes lie 9.1 points above the fresh ones (+2.3 to +18.3). So the two sets of later votes do not agree with each other.
+- *Without the known mistakes.* Without the 14 votes in which a reader found something wrong, the fresh and the last votes together say −1.1% (−3.1% to +0.4%), and their gap to the study is −1.3% (−3.6% to +0.2%). Also without the 21 open ones it is −0.6% (−2.5% to +0.8%), with a gap of −0.9% (−3.0% to +0.6%). Both gaps hold zero. So that the later votes still disagree with the study hangs on a few votes. The mistakes were looked for among the votes that pull most, so leaving them out brings the number nearer to zero almost by itself.
+- *The study's window.* With the votes within 9.0 points of the line, as in the study, the fresh and the last votes together say −0.8% (−2.5% to +0.5%).
+- *One vote.* Without Pontiac, Michigan, January 2008, the last votes alone say +3.2% (−1.1% to +8.0%). No other vote moves their number as much. Nobody has checked for these votes whether the home values fit the place, as was done for 60 of the fresh ones.
 
 | List | In the list | Of a city, town, county or school district that we can identify | From a record that shows its defeats | One copy of each | In no list of the study or of the fresh votes | New taxes and bonds, large enough, from lists that do not seem to lack defeats | Of these, within five points |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -252,7 +261,7 @@ Alone these votes are too few to say: +6.1% (−0.9% to +14.7%). They could only
 | Minnesota, counties and cities | 16 | 16 | 16 | 16 | 16 | 5 | 1 |
 | **All** | **2,600** | **2,345** | **2,345** | **2,345** | **2,201** | **877** | **223** |
 
-Every list and every county in them shows its defeats.
+By our rule no list and no county had to be left out for lack of defeats. 25 of the 91 counties in them show no defeat, but with 1 to 9 questions each that is too few to tell. The short list from Minnesota is known to lack some ([card](data/extra_last_minnesota.md)).
 
 ## 2. Are the study's vote lists right?
 
@@ -273,16 +282,16 @@ What this does to the study's main number, in percent:
 | Votes used | Home values, 3 years | Votes changed or left out | Moves by |
 | --- | --- | --- | --- |
 | As in the study | +0.24 (−0.43 to +1.1) |  |  |
-| The second record where the two differ | +0.29 (−0.42 to +1.2) | 1,067 | +0.05 |
+| The second record where the two differ | +0.30 (−0.40 to +1.2) | 1,067 | +0.06 |
 | Without the votes on which the two differ | +0.22 (−0.48 to +1.1) | 1,069 | −0.02 |
 | Without the nearest votes that only a school boards association counts | +0.23 (−0.44 to +1.1) | 8 | −0.01 |
 | Without close votes that may lack a county and that nobody else confirms | +0.27 (−0.41 to +1.1) | 159 | +0.03 |
-| Only the wrong winners put right, or left out where no count is known | +0.26 (−0.41 to +1.1) | 21 | +0.02 |
+| Only the wrong winners put right or left out | +0.25 (−0.42 to +1.1) | 21 | +0.01 |
 | The share that was needed as the second record has it | +0.30 (−0.38 to +1.2) | 53 | +0.06 |
 
-No row moves the main number by more than half of its error bar (0.4 points), the mark set in the plan. Of the wrong winners 21 are new taxes or bonds. 12 of these are left out because no final count is known. The last two rows, and the rule for two votes whose second record contradicts itself, were added after the results had been seen.
+No row moves the main number by more than half of its error bar (0.4 points), the mark set in the plan. Of the wrong winners 21 are new taxes or bonds: nine are put right with their count, six in Connecticut are left out because they failed by a rule and not by the count, three more are left out because no final count is known, and three have no home values three years later. The last two rows, and the rule for two votes whose second record contradicts itself, were added after the results had been seen. So were the lists of places with alcohol sales and the second records that were read last: Texas's table of debts, Minnesota's sales taxes and the last lists. Before them it was 15,625 votes, 87 with another winner, 19 of them wrong in the study. In the table a vote is counted whether or not its home values are known. Without them it plays no part in the number.
 
-**The nearest votes.** Right at the line a small slip can name the wrong winner. 129 votes of the study within half a point of the line were counted by an association or by LandVote, and by no official source that we had. We looked up each of them. We found out who won for 103 of them, for 32 from the final count and for the others from later signs, such as a tax that was charged or not. The study has the wrong winner in 4 of these (LandVote: 30 of 48, 0 wrong; Ohio, school boards association: 43 of 51, 4 wrong; Oregon, school boards association: 30 of 30, 0 wrong).
+**The nearest votes.** Right at the line a small slip can name the wrong winner. 129 votes of the study within half a point of the line were counted by an association or by LandVote (the list of the Trust for Public Land), and by no official source that we had. We looked up each of them. We found out who won for 103 of them, for 32 from the final count and for the others from later signs, such as a tax that was charged or not. The study has the wrong winner in 4 of these (LandVote: 30 of 48, 0 wrong; Ohio, school boards association: 43 of 51, 4 wrong; Oregon, school boards association: 30 of 30, 0 wrong).
 
 **Places in several counties.** A list can lack the votes of one county. That can turn a winner farther from the line, too. So we also looked up 139 votes up to three points from the line, in places that reach into a second county. We found out who won for 59 of them, for 17 from the final count and for the others from later signs, such as a tax that was charged or not. The study has the wrong winner in 2 of these (California, elections data archive: 1 of 2, 0 wrong; LandVote: 2 of 2, 0 wrong; Michigan, treasury: 20 of 52, 0 wrong; North Dakota, article on school bonds: 2 of 4, 0 wrong; Ohio, school boards association: 9 of 29, 1 wrong; Oregon, school boards association: 7 of 14, 0 wrong; Texas, bond review board: 18 of 36, 1 wrong).
 
@@ -483,7 +492,8 @@ How to read the rows:
 - *Homes.* Home values often come for an area wider than the place. So a change only in the homes under the rule would have to be about one and a half times as large as the table says to be found.
 - *Casinos.* The casinos are a mild test of the method. Over a thousand places in Pennsylvania refused them, and hardly any were built, so refusing should make no difference. None shows: −0.2 (−1.0 to +0.7). One of 1.2 percent would have been noticed four times in five, a smaller one less often. But the plain comparison with all other places shows none either (−0.7 (−1.7 to +0.2)). So this does not prove that look-alikes make the other rows fair.
 - *Cannabis shops.* This compares places that did not refuse shops with places that did. It does not show what an open shop does. The day is the deadline that the state's law set. At least 40 of Michigan's places and perhaps 50 of New Jersey's opened up only later, which makes any difference look smaller. In New York 15 shops were open in the whole state in June 2023, a year and a half after the deadline ([State Comptroller](https://www.osc.ny.gov/files/local-government/publications/pdf/cannabis-report-2023.pdf)).
-- *Zoning.* Only a large change would have been found: places like these usually build 4.7 new homes per 1,000 residents a year. Most of the largest cities (Minneapolis, Portland, Seattle, Austin, Chicago) have no look-alike and are not in the row.
+- *Four days of school.* All districts in this row are in Missouri.
+- *Zoning.* Only a large change would have been found: places like these usually build 4.7 new homes per 1,000 residents a year. Many of the largest cities (such as Minneapolis, Portland, Seattle, Austin, Chicago) have no look-alike and are not in the row.
 - *School week.* Too little to say much. All these districts changed by 2018, because most of those that changed later have no scores yet. A change as large as the one after school bonds would have been missed seven times in ten.
 
 How much the look-alikes matter: the same number when all places of the state and kind are compared.
@@ -550,7 +560,7 @@ Not yet. The archive that holds them is closed for its winter break and expects 
 
 ### Homes next door with one window in all rows
 
-| Index | Homes | Fresh votes | The study's votes | All votes together |
+| Index | Homes | Fresh votes | The study's votes | Both together |
 | --- | --- | --- | --- | --- |
 | FHFA, by census tract | the place that voted | −2.2% (−4.5% to −0.5%) | +0.2% (−0.6% to +1.1%) | +0.1% (−0.7% to +1.0%) |
 |  | homes in the rest of its county | −1.2% (−2.9% to +0.3%) | +0.3% (−0.4% to +1.1%) | +0.3% (−0.4% to +1.1%) |

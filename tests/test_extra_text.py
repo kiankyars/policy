@@ -45,7 +45,7 @@ def test_the_later_votes(says):
     says(f"home values three years after a narrow yes are {lower} ({rng(fresh, 100)}). The gap to the study's own number is {signed(100 * gap.est)} points ({rng(gap, 100, 1, '')})", README)
     says(f"home values three years after a narrow yes are {lower} than after a narrow no (95% interval {rng(fresh, 100)}). "
          f"The number rests on {fresh.eff_left + fresh.eff_right:,.0f} close votes with known home values", PAGE)
-    says(f"With all votes together the difference is {signed(100 * together.est)}% ({rng(together, 100)})")
+    says(f"With both sets together the difference is {signed(100 * together.est)}% ({rng(together, 100)})")
     says(f"{signed(100 * study.est)}% home values three years after a narrow yes, compared with a narrow no, in the study's votes. Anything from {rng(study, 100)} fits", PAGE)
     says(f"{signed(100 * fresh.est)}% the same in votes that we collected afterwards ({rng(fresh, 100)})", PAGE)
     says(f"They give {signed(100 * fresh.est)}% where the study has {signed(100 * study.est)}%", README)
@@ -121,11 +121,16 @@ def test_the_last_votes(says):
     votes, close = int(c.iloc[:, -2].sum()), int(c.iloc[:, -1].sum())
     few = both_sides(alone) or X("last_lot")["as_far_from_zero"].iloc[0] > 0.05                         # the plan: the interval alone is not enough with so few votes
     says(f"They gave {votes:,} more such votes, {close:,} of them within five points of the line")
-    says(f"Alone they are too few to say anything ({signed(100 * alone.est)}%, {rng(alone, 100)})" if few else
+    says(f"Alone they are too few to say anything ({signed(100 * alone.est)}%, {rng(alone, 100)}, from {alone.eff_left + alone.eff_right:,.0f} close votes with known home values)" if few else
          f"Alone they say {signed(100 * alone.est)}% ({rng(alone, 100)}), {'below' if alone.hi < 0 else 'above'} zero, but they are few")
+    other, flawed = n.loc["gap: last less fresh"], X("last_few_votes").set_index(["sample", "detail"]).loc[("fresh and last", "without the votes in which something is wrong")]
+    if not both_sides(other):                                                                           # nobody had planned these two: readers computed them when the numbers were known
+        says(f"they do not agree with the other later votes: they lie {abs(100 * other.est):.1f} points {'higher' if other.est > 0 else 'lower'} ({rng(other, 100, 1, '')})")
+    if not both_sides(gap) and flawed["gap_lo"] < 0 < flawed["gap_hi"]:
+        says(f"But that hangs on a few votes. Without the {flawed['left_out']:.0f} in which a reader found a mistake it is {signed(100 * flawed['est'])}% ({rng(flawed, 100)}), and the gap to the study holds zero")
     says(f"With them the later votes together say {signed(100 * together.est)}% ({rng(together, 100)})")
     says("the two sets no longer clearly disagree" if both_sides(gap) else "they still disagree with the study")
-    says(f"All votes of the three sets together say {signed(100 * every.est)}% ({rng(every, 100)})", README)
+    says(f"All votes of the three sets together say {signed(100 * every.est)}% ({rng(every, 100)})")
 
 
 def test_the_last_votes_stand_apart():
@@ -152,7 +157,7 @@ def test_the_test_scores(says):
     assert (marks.loc[marks["when"].str.startswith("years 1 to 4"), "hi"] < 0).all()                      # "new passing marks do not explain it"
     span = lambda r: rng(r, 1, 2, "")
     says(f"test scores are lower, by {abs(first.est):.2f} of the usual spread between the districts of a state ({span(first)})", README)
-    says(f"counted by pupils, as in their study, it is {signed(pupils.est, 2)} ({span(pupils)})", README)
+    says(f"Counted by pupils, as in their study, it is {signed(pupils.est, 2)} ({span(pupils)})", README)
     says(f"no clear change ({signed(then.est, 2)}, {span(then)})")
     says(f"test scores are lower by {abs(first.est):.2f} of the usual spread between the districts of a state ({span(first)})", PAGE)
     says(f"Counted by pupils it is {signed(pupils.est, 2)} ({span(pupils)})", PAGE)
@@ -185,9 +190,9 @@ def test_the_count_of_all_sources(says):
     n = pd.read_csv(ROOT / "data" / "extra" / "all_sources.csv")["fate"].value_counts()
     says(f"So far we have found {n.sum()} sources of local votes and other public data. The study used {n['S']} of them", README)
     says(f"{n['X']} more are used below, and {n['H']} helped to check votes or labels. {n['N']} are open but not used, nearly all because they hold nothing that this study needs. "
-         f"{n['C']} are closed to programs, {n['P']} need a person who signs up, pays or asks for permission, and {n['G']} are gone", README)
+         f"{n['C']} are closed to programs, {n['P']} need a person who signs up, pays or asks for permission, and {n['G']} are gone or were never found", README)
     says(f"So far we have found {n.sum()} sources of local votes and other public data, and we went through all of them. {n['S']} were already in the study, {n['X']} more are used in the later checks, and {n['H']} helped to check votes. "
-         f"{n['N']} are open but not used, nearly all because they hold nothing that this study needs. The rest are closed to programs ({n['C']}), need a person who signs up, pays or asks ({n['P']}), or are gone ({n['G']})", PAGE)
+         f"{n['N']} are open but not used, nearly all because they hold nothing that this study needs. The rest are closed to programs ({n['C']}), need a person who signs up, pays or asks ({n['P']}), or are gone or were never found ({n['G']})", PAGE)
 
 
 def test_the_charts_of_the_later_votes_draw_the_tables():

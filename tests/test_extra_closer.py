@@ -119,7 +119,8 @@ def test_lists_that_were_set_aside_are_named_with_the_reason(monkeypatch):
     t = pd.DataFrame([r("1", "set aside: hardly any defeats", lost=1), r("2", "set aside: close votes split too unevenly", close_passed=2), r("3", "shows its defeats"), r("whole list", "shows its defeats")])
     words = report.left_out(t)[0]
     assert "seems to lack defeats: ohio, county 1 (1 defeat in 60 questions)." in words and "one way too often: ohio, county 2 (2 of 20 won)." in words and "about none of the 4 lists and counties" in words
-    assert report.left_out(t.iloc[2:])[0].startswith("Every list")
+    assert report.left_out(t.iloc[2:])[0].startswith("By our rule no list and no county had to be left out") and "show no defeat" not in report.left_out(t.iloc[2:])[0]
+    assert "2 of the 3 counties in them show no defeat, but with 4 to 9 questions each" in report.left_out(pd.concat([t.iloc[2:], pd.DataFrame([r("4", "shows its defeats", measures=9, lost=0), r("5", "shows its defeats", measures=4, lost=0)])]))[0]
     many = pd.concat([t.iloc[2:3]] * 300, ignore_index=True)
     r = np.random.default_rng(1)
     lost, won = r.binomial(60, 0.35, 40_000), r.binomial(20, 0.5, 40_000)

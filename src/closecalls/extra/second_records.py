@@ -186,7 +186,7 @@ def may_lack_a_county(s: pd.DataFrame, confirmed: pd.Series, shares: dict[str, d
 def main_number(p: pd.DataFrame, v: pd.DataFrame) -> pd.DataFrame:
     """The study's main number as it stands, with the second record's share where the two differ, without the votes on which they differ, and without
     the votes whose winner is less certain and that nobody else confirms: the nearest ones of the two school boards associations, and close ones that may lack a county.
-    Then with only the wrong winners put right, or left out where nothing but the winner is known, and with the share that the second record says was needed.
+    Then with only the wrong winners put right, or left out where the share cannot show who won, and with the share that the second record says was needed.
     Where both records name the same winner and the second one's own numbers say otherwise, those numbers are a slip, and the study's row stays."""
     s = sample_new_money(v)
     shares, wrong, needed = differing(p), differing(p[p["differ"] & p["finding"].eq("second right")]), other_line(p)
@@ -203,7 +203,7 @@ def main_number(p: pd.DataFrame, v: pd.DataFrame) -> pd.DataFrame:
                   (s[~hit], dict(votes_used="without the votes on which the two differ"), kw),
                   (s[~alone], dict(votes_used="without the nearest votes that only a school boards association counts"), kw),
                   (s[~lacking], dict(votes_used="without close votes that may lack a county and that nobody else confirms"), kw),
-                  (mended[mended["margin"].notna()], dict(votes_used="only the wrong winners put right, or left out where no count is known"), kw),
+                  (mended[mended["margin"].notna()], dict(votes_used="only the wrong winners put right or left out"), kw),
                   (lines, dict(votes_used="the share that was needed as the second record has it"), kw)])
     t[["est", "se", "lo", "hi"]] *= 100
     known = s[bad & s[["hv_3", *ADJ]].notna().all(axis=1)]["vote_id"]                       # what became of the wrong winners in the row on them

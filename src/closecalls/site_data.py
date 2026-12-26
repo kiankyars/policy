@@ -23,6 +23,8 @@ from .geo import ROOT, load_govs
 SITE = ROOT / "site"
 PUBLIC, LATER = ({f.name.split(".")[0] for folder in folders for f in (ROOT / folder).glob("*.csv.gz")} for folders in (["data/votes"], ["data/extra/votes", "data/extra/votes_last"]))
 CLOSE = 2.0
+# The winner is right, but another count is known: Placerville CA 2014 and Grapevine TX 2017 (docs/pairs.md), Northwest ISD TX 2021 (docs/deviations.md).
+OTHER_COUNT = {"ca_ceda-8df27322b1", "tx_brb-9286e60236", "tx_brb-0be471532f"}
 SHOWN = ["est", "lo", "hi"]
 # What the page draws from each table: the rows, and the columns beside the estimate. Everything else is in data/results/real.
 PICTURES = ["hv_3", "sch_capital_after", "permits_1to3", "pop_y5"]
@@ -75,9 +77,11 @@ def county_name(county, counties) -> str:
 
 
 def known_wrong() -> set[str]:
-    """Votes of the study whose count a second record proved wrong. The study keeps them as they were, since its results were known by then."""
-    t = traced()
-    return {*t.loc[t["finding"].eq("second right") & t["vote_id"].str.rsplit("-", n=1).str[0].isin(STUDY), "vote_id"]}
+    """Votes whose count a second record proved wrong or incomplete, and later votes in which a reader found a mistake or could not settle who won.
+    The lists keep them as they were, since the results were known by then."""
+    t, read = traced(), pd.read_csv(ROOT / "data" / "extra" / "readers_votes.csv")
+    second = t["finding"].eq("second right") & t["vote_id"].str.rsplit("-", n=1).str[0].isin(STUDY)
+    return {*t.loc[second | t["finding"].eq("both partial"), "vote_id"], *read.loc[read["verdict"].eq("wrong") | read["winner"].eq("open"), "vote_id"], *OTHER_COUNT}
 
 
 def close_votes(v: pd.DataFrame, later: pd.DataFrame, wrong: set[str] = frozenset()) -> pd.DataFrame:

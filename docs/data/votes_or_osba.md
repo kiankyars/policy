@@ -6,7 +6,7 @@
 
 **Where.** The Oregon School Boards Association's (OSBA) [public results table](https://osba.enviseams.com/MyResources/links/bond-elections). Parser: `src/closecalls/votes/or_osba.py`, with a small browser script because the table is drawn by the page.
 
-**Result.** OSBA's own passed/failed. It contradicts the votes once (Willamina, May 2024, 895 to 612 marked failed); that row is left out.
+**Result.** OSBA's own passed/failed. It contradicts the votes once (Willamina, May 2024, 59% yes but marked failed); that row is left out.
 
 **Threshold.** A simple majority. From 1997 to 2008 property-tax measures also needed half of all registered voters to turn out, except at general elections in even years (Oregon Constitution, article XI, section 11; ended for May and November elections by Measure 56 of November 2008). Where turnout fell short the measure failed whatever the vote, so there is no line at 50% to compare across. Those 53 questions, won or lost, carry no threshold and are left out.
 

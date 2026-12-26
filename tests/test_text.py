@@ -324,7 +324,7 @@ def test_the_pairs(says):
     listed = {(r["gov_name"], r["date"]): (int(r["yes"]), int(r["no"])) for r in csv.DictReader((ROOT / "site" / "close_votes.csv").open())}
     other = {q[side]["place"].split(",")[0] for q in p for side in ("narrow_yes", "narrow_no")
              if listed.get((q[side]["place"].split(",")[0], q[side]["date"]), (q[side]["yes"], q[side]["no"])) != (q[side]["yes"], q[side]["no"])}
-    assert other == {"Placerville", "Grapevine"}                         # "the cards have the county's count"
+    assert other == set()                                                  # votes with another count than their card are left out of the list (site_data.OTHER_COUNT)
 
 
 @needs_outcomes

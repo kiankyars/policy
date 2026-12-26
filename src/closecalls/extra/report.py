@@ -27,7 +27,7 @@ from .sources import NAMES
 
 PLACES = {"school_district": "school districts", "municipality": "cities, towns and villages", "county": "counties", "township": "townships"}
 NEAR_ENOUGH = 0.012                                 # what the study can see: its own bar for "agrees" (docs/deviations.md)
-COUNT = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight"]
+COUNT = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
 STATE = {code: name.title() for name, code in reversed(STATES.items())}   # the first name of each code wins; two later ones are misprints of the FBI
 REGIONS = {"East North Central": "Illinois and Indiana", "West North Central": "Iowa, Missouri, Nebraska, Kansas and South Dakota"}   # the states of these regions that hold fresh votes
 FRESH, OLD = "fresh votes", "the study's votes"
@@ -193,8 +193,8 @@ def left_out(records) -> list[str]:
     r = records[records["verdict"].str.startswith("set aside")]
     if r.empty:
         none = records[records["lost"].eq(0) & records["record"].ne("whole list")]
-        return [f"By our rule no list and no county had to be left out for lack of defeats. {len(none)} of the {records['record'].ne('whole list').sum()} counties in them show no defeat, but with {none['measures'].min():.0f} to {none['measures'].max():.0f} questions each "
-                "that is too few to tell. The short list from Minnesota is known to lack some ([card](data/extra_last_minnesota.md)).", ""]
+        without = (f"{len(none)} of the {records['record'].ne('whole list').sum()} counties in them show no defeat, but with {none['measures'].min():.0f} to {none['measures'].max():.0f} questions each that is too few to tell. " if len(none) else "")
+        return [f"By our rule no list and no county had to be left out for lack of defeats. {without}The short list from Minnesota is known to lack some ([card](data/extra_last_minnesota.md)).", ""]
     name = lambda x: f"{NAMES.get(x.source, x.source)}{'' if x.record == 'whole list' else f', {county(x.record)}'}"
     few, uneven = (list(r[r["verdict"].str.contains(w)].itertuples()) for w in ("hardly any defeats", "too unevenly"))
     out = "Left out because the record seems to lack defeats: " + "; ".join(f"{name(x)} ({x.lost:.0f} defeat{'' if x.lost == 1 else 's'} in {x.measures:,.0f} questions)" for x in few) + ". " if few else ""
@@ -384,7 +384,7 @@ def homes_part(read) -> list[str]:
     both, cells = (alike.loc[x] for x in ("counties with votes of both sets near the line", "compared with votes of the same state and year"))
     return ["### How firm is that?", "",
             "Nobody expected this number. So after it had been seen, and before any of these checks was run, a list of them was written down, with a bar for calling the number firm ([plan](extra_sources_plan.md), \"After the new votes had disagreed\"). The numbers by list, state and kind had been seen by then, too. " + firm(runs, lot, say), "",
-            "The rows below use mostly the same votes, so they are not separate proofs. A reader who drew the winners by lot found that when chance alone makes the first number this large, about 8 in 10 of these rows leave out zero too. "
+            "The rows below use mostly the same votes, so they are not separate proofs. A reader who drew the winners by lot found that when chance alone makes the first number this large, about 8 in 10 of these rows leave out zero too (that reader's draws are not in this repository). "
             f"And all of them hold votes within one point of the line. Without those the number is {say(without)}.", "",
             f"How large it is depends on how close a vote must be to count: {num(narrow['est'], 'hv')} with the votes within {narrow['h']:.1f} points of the line, {num(wide['est'], 'hv')} with those within {wide['h']:.1f}.", "",
             run_table(["Fresh votes", "Home values, 3 years"], runs, say), "",
@@ -654,8 +654,8 @@ def records_part(read) -> list[str]:
             "What this does to the study's main number, in percent:", "",
             table([[name[0].upper() + name[1:], percent(r, "raw"), "" if i == 0 else f"{r['votes_changed']:,.0f}", "" if i == 0 else num(r.moves_by, "raw", 2)] for i, (name, r) in enumerate(m.iterrows())], ["Votes used", "Home values, 3 years", "Votes changed or left out", "Moves by"]), "",
             ("**One of these rows moves the main number by more than half of its error bar, the mark set in the plan.**" if m["worth_saying"].astype(bool).any() else "No row moves the main number by more than half of its error bar (0.4 points), the mark set in the plan.")
-            + f" Of the wrong winners {int(winners.votes_changed)} are new taxes or bonds. {int(winners.put_right)} are put right with their count. {int(winners.failed_by_a_rule)} in Connecticut are left out because they failed by a rule and not by the count, and {int(winners.no_count)} more because no final count is known. "
-            f"The other {int(winners.no_home_values)} have no home values three years later. "
+            + f" Of the wrong winners {int(winners.votes_changed)} are new taxes or bonds: {COUNT[int(winners.put_right)]} are put right with their count, {COUNT[int(winners.failed_by_a_rule)]} in Connecticut are left out because they failed by a rule and not by the count, "
+            f"{COUNT[int(winners.no_count)]} more are left out because no final count is known, and {COUNT[int(winners.no_home_values)]} have no home values three years later. "
             "The last two rows, and the rule for two votes whose second record contradicts itself, were added after the results had been seen. So were the lists of places with alcohol sales and the second records that were read last: Texas's table of debts, Minnesota's sales taxes and the last lists. "
             "Before them it was 15,625 votes, 87 with another winner, 19 of them wrong in the study. In the table a vote is counted whether or not its home values are known. Without them it plays no part in the number.", "",
             *looked_up_words(read("second_records_looked_up"), int(t.looked_up_also_above)), alcohol_lists(), "",
@@ -824,6 +824,7 @@ def rules_part(read) -> list[str]:
             f"- *Casinos.* {casino_words(casino, say(casino), plain(casino))}",
             "- *Cannabis shops.* This compares places that did not refuse shops with places that did. It does not show what an open shop does. The day is the deadline that the state's law set. At least 40 of Michigan's places and perhaps 50 of New Jersey's opened up only later, which makes any difference look smaller. "
             "In New York 15 shops were open in the whole state in June 2023, a year and a half after the deadline ([State Comptroller](https://www.osc.ny.gov/files/local-government/publications/pdf/cannabis-report-2023.pdf)).",
+            "- *Four days of school.* All districts in this row are in Missouri.",
             "- *Zoning.* Only a large change would have been found: places like these usually build 4.7 new homes per 1,000 residents a year. Many of the largest cities (such as Minneapolis, Portland, Seattle, Austin, Chicago) have no look-alike and are not in the row.",
             "- *School week.* Too little to say much. All these districts changed by 2018, because most of those that changed later have no scores yet. A change as large as the one after school bonds would have been missed seven times in ten.", "",
             "How much the look-alikes matter: the same number when all places of the state and kind are compared.", "",

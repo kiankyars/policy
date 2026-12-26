@@ -48,6 +48,11 @@ def test_the_finder_marks_votes_that_were_found_later_and_leaves_out_private_lis
 
 
 def test_votes_with_a_wrong_count_are_known_by_what_the_originals_showed(monkeypatch):
-    t = pd.DataFrame([("tx_brb-1", "second right"), ("tx_brb-2", "study right"), ("tx_brb-3", "cannot tell"), ("az_stifel-4", "second right"), ("tx_brb-5", None)], columns=["vote_id", "finding"])
+    t = pd.DataFrame([("tx_brb-1", "second right"), ("tx_brb-2", "study right"), ("tx_brb-3", "cannot tell"), ("az_stifel-4", "second right"), ("tx_brb-5", None), ("mi_treasury-6", "both partial")],
+                     columns=["vote_id", "finding"])
     monkeypatch.setattr(site_data, "traced", lambda: t)
-    assert site_data.known_wrong() == {"tx_brb-1"}                                                               # az_stifel is a new list: its rows were mended
+    out = site_data.known_wrong()
+    assert {"tx_brb-1", "mi_treasury-6"} <= out and not out & {"tx_brb-2", "tx_brb-3", "az_stifel-4", "tx_brb-5"}         # az_stifel is a new list: its rows were mended
+    read = pd.read_csv(site_data.ROOT / "data" / "extra" / "readers_votes.csv").set_index("vote_id")
+    assert out - {"tx_brb-1", "mi_treasury-6"} == {*read.index[read["verdict"].eq("wrong")], *read.index[read["winner"].eq("open")], *site_data.OTHER_COUNT}
+    assert {"mo_jackson-f491c2968c", "ne_counties-e4a7f4c716"} <= out                                            # Independence 30 won by eleven points; Rosalie ended 30 to 30

@@ -31,7 +31,7 @@ The reports come from three kinds of places:
 
 **What is missing.**
 - Elections. Wayne has everything from November 2008 and Hancock everything from November 2019. Wood has everything from November 1994 but May 2006, for which the county posts a page of zeros. Ottawa's site lacks some spring elections, among them 1989, 1993, 1997, 2008, 2009 and 2011, and November 1992. Williams has nothing for November 2021 to 2023 and May 2025. Henry has everything from May 2013, but for one county levy of May 2013, for which one precinct's report is missing. Its reports of 2011 and 2012 were left out, as the state's list has those days. The other counties have single elections only.
-- 325 more reports of whole counties lie in the web archive (most of them of Licking, Fulton, Jefferson, Ross, Madison, Seneca, Athens, Hocking). It let us have a handful of files every twelve minutes, so they were not taken.
+- 325 more reports of whole counties lie in the web archive (most of them of Licking, Fulton, Jefferson, Ross, Madison, Seneca, Athens, Hocking). They were not taken: the counties' own site at the state is closed to programs, and in such a case we take no more files from an archive.
 - Some archive copies are cut off after one megabyte. What stands before the cut is in the list (Pickaway November 2013). Copies that are cut before the first question are of no use, among them Adams November 2021, Seneca, Auglaize and Putnam November 2019, Holmes November 2021, Defiance November 2017.
 - 790 questions of governments that reach into another county, whose other votes are not known. They are in the list of rejected rows with the votes of the one county.
 - 78 questions with fewer than 20 votes.

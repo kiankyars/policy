@@ -12,7 +12,7 @@ more votes on new taxes and bonds, 2,116 of them within five points of the line.
 - **On home prices, the two sets of votes disagree.** In the study's own votes a narrow yes makes no clear difference to home values three years
   later: +0.2% (95% interval −0.4% to +1.1%). In the votes collected afterwards they are 3.0% lower (−5.2% to −1.5%). We do not read that as an effect
   of the votes: all of it comes from votes within one point of the line, and measured against homes in the rest of the county there is no clear
-  change. What it is instead we cannot say, and a small fall is not ruled out. With all votes together the difference is 0.0% (−0.7% to +0.8%).
+  change. What it is instead we cannot say, and a small fall is not ruled out. With both sets together the difference is 0.0% (−0.7% to +0.8%).
   [More](#what-the-extra-sources-say).
 - **A yes to a school bond builds the school.** In the first two years after the vote the district spends 23% and 19% of a normal year's budget more
   on buildings than a district that narrowly failed. In the votes collected afterwards it is 13% in the first year (1% to 22%), less than in the
@@ -99,10 +99,10 @@ pupils per teacher, where 12.5 is usual.
 
 ## What the extra sources say
 
-So far we have found 539 sources of local votes and other public data. The study used 94 of them. Afterwards we went through all the others. [This
-table](docs/all_sources.md) says for each one what became of it: 92 more are used below, and 54 helped to check votes or labels. 134 are open but not
+So far we have found 539 sources of local votes and other public data. The study used 93 of them. Afterwards we went through all the others. [This
+table](docs/all_sources.md) says for each one what became of it: 94 more are used below, and 56 helped to check votes or labels. 131 are open but not
 used, nearly all because they hold nothing that this study needs. 104 are closed to programs, 41 need a person who signs up, pays or asks for
-permission, and 20 are gone.
+permission, and 20 are gone or were never found.
 
 What to compute, and what decides, was [written down first](docs/extra_sources_plan.md). The study's own results were known by then, and they are
 unchanged. The main tables are in [`docs/extra_sources.md`](docs/extra_sources.md), and all of them in
@@ -142,14 +142,16 @@ the end of 2024, to be tried at the end of 2027, and 1,610 up to November 2026, 
 confirmed in 21 of 100 tries the first time and in 42 the second. If home values do not fall at all, the test will speak against such a fall in 79 and
 98 of 100.
 
-**A last set of votes.** After this result was known, we found open archives of counties that nobody had read. They gave 877 more such votes, 223 of
-them within five points of the line. Alone they are too few to say anything (+6.1%, −0.9% to +14.7%). With them the later votes together say −1.6%
-(−3.7% to −0.1%), and they still disagree with the study. All votes of the three sets together say +0.1% (−0.6% to +0.9%).
+**A last set of votes.** After this result was known, we found open archives, most of them of counties, that nobody had read. They gave 877 more such
+votes, 223 of them within five points of the line. Alone they are too few to say anything (+6.1%, −0.9% to +14.7%, from 220 close votes with known
+home values). And they do not agree with the other later votes: they lie 9.1 points higher (+2.3 to +18.3). With them the later votes together say
+−1.6% (−3.7% to −0.1%), and they still disagree with the study. But that hangs on a few votes. Without the 14 in which a reader found a mistake it is
+−1.1% (−3.1% to +0.4%), and the gap to the study holds zero. All votes of the three sets together say +0.1% (−0.6% to +0.9%).
 
 **Did children learn more?** Not that we can see. In the four years after a narrowly passed school bond test scores are lower, by 0.11 of the usual
 spread between the districts of a state (−0.22 to −0.04). [Biasi, Lafortune and Schönholzer](https://docs.iza.org/dp16713.pdf) find them 0.04 higher.
-We had not expected this, and it is not firm. It comes from small districts, and counted by pupils, as in their study, it is −0.03 (−0.13 to +0.05).
-New passing marks in the states' tests do not explain it. Five to eight years after the vote there is no clear change (−0.02, −0.21 to +0.14).
+We had not expected this, and it is not firm. It seems to come from small districts. Counted by pupils, as in their study, it is −0.03 (−0.13 to
++0.05). New passing marks in the states' tests do not explain it. Five to eight years after the vote there is no clear change (−0.02, −0.21 to +0.14).
 
 **Are the study's own lists right?** Mostly. For 16,113 of its votes we found a second record, made by someone else. The winner is the same in all but
 138, and of these the study was wrong in 20. (8,729 of the records had already helped to mend our lists, so they could hardly show a mistake. 1,667
@@ -225,11 +227,11 @@ lower scores, but the state's education agency asks for written permission first
 | [`docs/deviations.md`](docs/deviations.md) | Every change to the plan, with the reason, and whether results were already visible |
 | [`docs/results.md`](docs/results.md) | The main tables |
 | [`docs/extra_sources_plan.md`](docs/extra_sources_plan.md) | The plan for the extra sources: what to compute and what decides. What was added after a result was seen stands at its end, with the time |
-| [`docs/extra_sources.md`](docs/extra_sources.md) | What the extra sources show, with all tables |
+| [`docs/extra_sources.md`](docs/extra_sources.md) | What the extra sources show, with the main tables |
 | [`docs/all_sources.md`](docs/all_sources.md) | Every source we ever found, and what became of it |
 | [`docs/power.md`](docs/power.md) | The smallest effects the study could have seen, worked out before the results with a coin picking the winners |
 | [`docs/pairs.md`](docs/pairs.md) | 24 pairs of places, one narrow yes and one narrow no in each, traced in public records |
-| [`docs/data/`](docs/data/) | A card for each source: where it comes from, what it covers, how it was checked, what could mislead |
+| [`docs/data/`](docs/data/) | A card for each list and table that we use: where it comes from, what it covers, how it was checked, what could mislead |
 | [`docs/conduct.md`](docs/conduct.md) | How the data was gathered, and where the agents slipped |
 | [`data/votes/`](data/votes/) | Local votes from public lists, one format: place, date, question, yes, no, share needed, purpose, amount. [`schema.py`](src/closecalls/schema.py) explains most columns; `margin` is the yes share minus the share needed, in points. Files ending in `.rejected.csv.gz` hold the lines that were left out, each with the reason |
 | [`data/extra/`](data/extra/) | The votes collected afterwards in the same format, second records of the study's votes, lists of places that chose a rule, and the table of all sources |

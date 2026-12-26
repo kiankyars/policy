@@ -427,7 +427,7 @@ def test_the_last_votes_are_a_set_of_their_own(monkeypatch):
     monkeypatch.setattr(last, "gap", lambda a, b, y, covs: {"n": f"{len(a)} beside {len(b)}"})
     t = last.numbers(*(pd.DataFrame({"x": range(n)}) for n in (100, 10, 1)))
     assert dict(zip(t["sample"], t["n"])) == {"last": "1", "fresh": "10", "fresh and last": "11", "study": "100", "all three": "111",
-                                              "gap: last less study": "1 beside 100", "gap: fresh and last less study": "11 beside 100"}
+                                              "gap: last less study": "1 beside 100", "gap: fresh and last less study": "11 beside 100", "gap: last less fresh": "1 beside 10"}
 
 
 @pytest.mark.parametrize("gap, alone, by_chance, at_the_top, words", [
@@ -441,15 +441,19 @@ def test_what_the_last_votes_may_change(monkeypatch, gap, alone, by_chance, at_t
     from closecalls.extra import report
     limits = {"last": alone, "gap: fresh and last less study": gap}
     rows = [dict(sample=s, spec=spec, y="hv_3", est=sum(limits.get(s, (-0.02, 0.02))) / 2, lo=limits.get(s, (-0.02, 0.02))[0], hi=limits.get(s, (-0.02, 0.02))[1], smallest_detectable=0.1)
-            for s in ("last", "fresh", "fresh and last", "study", "all three", "gap: last less study", "gap: fresh and last less study")
+            for s in ("last", "fresh", "fresh and last", "study", "all three", "gap: last less study", "gap: fresh and last less study", "gap: last less fresh")
             for spec in ("home values, 3 years", "home values, 3 years before (should be zero)")]
-    tables = {"last_numbers": pd.DataFrame(rows), "last_count": pd.DataFrame({"source": ["last_iowa"], "in the list": [9], "new": [5], "close": [2]}), "last_tests": pd.DataFrame({"headline": []}), "last_lot": pd.DataFrame({"as_far_from_zero": [by_chance]}),
-              "last_records": pd.DataFrame({"verdict": ["shows its defeats"]}),
+    few = [dict(sample=s, detail=d, place="Pontiac", state="MI", date="2008-01-15", left_out=n, est=-0.01, lo=-0.03, hi=0.004, h=9.0, gap_est=-0.013, gap_lo=-0.036, gap_hi=0.002)
+           for s, d, n in (("fresh and last", "without the votes in which something is wrong", 14), ("fresh and last", "also without those in which something is open", 35),
+                           ("fresh and last", "with the window of the study", 0), ("last", "without the vote that moves the number most", 1))]
+    tables = {"last_few_votes": pd.DataFrame(few), "last_numbers": pd.DataFrame(rows), "last_count": pd.DataFrame({"source": ["last_iowa"], "in the list": [9], "new": [5], "close": [2]}), "last_tests": pd.DataFrame({"headline": []}), "last_lot": pd.DataFrame({"as_far_from_zero": [by_chance], "interval_as_far_from_zero": [by_chance]}),
+              "last_records": pd.DataFrame({"verdict": ["shows its defeats"], "record": ["whole list"], "lost": [3], "measures": [9]}),
               "fresh_numbers": pd.DataFrame([dict(what="all new taxes and bonds", sample=report.GAP, spec="home values, 3 years", y="hv_3", est=-0.03, lo=-0.05, hi=-0.01)])}
     monkeypatch.setattr(report, "judged", lambda t: t)
     top, part = report.last_words(tables.__getitem__)
     assert ("no longer clearly disagree" in top) == at_the_top and (top == "") != at_the_top
     assert all(w in "\n".join(part) for w in words) and "( to )" not in "\n".join(part)
+    assert all(w in "\n".join(part) for w in ("Without the 14 votes", "Also without the 21 open ones", "Both gaps hold zero", "Without Pontiac, Michigan, January 2008,", "within 9.0 points of the line, as in the study"))
 
 
 def test_the_bar_for_a_firm_number():
@@ -782,6 +786,7 @@ def test_which_votes_stand_behind_each_row_of_the_main_number(monkeypatch):
     v = pd.DataFrame([("oh_osba-1", 0.4), ("oh_osba-2", -0.3), ("or_osba-1", 0.6), ("tx_brb-1", 0.1), ("tx_brb-2", 8.0), ("tx_brb-3", 1.0)], columns=["vote_id", "margin"])
     v = v.assign(source=v["vote_id"].str.split("-").str[0], threshold=50.0, gov_id=["A", "A", "B", "A", "A", "A"], date=pd.Timestamp("2015-11-03"))
     p = pd.DataFrame([("oh_osba-2", 49.7, 49.7, 0.0, True), ("tx_brb-2", 58.0, 46.0, 12.0, False), ("tx_brb-3", 51.0, 51.0, 0.0, False)], columns=["vote_id", "yes_share", "yes_share_2", "points_apart", "same_winner"])
+    v = v.assign(hv_3=0.0, hv_trend=0.0)
     slips = [("tx_brb-1", 50.1, 49.0, 1.1, True), ("or_osba-1", 50.6, 50.6, 0.0, True)]              # the same winner, but the second record's own share says otherwise; and another needed share
     p = pd.concat([p, pd.DataFrame(slips, columns=p.columns)], ignore_index=True)
     p = p.assign(differ=~p["same_winner"], finding=["", "second right", "", "", ""], threshold=50.0, threshold_2=[50.0, 50.0, 50.0, 60.0, 45.0])
@@ -799,6 +804,17 @@ def test_which_votes_stand_behind_each_row_of_the_main_number(monkeypatch):
     assert margins[5] == {**margins[0], "tx_brb-2": -4.0}                                            # only the wrong winner put right
     assert margins[6] == {**margins[0], "or_osba-1": 5.6}                                            # the lower line; the one of tx_brb-1 would turn the winner that both name
     assert t["votes_changed"].tolist() == [0, 2, 3, 1, 1, 1, 1] and t["worth_saying"].tolist() == [False] + [True] * 6
+    fate = ["put_right", "failed_by_a_rule", "no_count", "no_home_values"]
+    assert t.loc[5, fate].tolist() == [1, 0, 0, 0] and t.drop(index=5)[fate].isna().all(axis=None)
+    # a wrong winner without home values, one that failed by a rule (the same share in both records), one of which only the winner is known, and one whose count was found later
+    more = pd.DataFrame([("oh_osba-7", 1.0, 0.0), ("tx_brb-7", 2.0, 0.0), ("tx_brb-8", 3.0, 0.0), ("oh_osba-9", 1.0, float("nan"))], columns=["vote_id", "margin", "hv_3"])
+    more = more.assign(source=more["vote_id"].str.split("-").str[0], threshold=50.0, gov_id="B", date=pd.Timestamp("2015-11-03"), hv_trend=0.0)
+    q = pd.DataFrame([("oh_osba-7", 51.0, float("nan"), float("nan")), ("tx_brb-7", 52.0, 52.0, 0.0), ("tx_brb-8", 53.0, float("nan"), float("nan")), ("oh_osba-9", 51.0, 49.0, 2.0)], columns=["vote_id", "yes_share", "yes_share_2", "points_apart"])
+    q = q.assign(same_winner=False, differ=True, finding="second right", threshold=50.0, threshold_2=50.0)
+    monkeypatch.setattr(second_records, "FOUND_LATER", {"oh_osba-7": (49, 51)})
+    seen.clear()
+    t = second_records.main_number(q, more)
+    assert t.loc[5, fate].tolist() == [1, 1, 1, 1] and dict(zip(seen[5][0]["vote_id"], seen[5][0]["margin"].round(6))) == {"oh_osba-7": -1.0, "oh_osba-9": -1.0}
 
 
 def test_the_reports_of_washingtons_school_office(monkeypatch, tmp_path):

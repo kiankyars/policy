@@ -11,6 +11,7 @@ import re
 import pandas as pd
 
 from ..geo import ROOT
+from .common import NOT_SHARED
 
 FATES = {"S": "Used in the study", "X": "Used in the extra checks", "H": "Used to check or to label", "N": "Open, not used", "P": "Needs a person", "C": "Closed to programs",
          "G": "Gone or never found"}
@@ -23,16 +24,18 @@ MEANS = {"S": "Votes, outcomes or links between places in the study itself.",
          "G": "Taken offline, or looked for and not found."}
 CARDS = (dict.fromkeys(("cannabis_shops", "casino_refused", "four_day_week"), "extra_rules_a")
          | dict.fromkeys(("smoke_free", "parking", "zoning_reform", "public_broadband"), "extra_rules_b") | {"oh_web_archive": "extra_oh_more_counties"})
+CLOSED = NOT_SHARED | {"az_stifel", "fl_taxwatch", "in_referendums", "oh_web_archive", "or_cities"}       # lists that may not be passed on: they are marked wherever they are named
 
 
 def linked(why: str) -> str:
-    """The name of a list or table becomes a link to its card in docs/data. CARDS has the names that share a card."""
+    """The name of a list or table becomes a link to its card in docs/data. CARDS has the names that share a card. Lists that may not be passed on get a mark."""
     def card(m: re.Match) -> str:
+        mark = " (not shared)" if m[2] or m[1] in CLOSED else ""
         for name in (f"votes_{m[1]}", f"extra_{m[1]}", m[1], CARDS.get(m[1])):
             if (ROOT / "docs" / "data" / f"{name}.md").exists():
-                return f"[`{m[1]}`](data/{name}.md)"
-        return m[0]
-    return re.sub(r"`(\w+)`", card, why)
+                return f"[`{m[1]}`](data/{name}.md){mark}"
+        return f"`{m[1]}`{mark}"
+    return re.sub(r"`(\w+)`( \(not shared\))?", card, why)
 
 
 def page(d: pd.DataFrame) -> str:

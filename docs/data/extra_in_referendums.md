@@ -12,7 +12,7 @@
 
 **Checks.**
 - 40 rows, 22 of them within five points, were read again in the original in a second way. All 40 were right in place, day, votes, kind and new or renewal. Errors found before that and corrected: one bond read as a renewal, one county bond read as a levy, one hospital bond read as a school vote.
-- A second reader later read all 301 votes again. One amount was wrong and is corrected: 41 million dollars for Anderson in May 2018, where the state's export prints "$41,000,00". One vote had been refused wrongly and is in the list now: West Clark in November 2017 (2,321 to 5,402). That district has closed, and our program did not know which counties it lay in. The question itself names Clark County only.
+- A second reader later read all 301 votes again. One amount was wrong and is corrected: 41 million dollars for Anderson in May 2018, where the state's export prints "$41,000,00". One vote had been refused wrongly and is in the list now: West Clark in November 2017 (lost with 30% yes). That district has closed, and our program did not know which counties it lay in. The question itself names Clark County only.
 - Indiana University's list of school referendums (percentages, 2008 to 2019) has 179 of the same votes. No result differs. 88% of the shares agree within 0.6 points; most of its shares have no decimals.
 - The Department of Local Government Finance lists school votes with the result. 202 of the same votes were found there. All 202 results agree.
 - Where a school corporation lies in more than one county, the export adds the counties up. This was tested on ten votes of seven corporations with the export for single counties.
@@ -23,9 +23,9 @@
 **What to watch.**
 - Since 2021 the ballot asks "increase property taxes paid to the school corporation" for building projects too. They are bonds here, because the question goes on to say that bonds or a lease will pay for the project.
 - New or renewal: "continue to impose" and "replacing the existing referendum levy" are renewals. Where the ballot does not say, a levy is "unknown" if the same voters had approved one in the nine years before. There are 23 such votes. Building projects are new.
-- The state's summaries have misprints. Seven printed totals do not fit the votes above them. For Barr-Reeve (May 2013) the state has 748 to 59 and the university 82.5%, which would fit 748 to 159. For Knox (May 2013) the state has 45.2% and the university 41.3%. The results are the same.
+- The state's summaries have misprints. Seven printed totals do not fit the votes above them. For Barr-Reeve (May 2013) the state's counts give 93% yes and the university has 82.5%, which would fit if a digit of the no votes had been lost. For Knox (May 2013) the state has 45.2% and the university 41.3%. The results are the same.
 - Elkhart, May 2014: the summary prints the bond question twice, with two different counts. The university's shares show which count belongs to the operating levy.
-- Tri-County, May 2017: the summary has 702 to 73, the export has more yes votes in two of the three counties alone. Both give about 91%.
+- Tri-County, May 2017: the export has more yes votes in two of the three counties alone than the summary has in all. Both give about 91%.
 - The export gives 5 May 2025, a Monday. The elections were held on Tuesday, 6 May.
 
 **Terms.** The terms of IN.gov forbid "excessive use of scripts" and allow the content for personal use, except as the state's law on public records allows more. They were read only after about 240 files had been downloaded. Since then nothing more was asked of the state's sites, and the list is kept private.
