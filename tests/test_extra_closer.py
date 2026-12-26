@@ -5,7 +5,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from closecalls.extra import around, closer, fresh, later, report, rules
+from closecalls.extra import around, closer, fresh, later, report, rules, settle
+from closecalls.extra.common import ROOT
+from closecalls.votes import private
 from closecalls.extra.around import NAMES, ONE_WINDOW, OWN_WINDOW
 
 from conftest import needs_govs
@@ -95,13 +97,19 @@ def test_a_sales_tax_of_iowa_that_was_there_before(monkeypatch, tmp_path):
 
 # ------------------------------------------------------------------ what the report says
 def test_what_is_said_right_after_the_disagreement():
-    line = pd.DataFrame([dict(sample="fresh votes", check="plain difference", detail=x, est=e, lo=lo, hi=hi, eff_left=140, eff_right=149) for x, e, lo, hi in (("within one point", -0.03, -0.05, -0.01), ("from one to five points", 0.005, -0.004, 0.015))])
-    def words(gap_hi, hits):
+    line = pd.DataFrame([dict(sample="fresh votes", check=c, detail=x, est=e, lo=lo, hi=hi, eff_left=140, eff_right=149)
+                         for c, x, e, lo, hi in (("plain difference", "within one point", -0.03, -0.05, -0.01), ("plain difference", "from one to five points", 0.005, -0.004, 0.015), ("without the nearest votes", "1.0", 0.008, -0.018, 0.038))])
+    more = pd.DataFrame([dict(check=c, detail=x, est=-0.014, lo=-0.03, hi=-0.003, h=9.0) for c, x in (("window", "fresh votes, the study's window"), ("other yardstick", "the county's other places"))])
+    less = (-0.010, -0.025, 0.003)
+    def words(gap_hi, hits, alike=0.13):
         errors = pd.DataFrame([dict(detail=x, left_out=n, est=e, lo=e - 0.02, hi=e + 0.01, gap_lo=-0.05, gap_hi=gap_hi) for x, n, e in (("as planned", 0, -0.03), ("without the votes in which something is wrong", 12, -0.024), ("also without those in which something is open", 33, -0.02))])
-        tables = dict(closer_line=line, closer_errors=errors, why_lot=pd.DataFrame([dict(draws=2000, as_far_from_zero=(hits + 1) / 2001, number=-0.03)]), around_homes=table_of_homes((-0.014, -0.030, -0.001), (-0.005, -0.020, 0.010)))
+        tables = dict(closer_line=line, closer_errors=errors, why_lot=pd.DataFrame([dict(draws=2000, as_far_from_zero=(hits + 1) / 2001, number=-0.03)]), around_homes=table_of_homes((-0.014, -0.030, -0.001), (-0.005, -0.020, 0.010), less=less),
+                      why_more=more, closer_alike_lot=pd.DataFrame([dict(as_far_from_zero=alike)]))
         return "\n".join(report.what_we_make_of_it(tables.__getitem__))
     a, b = words(-0.01, 1), words(0.01, 0)
-    assert a.startswith("But we do not read this as an effect of the votes, for two reasons:") and "winners did 3.0% worse than losers" in a and "without the 12 votes" in a and "and without 21 more" in a
+    assert "A small one, of 1 or 2 percent, is not ruled out. Without the votes within one point the number lies between −1.8% and +3.8%, and against the rest of its county between −2.5% and +0.3%." in a
+    assert "among votes of the same state and year there is no clear difference" in a and "same state and year" not in words(-0.01, 1, alike=0.02)
+    assert a.startswith("But we do not read this as an effect of the votes, for two reasons. We looked for both only after the number was known:") and "winners did 3.0% worse than losers" in a and "without the 12 votes" in a and "and without 21 more" in a
     assert "The gap to the study leaves out zero each time" in a and "once in 2,000 tries" in a and "The gap to the study then holds zero" in b and "less than once in 2,000 tries" in b
 
 
@@ -135,10 +143,12 @@ def test_test_scores_counted_by_pupils():
     assert "which holds neither zero nor the published figure" in report.by_pupils(t((-0.10, -0.15, -0.05), (0.03, -0.24, 0.27)))
 
 
-def test_a_failed_test_is_named_as_a_test():
-    g = lambda *v: pd.DataFrame(dict(check=[f"test {i}" for i in range(len(v))], verdict=v))
-    assert report.said(g("passes", "warning", "passes", "passes", "passes")) == 'passes, with a warning (from the test "test 1")'
-    assert report.said(g("fails", "passes", "fails")) == '**not credible** (from the tests "test 0, test 2")' and report.said(g(*["passes"] * 5)) == "passes all five"
+def test_a_failed_test_is_told_by_what_it_found():
+    names = list(report.TESTS)
+    g = lambda *v: pd.DataFrame(dict(check=names[:len(v)], verdict=v))
+    assert report.said(g("warning", "passes", "passes", "passes", "passes")) == "passes, with a warning (near the line there are a few more wins than losses)"
+    assert report.said(g("fails", "fails", "passes")) == f"**not credible** ({report.TESTS[names[0]]}; it also jumps at made-up lines, where nothing was decided)" and report.said(g(*["passes"] * 5)) == "passes all five"
+    assert set(pd.read_csv(ROOT / "data" / "results" / "extra" / "real" / "later_tests.csv")["check"]) - {"fake thresholds, one by one"} == set(names)
 
 
 def test_the_years_from_which_all_others_are_measured():
@@ -244,3 +254,67 @@ def test_the_words_on_new_passing_marks_follow_the_plan(lo, hi, words):
                       dict(what="without districts with 200 or fewer pupils tested", when=after, **row),
                       dict(what="without districts whose enrollment jumped by more than a quarter", when=after, **row)])
     assert words in report.new_marks(t)[0]
+
+
+# ------------------------------------------------------------------ added after readers had held the report against the plan
+def test_a_coin_that_picks_the_winners_judges_the_row_on_the_same_state_and_year(monkeypatch):
+    monkeypatch.setattr(closer, "DRAWS", 40)
+    d = made_up(n=1200)
+    d["hv_3"] += 0.2 * d.groupby(["state", d["date"].dt.year])["hv_3"].transform("size").rank(pct=True)
+    fall = d.assign(hv_3=d["hv_3"] - 0.05 * d["margin"].ge(0))
+    lot = lambda d: closer.alike_by_lot(d, closer.same_state_and_year(d, 8.0, 10.0), 8.0, 10.0).iloc[0]
+    assert lot(fall)["draws"] == 40 and lot(fall)["as_far_from_zero"] == pytest.approx(1 / 41) and lot(d)["as_far_from_zero"] > 0.05
+    with pytest.raises(ValueError, match="do not give the number"):                       # a row of other votes than the ones that are drawn
+        closer.alike_by_lot(d, closer.same_state_and_year(fall, 8.0, 10.0), 8.0, 10.0)
+
+
+def test_what_the_later_test_can_see(monkeypatch):
+    """A larger fall must be easier to confirm, and must never count as evidence against a fall of 3 percent."""
+    monkeypatch.setattr(settle, "DRAWS", 32)
+    v = made_up(n=1500).rename(columns={"hv_3": settle.AFTER, "hv_trend": settle.TREND})
+    t = settle.strength(v, v, {name: 1.5 * h for name, h in settle.SPANS.items()}).set_index("true_fall")
+    assert t["confirmed"].is_monotonic_increasing and t["speaks_against_3"].is_monotonic_decreasing and t.loc[0.05, "speaks_against_3"] == 0 and t.loc[0.05, "confirmed"] > 0.9
+    assert t["votes in the window of 9 points"].iloc[0] > t["votes in the window of 5 points"].iloc[0] > 0
+
+
+def test_the_words_on_the_later_test():
+    votes = pd.DataFrame([dict(first="2023-12-01", last=f"{y}-12-31", over_at_the_end_of=y + 3, close_votes=n, known_already=0, with_both_indexes=n // 2) for y, n in ((2024, 700), (2026, 1600))])
+    strength = pd.DataFrame([dict(true_fall=x, last=f"{y}-12-31", confirmed=10 * x + (y - 2024) / 10, speaks_against_3=0.8 if x == 0 else 0.0) for y in (2024, 2026) for x in (0.0, 0.03, 0.05)])
+    words = report.settle_words(votes, strength)
+    assert "700 up to the end of 2024, and 1,600 up to November 2026" in words and "at the end of 2027" in words and "at the end of 2029" in words and "in 30 of 100 tries with the first votes and in 50 with all" in words
+    with pytest.raises(ValueError, match="on file already"):
+        report.settle_words(votes.assign(known_already=1), strength)
+
+
+@pytest.mark.parametrize("too_narrow, hits, said, not_said", [(0.16, 0.13, ("too narrow, because 283 averages are taken off only 1,400 votes", "16 of 100 draws, not in 5", "there is no clear difference"), "seldom"),
+                                                              (0.05, 0.01, ("chance alone seldom gives one like it",), "too narrow"), (0.05, 0.13, ("there is no clear difference",), "too narrow")])
+def test_the_words_on_votes_of_the_same_state_and_year(too_narrow, hits, said, not_said):
+    cells = pd.DataFrame([dict(sample=s, est=-0.013, lo=-0.028, hi=-0.003, cells=283, eff_left=672, eff_right=728) for s in ("fresh votes", report.OLD)]).set_index("sample")
+    words = report.same_state_words(cells, dict(interval_leaves_out_zero=too_narrow, as_far_from_zero=hits), report.percent)
+    assert all(w in words for w in said) and not_said not in words
+
+
+def test_the_words_on_renewals_and_on_a_gap_that_holds_zero():
+    row = lambda est, lo, hi: N(est=est, lo=lo, hi=hi, y="hv_3", smallest_detectable=0.049)
+    low, gap, none = row(-0.03, -0.05, -0.01), row(-0.032, -0.057, -0.017), row(-0.01, -0.03, 0.01)
+    assert report.renewal_words(low, gap, row(-0.018, -0.037, -0.005), row(-0.019, -0.041, -0.004)).startswith("They do not: here too the fresh votes lie below zero") and "But the difference is smaller." in report.renewal_words(low, gap, row(-0.018, -0.037, -0.005), gap)
+    assert report.renewal_words(low, gap, none, none) == "They do: with the renewals the fresh votes hold zero."
+    assert report.gap_words(none).endswith("holds zero, −1.0% (−3.0% to +1.0%), but only one of about 4.9 points would have been found in 4 of 5 tries.") and report.gap_words(gap).endswith("(−5.7% to −1.7%).")
+
+
+def test_long_tables_stand_at_the_end_once():
+    report.LONG.clear()
+    assert report.aside("The fresh votes by list", "| a |") == report.aside("The fresh votes by list", "| a |") == "[The fresh votes by list](#the-fresh-votes-by-list)" and len(report.LONG) == 1
+    report.LONG.clear()
+
+
+def test_names_that_were_cut_stay_out():
+    """No list in the repository holds a piece that goes. Doing it twice does no harm, and the id of a vote does not change."""
+    d = pd.DataFrame(dict(vote_id=["ma_dls-a836f01412", "ma_dls-0"], title=["Purchase Of Land Owned By Somebody", "Land Owned By The Town"]))
+    assert private.cut(d).tolist() == ["Purchase Of Land Owned By Private People", "Land Owned By The Town"] and private.cut(d.assign(title=private.cut(d))).equals(private.cut(d))
+    met = set()
+    for source in {i.split("-")[0] for i in private.CUTS}:
+        t = next(pd.read_csv(f) for f in (ROOT / "data" / "votes" / f"{source}.csv.gz", ROOT / "data" / "extra" / "votes" / f"{source}.csv.gz") if f.exists())
+        assert private.cut(t).equals(t["title"]), source
+        met |= set(t["vote_id"])
+    assert set(private.CUTS) <= met

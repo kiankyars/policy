@@ -6,6 +6,7 @@ Sunday liquor sales.
 **Where.** The county election office has a page for each election since 1998, https://www.jocoelection.org/events-elections. It holds the official
 results and, for most questions, the words of the ballot. Most files are pictures of old web pages. The counts were read from the pictures and stand in
 ks_johnson_votes.csv, one line for each question.
+Read by `src/closecalls/extra/ks_johnson.py`. The list is `data/extra/votes/ks_johnson.csv.gz`.
 
 **Threshold.** More than half. For sales taxes the law asks for "a majority of the electors of the city voting thereon" (K.S.A. 12-187, as a web
 search quotes it from [a bill of 2021](https://www.kslegislature.gov/li_2022/b2021_22/measures/documents/sb21_enrolled.pdf)), and Olathe's ballots of 2013, 2014 and 2023 say the same. The pages of the law on

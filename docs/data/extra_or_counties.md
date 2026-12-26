@@ -1,6 +1,6 @@
 # Oregon: every local question in five counties, 1990 to 2026
 
-**What.** Local yes or no questions with votes from the result reports of Benton, Clackamas, Marion, Washington and Yamhill counties. The study so far had only school bonds and school levies from Oregon. The votes of cities, counties, fire districts, libraries, parks and roads are new.
+**What.** Local yes or no questions with votes from the result reports of Benton, Clackamas, Marion, Washington and Yamhill counties. The study so far had school bonds and school levies from Oregon, and 40 votes on parks and land from LandVote. Twelve of those 40 are in this list too, with the same counts. All other votes of cities, counties, fire districts, libraries, parks and roads are new.
 
 **Where.** `src/closecalls/extra/or_counties.py`. `or_counties_files.csv` beside it lists all 524 reports with their addresses. `or_counties_by_eye.csv` holds the 537 counts that were read by eye, nearly all from scans. `or_counties_labels.csv` says for each of 2,358 measures whose vote it was, what it asked, and why it is left out if it is. Its column `renewal_from` says where we learned that a levy was a renewal. The list is `data/extra/votes/or_counties.csv.gz`.
 
@@ -24,7 +24,7 @@
 - Three annexations to Newberg of November 2008 had been put to Portland, because the land lies on East Portland Road, and so were left out. All three won. They are now in the list.
 - It also found 17 local questions that had been missed, most of them on hard scans. Eight are now in the list, all won. The other nine are left out: four reach into places we could not read, three had too few voters or an unknown number, one was advisory and one has no known subject.
 - The League of Oregon Cities prints the results of city votes since 2022. 141 are also here. The winner is the same in 140. The other, a psilocybin ban in Philomath in May 2026, was ahead by 839 to 832 in an early count and lost by 866 to 882 in the end.
-- 136 votes are also in the study's list of school votes. See `or_osba_vs_or_counties` below.
+- 144 votes are also in the study's list of school votes (see the last point under "What to watch").
 
 **What is missing.** Multnomah, Linn, Douglas and Lane do not let programs read their files, and Jackson, Deschutes and Polk were not read when this list was made (what they hold is in a later list, `last_oregon`). So 405 measures of places that reach into those counties are left out, among them Portland, Salem, Lake Oswego and most community colleges. No report was found for Benton 25 June 1991 and 20 May 1997, Marion 30 June 1992 and Clackamas September and November 2007. Clackamas's file of 16 May 2000 holds only the party contests, so its local measures (3-75 to 3-82) are missing, and there is no report of Clackamas for September 1996 or for any vote between November 1999 and May 2000. Marion's report of 28 March 1995 covers 155 of 164 precincts; its five measures are left out. Also left out: 22 advisory votes, 12 votes of a small area only, 13 whose subject was not found, 8 recalls.
 
@@ -34,6 +34,6 @@
 - Oregon counts again where the gap is 0.2% of the votes or less. For five such votes no recount was found: Durham's bond of 1999 (270 to 269), McMinnville's bond of 2025 (4,746 to 4,759), Oregon City 3-479 of 2016, Canby 3-261 of 2007 and Canby 3-336 of 2009.
 - Oregon City's bond of September 2017 (3-517) drew 23% of the voters. Had property taxes paid for it, it would have failed by law. The report does not say what paid for it, so it stands as passed.
 - An amount is known for 342 of the 900 taxes and bonds.
-- The study's own list of Oregon school votes (`or_osba`) often holds the count of election night. Of 136 votes found in both, 18 have the same counts, 111 have fewer votes in the study. The share differs by at most 0.1 points in 49% and by at most 1 point in 94%. One has the wrong winner: Amity school district, 17 May 2022, lost in the study by 522 to 541, passed by 781 to 757 in the county's official report. The study's no count for Cascade school district, 19 May 2026, belongs to another measure.
+- The study's own list of Oregon school votes (`or_osba`) often holds the count of election night. Of 144 votes found in both, 18 have the same counts, 119 have fewer votes in the study. The share differs by at most 0.1 points in 48% and by at most 1 point in 94%. One has the wrong winner: Amity school district, 17 May 2022, lost in the study by 522 to 541, passed by 781 to 757 in the county's official report. The study's no count for Cascade school district, 19 May 2026, belongs to another measure.
 
 **Terms.** Public election records on the counties' own sites. Their robots files allow reading and nothing found there forbids passing the counts on.

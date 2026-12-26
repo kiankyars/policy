@@ -50,6 +50,19 @@ def primary_words(main, near) -> str:
     return out + "."
 
 
+def later_words() -> list[str]:
+    """What the votes say that were collected after the study (extra/fresh.py), right under its main number. Nothing if they have not been run."""
+    f = RESULTS / "extra" / "real" / "fresh_numbers.csv"
+    if not f.exists():
+        return []
+    n = pd.read_csv(f)
+    n = n[n["what"].eq("all new taxes and bonds") & n["spec"].eq("home values, 3 years")].set_index("sample")
+    fresh, both, gap = n.loc["fresh"], n.loc["together"], n.loc["gap: fresh less study"]
+    say = lambda r: f"{num(r.est, 'hv')} ({interval(r, 'hv')})"
+    return [f"**Votes collected afterwards {'disagree' if clear(gap) else 'do not clearly disagree'}.** In votes that the study had never used, the same number is {say(fresh)}. Old and new votes together: "
+            f"{say(both)}. [What the extra sources show](extra_sources.md) says why we do not read the later number as an effect, and why this one deserves less trust than its interval suggests.", ""]
+
+
 def credible(g) -> str:
     """The overall verdict on one headline number, from its five tests."""
     bad, warn, missing = (g[g["verdict"].eq(v)]["check"].tolist() for v in ("fails", "warning", "not tested"))
@@ -159,7 +172,7 @@ def main(argv=None) -> str:
     out = ["# Results", "", "*Written by `python -m closecalls.report` from the tables in `data/results/" + folder.name + "`. The rules and the words were fixed "
            "in [`deviations.md`](deviations.md) before any result was seen. What was added later says so. An effect is the jump at the line between places that "
            "narrowly said yes and places that narrowly said no; intervals are 95%. The intervals allow for a bend in the trend near the line, so an estimate is not always in the "
-           "middle of its interval. All tables, also those not shown here, are in `data/results/" + folder.name + "`.*", "", "## The one primary number", "", primary_words(main_row, near_row), "",
+           "middle of its interval. All tables, also those not shown here, are in `data/results/" + folder.name + "`.*", "", "## The one primary number", "", primary_words(main_row, near_row), "", *([] if a.blind else later_words()),
            f"The sample is {f['new_money']:,} votes on new or increased taxes and bonds in {f['governments']:,} governments of {f['states']} states; "
            f"{f['within_5']:,} of them ended within 5 points of the line. The primary number uses the {fact('votes'):,.0f} votes with home values that lie within {fact('points'):.0f} points of the "
            f"line, {fact('of them within 5'):,.0f} of them within 5. They come from {fact('states'):.0f} states, and closer votes count more. In the middle one, {fact('ballots'):.0f} people voting the other way would have changed the result.", "",

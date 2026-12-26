@@ -42,6 +42,11 @@ def by_lot(s: pd.DataFrame, real: dict, y: str = Y, covs=ADJ) -> pd.DataFrame:
     slim = ready(s, y, covs)
     with ProcessPoolExecutor(WORKERS) as ex:
         d = pd.DataFrame(list(ex.map(_draw, ((slim, y, covs, 1_000 + i) for i in range(DRAWS)), chunksize=20)))
+    return beside_the_draws(d, real)
+
+
+def beside_the_draws(d: pd.DataFrame, real: dict) -> pd.DataFrame:
+    """The real number beside those that a coin gives (columns est and z, the middle of the interval in standard errors)."""
     d = d[d["est"].notna()]
     z = ((real["lo"] + real["hi"]) / 2) / real["se"]
     one_in = lambda hit: (int(hit.sum()) + 1) / (len(d) + 1)              # the real result counts as one draw, so the share is never zero

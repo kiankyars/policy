@@ -320,8 +320,8 @@ The headlines of the page and the README were written after the results were vis
 - A bond of the Miami Valley Career Technology Center in Ohio has an amount of 3.46 quadrillion dollars on file. Bonds that large are left out of
   every table that uses amounts.
 - **The side question on alcohol and road deaths** (found on 25 December 2026, while the extra sources were being checked). In two Louisiana votes a yes
-  *forbids* sales, and we counted it as allowing them: Mer Rouge, 4 October 2003 (89 to 139), and Red River Parish, 1 May 2010 (707 to 634). Four
-  Minnesota votes were about closing the town's own liquor store and are neither freer nor stricter. With the two turned around, deaths in crashes with a drinker
+  *forbids* sales, and we counted it as allowing them: Mer Rouge, 4 October 2003 (89 to 139), and Red River Parish, 1 May 2010 (707 to 634). Five
+  Minnesota votes were about closing or keeping the town's own liquor store and are neither freer nor stricter. (Four are left out in the later checks. The fifth, Spring Grove in 2022, is still in and changes no number after the votes.) With the two turned around, deaths in crashes with a drinker
   come out at -0.13 per 100,000 instead of -0.14 (-4.05 to +4.71), and all road deaths at -1.85 instead of -1.80 (-7.90 to +5.46).
 - **The intervals of that side question are too narrow.** Places count by their residents there, 100,000 at most, so a few large places carry the
   result. In 200 trials in which chance picked the winners, the intervals left out zero in 10.0% (deaths with a drinker) and 11.5% (all road deaths), where 5% is

@@ -17,5 +17,6 @@
 - Lost taxes and bonds often return: 45% of those lost by under 5 points were followed by a win on the same kind of question within two years.
 - The fairness screen drops the bonds of 1995-99: 12 of 13 close ones passed. Their failures are on file (48), so this is probably chance.
 - Left out: seven early questions with incomplete counts, five mergers that needed two majorities, and a 2012 toll vote voided by a court.
+- The title of one tax ran on into a notice with an office's mail address. That end was cut after the ids were made.
 
 **Terms.** Public election records; no restrictions stated.

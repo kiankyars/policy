@@ -6,6 +6,8 @@
 
 There is no clear effect of narrowly passing a new tax or bond on home values three years later: +0.2% (95% interval −0.4% to +1.1%).
 
+**Votes collected afterwards disagree.** In votes that the study had never used, the same number is −3.0% (−5.2% to −1.5%). Old and new votes together: 0.0% (−0.7% to +0.8%). [What the extra sources show](extra_sources.md) says why we do not read the later number as an effect, and why this one deserves less trust than its interval suggests.
+
 The sample is 36,199 votes on new or increased taxes and bonds in 9,347 governments of 44 states; 10,107 of them ended within 5 points of the line. The primary number uses the 12,210 votes with home values that lie within 9 points of the line, 7,190 of them within 5. They come from 40 states, and closer votes count more. In the middle one, 124 people voting the other way would have changed the result.
 
 | Outcome | Version | Effect | 95% interval | p | Votes used |

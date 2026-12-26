@@ -6,7 +6,7 @@
 
 **Result.** Computed: the state publishes counts, not outcomes.
 
-**Threshold.** More yes than no for everything, by [state](https://www.cga.ct.gov/current/pub/chap_152.htm) [law](https://www.cga.ct.gov/current/pub/chap_099.htm). Ten questions were put to several towns: the towns are added up, except three regional school plans that every town had to approve, which carry the town with the lowest support. A town's charter may ask for more than a majority. When the study was done we had not checked that. An agent did so later, for the questions on money that passed. In two towns such a rule turned votes around: in Mansfield the yes votes must come from 15% of the registered voters, and in East Hartford 20% of them had to vote (until 2022). Seven questions that stand here as passed failed by these rules, six of them on money. Two more in Mansfield, of 8 November 2005, very likely did. They stay as they are, because the results were known by then. The papers are in `data/extra/second_source/ct_local_town_returns.csv`.
+**Threshold.** More yes than no for everything, by [state](https://www.cga.ct.gov/current/pub/chap_152.htm) [law](https://www.cga.ct.gov/current/pub/chap_099.htm). Ten questions were put to several towns: the towns are added up, except three regional school plans that every town had to approve, which carry the town with the lowest support. A town's charter may ask for more than a majority. When the study was done we had not checked that. An agent did so later, for the questions on money that passed. In two towns such a rule turned votes around: in Mansfield the yes votes must come from 15% of the registered voters when a bond is above 1% of the town's yearly budget, and in East Hartford 20% of them had to vote (until 2022). Seven questions that stand here as passed failed by these rules, six of them on money. Two more in Mansfield, of 8 November 2005, very likely did. They stay as they are, because the results were known by then. The papers are in `data/extra/second_source/ct_local_town_returns.csv`.
 
 **Amounts.** For 545 of 546 bonds: the borrowing the question allows. State grants often repay part of it.
 
@@ -19,3 +19,5 @@
 - Open-space bonds are also in LandVote. Drop one copy before pooling.
 
 **Terms.** Public election records.
+
+**Names.** Two titles named private people. The names were cut after the ids were made, so the id no longer follows from the title there.

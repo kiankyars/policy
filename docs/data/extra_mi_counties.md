@@ -1,6 +1,6 @@
 # Michigan: local questions as the counties counted them, 1993 to 2026
 
-**What.** Local yes or no questions from the records of 30 counties, with their votes. Most are property taxes for a set number of years ("millages") for fire, police, roads, schools and parks. The rest are bonds, city charters, cannabis shops and town rules. The study had nothing from Michigan but school bonds that the state backs. The state has no list of local questions with votes.
+**What.** Local yes or no questions from the records of 30 counties, with their votes. Most are property taxes for a set number of years ("millages") for fire, police, roads, schools and parks. The rest are bonds, city charters, cannabis shops and town rules. The study had from Michigan only school bonds that the state backs and 89 votes on parks and land from LandVote. 35 of those 89 are in this list too. The state has no list of local questions with votes.
 
 **Where.** `src/closecalls/extra/mi_counties.py`. `mi_fetch.py`, `mi_archive.py` and `mi_names.py` beside it load the files, read the counties' own reports, and work out place, kind and purpose. Seven small tables, `mi_counties_*.csv`, hold what was done by hand, each line with its reason. The list is `data/extra/votes/mi_counties.csv.gz`.
 

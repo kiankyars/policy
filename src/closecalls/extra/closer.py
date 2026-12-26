@@ -5,6 +5,9 @@
 
 The list stands at the end of docs/extra_sources_plan.md ("With and without the errors, and where the number sits"). It was written after the readers had
 reported and before any of this was run. The votes they read are in data/extra/readers_votes.csv. No list, label or rule is changed here.
+
+The row that compares votes of one state and year only takes some 280 averages off some 1,400 votes near the line. A later reader found that the usual
+interval is too narrow for that. So this one row is also run with winners drawn by lot, 1,000 times (closer_alike_lot.csv).
 """
 from __future__ import annotations
 
@@ -19,9 +22,11 @@ from ..panel import county_of
 from ..rd import _wls, rd, scramble
 from .common import PRIVATE
 from .fresh import OUT, by_part, gap
+from .why import beside_the_draws
 
 Y, READ, FINANCE = "hv_3", ROOT / "data" / "extra" / "readers_votes.csv", ROOT / "data" / "interim" / "outcomes" / "local_finance.parquet"
 HOLES, NEAR, FAR = (0.5, 0.75, 1.0), 1.0, 5.0             # points from the line
+DRAWS, SAME = 1000, "compared with votes of the same state and year"
 
 
 def carried_on(s: pd.DataFrame) -> pd.Series:
@@ -64,12 +69,17 @@ def at_the_line(samples: dict[str, pd.DataFrame]) -> pd.DataFrame:
     return pd.concat([run_jobs(jobs), pd.DataFrame(rows)], ignore_index=True)
 
 
-def same_state_and_year(s: pd.DataFrame, h: float, b: float) -> dict:
-    """Votes compared only with votes of the same state and year: one more constant for each state and year with two votes or more."""
+def _cells(s: pd.DataFrame, h: float, b: float) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """The votes inside the windows whose state and year have two or more of them, and one column of 0 and 1 for each state and year but the first."""
     d = ready(s.assign(cell=s["state"] + s["date"].dt.year.astype(str)), Y, [*ADJ, "cell"])
     d = d[d["margin"].abs() <= max(h, b)]
     d = d[d.groupby("cell")["cell"].transform("size") > 1].reset_index(drop=True)
-    cells = pd.get_dummies(d["cell"], prefix="in", drop_first=True, dtype=float)
+    return d, pd.get_dummies(d["cell"], prefix="in", drop_first=True, dtype=float)
+
+
+def same_state_and_year(s: pd.DataFrame, h: float, b: float) -> dict:
+    """Votes compared only with votes of the same state and year: one more constant for each state and year with two votes or more."""
+    d, cells = _cells(s, h, b)
     return dict(cells=cells.shape[1] + 1, **rd(pd.concat([d, cells], axis=1), Y, covs=[*ADJ, *cells.columns], h=h, b=b))
 
 
@@ -81,10 +91,46 @@ def alike(samples: dict[str, pd.DataFrame], h: float, b: float) -> pd.DataFrame:
     both = set.intersection(*near)
     rows = []
     for who, s in use.items():
-        rows.append(dict(sample=who, check="compared with votes of the same state and year", **same_state_and_year(s, h, b)))
+        rows.append(dict(sample=who, check=SAME, **same_state_and_year(s, h, b)))
         d = ready(s[home[who].isin(both)], Y, ADJ)
         rows.append(dict(sample=who, check="counties with votes of both sets near the line", cells=len(both), **rd(d, Y, covs=ADJ, h=h, b=b)))
     return pd.DataFrame(rows)
+
+
+def in_matrices(values: np.ndarray, margin: np.ndarray, w: np.ndarray, place: np.ndarray, h: float, b: float) -> tuple[float, float, float]:
+    """(number, middle of the robust interval, its error bar): what `rd` gives for fixed windows, written out in matrices, because `rd` needs a second or more for each draw.
+    The first column of `values` is what is measured, the others are held constant."""
+    near, wide = (np.clip(1 - np.abs(margin / x), 0, None) / x * w for x in (h, b))
+    products, sides = 0, []
+    for side in (margin < 0, margin >= 0):
+        x, v, k, l = margin[side], values[side], near[side], wide[side]
+        curve = np.column_stack([np.ones_like(x), x, x * x])
+        line = curve[:, :2]
+        line_k, curve_l = line * k[:, None], curve * l[:, None]
+        g, gc = np.linalg.inv(line_k.T @ line), np.linalg.inv(curve_l.T @ curve)
+        q = line_k - h ** 2 * np.outer(curve_l @ gc[2], line_k.T @ (x / h) ** 2)                   # the line's weights less those of the bend that the wider window shows
+        u = line_k.T @ v
+        products = products + v[:, 1:].T @ (v * k[:, None]) - u[:, 1:].T @ (g @ u)
+        sides.append((g[0] @ u, g[0] @ (q.T @ v), v - curve @ (gc @ (curve_l.T @ v)), q @ g[0], np.unique(place[side], return_inverse=True)[1]))
+    take = np.r_[1.0, -(np.linalg.pinv(products[:, 1:], hermitian=True) @ products[:, 0])]
+    est, middle = (float((sides[1][i] - sides[0][i]) @ take) for i in (0, 1))
+    spread = 0.0
+    for _, _, left, q, c in sides:
+        n, places = len(c), c.max() + 1
+        spread += (np.bincount(c, q * (left @ take)) ** 2).sum() * (n - 1) / (n - 3) * places / (places - 1)
+    return est, middle, spread ** 0.5
+
+
+def alike_by_lot(s: pd.DataFrame, real: dict, h: float, b: float) -> pd.DataFrame:
+    """How often does a coin that picks the winners give a number as far from zero as the row on votes of the same state and year?"""
+    d, cells = _cells(s, h, b)
+    held = np.column_stack([d[ADJ].to_numpy(float), cells.to_numpy()])
+    values, w, place = np.column_stack([d[Y].to_numpy(float), held - held.mean(axis=0)]), d["w"].to_numpy(float), pd.factorize(d["gov_id"])[0]
+    est, middle, se = in_matrices(values, d["margin"].to_numpy(float), w, place, h, b)
+    if not np.allclose([est, middle, se], [real["est"], (real["lo"] + real["hi"]) / 2, real["se"]], rtol=1e-6, atol=1e-9):
+        raise ValueError("the matrices do not give the number of the main program")
+    drawn = (in_matrices(values, scramble(d[["gov_id", "date", "margin"]], seed=5_000 + i)["margin"].to_numpy(float), w, place, h, b) for i in range(DRAWS))
+    return beside_the_draws(pd.DataFrame([dict(est=e, z=m / x) for e, m, x in drawn]), real)
 
 
 def main(argv=None):
@@ -107,7 +153,9 @@ def main(argv=None):
     out("errors", without_errors(s, old))
     out("line", at_the_line(samples))
     out("parts", by_part(fresh, h=h, b=b))
-    out("alike", alike(samples, h, b))
+    same = alike(samples, h, b)
+    out("alike", same)
+    out("alike_lot", alike_by_lot(s, next(r for r in same.to_dict("records") if r["check"] == SAME and r["sample"] == "fresh votes"), h, b))
 
 
 if __name__ == "__main__":

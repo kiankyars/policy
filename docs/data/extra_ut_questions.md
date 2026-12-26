@@ -5,6 +5,7 @@ recreation and arts, sales taxes for ambulances and health care, two votes on a 
 
 **Where.** The state's results site, https://electionresults.utah.gov/results/public/utah. It offers one file for each election with every county's
 counts. The primaries in the same place hold no local question. The site's list begins in September 2023.
+Read by `src/closecalls/extra/ut_questions.py`. The list is `data/extra/votes/ut_questions.csv.gz`.
 
 **Threshold.** More than half, for every kind. Bonds: https://le.utah.gov/xcode/Title11/Chapter14/11-14-S201.html. Taxes for recreation and arts:
 59-12-703 (counties) and 59-12-1402 (cities) in the same place. Rural health care tax: 59-12-802. The page on resort towns (59-12-402) asks for the
@@ -14,7 +15,7 @@ voters' approval and names no higher share. The site prints no "passed" or "fail
 are linked to a government id, and 12 of these came within five points of the line (6 within two). 24.6% of the taxes and bonds lost, and 24.4% of all.
 
 **What was asked.** The state's files often give only a number, such as "Proposition 7". The table ut_questions_votes.csv says what each one was and where
-that comes from: the ballot, the government's own notice, or the press. 11 questions were left out by hand: Providence's question of 2026 was not
+that comes from: the ballot, the government's own notice, or the press. 13 questions were left out by hand: Providence's question of 2026 was not
 binding, Ivins' of 2025 has no counts in the file, one was a candidate, the rest were judges.
 
 **Checks.**

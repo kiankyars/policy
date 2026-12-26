@@ -6,6 +6,7 @@
 and, for August 2018 to August 2020, only its results pages. The Kansas City board (https://www.kceb.org) counts the part of the county inside Kansas
 City and publishes summaries and sample ballots. For the county and for school districts that reach into Kansas City, both counts are added.
 mo_jackson_votes.csv has one line for each question, with both counts.
+Read by `src/closecalls/extra/mo_jackson.py`. The list is `data/extra/votes/mo_jackson.csv.gz`.
 
 **Threshold.** More than half for taxes, levies, revenue bonds and charters. General obligation bonds need four sevenths (57.14%) at the April
 election and at the August and November elections of even years, and two thirds on all other days, with one exception below (Missouri Constitution, Article VI, section 26,

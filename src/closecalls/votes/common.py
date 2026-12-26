@@ -9,6 +9,7 @@ import pandas as pd
 
 from ..geo import ROOT, link
 from ..schema import finish, report
+from .private import cut
 
 PUBLIC = ROOT / "data" / "votes"               # committed: public election records
 PRIVATE = ROOT / "data" / "interim" / "votes"  # not committed: the source's terms restrict passing the file on
@@ -44,6 +45,7 @@ def save(source: str, raw: pd.DataFrame, public: bool) -> pd.DataFrame:
     clean, rejected = finish(raw)
     clean = link(clean)
     clean["title"], rejected["title"] = without_names(clean["title"]), without_names(rejected["title"])      # after the ids are made
+    clean["title"] = cut(clean)
     folder = PUBLIC if public else PRIVATE
     folder.mkdir(parents=True, exist_ok=True)
     out = folder / f"{source}.csv.gz"

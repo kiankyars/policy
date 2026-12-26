@@ -7,6 +7,7 @@
   of every question. Used: February 1997 to November 2023.
 - Cass County, south of Kansas City (https://www.casscounty.com/2228/Past-Election-Results): the summaries print counts, shares and short names. The
   words come from the county's sample ballots, which start in November 2018. Used: November 2018 to November 2023.
+Read by `src/closecalls/extra/mo_more_counties.py`. The list is `data/extra/votes/mo_more_counties.csv.gz`.
 
 Many of the files are pictures, so the counts were typed in by hand. mo_more_counties_votes.csv has one line for each question,
 mo_more_counties_files.csv one line for each election.

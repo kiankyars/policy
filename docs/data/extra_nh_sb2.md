@@ -49,6 +49,6 @@
 - Where votes were counted again, the last count is used (33 votes).
 - The report prints the winner for 5,454 votes. For the others it follows from the counts and the law.
 - A cooperative school district is only here where a report prints the votes of all its towns together.
-- Names of private people are cut from the titles: who signed a petition, spoke at the meeting, or owns or buys the land. A rule with a list of first names does this, so a rare name can remain. Names of streets, buildings and funds stay. The full words are in the reports.
+- Names of private people are cut from the titles: who signed a petition, spoke at the meeting, or owns or buys the land. A rule with a list of first names does this, and 24 more titles were mended by hand, so a rare name can still remain. Names of streets, buildings and funds stay. The full words are in the reports.
 
 **Terms.** The archive's robots file closes only two folders that are not used here. Its terms show nothing to our download program. Opened with an automated browser, they say that access is "granted for scholarship and research purposes only", which this is, and nothing on programs. The library states no conditions in the volumes. The counts are public town records.

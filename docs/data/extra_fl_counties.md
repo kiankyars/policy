@@ -15,10 +15,10 @@
 - 51 rows, 30 of them within five points, were read again on another page of the same site, which prints the votes of every precinct. For 44 rows this page could be read, and the precincts add up exactly to the list every time. The other seven pages are too large to be shown whole, or gone.
 - A second reader drew 25 taxes and bonds at random and took all ten within one point. Place, kind, day, counts and new or renewal were right in all 35. Of 15 other votes two were wrong: a city with nearly the same name, and an annexation. Both kinds of error were then looked for in the whole list and mended.
 - Every tax and bond vote within five points was looked up by itself in the state's history of sales taxes, in TaxWatch's reports or in the news.
-- The state's history has the day and the rate of all 106 sales taxes of counties and school districts in this list. They agree.
+- The state's lists have the 82 sales taxes of counties and school districts in this list that passed, with the same rate. They agree. The 25 that lost are not in them.
 - At least 70% of all voters of the day answered each question of a county or school district. So none of them was held in only a part of it.
 - TaxWatch's list of local tax and bond votes of 2010 to 2020 has 161 votes that these pages have too. No winner differs. For 147 the counts are equal, for eight they differ by a few votes, for six TaxWatch is wrong (see `extra_fl_taxwatch.md`).
-- LandVote has 22 of the same votes. No winner differs, and 21 counts are equal. For Brevard 2022 it has 600 yes votes fewer than the county, whose printed share fits the county's own count.
+- LandVote has 26 of the same votes. No winner differs, and 25 counts are equal. For Brevard 2022 it has 600 yes votes fewer than the county, whose printed share fits the county's own count.
 - The state's precinct files agree for five votes of Palm Beach and Indian River (2014 and 2016) and differ by a few votes for four of Lake Worth, Delray Beach, South Bay and Polk.
 - Defeats are not missing within an election: a page lists every contest with both counts.
 
@@ -35,6 +35,6 @@
 - Miami Beach 2017: a yes ends the sale of alcohol earlier at night. The title says `yes=prohibits`.
 - Broward, November 2016: the half cent for transport got 51.1% but did not take effect, because it was tied to a second tax that lost. It is left out.
 - Eight pages with votes in this list are headed "unofficial" (Citrus 2014, Clay 2016, Columbia 2020, DeSoto 2014, Indian River 2016, Liberty 2016, St. Lucie 2022, Sumter 2018): 20 votes, six of them taxes. `source_ref` says so.
-- The study has 22 of these votes from LandVote (see Checks).
+- The study has 26 of these votes from LandVote (see Checks).
 
 **Terms.** Neither site has a robots file or terms of use. The state's site (dos.fl.gov) allows personal, non-commercial use only: its files served as a check and are not passed on.

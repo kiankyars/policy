@@ -17,6 +17,7 @@ import pandas as pd
 from ..geo import ROOT, STATE_FIPS, link
 from ..schema import finish, report
 from ..votes.common import without_names
+from ..votes.private import cut
 
 PUBLIC = ROOT / "data" / "extra" / "votes"          # committed: public election records
 PRIVATE = ROOT / "data" / "interim" / "extra"       # not committed: the source gives no license to pass the list on
@@ -102,6 +103,7 @@ def save_extra(source: str, raw: pd.DataFrame, public: bool, percent_only: float
                          ignore_index=True)
     clean = clean[~part].reset_index(drop=True)
     clean["title"], rejected["title"] = without_names(clean["title"]), without_names(rejected["title"])
+    clean["title"] = cut(clean)
     if percent_only is not None:
         for d in (clean, rejected):
             d[["yes", "no", "votes_cast"]] = np.nan

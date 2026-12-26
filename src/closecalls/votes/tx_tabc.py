@@ -31,7 +31,8 @@ Where the lists come from, and what is loaded
 - FY2017: the report is cut off too. 15 of 53 votes survive, 8 November 2016, counties A to Harris. The typed list, "Local
   Option Elections FY17.pdf", stood on the old site for some weeks in the summer of 2020; Common Crawl does not have it.
 - The rest, about 450 elections of FY1970-1993 and 38 of FY2017, is in the State Library's archive, which answers programs
-  with "rate limit reached" after a dozen files. fetch(whole=True) asks again, slowly. The parser takes NFR2017.pdf as soon as
+  with "rate limit reached" after a dozen files. (The 38 also stand in a whole copy of the 2017 report at the University of North
+  Texas, https://texashistory.unt.edu/ark:/67531/metapth1114395/. That was noticed only when this list was fixed, so they are not in it.) fetch(whole=True) asks again, slowly. The parser takes NFR2017.pdf as soon as
   it is there; the scans have to be read into the table. A person can also open them on the commission's document site
   (https://tabc-texas.community.diligentoneplatform.com), which asks programs to stay away.
 

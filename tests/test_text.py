@@ -150,7 +150,7 @@ def test_value_per_dollar(says):
 def test_purposes_and_side_questions(says):
     a = T("atlas").query("role == 'effect'")
     assert len(a) == 14 and ((a["lo"] < 0) & (a["hi"] > 0)).all()          # "none shows a clear effect"
-    says(f"({len(a)} comparisons, smallest q-value {a['q'].min():.2f})", README)
+    says(f"({len(a)} comparisons; even the clearest would be a false alarm in {100 * a['q'].min():.0f} of 100 such findings)", README)
     says("We asked the 14 questions that have at least 200 close votes", PAGE)
     assert a["close_votes"].min() >= 200 and not {"water_sewer", "health"} & set(a["purpose"])                           # "had too few votes to test"
     r = a[a["purpose"].eq("roads") & a["y"].eq("hv_3")].iloc[0]

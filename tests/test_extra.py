@@ -189,9 +189,24 @@ def test_a_page_that_leads_to_another_site(monkeypatch, tmp_path, to, asked):
         web.get("https://example.gov/c", tmp_path / "c")
 
 
+@pytest.mark.parametrize("url", ["https://pollfinder.sos.state.mn.us:443/", "https://www.sos.mn.gov/x", "https://WWW.Yahoo.com/a"])
+def test_closed_names_are_refused_without_asking(monkeypatch, url):
+    for name in ("_ask", "_curl", "rules"):
+        monkeypatch.setattr(web, name, None)                                            # any request would fail here
+    assert not web._by_rules(url)[0]
+
+
 def test_hosts_of_files_have_no_terms_of_their_own(monkeypatch):
     monkeypatch.setattr(web, "_ask", lambda *a, **k: pytest.fail("asked"))
-    assert all(web.terms(h)[0] == "open" for h in ("archive.org", "results.enr.clarityelections.com"))
+    assert all(web.terms(h)[0] == "open" for h in ("archive.org", "results.enr.clarityelections.com", "cms4files1.revize.com"))
+    assert not web.FILES.search("www.revize.com")                       # the firm's own site has terms like any other
+
+
+@pytest.mark.parametrize("page, open_", [("a/results.pdf", True), ("a/results.pdf?t=2024", False), ("a/results.docx", False), ("", False)])
+def test_a_file_server_that_opens_only_its_pdf_files(monkeypatch, page, open_):
+    monkeypatch.setattr(web, "rules", lambda host: (web._parse("User-agent: *\nAllow: /*.pdf$\nDisallow: /"), "read"))
+    monkeypatch.setattr(web, "_noes", lambda url: [])
+    assert web.allowed("https://cms4files1.revize.com/" + page)[0] is open_
 
 
 def rows(*r):
@@ -441,9 +456,9 @@ def test_the_bar_for_a_firm_number():
     """The bar was fixed before the checks were run: every run on the same side of zero, and less than once in 100 draws by lot."""
     say = lambda r: f"{r['est']:.1f}"
     run = lambda est, lo, hi: dict(est=est, lo=lo, hi=hi)
-    lot = lambda share, number=-3.0: dict(number=number, draws=2000, as_far_from_zero=share)
+    lot = lambda share, number=-3.0: dict(number=number, draws=2000, as_far_from_zero=share, interval_as_far_from_zero=8 / 2001)
     good = [("a", run(-3, -5, -1)), ("b", run(-2, -4, -0.1))]
-    assert "**It clears the bar.**" in report.firm(good, lot(1 / 2001), say) and "none of 2,000 draws give a number" in report.firm(good, lot(1 / 2001), say)
+    assert "**It clears the bar.**" in report.firm(good, lot(1 / 2001), say) and "none of 2,000 draws give a number this far from zero, and 7 give an interval" in report.firm(good, lot(1 / 2001), say)
     assert "clears the bar in every row, but not by lot" in report.firm(good, lot(41 / 2001), say) and "40 of 2,000 draws" in report.firm(good, lot(41 / 2001), say)
     holds = report.firm([*good, ("The third", run(-1, -3, 0.5))], lot(2 / 2001), say)
     assert "It does not clear the bar in every row" in holds and "In 2 of 3 rows" in holds and "the third, -1.0" in holds and "lies below zero in every row" in holds and "1 of 2,000 draws gives" in holds

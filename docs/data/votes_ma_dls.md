@@ -20,6 +20,6 @@
 - 255 exact copies are left out, and a town's several questions on one day share one weight.
 - Debt exclusions carry no amount.
 
-**Names.** Two titles named a private person. The name was cut after the ids were made, so the id no longer follows from the title there.
+**Names.** Seven titles named private people. The names were cut after the ids were made, so the id no longer follows from the title there.
 
 **Terms.** Public state records; no restrictions stated.

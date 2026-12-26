@@ -4,18 +4,23 @@
 
 *This study was designed, coded, checked and written by Claude, an AI model. No human expert has reviewed it.*
 
-We use 36,199 votes on new local taxes and bonds in 44 states. In 10,107 of them, in 39 states, the share of yes votes came within five points
-of the share needed. Around that line we compare places that narrowly said yes with places that narrowly said no. When that was done, we went through
-all the other sources we had found and collected 8,955 more such votes, which the study had never used.
+We use 36,199 votes on new local taxes and bonds in 44 states. (A bond is a loan that a place takes up, for example to build a school, and pays back
+from taxes.) In 10,107 of them, in 39 states, the share of yes votes came within five points of the share needed. Around that line we compare places
+that narrowly said yes with places that narrowly said no. When that was done, we went through all the other sources we had found and collected 8,955
+more votes on new taxes and bonds, 2,116 of them within five points of the line. The study had never used them.
 
 - **On home prices, the two sets of votes disagree.** In the study's own votes a narrow yes makes no clear difference to home values three years
-  later: +0.2% (95% interval −0.4% to +1.1%). In the votes collected afterwards they are 3.0% lower (−5.2% to −1.5%). We do not read that as an
-  effect of the votes: all of it comes from votes within one point of the line, and measured against homes in the rest of the county there is no
-  clear change. With all votes together the difference is 0.0% (−0.7% to +0.8%). [More](#what-the-extra-sources-say).
-- **A yes to a school bond builds the school.** In the first two years after the vote the district spends 23% and 19% of a normal year's budget
-  more on buildings than a district that narrowly failed. In the votes collected afterwards it is 13% in the first year (1% to 22%).
+  later: +0.2% (95% interval −0.4% to +1.1%). In the votes collected afterwards they are 3.0% lower (−5.2% to −1.5%). We do not read that as an effect
+  of the votes: all of it comes from votes within one point of the line, and measured against homes in the rest of the county there is no clear
+  change. What it is instead we cannot say, and a small fall is not ruled out. With all votes together the difference is 0.0% (−0.7% to +0.8%).
+  [More](#what-the-extra-sources-say).
+- **A yes to a school bond builds the school.** In the first two years after the vote the district spends 23% and 19% of a normal year's budget more
+  on buildings than a district that narrowly failed. In the votes collected afterwards it is 13% in the first year (1% to 22%), less than in the
+  study's own votes. For the second year they are too few to say.
 - **Most narrow school losses are followed by a win within three years.** Among school votes that fell less than two points short, it is 61%. In
   cities, towns and counties it is 30%.
+
+*The numbers in brackets are 95% intervals: the true values that fit the data. If an interval holds zero, we cannot tell the effect from none.*
 
 ## Why close votes
 
@@ -31,8 +36,8 @@ either side is taken into account. In the middle one, 124 people voting the othe
 
 ## What we found
 
-All estimates compare places that narrowly said yes with places that narrowly said no. Intervals are 95%. This section speaks of the study's own votes;
-what the votes collected afterwards say comes [after it](#what-the-extra-sources-say). The main tables are in
+Unless we say otherwise, estimates compare places that narrowly said yes with places that narrowly said no. This section speaks of the study's own
+votes; what the votes collected afterwards say comes [after it](#what-the-extra-sources-say). The main tables are in
 [`docs/results.md`](docs/results.md), and all of them in [`data/results/real/`](data/results/real/).
 
 **What did it buy?** In the year of the vote, a school district that narrowly passes a bond borrows 46% of a normal year's whole budget more than
@@ -42,15 +47,15 @@ the district's own taxes. Running costs, pupil numbers and pupils per teacher sh
 taxes by about 6% in the year after the vote (3% to 10%). Then the gap fades, because many losers get one later too. For cities, towns and
 counties we can say nothing: near the line their accounts even show taxes falling after a bond, which makes no sense.
 
-**Did home values change?** There is no clear effect of narrowly passing a new tax or bond on home values three years later: +0.2% (−0.4% to
-+1.1%). No year from five before the vote to eight after it shows a clear gap. School bonds alone give −0.6% (−2.0% to +0.8%), votes in cities,
-towns and villages alone +0.3% (−1.3% to +2.0%). With all votes together the study would have found a true effect of about 1.1% in four of five
-tries (we had expected 1.3%), with school bonds alone one of about 2%. Many losers win a later vote, so a narrow yes adds only about half a
-measure. Per extra measure won, the effect is +0.7% (−0.8% to +2.6%).
+**Did home values change?** There is no clear effect of narrowly passing a new tax or bond on home values three years later: +0.2% (−0.4% to +1.1%).
+No year from five before the vote to eight after it shows a clear gap. School bonds alone give −0.6% (−2.0% to +0.8%), votes in cities, towns and
+villages alone +0.3% (−1.3% to +2.0%). With all votes together the study would have found a true effect of about 1.1% in four of five tries (we had
+expected 1.3%), with school bonds alone one of about 2%. Many losers win a later vote, so a narrow yes adds only about half a tax or bond. Per extra
+tax or bond won, the effect is +0.7% (−0.8% to +2.6%).
 
 Of 42 other cuts of the data, two leave out zero, about as many as when a coin picks the winners: taxes alone (+1.1%, 0.1% to 2.4%) and Louisiana
-alone (+5.0%, 1.6% to 9.4%). We count neither as a finding. Measured against places of the same kind in the same county, taxes alone give +0.2%
-(−0.6% to +1.1%).
+alone (+5.0%, 1.6% to 9.4%). We count neither as a finding. Measured against places of the same kind in the same county, taxes alone give +0.2% (−0.6%
+to +1.1%) and Louisiana +4.5% (+1.1% to +8.5%).
 
 **Was it worth the money?** We cannot tell. The votes fit anything from a loss of $2.04 to a gain of $0.66 in home value per dollar of bonds,
 with a loss of $0.69 in the middle. If buyers know about the new tax and price it in fully, pure waste would show as a loss of $0.40 to $0.60,
@@ -58,8 +63,8 @@ and a project worth what residents pay as zero. The interval holds both. Measure
 (−$1.18 to +$0.84), and that cannot tell either. Home prices are a blunt tool here: a narrow yes brings new bonds worth only 1.2% of all homes,
 so wasting every dollar would lower prices by about half a percent.
 
-**Which services?** Schools, roads, police and fire, parks and libraries, general budgets: none stands out, on home values, new homes or
-population (14 comparisons, smallest q-value 0.78). Water, sewer and health projects had too few votes to test.
+**Which services?** Schools, roads, police and fire, parks and libraries, general budgets: none stands out, on home values, new homes or population
+(14 comparisons; even the clearest would be a false alarm in 78 of 100 such findings). Water, sewer and health projects had too few votes to test.
 
 **Does the town grow?** For cities, towns and counties we can also count new homes and people. Neither changes visibly: 0.4 fewer new homes a year per
 1,000 people (−1.4 to +0.3, where 5 is usual), and 0.1% fewer people after five years (−1.3% to +1.2%). By the rule of our plan these two numbers
@@ -85,7 +90,7 @@ money. That says −0.1% (−0.4% to +0.2%), but the test is too imprecise to te
 
 A harder test, added later, asks what a school bond does to a district's budget. The comparison with look-alike districts shows the borrowing and the
 building too, but comes out higher than the close votes on all eight things we measured. Part of that is because narrow losers win money in another
-vote more often than the look-alikes do. Only one gap is clear either way: state aid.
+vote more often than the look-alikes do. Only one gap is clear whether or not we allow for that: state aid.
 
 **Land use, open space, alcohol and yearly school budgets** were marked as side questions before any result was visible: they can give
 hints, not findings. None shows a clear effect. For
@@ -94,28 +99,48 @@ pupils per teacher, where 12.5 is usual.
 
 ## What the extra sources say
 
-While we made the study we had found 530 sources of local votes and other public data, and used 88 of them. Afterwards we went through all the others.
-[This table](docs/all_sources.md) says for each one what became of it: 76 more are used below, and 46 helped to check votes or labels. 155 are open
-but not used, nearly all because they hold nothing that this study needs. 105 are closed to programs, 39 need a person who signs up, pays or asks for
+So far we have found 530 sources of local votes and other public data. The study used 88 of them. Afterwards we went through all the others. [This
+table](docs/all_sources.md) says for each one what became of it: 76 more are used below, and 46 helped to check votes or labels. 155 are open but not
+used, nearly all because they hold nothing that this study needs. 105 are closed to programs, 39 need a person who signs up, pays or asks for
 permission, and 21 are gone.
 
 What to compute, and what decides, was [written down first](docs/extra_sources_plan.md). The study's own results were known by then, and they are
-unchanged. All tables are in [`docs/extra_sources.md`](docs/extra_sources.md).
+unchanged. The main tables are in [`docs/extra_sources.md`](docs/extra_sources.md), and all of them in
+[`data/results/extra/real/`](data/results/extra/real/).
 
 **Votes that the study had never used.** 33 new lists hold 8,955 votes on new taxes and bonds that are not in the study, 2,116 of them within five
-points of the line. On these votes alone, home values three years after a narrow yes are 3.0% lower (−5.2% to −1.5%). The gap to the study's own
-number is −3.2 points (−5.7 to −1.7) and leaves out zero. By the rule of our plan that means that the two sets disagree.
+points of the line. Nearly all were held in the same years as the study's, 1990 to 2026, but many come from states where the study has next to none,
+such as New Hampshire, Illinois and Iowa. On these votes alone, home values three years after a narrow yes are 3.0% lower (−5.2% to −1.5%). The gap to
+the study's own number is −3.2 points (−5.7 to −1.7) and leaves out zero. By the rule of our plan that means that the two sets disagree. The number
+rests on 1,430 close votes with known home values. It passes the five tests [named below](#how-far-to-trust-it), but with so few votes these notice
+only gross faults. For school bonds alone the two sets do not disagree: −1.0% (−4.2% to +1.9%) in the later votes and −0.6% (−2.0% to +0.8%) in the
+study's.
 
-We do not read this fall as an effect of the votes, for two reasons. *It sits right at the line.* Among the 289 votes within one point, winners did
-3.0% worse than losers. Among the 1,129 votes from one to five points the difference is +0.5% (−0.4% to +1.5%). A tax that lowers prices should lower
-them however close the vote was. *Homes next door.* By one of two indexes, homes in the rest of the county, where nobody had to pay the new tax, are
-lower too. And measured against them the place that voted shows no clear change in either index (−0.6%, −2.1% to +0.5%, and −1.2%, −3.0% to +0.3%).
+We do not read this fall as an effect of the votes, for two reasons. We looked for both only when the number was known. *It sits right at the line.*
+Among the 289 votes within one point, winners did 3.0% worse than losers. Among the 1,129 votes from one to five points the difference is +0.5% (−0.4%
+to +1.5%). The closest votes are the most like a coin toss, so that alone does not make the number wrong. But a tax that lowers prices should lower
+them however close the vote was. *Homes next door.* We have two indexes of home values, one of the Federal Housing Finance Agency (FHFA) and one of
+Zillow. By Zillow's, homes in the rest of the county, where the new tax is not charged, are lower too. And measured against them the place that voted
+shows no clear change in either index (−0.6%, −2.1% to +0.5%, and −1.2%, −3.0% to +0.3%).
 
-But we cannot explain the fall either. Two readers held the 60 votes that move the number most against their originals. In five something was wrong,
-though never the winner, and in 19 something could not be settled. Ten more such votes turned up beside them. Without all of these the number is still
-−2.0% (−3.8% to −0.8%). [A second program](replication/later_votes.py) that shares no code with ours gives the same number. Chance alone gives a
-number this far from zero about once in 2,000 tries. Only new votes can settle it: the plan names about 1,100 close votes of 2023 and 2024 whose three
-years are over at the end of 2027, and says what would count as a yes and as a no.
+But the fall does not go away. A fall of 1 or 2% would fit these checks too. We listed 17 ways to compute the number, and all of them give a fall. (In
+one, with Zillow's city index alone, the interval holds zero, so by our own bar the number is not firm.) Three of them give less than half as much,
+among them −1.4% (−3.3% to −0.3%) with the votes within nine points, as in the study, and −1.4% (−2.9% to −0.3%) against places of the same kind in
+the same county.
+
+And we cannot explain it. Two readers (AI agents) held the 60 votes that move the number most against their originals. In five something was wrong,
+and in 19 something could not be settled. No winner is known to be wrong, but in three of the 60 it is open who won. Ten more votes with such flaws
+turned up beside them. Without all of these the number is still −2.0% (−3.8% to −0.8%). That the later votes come from other places does not seem to
+be the reason: in the 98 counties with close votes of both sets the later ones give −3.2% (−6.2% to −1.0%) and the study's +1.3% (−0.8% to +3.8%). But
+when we compare only votes of the same state and year there is no clear difference, so a part may come from where and when winners and losers happened
+to vote. [A second program](replication/later_votes.py), which works from the same votes and home values and shares no code with ours, gives the same
+number. If the votes did nothing at all, one this far from zero would come up about once in 2,000 tries. (That is not the chance that the votes did
+nothing.)
+
+Only new votes can settle it. The plan fixes a test on votes whose three years are not over, so nobody can know the answer yet: 724 close votes up to
+the end of 2024, to be tried at the end of 2027, and 1,610 up to November 2026, at the end of 2029. It is a small test. A true fall of 3% would be
+confirmed in 21 of 100 tries the first time and in 42 the second. If home values do not fall at all, the test will speak against such a fall in 79 and
+98 of 100.
 
 **Did children learn more?** Not that we can see. In the four years after a narrowly passed school bond test scores are lower, by 0.11 of the usual
 spread between the districts of a state (−0.22 to −0.04). [Biasi, Lafortune and Schönholzer](https://docs.iza.org/dp16713.pdf) find them 0.04 higher.
@@ -123,39 +148,44 @@ We had not expected this, and it is not firm. It comes from small districts, and
 New passing marks in the states' tests do not explain it. Five to eight years after the vote there is no clear change (−0.02, −0.21 to +0.14).
 
 **Are the study's own lists right?** Mostly. For 15,625 of its votes we found a second record, made by someone else. The winner is the same in all but
-87, and of these the study was wrong in 19. We also looked up 268 close votes one by one. 23 votes in all are now known to name the wrong winner.
-Seven of them lie in Connecticut, in two towns whose charters ask for more than a majority. Slips are most likely right at the line, where one missing
-county or an early count is enough. The votes stay as they were, and [every mistake is listed](docs/deviations.md). With the second records put in,
-the main number moves by less than 0.1 points.
+87, and of these the study was wrong in 19. (For 9,337 of them the record came from a source that had already helped to mend our lists, so it could
+hardly show a mistake. Two of the 19 are among these.) We also looked up 268 close votes one by one, found out who had won in 162 of them, and the
+study was wrong in six. Counting each once, 23 votes are now known to name the wrong winner. Seven of them lie in Connecticut, in two towns whose
+charters ask for more than a majority. Slips are most likely right at the line, where one missing county or an early count is enough. The votes stay
+as they were, and [every wrong winner is listed](docs/deviations.md). With the second records put in, the main number moves by less than 0.1 points.
 
 **Police, alcohol, incomes and jobs.** After narrow votes on money for police we see no clear change in the number of officers (+1%, −7% to +8%), but
-this number failed one of our own tests and counts for nothing. After a place narrowly allowed the sale of alcohol there are too few votes to say
-anything on crime, and road crashes show no clear change. Neither do incomes, jobs and businesses after new taxes and bonds.
+this number failed one of our own tests and counts for nothing. Violent crimes come out 20% higher (5% to 43%). We do not read that as an effect
+either: it hangs on a few small places, and in places with at least 30 such crimes a year there is no clear change (+9%, −8% to +23%). After a place
+narrowly allowed the sale of alcohol there are too few votes to say anything on crime, and road crashes show no clear change. Neither do incomes, jobs
+and businesses after new taxes and bonds. Rents failed their own check, so they say nothing.
 
 **Rules that places chose without a vote.** Here nothing works like a coin toss. We compared places that had chosen a rule with up to three similar
 places of the same state that had not: cannabis shops, a refusal of small casinos, smoke-free bars, zoning for more homes, public internet networks
 and a four-day school week. None shows a clear difference in home values, new homes or test scores, whichever the plan had named. For ending parking
 requirements there were too few places. This is weaker evidence than a close vote.
 
-**Not yet.** The data of the published study lie in an archive that is closed over the holidays and comes back [step by step in the week of 4 January
-2027](https://support.dataverse.harvard.edu/status). Until then we cannot test on them whether [one district](#how-far-to-trust-it) makes their result
-as it does on our votes. Texas's own test scores would be the best new test of the lower scores, but the state's education agency asks for written
-permission first.
+**Not yet.** The data of the study by Biasi, Lafortune and Schönholzer lie in an archive that is closed over the holidays and comes back [step by step
+in the week of 4 January 2027](https://support.dataverse.harvard.edu/status). Until then we cannot test on them whether [one
+district](#how-far-to-trust-it) makes their result on home prices, as it does on our votes. Texas's own test scores would be the best new test of the
+lower scores, but the state's education agency asks for written permission first.
 
 ## How far to trust it
 
 - **Votes that we collected afterwards do not repeat the main number.** They give −3.0% where the study has +0.2%.
-  [Above](#what-the-extra-sources-say) stand two reasons not to read that as an effect. We looked for them only when the number was known, and
-  neither says where it comes from. So trust the study's "no clear effect on home prices" less than its own interval suggests, until new votes are
-  in.
+  [Above](#what-the-extra-sources-say) stand two reasons not to read that as an effect. We looked for them only when the number was known, and neither
+  says where it comes from. So trust the study's "no clear effect on home prices" less than its own interval suggests, until new votes are in.
 - **The rules came first.** The [plan](docs/analysis_plan.md) was committed before any vote was linked to an outcome. Until the code was final,
   every result was computed with a coin picking the winners. The words for each kind of result were fixed in that phase too. The headlines were
   written afterwards, and one that the plan had announced was dropped, because the votes could not carry it.
 - **Two things went wrong with that.** One reviewing agent saw eight real results too early. Those eight votes were then left out, because their
   counts turned out to be copies; putting them back does not change the result. And one rule of the plan, on new homes and population, was
   overlooked until the results were visible.
-- **Five tests for five main numbers.** Home values pass four and get a warning on one: twelve traits of the places differ slightly more than
-  chance usually allows (p = 0.049). New homes get three warnings, spending and local taxes of all places together one each, population none.
+- **Five tests for five main numbers.** They ask: are there as many wins as losses right at the line? Is the number known as often for winners as for
+  losers? Was anything different before the vote? Were winners and losers alike in many other traits? Does the number jump at made-up lines, where
+  nothing was decided? Home values pass four and get a warning on one: twelve traits of the places differ slightly more than chance usually allows (p
+  = 0.049). Chance alone does as much in about 5 of 100 tries. New homes get three warnings, spending and local taxes of all places together one each,
+  population none.
 - **The school building figure was not on that list.** It faced the five tests only after the results were visible. It passes three and gets a
   warning on the traits (p = 0.02). It fails the one on missing data (p = 0.003), and by our rule that makes a number "not credible". We keep it,
   because nearly all the missing accounts are those of the oldest and the newest votes. For the votes of 1993 to 2021, 99.7% have their accounts.
@@ -165,16 +195,20 @@ permission first.
   tables, so they do not check how those were made.
 - **An attempt to overturn it.** Another agent ran 382 versions of the main estimate ([`replication/versions/`](replication/versions/)). The
   middle one is +0.3%. Four leave out zero, fewer than when a coin picks the winners.
-- **A published study finds a gain, and on our data one district makes it.** [Biasi, Lafortune and Schönholzer](https://docs.iza.org/dp16713.pdf)
-  find home prices about 4% higher five to eight years after a narrow yes to a school bond, in 29 states (they write 7%, in percent of 1989
-  prices). Our votes say −1.0% (−3.0% to +0.8%). Their full method gives +4.8% (+1.2% to +8.4%) on our votes, but all of that comes from Los
-  Angeles, which holds a tenth of the weight because the method counts pupils. Without it the same method gives −1.0% (−2.9% to +0.9%). We have
-  not tested this on their data.
+- **A published study finds a gain, and on our data one district makes it.** [Biasi, Lafortune and Schönholzer](https://docs.iza.org/dp16713.pdf) find
+  home prices about 4% higher five to eight years after a narrow yes to a school bond, in 29 states (they write 7%, in percent of 1989 prices). Our
+  votes say −1.0% (−3.0% to +0.8%). Their full method gives +4.8% (+1.2% to +8.4%) on our votes, but all of that comes from Los Angeles, which holds a
+  tenth of the weight because the method counts pupils. Without it the same method gives −1.0% (−2.9% to +0.9%). We have not tested this on their
+  data. The two studies do not measure quite the same: their method leaves out losers that pass a bond in the next ten years, and our votes come from
+  13 of their 29 states. With a method that keeps those losers their own gain is smaller, and every yearly interval holds zero.
 - **We promised too much on value per dollar.** Trial runs with a coin picking the winners suggested that an effect of $0.63 would be visible.
   The real figure is about $1.90, because the coin had hidden how often losers win later.
-- **What it does not cover.** Votes won or lost by a landslide, states without a usable list, and whatever home prices do not show. Five states
-  (Ohio, California, Texas, Wisconsin and Michigan) hold 71% of the close votes, and school districts 65%. From eleven states the study has no close
-  vote. The extra sources have some from six of these: Alabama, Delaware, Indiana, Kansas, Missouri and West Virginia.
+- **Two things can hide an effect.** Home values often come for an area wider than the place that voted, and some votes that we count as new may be
+  renewals. Where at least 80% of the homes in the index are the place's own, the study's number is +0.2% (−0.8% to +1.4%), and with votes known to be
+  new it is +0.5% (−0.2% to +1.5%).
+- **What it does not cover.** Votes won or lost by a landslide, states without a usable list, and whatever home prices do not show. Five states (Ohio,
+  California, Texas, Wisconsin and Michigan) hold 71% of the close votes, and school districts 65%. From eleven states the study has no close vote.
+  The extra sources have some from six of these: Alabama, Delaware, Indiana, Kansas, Missouri and West Virginia.
 
 [`docs/deviations.md`](docs/deviations.md) has every change to the plan and everything that was decided or learned after the results were visible.
 
@@ -214,9 +248,9 @@ python -m closecalls.rebuild extra
 ```
 
 The downloads take about 11 GB on disk and a day or more, because the programs wait between requests. The other steps take about half an hour. A few
-sources need a file fetched by hand or no longer exist at their old address; their data cards say which. The step `results` makes the tables on the real
-votes, `docs/results.md`, `site/results.json` and `site/close_votes.csv`. The last step is for the extra sources and writes `docs/extra_sources.md`. It needs another
-11 GB or so and takes longer. The tables with a coin picking the winners, the calibration and
+sources need a file fetched by hand or no longer exist at their old address; their data cards say which. The step `results` makes the tables on the
+real votes, `docs/results.md`, `site/results.json` and `site/close_votes.csv`. The last step is for the extra sources and writes
+`docs/extra_sources.md`. It needs another 11 GB or so and takes longer. The tables with a coin picking the winners, the calibration and
 `docs/power.md` have their own commands, named at the top of each file in `src/closecalls/`.
 
 We used Python 3.13, pandas 3.0.5, numpy 2.5.3, scipy 1.18.1, statsmodels 0.15.0, pyarrow 27.0.0, duckdb 2.0.1, rdrobust 2.1.3 and rddensity 3.0.
@@ -231,15 +265,15 @@ the downloaded data are skipped. For the list of governments alone, run `python 
 The vote files come from official or openly published lists, credited in their data cards. Check each source's own terms before you pass its
 records on. The owner of this repository has not chosen a license for the code and the compiled files yet, so ask before you reuse them.
 
-Three lists of places that chose a rule come from others and are used with credit: smoke-free laws from the
-[American Nonsmokers' Rights Foundation](https://no-smoke.org/), parking rules from the [Parking Reform Network](https://parkingreform.org/resources/mandates-map/)
-(downloaded on 25 December 2026), and zoning rules from the [Zoning Reform Tracker](https://belonging.berkeley.edu/zoning-reform-tracker) of the Othering &
-Belonging Institute at UC Berkeley. Home values are those of [Zillow](https://www.zillow.com/research/data/) and the
-[Federal Housing Finance Agency](https://www.fhfa.gov/data/hpi/datasets). The data cards name all others.
+Three lists of places that chose a rule come from others and are used with credit: smoke-free laws from the [American Nonsmokers' Rights
+Foundation](https://no-smoke.org/), parking rules from the [Parking Reform Network](https://parkingreform.org/resources/mandates-map/) (downloaded on
+25 December 2026), and zoning rules from the [Zoning Reform Tracker](https://belonging.berkeley.edu/zoning-reform-tracker) of the Othering & Belonging
+Institute at UC Berkeley. Home values are those of [Zillow](https://www.zillow.com/research/data/) and the [Federal Housing Finance
+Agency](https://www.fhfa.gov/data/hpi/datasets). The data cards name all others.
 
 Six lists used in the analysis are not here, because their owners' terms do not clearly allow sharing (see [`docs/conduct.md`](docs/conduct.md)). They
-hold 2,916 of the study's 10,107 close votes, and all close votes of 18 states. Five of the extra lists are not here for the same reason. So the files here alone do not
-give our exact numbers.
+hold 2,916 of the study's 10,107 close votes, and all close votes of 18 states. Five of the extra lists are not here for the same reason. So the files
+here alone do not give our exact numbers.
 
 ## Who made this
 

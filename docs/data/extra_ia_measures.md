@@ -34,7 +34,7 @@ of the line, 29 within two. 38% of the taxes and bonds lost. 22 votes are refuse
 
 **What is missing.**
 - **School bonds of November 2025: some winners are missing, and no near losers.** A news site counted 43 districts: 18 passed, 15 had between 50% and 60%,
-  10 had less than half (Iowa Capital Dispatch, 8 November 2025). The list has 12, 15 and 9. Up to six of the missing winners can be close. So for that year the list
+  10 had less than half (Iowa Capital Dispatch, 8 November 2025). The list has 12, 16 and 9. Up to six of the missing winners can be close. So for that year the list
   shows too few winners just above the line. The study cannot follow votes of 2025 yet, so its numbers do not use them.
 - For 223 measures the question is not known, mostly because Linn, Scott, Clinton, Sioux and Plymouth counties refuse programs. 83% of them have more yes
   than no votes, against 70% passed in the list. Of the 19 that stand between 45% and 55%, 14 lost or tied.

@@ -34,9 +34,10 @@ TERMS = ("ecode360.com", "codepublishing.com", "municipal.codes", "scribd.com", 
          "nbc4i.com", "fox8.com", "wdtn.com", "wtrf.com", "wktn.com", "wjer.com", "mankatofreepress.com", "ksl.com", "dayton247now.com", "boardbook.org",
          "midcountymemo.com", "starlocalmedia.com", "kxii.com", "vindy.com", "fox7austin.com",
          "michigan.gov", "brookings.edu", "libertycountyflsoe.gov", "votecalhounfl.gov",           # nbc4i.com to dayton247now.com refuse to show theirs
+         "sos.mn.gov", "sos.state.mn.us", "mprnews.org",                                           # Minnesota's Secretary of State forbids scraping, on all its hosts
          "tea.texas.gov")                                                                          # Texas's education agency asks for written permission before any use
 # Hosts of files that have no terms page of their own. For all others terms() looks for the terms first.
-FILES = re.compile(r"(^|\.)(archive\.org|clarityelections\.com|commoncrawl\.org|wikipedia\.org|googleapis\.com|amazonaws\.com|windows\.net|quartexcollections\.com|finalsite\.net|cloudfront\.net|arcgis\.com|electionsfl\.org)$")
+FILES = re.compile(r"(^|\.)(archive\.org|clarityelections\.com|commoncrawl\.org|wikipedia\.org|googleapis\.com|amazonaws\.com|windows\.net|quartexcollections\.com|finalsite\.net|cloudfront\.net|arcgis\.com|electionsfl\.org|cms\w*\.revize\.com)$")
 PUBLIC = re.compile(r"\.(gov|edu|mil|us)(:443)?$")                                    # public bodies: their records are open by law, but the state of Michigan's terms still keep programs out
 LINK = re.compile(r"terms.{0,3}(of|and|&|use|service|condition)|/terms|user.?agreement|visitor.?agreement|\btos\b|conditions of use|legal notice|disclaimer|/policies\b|\b(web ?site|site|web|internet|state) polic(y|ies)", re.I)
 NO_LINK = re.compile(r"midterm|employ|advertis|/news/|/article|google\.com|column\.us|javascript:|mailto:|\b(x|twitter|facebook|instagram|youtube|linkedin|tiktok|pinterest)\.com|\.(pdf|docx?)$", re.I)
@@ -124,7 +125,7 @@ def rules(host: str) -> tuple[list, str]:
 def _by_rules(url: str) -> tuple[bool, float, str]:
     """(may we?, seconds between requests, why) by the list above and by the robots file, before anybody has looked for terms."""
     u = urlsplit(url)
-    if any(f".{u.netloc}".endswith(f".{name}") for name in TERMS):
+    if any(f".{u.hostname}".endswith(f".{name}") for name in TERMS):
         return False, PAUSE, f"the terms of {u.netloc} keep programs out"
     groups, state = rules(u.netloc)
     if state.startswith("no answer"):

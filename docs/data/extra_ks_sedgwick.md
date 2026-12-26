@@ -6,6 +6,7 @@ votes on how a city or school board is elected, and a few township questions.
 **Where.** The county election office has a page for each election since 2000, https://www.sedgwickcounty.org/elections/election-results/. Until 2019
 the counts are in the page itself. Since then the page links to the official summary. The county's notices of election give the words of the questions
 of 2024 to 2026.
+Read by `src/closecalls/extra/ks_sedgwick.py`. The list is `data/extra/votes/ks_sedgwick.csv.gz`.
 
 **Threshold.** More than half. For sales taxes the law asks for "a majority of the electors of the city voting thereon" (K.S.A. 12-187, as a web
 search quotes it from [a bill of 2021](https://www.kslegislature.gov/li_2022/b2021_22/measures/documents/sb21_enrolled.pdf)). The state's site for its laws turns
