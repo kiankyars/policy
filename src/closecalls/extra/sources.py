@@ -34,7 +34,7 @@ LISTS = {                                           # source: (rank, name for th
     "mo_st_charles": (1, "Missouri, St. Charles County"),
     "mo_more_counties": (1, "Missouri, Jefferson and Cass counties"),
     "ut_counties": (1, "Utah, three counties"),
-    "or_more_counties": (1, "Oregon, two more counties"),
+    "or_more_counties": (1, "Oregon, three more counties"),
     "or_cities": (2, "Oregon, list of the cities' league"),
     "az_stifel": (3, "Arizona, list of a bank"),
     "ca_santa_cruz": (2, "California, a library's list for Santa Cruz County"),

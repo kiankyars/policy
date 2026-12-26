@@ -2,7 +2,7 @@
 
     get(url, out)          a file, once; a file that is already there is not asked for again, and a site that has said no is left alone
     allowed(url)           what the rules and the terms say, without asking for the page
-    terms(host)            what a private site's terms say about programs, looked for once
+    terms(host)            what a site's terms say about programs, looked for once
 
 Every request is written to data/raw/extra/requests.tsv. The rules are those of robots.txt (RFC 9309) for every program ("*")
 and for Claude-User, the name under which Claude reads a page for a person. A site that turns away only the crawlers that
@@ -33,14 +33,16 @@ TERMS = ("ecode360.com", "codepublishing.com", "municipal.codes", "scribd.com", 
          "13abc.com", "cleveland19.com", "fox19.com", "wlwt.com", "lansingcitypulse.com", "nuggetnews.com", "iheart.com",
          "nbc4i.com", "fox8.com", "wdtn.com", "wtrf.com", "wktn.com", "wjer.com", "mankatofreepress.com", "ksl.com", "dayton247now.com", "boardbook.org",
          "midcountymemo.com", "starlocalmedia.com", "kxii.com", "vindy.com", "fox7austin.com",
-         "michigan.gov")           # nbc4i.com to dayton247now.com refuse to show theirs
-# Public bodies, whose records are open by law, and hosts of files that have no terms page of their own. For all others terms() looks for the terms first.
+         "michigan.gov", "brookings.edu", "libertycountyflsoe.gov", "votecalhounfl.gov")           # nbc4i.com to dayton247now.com refuse to show theirs
+# Hosts of files that have no terms page of their own. For all others terms() looks for the terms first.
 FILES = re.compile(r"(^|\.)(archive\.org|clarityelections\.com|commoncrawl\.org|wikipedia\.org|googleapis\.com|amazonaws\.com|windows\.net|quartexcollections\.com|finalsite\.net|cloudfront\.net|arcgis\.com|electionsfl\.org)$")
-PUBLIC = re.compile(r"\.(gov|edu|mil|us)(:443)?$")
+PUBLIC = re.compile(r"\.(gov|edu|mil|us)(:443)?$")                                    # public bodies: their records are open by law, but the state of Michigan's terms still keep programs out
+LINK = re.compile(r"terms.{0,3}(of|and|&|use|service|condition)|/terms|user.?agreement|visitor.?agreement|\btos\b|conditions of use|legal notice|disclaimer|/policies\b|\b(web ?site|site|web|internet|state) polic(y|ies)", re.I)
+NO_LINK = re.compile(r"midterm|employ|advertis|/news/|/article|google\.com|column\.us|javascript:|mailto:|\b(x|twitter|facebook|instagram|youtube|linkedin|tiktok|pinterest)\.com|\.(pdf|docx?)$", re.I)
 BAN = re.compile(r"""\b(software|any|use|using|or|other|by)\s+(web\s+|software\s+|automated\s+)?["\u201c\u2018']?(robots?|bots?|spiders?|scrapers?|crawlers?|rover)\b|automated\s+(means|device|process|system|script|agent|quer|access|tool|program|software|data|collection)
-                     |automatic\s+(device|means|process|program)|(screen|data|database|web).?["\u201d]?\s?scrap|(may|will|shall|must)\s+not\s+(\w+\s+){0,4}scrape|\bscrap(es|ing),|caching,\s+scraping|spidering
+                     |automatic\s+(device|means|process|program)|(screen|data|database|web).?["\u201d]?\s?scrap(e|ing)|(may|will|shall|must)\s+not\s+(\w+\s+){0,4}scrape|\bscrap(es|ing),|caching,\s+scraping|spidering
                      |data\s+mining,\s+(data\s+gathering|robots|scraping|or\s+similar)|mining,\s+scraping|systematic(ally)?\s+(retriev|collect|download|copy)|(extract|scrape),\s+(scrape|harvest)""", re.I | re.X)
-NOT_US = re.compile(r"password|votes?/ratings|digital engines|machine-readable instructions|add friends|vot(e|ing) by", re.I)      # sentences on something else
+NOT_US = re.compile(r"password|votes?/ratings|digital engines|machine-readable instructions|add friends|vot(e|ing) by|systems? of records|telephone dialing|collection policy", re.I)      # sentences on something else
 SHUT = "*" * 1000                                 # "do not give this to an AI" (Content-Signal: ai-input=no) outweighs any "Allow: /" beside it
 PAUSE = 2.0                                       # seconds between two requests to one host, unless its rules ask for more
 REST = 60.0                                       # and after "too many requests" or "busy"
@@ -145,22 +147,23 @@ def ban(words: str) -> str:
 
 
 def terms(host: str, pause: float = PAUSE) -> tuple[str, str]:
-    """("open" or "closed", why): what a private site's terms say about programs. They are looked for once, behind the links of its home page, before anything else is taken.
-    A site that does not let us read its home page or its terms counts as closed; one that links to no terms, as open."""
+    """("open" or "closed", why): what a site's terms say about programs. They are looked for once, behind the links of its home page, before anything else is taken.
+    A site that does not let us read its home page or its terms counts as closed; one that links to no terms, as open. A public body's bare file server may have no home page to show."""
     name = host.removeprefix("www.")
     f = DIR / "_terms" / f"{name}.txt"
-    if PUBLIC.search(host) or FILES.search(host):
-        return "open", "a public body or a host of files"
+    if FILES.search(host):
+        return "open", "a host of files"
     if not f.exists():
         f.parent.mkdir(parents=True, exist_ok=True)
         verdict, page = ("open", "no link to terms found"), f.with_suffix(f".{os.getpid()}.html")
         code, _ = _ask(f"https://{host}/", page, pause=pause, seconds=40)
         home = page.read_text(encoding="utf-8", errors="replace") if page.exists() else ""
-        if code in (401, 403, 429) or CHECK.search(home[:60_000]) and len(_words(home)) < 3000:
+        if code in (401, 403, 429) and not PUBLIC.search(host) or CHECK.search(home[:60_000]) and len(_words(home)) < 3000:
             verdict = "closed", f"the home page is refused ({code})"
         links = [urljoin(f"https://{host}/", html.unescape(a)).split("#")[0] for a, b in re.findall(r"""(?is)<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", home)
-                 if re.search(r"terms.{0,3}(of|and|&|use|service|condition)|/terms|user.?agreement|visitor.?agreement|\btos\b|conditions of use|legal notice", a + " " + b, re.I) and not re.search(r"midterm|employ|advertis|/news/|/article|google\.com|column\.us|javascript:|mailto:|\b(x|twitter|facebook|instagram|youtube|linkedin|tiktok|pinterest)\.com", a, re.I)]
-        for u in list(dict.fromkeys(links))[:2]:
+                 if LINK.search(a + " " + b) and not NO_LINK.search(a)]
+        links.sort(key=lambda u: "terms" not in u.lower())                                      # "terms" before "disclaimer" and "policies"
+        for u in list(dict.fromkeys(links))[:3]:
             code, _ = _ask(u, page, pause=pause, seconds=40)
             words = _words(page.read_text(encoding="utf-8", errors="replace")) if page.exists() else ""
             if code in (401, 403, 429):
