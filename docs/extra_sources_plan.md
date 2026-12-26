@@ -297,3 +297,10 @@ goes with them is in the same commit.
 - **The words of the report** could contradict their own tables in a few cases: a rule with a clear difference that its own check does not support, a change after a vote that was there before it,
   casinos for which there is no number. These cases now have words of their own.
 - **The five tests notice only gross faults** when votes are few. With 700 votes they catch a jump as large as the whole spread between places in 3 of 10 tries. The report says so.
+
+**Settled after a second agent had read every list of rules again** (4d), still before any of them was set beside an outcome.
+
+- **Two places that the lists miss** are nobody's look-alike: St. Paul, Minnesota, opened a part of the city to second homes in 2016, and Upton, Kentucky, lies in a county with a smoke-free law.
+- **Seventeen places that once had a public network** and sold it, or are missing from the map for another reason, are on neither side.
+- **Zoning is shown once more without California, Oregon and Washington,** whose own laws opened zoning in all their cities.
+- **What nothing is drawn from:** the smaller parking reforms. For 243 of the 420 with a day, no text backs that day.

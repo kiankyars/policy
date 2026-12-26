@@ -9,6 +9,7 @@ smoke_free,CA,Ventura,M0665042,official name: San Buenaventura; the county has a
 public_broadband,CA,Hermosa,M0633364,"Hermosa Beach, by the map point"
 parking,CT,Stonington,M0973770,"the rule is the town's (Downtown Pawcatuck, stonington-ct.gov); the residents printed are the borough's"
 smoke_free|parking|zoning_reform,DC,Washington,M1150000,the district has one government
+public_broadband,CT,Groton,M0934180,"the city: Thames Valley Communications was its own, not the town's"
 public_broadband,DC,"Washington, D.C.",M1150000,the district has one government
 public_broadband,FL,Ocean Breeze Park,M1250875,Ocean Breeze dropped the word Park; same place code
 parking,GA,Athens-Clarke County,M1303436,city and county in one

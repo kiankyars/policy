@@ -20,12 +20,13 @@ zoning_reform. The Othering and Belonging Institute's tracker has one row per re
 public_broadband. The Institute for Local Self-Reliance's map names communities with a public network, not owners. A network of one place is taken
   to be its own if the map calls it municipal. Who owns a network that serves several places was settled one by one. The year is that in which the
   network connected its first resident. The institute's page of terms turned the program away and no license was seen, so the list stays private.
+  The map leaves out networks that were sold. The places we know of are added with adopted = 0: they are no examples of a place without a network.
 below_market_homes. The host of the Grounded Solutions Network's map answers "forbidden" when asked for its robots file, which web.get reads as a no.
   The list was not collected and there is no reader for it here.
 
 Names are linked by the list's own word for the kind of place, its county, its point on the map and its residents, in this order. What stays unclear has
-no gov_id, and `linked_by` says why. Four small files beside this module hold what was settled by hand, with the reason: _names, _parking, _zoning and
-_networks.
+no gov_id, and `linked_by` says why. Five small files beside this module hold what was settled by hand, with the reason: _names, _parking, _zoning,
+_networks and _sold.
 """
 from __future__ import annotations
 
@@ -420,8 +421,17 @@ def public_broadband() -> pd.DataFrame:
     t["serves_homes"] = t["business_model"].str.contains("Retail - Residential").astype(int)
     for c in ("people", "lat", "lon"):
         t[c] = pd.to_numeric(t[c].str.replace(",", ""))
+    t = pd.concat([t, sold()], ignore_index=True)
     t = link("public_broadband", t, t["name"].str.contains(r"^(?!Port of ).* (?:County|Parish)$"))
     return pd.concat([t, tribes(sheets)], ignore_index=True)
+
+
+def sold() -> pd.DataFrame:
+    """Places that had a network of their own and are not on the map, most because they sold it."""
+    t = pd.read_csv(HERE + "_sold.csv", dtype=str)
+    t[["name", "state"]] = t["place"].str.extract(r"^(.*), (.*?)$")
+    return t.assign(state=t["state"].map(STATE), adopted=0, date="", date_kind="none", detail="had a public network that is not on the map: " + t["why"],
+                    network="", network_kind="", business_model="", first_year="", owner="other", whole_place=0, serves_homes=0, source_ref=t["source"])
 
 
 def tribes(sheets: dict) -> pd.DataFrame:

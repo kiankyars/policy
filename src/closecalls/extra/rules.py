@@ -24,7 +24,7 @@ from __future__ import annotations
 import argparse
 import re
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
@@ -44,6 +44,10 @@ FOLDERS = [ROOT / "data" / "extra" / "rules", PRIVATE / "rules"]
 CELL = ["state", "gov_type", "date"]
 UNSURE = "has a shop with this town as its place"        # New Jersey: refused by one of the state's lists, but another one has a shop there. On neither side.
 CHARGERS = "only for chargers of electric cars"          # asked of every town by New Jersey's law. No reform of parking, but the town is nobody's look-alike.
+HIDDEN = {                                               # had the rule or a part of it, though the list does not say so: nobody's look-alike
+    "zoning_reform": {"M2758000"},                       # St. Paul, Minnesota, allowed a second home on a lot in a part of the city in 2016
+    "smoke_free": {"M2178672"},                          # Upton, Kentucky, is named in the law of Hardin County, but the Census Bureau files it under Larue County
+}
 
 
 @dataclass
@@ -74,6 +78,7 @@ class Rule:
     rest: str = "smaller reforms"                 # what the others are called
     listed: bool = False                          # the list names every place of the state, yes or no
     says_no: tuple[str, ...] = ()                 # answers in the list that are a real no, so that the place may be a look-alike
+    state_law: dict[str, str] = field(default_factory=dict)      # states whose own law brought a like rule to all their cities; shown once more without them
 
 
 RULES = {
@@ -81,7 +86,8 @@ RULES = {
     "casino_refused": Rule("A small casino refused", [HOME3, HOME5], listed=True),
     "smoke_free": Rule("Bars and restaurants smoke-free", [HOME3, SHOPS]),
     "parking": Rule("No parking spaces required", [HOMES, HOME3], pick="full"),
-    "zoning_reform": Rule("Zoning opened for more homes", [HOMES, HOME3], says_no=("refused", "not decided")),
+    "zoning_reform": Rule("Zoning opened for more homes", [HOMES, HOME3], says_no=("refused", "not decided"),
+                          state_law={"CA": "California", "OR": "Oregon", "WA": "Washington"}),
     "public_broadband": Rule("A public broadband network", [HOME3, JOBS], pick="serves_homes", rest="networks that serve no homes"),
     "four_day_week": Rule("School four days a week", [SCORES, HOME3], kinds=("school_district",), listed=True),
 }
@@ -149,7 +155,7 @@ def candidates(rule: str, t: pd.DataFrame) -> pd.DataFrame:
     others = d[["state", "gov_type", "date"]].drop_duplicates().merge(g, on=["state", "gov_type"])
     a_no = known["answer"].isin(r.says_no) if r.says_no else pd.Series(False, index=known.index)
     partly = set() if r.listed else set(known.loc[known["adopted"].ne(1) & ~a_no, "gov_id"])
-    others = others[~others["gov_id"].isin(set(any_rule.index[any_rule["undated"]]) | partly)]
+    others = others[~others["gov_id"].isin(set(any_rule.index[any_rule["undated"]]) | partly | HIDDEN.get(rule, set()))]
     since = others["gov_id"].map(any_rule["since"])                                      # the first rule of any size, also one that came with the state's law
     others["free_years"] = ((since - others["date"]).dt.days / 365.25).fillna(99.0)      # years until the place takes up the rule itself
     others = others[others["free_years"] > 2.9]
@@ -240,6 +246,9 @@ def one_rule(key: str, blind: bool, seed: int) -> list[dict]:
     groups = [("", q[(q["adopted"] == 0) | q["strict"]])]
     if r.pick:
         groups.append((r.rest, q[(q["adopted"] == 0) | ~q["strict"]]))
+    if r.state_law:
+        *first, last = r.state_law.values()
+        groups.append((f"without {', '.join(first)} and {last}", q[~q["state"].isin(r.state_law)]))
     if r.by_state:
         groups += [(s, q[q["state"].eq(s)]) for s in sorted(q["state"].unique())]
     return [dict(rule=key, name=r.name, who=who, outcome=o.name, decides=i == 0 and who == "", **compare(d, o, seed if blind else None)) for who, d in groups for i, o in enumerate(r.outcomes)]

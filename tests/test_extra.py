@@ -303,6 +303,9 @@ def test_who_can_be_a_look_alike(monkeypatch):
     monkeypatch.setitem(rules.RULES, "parking", replace(rules.RULES["parking"], says_no=("refused",)))
     said = lambda what: set(rules.candidates("parking", t.assign(answer=what)).query("adopted == 0")["gov_id"])
     assert e in said("refused") and e not in said("a plan")     # turned it down: a real no; only planned it: neither
+    assert other in said("refused")
+    monkeypatch.setitem(rules.HIDDEN, "parking", {other})
+    assert other not in said("refused")                         # known to have a part of the rule, though the list does not say so
 
 
 def test_dealing_the_rule_out_anew_keeps_the_numbers():

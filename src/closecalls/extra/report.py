@@ -220,11 +220,15 @@ def rules_part(read) -> list[str]:
             "There is no coin flip here. Places that took up a rule are compared with up to three places of the same state and kind that did not, and that had a similar size, similar home values and a similar trend. "
             "In this study that method gave the same answer as close votes only on an easy test. So nothing here is a finding. The intervals let all places of a county move together, because neighbors share a housing market. "
             "In trials on made-up lists they left out zero in 7 or 8 of 100 cases instead of 5, and in 13 for New Jersey alone, which has only 21 counties.", "",
+            "What a \"no\" means differs. For cannabis shops, casinos and the school week a state's list names every place. For smoke-free bars, parking, zoning and public networks "
+            "the lists name only places that have the rule. The others are places *not known* to have it, and some of them may. That pulls a difference toward zero.", "",
             rules_words(t, say), "",
             table(main, ["Rule", "What was measured", "Difference and 95% interval", "The same before the rule (should be zero)", "Smallest difference it could see", "Places with a look-alike", "q-value", "Reading"]), "",
             casino_words(casino, say(casino)), "",
             "How much the look-alikes matter: the same number when all places of the state and kind are compared.", "",
-            table(plain, ["Rule", "Next to look-alikes", "Next to all others"]), "", "Also computed. Rows on the same rule share many of their look-alikes, so they are not separate pieces of evidence:", "",
+            table(plain, ["Rule", "Next to look-alikes", "Next to all others"]), "", "Also computed. Rows on the same rule share many of their look-alikes, so they are not separate pieces of evidence. The smaller parking reforms say little: for more than half of them no text backs "
+            "the day on the list. For cannabis shops the day is the deadline that the law set, not the opening of a shop. California, Oregon and Washington opened zoning in all their cities by laws of their own, so zoning "
+            "is shown once more without them:", "",
             table(rest, ["Rule", "What was measured", "Difference and 95% interval", "The same before the rule (should be zero)", "Places with a look-alike"]), ""]
 
 

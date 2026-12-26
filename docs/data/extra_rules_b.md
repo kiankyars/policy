@@ -4,7 +4,7 @@ These lists name places that did something. Each is kept by a group that is in f
 
 `adopted` is 1 where the place has the rule. It is 0 where the place is on the list for less, or for something else. `date` is the day of the rule. `date_kind` says whether that is the place's own day or whether only the year is known. In that case the date is 1 July. A place that has the rule since an unknown day has `adopted` = 1 and an empty date. `ended` is the year in which the rule was given up. `detail` says in a few words what was adopted. `gov_id` is empty where we could not say for certain which government a name means, and `linked_by` says how we knew it or why we did not.
 
-`src/closecalls/extra/rules_lists_b.py` downloads and builds all files. All sources were downloaded on 25 December 2026. Four small tables stand beside the module and hold what was settled by hand, with the reason: `rules_lists_b_names.csv` (64 names), `_parking.csv` (32 reforms), `_zoning.csv` (58 reforms) and `_networks.csv` (64 networks).
+`src/closecalls/extra/rules_lists_b.py` downloads and builds all files. All sources were downloaded on 25 December 2026. Five small tables stand beside the module and hold what was settled by hand, with the reason: `rules_lists_b_names.csv` (65 names), `_parking.csv` (32 reforms), `_zoning.csv` (58 reforms), `_networks.csv` (64 networks) and `_sold.csv` (17 places that had a public network).
 
 Names are linked by what the list itself prints: the word for the kind of place, the county, the point on the map, the number of residents. In 13 states a city and a township often share a name. There the lists write "Township" or "Town of" when they mean one, so a bare name is the city, village or borough.
 
@@ -72,7 +72,7 @@ Places with a date, by year of adoption:
 - The network gives the same data a second time as plain tables. We compared every row with them: place, day, area, uses, conditions. The only differences are 17 of our corrections by hand and the three places in the territories.
 - 40 rows drawn by lot and 22 places that are easy to get wrong were read beside the network's own description. All were right but for one thing. Yukon (Oklahoma) gave its reform up in 2017, and we had missed that. It is in now.
 - The network marks 126 places as having no parking rule left. 125 of them have `full` = 1. The last one, Washington County in Oregon, ended the rule only near the cities. Another 184 places have `full` = 1 without the network's mark. For 181 of them the list says that no parking is required, but not that it ever was. Two never had the rule (Ward in Arkansas and Muir in Michigan). In Central Falls the rules came back.
-- All 126 full removals that had a day were read a second time beside the network's texts and sources. For 34 of them these do not name the month. We looked for the day in city codes and in the news. Seven days were wrong. Five are put right: Dover (New Hampshire, 17 November 2015, not January 2020), Hudson (New York, 18 June 2019), Emeryville (California, 21 May 2020), Gastonia (North Carolina, 18 May 2021) and Portsmouth (Ohio, 12 December 2022). Gilman (Wisconsin) and Chattahoochee Hills (Georgia) have no day any more, because nobody says since when they go without the rule. For three we found nothing that backs the day: Thompson (Connecticut), Jackson (Tennessee) and Northfield (Minnesota).
+- All 126 full removals that had a day were read a second time beside the network's texts and sources. For 34 of them these do not name the month. We looked up 23 of these in city codes and in the news. The other 11 are well-known reforms, such as those of Buffalo, San Francisco and Minneapolis, and we kept their days. Seven days were wrong. Five are put right: Dover (New Hampshire, 17 November 2015, not January 2020), Hudson (New York, 18 June 2019), Emeryville (California, 21 May 2020), Gastonia (North Carolina, 18 May 2021) and Portsmouth (Ohio, 12 December 2022). Gilman (Wisconsin) and Chattahoochee Hills (Georgia) have no day any more, because nobody says since when they go without the rule. For three we found nothing that backs the day: Thompson (Connecticut), Jackson (Tennessee) and Northfield (Minnesota).
 - The zoning tracker below has the day of 18 of the same removals. Ten days are the same, five differ by one to eleven days. Three differ by five months to a year: South Bend, Canandaigua and Gainesville. There the day in this list is right, by the town's code or by reports of the time.
 - For each link we compared the point on the map and the residents. 32 places lie far from their point and 22 have other numbers of residents. In no case both.
 
@@ -81,6 +81,7 @@ Places with a date, by year of adoption:
 - 186 of the 310 full rows have no date. Most are small places that may never have had such a rule. Half have fewer than 1,200 residents, and at least 53 have no zoning at all.
 
 **What to watch.**
+- Who is missing. The map names 85% of the cities above 100,000 residents, 61 to 66% of those from 10,000 to 100,000, 26% of those from 1,000 to 2,500 and 7% of the smaller ones. Nobody says why a place is missing. So a city that is not on the list is not a sure example of one that kept the rule.
 - States push. The list has rows for nine states with a law of their own on parking (`kind` = state). Oregon told 61 cities in 2022 to drop such rules near public transport, and more later. 25 of the 123 places with a dated full removal are in Oregon.
 - 88 dated cuts only let chargers for electric cars count as parking spaces. 86 of them are in New Jersey, where a law of 2021 asked this of every town, as far as we know. `detail` says "only for chargers of electric cars". For 85 of the 548 places in the table above this is the first dated reform. They say little about a choice of the town.
 - Four places had a smaller reform with a date before the full one: Champaign, Granite Quarry, Port Townsend and Toledo. 122 places have both a reform with a date and one without, so the dated one may not be the first.
@@ -119,6 +120,9 @@ Two ended in 2023. Austin's rule on homes in business areas was declared invalid
 
 **What to watch.**
 - The institute's day is the one on which a reform was registered as approved. That can be the day of the vote or a later one. In five rows the text gives an earlier day of approval, or the only one, and we took it: Austin (1 December 2022), San Antonio, Grand Rapids (2024), Albuquerque (2026) and Pittsburgh. The table still calls Pittsburgh's reform undecided, but its text says that it was approved on 27 October 2026.
+- In a few cases the day is the one on which the rule began: Washington (6 September 2016), Durham, Charlottesville, Salt Lake City (2024) and Tacoma (2025).
+- Many rules widen an older one. The tracker's own words say so for at least 20 of the 89 places. St. Paul, for example, has its first row in 2022, but allowed second homes in a part of the city in 2016 and everywhere in 2018. So the first row is not always the first step.
+- States acted too. California let every owner of a house add a small second home from 2017. Oregon made cities of 10,000 or more allow two homes on a lot by 30 June 2021, and more by 30 June 2022 in cities above 25,000 and around Portland. Washington has asked cities above 20,000 since 1993 for rules that allow second homes. In these three states a city that is not on the list may well have a like rule. 18 of the 60 places with a first rule until 2022 are there.
 - Plans count as 0. Where a rule followed, it often has a row of its own, as in Minneapolis, Charlotte, Charlottesville and Oakland.
 - Only `answer` = refused or not decided is a no. A place with a plan or another reform should not serve as an example of one that did nothing.
 - Some rules cover the whole place, others a small part of it. Spokane's (2022) was for one year at first. Tucson's (2021) ends in late 2026 unless it is extended.
@@ -131,16 +135,16 @@ Two ended in 2023. Austin's rule on homes in business areas was declared invalid
 
 **Where.** `data/interim/extra/rules/public_broadband.csv.gz`, not shared (see Terms). From the file behind [the map](https://communitynetworks.org/content/community-network-map) of the Institute for Local Self-Reliance, last updated on 27 November 2026.
 
-**Result.** 938 rows. 849 are communities on the map, eight are owners that the map does not name, 81 are networks of tribes. Seven Canadian communities were left out.
+**Result.** 955 rows. 849 are communities on the map, eight are owners that the map does not name, 81 are networks of tribes, and 17 are places that had a network which is not on the map. Seven Canadian communities were left out.
 
 | `owner` | Rows | `adopted` | With a year |
 |---|---|---|---|
 | own | 352 | 1 | 283 |
 | shared with other places | 46 | 1 | 46 |
 | joined later | 10 | 1 | 0 |
-| other | 530 | 0 | |
+| other | 547 | 0 | |
 
-The 530 are served by the network of another place or body (224), a utility district (74), a union of towns (71), a non-profit (51), a cooperative (29) or belong to a tribe (81). 767 rows are linked. The map gives no state for the tribes. 87 communities have no government of their own. Three names stay open: "Clearview" in Utah (probably Clearfield, which has its own row), "Lancaster" in Virginia (the network is probably that of Lancaster, Pennsylvania) and "Springfield" in Ohio.
+Of the 547, 530 are served by the network of another place or body (224), a utility district (74), a union of towns (71), a non-profit (51), a cooperative (29) or belong to a tribe (81). 784 rows are linked. The map gives no state for the tribes. 87 communities have no government of their own. Three names stay open: "Clearview" in Utah (probably Clearfield, which has its own row), "Lancaster" in Virginia (the network is probably that of Lancaster, Pennsylvania) and "Springfield" in Ohio.
 
 **Checks.**
 - The institute speaks of 400 municipal networks, more than 700 communities and more than 200 that are fully covered. With Canada the file has 404, 705 and 217.
@@ -148,13 +152,15 @@ The 530 are served by the network of another place or body (224), a utility dist
 - The file prints a census code for the place. 472 codes are the same as ours. 296 are damaged or empty. 44 are others: most mean the village inside a New England town, the rest are slips.
 - For each link we compared the point on the map and the residents. 19 places lie far from their point and 41 have other numbers of residents. In no case both.
 
-**What is missing.** 79 of the 408 rows with `adopted` = 1 have no year. For 60 the file has none, for nine it prints only "########", and ten cities joined Utah's network UTOPIA after its first years, we do not know when. The map says nothing about networks that were sold or closed.
+**What is missing.** 79 of the 408 rows with `adopted` = 1 have no year. For 60 the file has none, for nine it prints only "########", and ten cities joined Utah's network UTOPIA after its first years, we do not know when. The map says nothing about networks that were sold or closed. We know of 17 such places from news reports and the like, among them Provo (Utah), Alameda (California), Opelika (Alabama) and Bristol (Virginia). They are on the list with `adopted` = 0, so that nobody takes them for places without a network. There must be more.
 
 **What to watch.**
 - The map shows who is served, not who owns. We settled 64 networks one by one: by the name, by the network's own page, by a report of Utah's auditor, or because only one place on it has an electric company of its own. For 16 networks we found no page that says it and went by what we know. `detail` then says "as far as we know". This concerns 16 rows with `adopted` = 1.
 - A network of one place counts as its own if the map calls it municipal. The one in Bozeman (Montana) may belong to a non-profit.
 - For 124 of the 408 the map names no service to homes (`serves_homes` = 0). They link public buildings, serve businesses or lease lines to companies. 91 of them have a year all the same.
 - The year is that of the whole network. A part of the town, or a partner, may have waited longer.
+- The year may also be that of the founding. In all 331 rows that have both years, "first resident connected" and "established" are the same. For old cable companies it is the start of cable television, as in Williamstown (1984) and Glasgow (1988) in Kentucky.
+- The map has only networks that are there today. So a comparison speaks about networks that lasted, not about all that were built.
 
 **Terms.** The institute's page of terms turned our program away, so we could not read it. We saw no license on its other pages. So the list is not shared. The server asks for 20 seconds between requests. One request gave the whole file. We made it before we tried the page of terms.
 
