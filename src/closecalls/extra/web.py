@@ -31,7 +31,7 @@ TERMS = ("ecode360.com", "codepublishing.com", "municipal.codes", "scribd.com", 
          "theintelligencer.net", "morningjournalnews.com", "heraldstaronline.com", "reviewonline.com", "salemnews.net", "sanduskyregister.com", "norwalkreflector.com", "advertiser-tribune.com",
          "weirtondailytimes.com", "mariettatimes.com", "newsandsentinel.com", "signalcleveland.org", "signalakron.org", "communityimpact.com", "abc6onyourside.com", "local12.com", "wtov9.com",
          "13abc.com", "cleveland19.com", "fox19.com", "wlwt.com", "lansingcitypulse.com", "nuggetnews.com", "iheart.com",
-         "nbc4i.com", "fox8.com", "wdtn.com", "wtrf.com", "wktn.com", "wjer.com", "mankatofreepress.com", "ksl.com")      # the last eight refuse to show theirs
+         "nbc4i.com", "fox8.com", "wdtn.com", "wtrf.com", "wktn.com", "wjer.com", "mankatofreepress.com", "ksl.com", "dayton247now.com", "boardbook.org")      # the last eight refuse to show theirs
 # Public bodies, whose records are open by law, and hosts of files that have no terms page of their own. For all others terms() looks for the terms first.
 FILES = re.compile(r"(^|\.)(archive\.org|clarityelections\.com|commoncrawl\.org|wikipedia\.org|googleapis\.com|amazonaws\.com|windows\.net|quartexcollections\.com|finalsite\.net|cloudfront\.net|arcgis\.com|electionsfl\.org)$")
 PUBLIC = re.compile(r"\.(gov|edu|mil|us)(:443)?$")
@@ -44,7 +44,7 @@ PAUSE = 2.0                                       # seconds between two requests
 REST = 60.0                                       # and after "too many requests" or "busy"
 
 
-CHECK = re.compile(r"cf-challenge|Just a moment\.\.\.|awsWafCookie|_Incapsula_Resource|Radware Bot Manager|request is being verified|Enable JavaScript and cookies to continue|Pardon Our Interruption", re.I)
+CHECK = re.compile(r"cf-challenge|Just a moment\.\.\.|awsWafCookie|_Incapsula_Resource|Radware Bot Manager|request is being verified|Enable JavaScript and cookies to continue|Pardon Our Interruption|altcha|Validating your request", re.I)
 
 
 class Refused(Exception):
@@ -153,7 +153,7 @@ def terms(host: str, pause: float = PAUSE) -> tuple[str, str]:
         if code in (401, 403, 429) or CHECK.search(home[:60_000]) and len(_words(home)) < 3000:
             verdict = "closed", f"the home page is refused ({code})"
         links = [urljoin(f"https://{host}/", html.unescape(a)).split("#")[0] for a, b in re.findall(r"""(?is)<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", home)
-                 if re.search(r"terms.{0,3}(of|and|&|use|service|condition)|/terms|user.?agreement|visitor.?agreement|\btos\b|conditions of use|legal notice", a + " " + b, re.I) and not re.search(r"midterm|employ|advertis|/news/|/article|google\.com|column\.us|javascript:|mailto:", a, re.I)]
+                 if re.search(r"terms.{0,3}(of|and|&|use|service|condition)|/terms|user.?agreement|visitor.?agreement|\btos\b|conditions of use|legal notice", a + " " + b, re.I) and not re.search(r"midterm|employ|advertis|/news/|/article|google\.com|column\.us|javascript:|mailto:|\b(x|twitter|facebook|instagram|youtube|linkedin|tiktok|pinterest)\.com", a, re.I)]
         for u in list(dict.fromkeys(links))[:2]:
             code, _ = _ask(u, page, pause=pause, seconds=40)
             words = _words(page.read_text(encoding="utf-8", errors="replace")) if page.exists() else ""

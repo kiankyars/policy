@@ -3,6 +3,8 @@
     treasurer  ca_ceda and every line of the State Treasurer's DebtWatch file since 1995 (percentages only, so `common.compare` cannot take it)
     sonoma     ca_ceda and Sonoma County's own election database, 2009 to 2024: https://electionstats.sonomacounty.ca.gov/
     king       wa_sos and King County's precinct results, November elections of 2016 and of 2018 to 2025: https://data.kingcounty.gov/
+    schools    wa_sos and the reports of the state's school office on bonds and taxes of school districts, 2012 to 2025 (percentages only):
+               https://ospi.k12.wa.us/policy-funding/school-apportionment/school-publications/property-tax-levies
     boulder    co_clarity and Boulder County's own official results of November 2013 and November 2021
     league     co_clarity and the Colorado Municipal League's lists of taxes and debts, which print pass or fail and no votes: https://www.cml.org/
 
@@ -34,6 +36,9 @@ from .common import PRIVATE, SECOND, link
 KING = {2016: "b27z-cdmk", 2018: "ghxg-x8xz", 2019: "xmnh-jvpd", 2020: "2824-fjrn", 2021: "4qrf-rjar", 2022: "u2qf-rdct", 2023: "wbb4-8cse", 2024: "uuda-pmuy",
         2025: "rkie-6y8x"}
 SONOMA = [(2005, 2012), (2013, 2018), (2019, 2026)]
+SCHOOLS = {**{y: [f"{m}/1463{k}{y % 100}forposting.xlsx" for k in ("gf", "bi", "tvf", "cp")] for y, m in ((2026, "2026-04"), (2025, "2025-06"), (2024, "2024-11"), (2023, "2023-11"), (2022, "2023-08"),
+                                                                                                          (2021, "2023-08"), (2020, "2023-08"))},
+           2019: [f"2023-08/1463{k}19.pdf" for k in ("gf", "bi", "tvf", "cp")], 2018: [f"2023-08/1463{k}.pdf" for k in ("gf", "bi", "tvf", "cp")], 2017: ["2023-08/levy17.pdf"], 2016: ["2023-08/levy16.pdf"]}
 LEAGUE = {"tax": "election-tracking--taxes", "debt": "election-tracking---debt"}
 _FILLER = re.compile(r"\b(unified|union|joint|elementary|high|school|schools|district|dist|city|town|of|the|county|no|fire|protection|community|college|and)\b|[^a-z0-9 ]")
 _YEAR = re.compile(r"[-/ ]?(19|20)\d\d$")
@@ -48,6 +53,9 @@ def fetch() -> None:
     for year, i in KING.items():
         q = "$select=race,countertype as t,countergroup as g,sum(sumofcount::number) as votes&$group=race,countertype,countergroup&$limit=20000"
         web.get(f"https://data.kingcounty.gov/resource/{i}.json?" + urllib.parse.quote(q, safe="$=&,"), web.DIR / "wa_king" / f"sum_{year}.json", "-g")
+    for year, files in SCHOOLS.items():
+        for f in files:
+            web.get(f"https://ospi.k12.wa.us/sites/default/files/{f}", web.DIR / "wa_ospi" / f"{year}_{f.split('/')[1]}")
     for name in LEAGUE.values():
         web.get(f"https://www.cml.org/docs/default-source/municipal-elections-results/2026/{name}.pdf", web.DIR / "co_cml" / f"{name}.pdf", "-L")
     web.get("https://assets.bouldercounty.gov/wp-content/uploads/2017/06/2013-election-official-results.pdf", web.DIR / "co_boulder" / "2013.pdf", "-L")
@@ -211,6 +219,79 @@ def king() -> pd.DataFrame:
     return write(counted(m[["vote_id", "date", "gov_name", "title", "source_ref", "yes", "no", "threshold", "is_money", "source_ref_2", "yes_2", "no_2"]]), "wa_sos_vs_king_county")
 
 
+# ---------------------------------------------------------------- Washington: the state's school office
+def school_votes() -> pd.DataFrame:
+    """One row per vote of a school district: place, day (up to 2018 only the month), kind of question, percent yes, and whether the amount stands under
+    success or failure. Taxes for running costs are listed under each year in which they are collected, so most of them come up more than once."""
+    rows = []
+    for year, files in SCHOOLS.items():
+        for f in files:
+            path = web.DIR / "wa_ospi" / f"{year}_{f.split('/')[1]}"
+            if path.suffix == ".xlsx":
+                d = pd.read_excel(path, header=None)
+                top = d.index[d[0].eq("County")][0]
+                name = {i: str(x).lower() for i, x in d.loc[top].items()}
+                at = {k: next(i for i, x in name.items() if re.search(w, x)) for k, w in dict(code="ccddd", place="district", day="date", won="success|pass", lost="^levy fail|sum of fail|failure", yes="percent|% yes").items()}
+                kind = re.search(r"1463(gf|bi|tvf|cp)", path.name)[1]
+                for r in d.loc[top + 1:].itertuples(index=False):
+                    if re.fullmatch(r"\d{5}", str(r[at["code"]])) and str(r[at["code"]]) != "00000" and pd.notna(r[at["yes"]]) and r[at["yes"]] > 0:
+                        won, lost = (pd.to_numeric(r[at[k]], errors="coerce") > 0 for k in ("won", "lost"))
+                        rows.append((year, kind, str(r[at["code"]]), str(r[at["place"]]), pd.Timestamp(r[at["day"]]), 100 * float(r[at["yes"]]), True if won and not lost else False if lost and not won else None))
+                continue
+            text, kind, edge = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True, check=True).stdout, "", None
+            for line in text.splitlines():
+                if m := re.search(r"Report 1463-(GFSUM|GF|BI|TVF|CP)\s*$", line):
+                    kind, edge = m[1].lower(), None
+                elif re.search(r"Success\s+Failure|Success.*Votes", line):
+                    edge = (line.index("Success") + 7 + line.index("Failure") + 7) / 2 if "Failure" in line else None
+                m = re.match(r"(?:[A-Z .]*?|\s*[A-Z][A-Za-z .]*?)\s*(\d{5})\s+(.+?)\s+(?:\d+\s+)?([A-Z][a-z]{2})-(\d\d)\s+(.*?)([\d.]+)%\s*$", line)
+                if m and kind in ("gf", "bi", "tvf", "cp"):
+                    sums = [x.end() for x in re.finditer(r"\d[\d,]{3,}\d", line[m.start(5):m.end(5)])]
+                    won = None if edge is None or len(sums) != 1 else m.start(5) + sums[0] <= edge
+                    rows.append((year, kind, m[1], m[2], pd.Timestamp(f"{m[3]} 20{m[4]}"), float(m[6]), won))
+    d = pd.DataFrame(rows, columns=["report", "kind", "code", "place", "day", "yes_share_2", "passed_2"])
+    d["yes_share_2"] = d["yes_share_2"].where(d["yes_share_2"] <= 100)                       # three slips of the report
+    return d
+
+
+def purpose_of(title: str, mechanism: str) -> str:
+    """The school office's four kinds: bonds, and taxes for running costs, for buildings and equipment, and for buses. "" where the ballot does not say."""
+    if mechanism == "bond":
+        return "bi"
+    kinds = {"tvf": r"transportation|\bbus", "cp": r"capital|techn|facilit|building|repair|safety|modern|construct", "gf": r"program|operat|maint|m ?& ?o|ep ?& ?o|enrich|learning|excess|general fund|support"}
+    found = {k for k, w in kinds.items() if re.search(w, title, re.I)}
+    return "tvf" if "tvf" in found else "gf" if found == {"gf"} else "cp" if found == {"cp"} else ""
+
+
+def schools() -> pd.DataFrame:
+    a = pd.concat([study("wa_sos"), study("wa_counties")])
+    a = a[a["gov_type"].eq("school_district") & a["is_money"].astype(bool) & a["gov_id"].notna() & a["date"].between("2012-02-01", "2025-12-31")]
+    a["kind"] = [purpose_of(t, m) for t, m in zip(a["title"], a["mechanism"])]
+    d = school_votes()
+    # In one report a district can have two questions of one kind on one day. Which is which cannot be told without the shares, so these stay out.
+    several = d.drop_duplicates(["report", "kind", "code", "day", "yes_share_2"]).groupby(["kind", "code", "day"])["report"].transform(lambda y: y.duplicated(keep=False).any())
+    d = d.assign(several=several.reindex(d.index)).sort_values("report")
+    d["several"] = d.groupby(["kind", "code", "day"])["several"].transform("max").astype(bool)
+    d = d.drop_duplicates(["kind", "code", "day"], keep="last")
+    places = d.drop_duplicates("code")[["code", "place"]]
+    places = link(places.assign(state="WA", gov_type="school_district", district_kind="", county="", gov_name=places["place"].str.replace(r"\s*School District.*", "", regex=True) + " School District", date=pd.Timestamp("2016-11-08")))
+    d = d.merge(places[["code", "gov_id"]], on="code")
+    d["month"], a["month"] = d["day"].dt.strftime("%Y-%m"), a["date"].dt.strftime("%Y-%m")
+    key = ["gov_id", "month", "kind"]
+    alone = once(a[a["kind"].ne("")], key).merge(once(d[~d["several"]], key), on=key).assign(how="one question of that kind in each")
+    rest = lambda x: x.assign(tax=x["kind"].ne("bi"))[lambda y: y["tax"]]                    # noqa: E731
+    left, right = rest(a[~a["vote_id"].isin(alone["vote_id"])]), rest(d.merge(alone[["code", "month", "kind"]], how="left", on=["code", "month", "kind"], indicator=True).query("_merge == 'left_only'"))
+    more = once(left, key[:2]).drop(columns="kind").merge(once(right[~right["several"]], key[:2]), on=key[:2]).assign(how="the only other tax in each")
+    m = pd.concat([alone, more], ignore_index=True)
+    share = 100 * m["yes"] / (m["yes"] + m["no"])
+    won = pd.Series(met(m["yes_share_2"], m["threshold"]), index=m.index)
+    m["passed_2"] = m["passed_2"].where(m["passed_2"].notna(), won).astype(bool)
+    m = m.assign(points_apart=(share - m["yes_share_2"]).abs(), same_winner=m["passed"].astype(bool) == m["passed_2"],
+                 source_ref_2="state school office, report 1463-" + m["kind"].str.upper() + " of " + m["report"].astype(str) + ", " + m["code"] + " " + m["place"] + ", " + m["month"])
+    print(f"schools: {len(a):,} school votes of the study from February 2012 to 2025, {len(d):,} in the reports, {d['gov_id'].isna().sum()} of these without a place")
+    return write(m[["vote_id", "date", "gov_name", "title", "source_ref", "yes", "no", "threshold", "is_money", "passed", "source_ref_2", "yes_share_2", "passed_2", "how", "points_apart", "same_winner"]], "wa_sos_vs_school_office")
+
+
 # ---------------------------------------------------------------- Colorado: Boulder County
 def boulder() -> pd.DataFrame:
     """Every vote of co_clarity in Boulder County on two days. The county prints a head line for each question, then the votes for and against."""
@@ -284,7 +365,7 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["fetch"]:
         fetch()
     elif sys.argv[1:] == ["build"]:
-        for step in (treasurer, sonoma, king, boulder, league):
+        for step in (treasurer, sonoma, king, schools, boulder, league):
             step()
     else:
         sys.exit("usage: python -m closecalls.extra.west_records fetch | build")

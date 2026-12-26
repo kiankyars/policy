@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from closecalls.extra import common, fair, fresh, later, report, rules, second_records, side, web
+from closecalls.extra import common, fair, fresh, later, report, rules, second_records, side, web, west_records
 from closecalls.geo import ROOT
 
 from conftest import needs_govs
@@ -577,6 +577,20 @@ def test_which_votes_stand_behind_each_row_of_the_main_number(monkeypatch):
     assert {*margins[3]} == {*v["vote_id"]} - {"oh_osba-1"}                                          # near the line, from an association, and confirmed by nobody
     assert {*margins[4]} == {*v["vote_id"]} - {"oh_osba-1", "tx_brb-1"}                              # close, in a place of two counties, and confirmed by nobody
     assert t["votes_changed"].tolist() == [0, 2, 2, 1, 2] and t["worth_saying"].tolist() == [False, True, True, True, True]
+
+
+def test_the_reports_of_washingtons_school_office(monkeypatch, tmp_path):
+    kinds = {"Replacement Educational Programs and Operation Levy": "gf", "Six Year Technology and Capital Projects Levy": "cp", "Levy for school buses": "tvf", "Technology and Operations Levy": ""}
+    assert {t: west_records.purpose_of(t, "property_tax") for t in kinds} == kinds and west_records.purpose_of("Bonds for school buses", "bond") == "bi"
+    monkeypatch.setattr(west_records.web, "DIR", tmp_path)
+    monkeypatch.setattr(west_records, "SCHOOLS", {2025: ["2025-06/1463gf25forposting.xlsx"]})
+    (tmp_path / "wa_ospi").mkdir()
+    pd.DataFrame([["Report 1463", *[None] * 8], ["County", "CCDDD", "District", "# of Elections", "Election Date", "Levy Success", "Levy Failure", "% Yes Votes", "Year"], [None, "00000", "State Total", 0, 0, 9, 9, 0, 2025],
+                  ["Adams", 14097, "Won", 1, pd.Timestamp("2022-02-08"), 150000, None, 0.7975, 2025], ["Adams", "01122", "Lost", 1, pd.Timestamp("2024-02-13"), None, 36000, 0.49, 2025],
+                  ["Clark", "06122", "Slip", 1, pd.Timestamp("2024-02-13"), 5, None, 1.0645, 2025], ["Clark", "06117", "No vote", 0, None, None, None, 0, 2025]]).to_excel(tmp_path / "wa_ospi" / "2025_1463gf25forposting.xlsx", header=False, index=False)
+    d = west_records.school_votes()
+    assert d[["code", "passed_2"]].values.tolist() == [["14097", True], ["01122", False], ["06122", True]] and set(d["kind"]) == {"gf"}
+    np.testing.assert_allclose(d["yes_share_2"], [79.75, 49, np.nan])                          # more than all voters cannot have said yes
 
 
 def test_the_draws_stop_early_only_when_the_answer_is_clear(monkeypatch):

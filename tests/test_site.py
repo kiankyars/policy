@@ -2,6 +2,7 @@
 import pandas as pd
 from conftest import needs_govs
 
+from closecalls import site_data
 from closecalls.site_data import close_votes, county_name, short_title
 from closecalls.votes.common import without_names
 
@@ -34,6 +35,7 @@ def test_a_county_has_one_spelling():
 def test_the_finder_marks_votes_that_were_found_later_and_leaves_out_private_lists():
     def votes(*rows):
         d = pd.DataFrame(rows, columns=["source", "gov_name", "yes", "no", "threshold", "new_or_renewal"])
+        d["vote_id"] = d["source"] + "-" + d["gov_name"]
         d["margin"] = 100 * d["yes"] / (d["yes"] + d["no"]) - d["threshold"]
         return d.assign(state="MI", gov_id="C26001", gov_type="county", date=pd.Timestamp("2020-11-03"), purpose="roads", mechanism="bond", title="Roads", passed=d["margin"] >= 0, usable=True,
                         set_aside=False, is_money=True, lowers=False)
@@ -42,3 +44,10 @@ def test_the_finder_marks_votes_that_were_found_later_and_leaves_out_private_lis
                   ("mi_counties", "G", 121, 80, 60.0, "unknown"))
     got = close_votes(study, later)
     assert list(zip(got["gov_name"], got["later"], got["by"])) == [("D", 1, 0), ("G", 1, 1), ("A", 0, 1)]        # closest first; C is too far off, F a renewal
+    assert set(close_votes(study, later, {"mi_treasury-A"})["gov_name"]) == {"D", "G"}                           # its count is known to be wrong
+
+
+def test_votes_with_a_wrong_count_are_known_by_what_the_originals_showed(monkeypatch):
+    t = pd.DataFrame([("tx_brb-1", "second right"), ("tx_brb-2", "study right"), ("tx_brb-3", "cannot tell"), ("az_stifel-4", "second right"), ("tx_brb-5", None)], columns=["vote_id", "finding"])
+    monkeypatch.setattr(site_data, "traced", lambda: t)
+    assert site_data.known_wrong() == {"tx_brb-1"}                                                               # az_stifel is a new list: its rows were mended

@@ -16,6 +16,8 @@ import pandas as pd
 from rapidfuzz import fuzz
 
 from .analysis import RESULTS, sample_new_money
+from .extra.second_records import traced
+from .extra.sources import STUDY
 from .geo import ROOT, load_govs
 
 SITE = ROOT / "site"
@@ -72,14 +74,20 @@ def county_name(county, counties) -> str:
     return ", ".join(out)
 
 
-def close_votes(v: pd.DataFrame, later: pd.DataFrame) -> pd.DataFrame:
+def known_wrong() -> set[str]:
+    """Votes of the study whose count a second record proved wrong. The study keeps them as they were, since its results were known by then."""
+    t = traced()
+    return {*t.loc[t["finding"].eq("second right") & t["vote_id"].str.rsplit("-", n=1).str[0].isin(STUDY), "vote_id"]}
+
+
+def close_votes(v: pd.DataFrame, later: pd.DataFrame, wrong: set[str] = frozenset()) -> pd.DataFrame:
     """Votes within CLOSE points of the share they needed, from lists that may be shared, closest first. `later` holds the votes found after the study was
-    finished. They are in none of its numbers and carry a 1 in the column of that name.
+    finished. They are in none of its numbers and carry a 1 in the column of that name. Votes in `wrong` are left out, so that nobody looks up a wrong count.
 
     `by` is the gap between yes and no where half is enough, and otherwise the number of yes votes above or below what was needed.
     """
     s = pd.concat([d[d["source"].isin(lists)].assign(later=k) for k, (d, lists) in enumerate(((sample_new_money(v), PUBLIC), (sample_new_money(later), LATER)))])
-    s = s[(s["margin"].abs() <= CLOSE) & s["yes"].notna() & s["no"].notna()].reset_index(drop=True)
+    s = s[(s["margin"].abs() <= CLOSE) & s["yes"].notna() & s["no"].notna() & ~s["vote_id"].isin(wrong)].reset_index(drop=True)
     cast = s["yes"] + s["no"]
     half = s["threshold"].sub(50).abs() < 0.01
     needed = s["threshold"].where((s["threshold"] - 200 / 3).abs() > 0.01, 200 / 3)               # two thirds is stored as 66.6667
@@ -117,7 +125,7 @@ def main() -> None:
     print((SITE / "results.json").stat().st_size // 1024, "KB of results")
     if not a.blind:
         votes = (pd.read_parquet(ROOT / "data" / "interim" / f) for f in ("wide.parquet", "extra/fresh_real.parquet"))
-        close_votes(*votes).to_csv(SITE / "close_votes.csv", index=False)
+        close_votes(*votes, known_wrong()).to_csv(SITE / "close_votes.csv", index=False)
         print((SITE / "close_votes.csv").stat().st_size // 1024, "KB of votes")
 
 
