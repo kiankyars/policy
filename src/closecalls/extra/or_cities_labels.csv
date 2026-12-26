@@ -1,0 +1,30 @@
+file,key,covers,gov_name,gov_type,mechanism,purpose,new_or_renewal,amount,amount_kind,title
+2022-05-17.pdf,Columbia|Columbia City|Levy,41009,Columbia City,municipality,property_tax,public_safety,renewal,163000,annual_levy,police levy renewed
+2022-05-17.pdf,Coos|Coos Bay|Bond,41011,Coos Bay,municipality,bond,parks_culture,new,20000000,principal,bond for a library and a 911 center
+2022-05-17.pdf,Deschutes|Redmond|Bond,41017,Redmond,municipality,bond,public_safety,new,40000000,principal,bond for a police building
+2022-05-17.pdf,Malheur|Ontario|Tax,41045,Ontario,municipality,other_tax,general,new,1,rate_percent,lodging tax raised by 1%
+2022-05-17.pdf,Douglas|Reedsport|Tax,41019,Reedsport,municipality,other_tax,general,new,2.5,rate_percent,lodging tax raised by 2.5%
+2022-05-17.pdf,Malheur|Ontario|Charter,41045,Ontario,municipality,governance,general,unknown,,,revised charter
+2022-05-17.pdf,Harney|Harney|tax,41025,Harney County,county,other_tax,general,unknown,6,rate_percent,lodging tax of 6%
+2022-05-17.pdf,Tillamook|Bay City|Levy,41057,Bay City,municipality,property_tax,public_safety,renewal,1.8,rate_mills,five-year fire levy replaced at a higher rate
+2022-05-17.pdf,Tillamook|Tillamook - Veterans|Tax,41057,Tillamook County,county,property_tax,general,new,0.07,rate_mills,five-year levy for services to veterans
+2022-05-17.pdf,Tillamook|Tillamook - Library|Levy,41057,Tillamook County,county,property_tax,parks_culture,renewal,,,library levy renewed
+2022-11-08.xlsx,4-215,41007,Warrenton,municipality,property_tax,parks_culture,renewal,0.38,rate_mills,"five-year library levy, renewal"
+2022-11-08.xlsx,4-216,41007,Seaside,municipality,property_tax,public_safety,renewal,460000,annual_levy,"five-year levy for fire equipment and personnel, renewal"
+2022-11-08.xlsx,4-220,41007,Astoria,municipality,bond,parks_culture,new,8000000,principal,
+2022-11-08.xlsx,6-204,41011,Coos County,county,property_tax,public_safety,new,,,
+2022-11-08.xlsx,7-82,41013,Crook County,county,property_tax,parks_culture,renewal,0.1,rate_mills,
+2022-11-08.xlsx,8-106,41015,Brookings,municipality,other_tax,roads,renewal,,,
+2022-11-08.xlsx,14-72,41027,Cascade Locks,municipality,other_tax,general,new,,,
+2022-11-08.xlsx,15-211,41029,Ashland,municipality,other_tax,general,unknown,,,
+2022-11-08.xlsx,17-112,41033,Josephine County,county,sales_tax,unknown,new,,,
+2022-11-08.xlsx,20-327,41039,Springfield,municipality,property_tax,public_safety,renewal,,,
+2022-11-08.xlsx,20-333,41039,Eugene,municipality,bond,roads,new,,,
+2022-11-08.xlsx,20-335,41039,Lane County,county,property_tax,parks_culture,new,0.16,rate_mills,five-year levy for county parks
+2022-11-08.xlsx,21-215,41041,Lincoln City,municipality,other_tax,general,new,2.5,rate_percent,
+2022-11-08.xlsx,23-68,41045,Malheur County,county,other_tax,general,new,,,
+2022-11-08.xlsx,24-474,41047|41053,Salem,municipality,bond,general,new,,,
+2022-11-08.xlsx,27-136,41053,Falls City,municipality,property_tax,public_safety,unknown,,,
+2022-11-08.xlsx,29-166,41057,Tillamook,municipality,other_tax,roads,new,,,"fuel tax raised from 1.5 cents a gallon to 3 cents, and to 6 from May to October"
+2022-11-08.xlsx,29-168,41057,Garibaldi,municipality,property_tax,public_safety,new,1.35,rate_mills,five-year levy for paid fire personnel
+2023-05-16_clatsop.pdf,4-222,41007,Warrenton,municipality,property_tax,parks_culture,renewal,,,library levy renewed
