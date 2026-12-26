@@ -358,7 +358,7 @@ belong to the plan. Most of them lie closer to zero than the whole. And the wind
 **What we call it.** *Firm*, if in every run of 1 to 4 that uses the fresh votes (false lines, single states, single kinds and single periods aside) the number is below zero and its interval leaves out zero, and if the lot gives such a number less than once in 100 times. If not, we say on what it hangs. Either way it
 stays at the top. Nothing found here changes a list, a label or a rule. If an error turns up, it is reported, and the number is shown with and without it.
 
-**The test scores after school bonds** (26 December 2026, 04:55 UTC, after sections 3 to 5 had been opened). In years 1 to 4 after a narrow yes, scores are lower by 0.11 of the spread between districts (−0.22 to −0.04, 3,510 votes, old and fresh together). In years 5 to 8 the number is −0.03 (−0.21 to +0.14).
+**The test scores after school bonds** (26 December 2026, 04:55 UTC, after sections 3 to 5 had been opened). In years 1 to 4 after a narrow yes, scores are lower by 0.11 of the spread between districts (−0.22 to −0.04, 3,510 votes, old and fresh together). In years 5 to 8 the number is −0.02 (−0.21 to +0.14; first written here as −0.03).
 The interval for years 1 to 4 holds neither zero nor the +0.04 of the published study. One of the five tests gives a warning: near the line there are a few more wins than losses (p = 0.049). Because this too was not expected, it gets the same kind of checks, written down before they were run:
 
 1. The study's own checks, as in point 1 above.
@@ -390,3 +390,8 @@ rest of its county is shown next to the main number, whatever it says. The same 
 **Counted by pupils** (26 December 2026, 05:23 UTC). The first of these readers has reported, on the test scores. The arithmetic held. Two things in this plan were wrong. The published study's figure for years 5 to 8 is +0.08; the +0.09 written above is its figure for the eighth year alone. And its numbers are not quite in our unit: it
 counts districts by the number of pupils tested, in the spread between the districts of the whole country, while here every vote counts alike, in the spread between the districts of a state. Counted by pupils, the reader finds −0.03 (−0.14 to +0.05) for years 1 to 4. We repeat that with our own code, for both spans of
 years, and show it next to the planned number. The planned number stays the one that decides.
+
+**The same window in every row** (26 December 2026, 05:32 UTC). The check on the rest of the county has been run and stands in the report. The reader who tries to break the number on home values points to two weak spots in it, both in their notes. Every row of our table chose its own window, from 5.5 to 10.3 points, and the
+fresh number depends on the window more than on anything else. And neither of the two indexes is quite the one of the main number, which takes Zillow's city index where there is one and FHFA's elsewhere. With their own code, the window of the main number in every row, and its index, the reader finds −2.6% (−4.8 to −1.0) for the
+place, −1.6% (−3.3 to −0.3) for the rest of its county, and −1.0% (−2.5 to +0.3) for the place less the rest. We repeat both with our code: a third index, "as in the main number" (where the place has Zillow's city index, the rest of its county is measured by Zillow's ZIP codes), and a second table with the window of the
+main number in every row. The words fixed above still follow the first table and its two indexes. The new rows stand beside them, and we say in words where they differ.
