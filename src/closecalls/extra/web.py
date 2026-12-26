@@ -32,7 +32,8 @@ TERMS = ("ecode360.com", "codepublishing.com", "municipal.codes", "scribd.com", 
          "weirtondailytimes.com", "mariettatimes.com", "newsandsentinel.com", "signalcleveland.org", "signalakron.org", "communityimpact.com", "abc6onyourside.com", "local12.com", "wtov9.com",
          "13abc.com", "cleveland19.com", "fox19.com", "wlwt.com", "lansingcitypulse.com", "nuggetnews.com", "iheart.com",
          "nbc4i.com", "fox8.com", "wdtn.com", "wtrf.com", "wktn.com", "wjer.com", "mankatofreepress.com", "ksl.com", "dayton247now.com", "boardbook.org",
-         "midcountymemo.com")      # nbc4i.com to dayton247now.com refuse to show theirs
+         "midcountymemo.com", "starlocalmedia.com", "kxii.com", "vindy.com", "fox7austin.com",
+         "michigan.gov")           # nbc4i.com to dayton247now.com refuse to show theirs
 # Public bodies, whose records are open by law, and hosts of files that have no terms page of their own. For all others terms() looks for the terms first.
 FILES = re.compile(r"(^|\.)(archive\.org|clarityelections\.com|commoncrawl\.org|wikipedia\.org|googleapis\.com|amazonaws\.com|windows\.net|quartexcollections\.com|finalsite\.net|cloudfront\.net|arcgis\.com|electionsfl\.org)$")
 PUBLIC = re.compile(r"\.(gov|edu|mil|us)(:443)?$")

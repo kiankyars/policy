@@ -39,8 +39,7 @@ def page(d: pd.DataFrame) -> str:
     cell = lambda x: str(x).replace("|", "/").strip()
     count = d["fate"].value_counts()
     out = ["# Every source we tried", "", f"{len(d)} sources, and what became of each. The table was made on 26 December 2026. Links lead to the place where we found a source, or tried to. "
-           + linked("Names such as `wa_sos` are our own lists and tables. Each leads to a page that describes it. \"Not shared\" marks a list that we may not pass on. ") +
-           f"{d['name'].duplicated().sum()} sources stand in two rows, because we came across them twice.", "",
+           + linked("Names such as `wa_sos` are our own lists and tables. Each leads to a page that describes it. \"Not shared\" marks a list that we may not pass on."), "",
            "| What became of it | Sources | What that means |", "|---|--:|---|", *[f"| {name} | {count.get(k, 0)} | {MEANS[k]} |" for k, name in FATES.items()], ""]
     for group, g in d.groupby("group", sort=False):
         out += [f"## {group}", "", "| Source | What it holds | Years | What became of it |", "|---|---|---|---|"]
@@ -53,7 +52,7 @@ def page(d: pd.DataFrame) -> str:
 
 def load() -> pd.DataFrame:
     d = pd.read_csv(ROOT / "data" / "extra" / "all_sources.csv", dtype=str).fillna("")
-    if d["id"].duplicated().any() or set(d["fate"]) - set(FATES) or d[["id", "group", "name", "holds", "why"]].eq("").any().any():
+    if d["id"].duplicated().any() or d["name"].duplicated().any() or set(d["fate"]) - set(FATES) or d[["id", "group", "name", "holds", "why"]].eq("").any().any():
         raise ValueError("all_sources.csv: a source twice, an unknown fate or an empty cell")
     return d
 
