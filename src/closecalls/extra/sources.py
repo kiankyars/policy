@@ -43,7 +43,7 @@ LISTS = {                                           # source: (rank, name for th
 LAST = {                                            # read after the results of the lists above were known (last.py), and kept apart from them
     "last_iowa": (1, "Iowa, more counties"),
     "last_michigan": (1, "Michigan, more counties"),
-    "last_michigan_scans": (1, "Michigan, St. Clair and Oakland counties"),
+    "last_michigan_scans": (1, "Michigan, St. Clair, Oakland and Macomb counties"),
     "last_oregon": (1, "Oregon, more counties"),
     "last_four_counties": (1, "Riley (Kansas), Adams (Illinois), Callaway (Missouri) and Gloucester (New Jersey) counties"),
     "last_florida": (1, "Florida, more counties"),

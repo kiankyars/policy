@@ -51,4 +51,4 @@
 - A cooperative school district is only here where a report prints the votes of all its towns together.
 - Names of private people are cut from the titles: who signed a petition, spoke at the meeting, or owns or buys the land. A rule with a list of first names does this, so a rare name can remain. Names of streets, buildings and funds stay. The full words are in the reports.
 
-**Terms.** The archive's robots file closes only two folders that are not used here. Its terms page shows nothing to a program. As [Yale University's lawyers](https://ogc.yale.edu/ogc/internet-archive) sum it up, the archive is there for scholarship and research only, which this is. The library states no conditions in the volumes. The counts are public town records.
+**Terms.** The archive's robots file closes only two folders that are not used here. Its terms show nothing to our download program. Opened with an automated browser, they say that access is "granted for scholarship and research purposes only", which this is, and nothing on programs. The library states no conditions in the volumes. The counts are public town records.

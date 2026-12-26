@@ -7,8 +7,8 @@ of August 2007). Each page lists every contest of the day.
 Whole votes. Many school districts and two cities reach into other counties, and these pages show only the votes cast in Sedgwick County. Such votes are
 left out, but for the Renwick schools in April 2019: there the page also gives the certificate of Reno County (15 yes, 49 no), and the two are added.
 
-Threshold. More than half. Sales taxes: "a majority of the electors of the city voting thereon" (K.S.A. 12-187, https://ksrevisor.gov/statutes/
-chapters/ch12/012_001_0087.html). The pages of the law on school bonds turn programs away. The state's yearly list of school bond elections marks the
+Threshold. More than half. Sales taxes: "a majority of the electors of the city voting thereon" (K.S.A. 12-187, as a web search quotes it from
+https://www.kslegislature.gov/li_2022/b2021_22/measures/documents/sb21_enrolled.pdf). The pages of the law on school bonds turn programs away. The state's yearly list of school bond elections marks the
 bonds of Wichita (2008, 51.1% yes) and Maize (2015, 53.2%) as passed, which fits more than half. The county prints no result; it is computed.
 
 Kinds. The county's own title says what most questions were. Where it does not, the question is left out, unless the county's notice of the election

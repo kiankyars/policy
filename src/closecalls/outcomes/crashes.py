@@ -20,12 +20,12 @@ import numpy as np
 import pandas as pd
 
 from closecalls.geo import FIPS_STATE, RAW, ROOT, STATE_FIPS, load_govs, match_one
-from closecalls.outcomes.baseline import COUSUB_ALIAS, PLACE_ALIAS, STATE_NAME, WHOLE_COUNTY
+from closecalls.outcomes.baseline import COUSUB_ALIAS, PLACE_ALIAS, WHOLE_COUNTY
 
 OUT = ROOT / "data" / "interim" / "outcomes" / "road_deaths.parquet"
 FETCH = Path(__file__).resolve().parents[1] / "fetch.sh"
 FARS, TIGER, GSA = RAW / "fars", RAW / "tiger2020", RAW / "gsa" / "glc_united_states.xlsx"
-FHWA, COUSUBS = FARS / "fhwa_fi20.csv", RAW / "gazetteer" / "2026_Gaz_cousubs_national.zip"
+COUSUBS = RAW / "gazetteer" / "2026_Gaz_cousubs_national.zip"
 YEARS = range(1982, 2025)
 EARLIER = range(1975, 1982)      # used only to see which city codes were already in use
 
@@ -66,8 +66,7 @@ def fetch() -> None:
            TIGER / f"tl_2020_{st}_{k}.zip") for st in STATE_FIPS.values() for k in ("place", "cousub")]
     s += [(f"https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/{COUSUBS.name}", COUSUBS)]
     # The GSA file name carries its date. If it has moved: gsa.gov/reference/geographic-locator-codes
-    s += [("https://www.gsa.gov/system/files/FRPP%20GLC%20-%20United%20States_DECEMBER_8_2026%20%281%29.xlsx", GSA),
-          ("https://datahub.transportation.gov/resource/nxha-wg33.csv?$limit=100000", FHWA)]
+    s += [("https://www.gsa.gov/system/files/FRPP%20GLC%20-%20United%20States_DECEMBER_8_2026%20%281%29.xlsx", GSA)]
     bad = [u for u, out in s if not get(u, out)]
     print(f"{len(bad)} downloads failed", *bad, sep="\n  ")
     if bad:
@@ -421,15 +420,6 @@ def check() -> None:
     # NHTSA fills in missing alcohol results partly from what the police wrote, so a new police form can move a whole state.
     print("States where the alcohol-impaired share shifts by 6 points or more beyond the national change:",
           state_breaks(raw, "alcohol_impaired", 0.06, 4))
-
-    f = pd.read_csv(FHWA)
-    fips = {STATE_NAME[ab]: st for ab, st in STATE_FIPS.items()} | {"Dist. of Columbia": "11"}
-    f["st"] = f["state"].map(fips)
-    f = f.dropna(subset="st").groupby(["st", "year"])["fatalities"].sum()
-    both = pd.concat([raw.groupby(["st", "year"])["deaths"].sum(), f], axis=1, join="inner")
-    gap = both["deaths"] - both["fatalities"]
-    print(f"\nState-years against FHWA table FI-20: {len(gap)}, identical {(gap == 0).mean():.3f}, "
-          f"within 2 {(gap.abs() <= 2).mean():.3f}")
 
     x = d[d["year"] == 2021].set_index("gov_id")["deaths"]
     print("\n2021 deaths, this panel against NHTSA's city table:",

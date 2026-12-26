@@ -124,14 +124,17 @@ def last_words(read) -> tuple[str, list[str]]:
     lines = [[NAMES[s], *[f"{x:,}" for x in r]] for s, r in zip(c.index, c.to_numpy())] + [["**All**", *[f"**{x:,}**" for x in c.sum()]]]
     ours = c.sum()
     rare = by_chance <= 0.05
-    lone = (f"Alone these votes say {percent(alone)}, {'below' if alone.est < 0 else 'above'} zero. They are few, so this decides nothing." if clear(alone) and rare else
+    say = lambda r: "too few votes to say" if missing(r) else percent(r)
+    lone = (f"Alone these votes say {percent(alone)}, {'below' if alone.hi < 0 else 'above'} zero. They are few, so this decides nothing." if clear(alone) and rare else
             f"Alone these votes are too few to say: {percent(alone)}. They could only have seen a change of about {num(alone.smallest_detectable, 'hv').lstrip('+')}.")
-    lone += f" When a coin picks the winners, {100 * by_chance:.0f} of 100 draws give a number this far from zero" + (", so the interval says too much here." if clear(alone) and not rare else ".")
+    lone += f" When a coin picks the winners, {100 * by_chance:.1f} of 100 draws give a number this far from zero" + (", so the interval says too much here." if clear(alone) and not rare else ".")
+    if missing(alone):
+        lone = "Alone these votes are too few to say: on one side of the line too few of them lie close to it, so our program gives no number."
     top = "" if clear(both_gap) else f" With [the last votes](#the-last-votes), which were read after this result was known, the two sets no longer clearly disagree: the gap is then {percent(both_gap)}."
     text = ["### The last votes", "",
             f"After these results were known, we found open archives of counties that nobody had read ([plan](extra_sources_plan.md), \"The last votes\"). They gave {ours.iloc[0]:,} questions. {ours.iloc[-2]:,} are new taxes and bonds that no other list has, and {ours.iloc[-1]:,} of these came within five points. "
             "They are kept apart from the fresh votes, and the numbers above stay as they are.", "",
-            table([["The last votes alone", percent(alone), percent(row("last", "home values, 3 years before (should be zero)")), percent(gap)],
+            table([["The last votes alone", say(alone), say(row("last", "home values, 3 years before (should be zero)")), say(gap)],
                    ["The fresh votes alone, as above", percent(row("fresh")), percent(row("fresh", "home values, 3 years before (should be zero)")), percent(next(read("fresh_numbers").query("what == 'all new taxes and bonds' and sample == @GAP and spec == 'home values, 3 years'").itertuples()))],
                    ["The fresh and the last votes together", percent(both), percent(row("fresh and last", "home values, 3 years before (should be zero)")), percent(both_gap)],
                    ["The study, the fresh and the last votes together", percent(every), percent(row("all three", "home values, 3 years before (should be zero)")), ""]],

@@ -8,8 +8,8 @@ Whole votes. All cities but Spring Hill lie wholly in the county, and so do the 
 Valley schools. The schools of Spring Hill and Gardner Edgerton reach into Miami County. Their votes by mail were run by Johnson County for the whole
 district and are used; votes of Spring Hill at the polls show Johnson County's part only and are left out.
 
-Threshold. More than half. Sales taxes: "a majority of the electors of the city voting thereon" (K.S.A. 12-187, https://ksrevisor.gov/statutes/
-chapters/ch12/012_001_0087.html). The pages of the law on school bonds turn programs away; the state's yearly list of school bond elections marks
+Threshold. More than half. Sales taxes: "a majority of the electors of the city voting thereon" (K.S.A. 12-187, as a web search quotes it from
+https://www.kslegislature.gov/li_2022/b2021_22/measures/documents/sb21_enrolled.pdf). The pages of the law on school bonds turn programs away; the state's yearly list of school bond elections marks
 bonds with 51.1% and 53.2% yes as passed. The county prints no result; it is computed.
 
 Kinds. Taken from the words of the ballot. Where the county has no words, the question is left out. Lists of what passed are not used to fill such

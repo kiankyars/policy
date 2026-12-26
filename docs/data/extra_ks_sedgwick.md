@@ -7,9 +7,9 @@ votes on how a city or school board is elected, and a few township questions.
 the counts are in the page itself. Since then the page links to the official summary. The county's notices of election give the words of the questions
 of 2024 to 2026.
 
-**Threshold.** More than half. For sales taxes the law asks for "a majority of the electors of the city voting thereon" (K.S.A. 12-187,
-https://ksrevisor.gov/statutes/chapters/ch12/012_001_0087.html). The pages of the law on school bonds turned the program away after two pages, so that
-law was not read. The state's yearly list of school bond elections marks two close ones as passed (Wichita 2008 with 51.1% yes, Maize 2015 with 53.2%),
+**Threshold.** More than half. For sales taxes the law asks for "a majority of the electors of the city voting thereon" (K.S.A. 12-187, as a web
+search quotes it from [a bill of 2021](https://www.kslegislature.gov/li_2022/b2021_22/measures/documents/sb21_enrolled.pdf)). The state's site for its laws turns
+programs away, so the law on school bonds was not read. The state's yearly list of school bond elections marks two close ones as passed (Wichita 2008 with 51.1% yes, Maize 2015 with 53.2%),
 which fits more than half. So does its list of bonds that passed: the closest win there is 800 to 789 (Hesston, August 2022). The county prints no
 "passed" or "failed", so the result is computed from the counts.
 

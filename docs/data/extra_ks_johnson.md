@@ -7,8 +7,8 @@ Sunday liquor sales.
 results and, for most questions, the words of the ballot. Most files are pictures of old web pages. The counts were read from the pictures and stand in
 ks_johnson_votes.csv, one line for each question.
 
-**Threshold.** More than half. For sales taxes the law asks for "a majority of the electors of the city voting thereon" (K.S.A. 12-187,
-https://ksrevisor.gov/statutes/chapters/ch12/012_001_0087.html), and Olathe's ballots of 2013, 2014 and 2023 say the same. The pages of the law on
+**Threshold.** More than half. For sales taxes the law asks for "a majority of the electors of the city voting thereon" (K.S.A. 12-187, as a web
+search quotes it from [a bill of 2021](https://www.kslegislature.gov/li_2022/b2021_22/measures/documents/sb21_enrolled.pdf)), and Olathe's ballots of 2013, 2014 and 2023 say the same. The pages of the law on
 school bonds turned the program away, so that law was not read. The state's yearly list of school bond elections marks two close ones as passed (51.1%
 and 53.2% yes), which fits more than half. The county prints no "passed" or "failed", so the result is computed from the counts.
 

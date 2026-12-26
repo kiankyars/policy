@@ -31,7 +31,10 @@ def estimate(d):
         warnings.simplefilter("ignore")
         r = rdrobust(d[Y].to_numpy(float), d["margin"].to_numpy(float), c=0, p=1, kernel="triangular", all=True, covs=d[[BEFORE]] - d[[BEFORE]].mean(),
                      cluster=pd.factorize(d["gov_id"])[0], weights=d["w"].to_numpy(float))
-    return dict(votes=len(d), est=float(r.coef.iloc[0, 0]), lo=float(r.ci.iloc[2, 0]), hi=float(r.ci.iloc[2, 1]), p=float(r.pv.iloc[2, 0]), se=float(r.se.iloc[2, 0]), window=float(r.bws.iloc[0, 0]))
+    window = float(r.bws.iloc[0, 0])
+    near = d.loc[d["margin"].abs().le(window), "margin"]
+    few = min(near.lt(0).sum(), near.ge(0).sum()) < 30              # the study gives no number for so few votes: the interval would be too narrow
+    return dict(votes=len(d), est=float(r.coef.iloc[0, 0]), lo=float(r.ci.iloc[2, 0]), hi=float(r.ci.iloc[2, 1]), p=float(r.pv.iloc[2, 0]), se=float(r.se.iloc[2, 0]), window=window, few=few)
 
 
 def pull(d, h):
@@ -61,7 +64,8 @@ def main():
     got = {name: estimate(d) for name, d in s.items()}
     percent = lambda x: f"{100 * x:+6.2f}"
     for name, r in got.items():
-        print(f"{name:20s} {r['votes']:6,} votes  {percent(r['est'])} ({percent(r['lo'])} to {percent(r['hi'])})  p {r['p']:.4f}  window {r['window']:.2f}  by plain least squares {percent(pull(s[name], r['window'])[0])}")
+        print(f"{name:20s} {r['votes']:6,} votes  {percent(r['est'])} ({percent(r['lo'])} to {percent(r['hi'])})  p {r['p']:.4f}  window {r['window']:.2f}  by plain least squares {percent(pull(s[name], r['window'])[0])}"
+              + ("  too few votes: the study gives no number" if r["few"] else ""))
     for name in ("fresh", "last", "fresh and last"):
         if name in got:                          # places found on both sides tie the two errors together
             r, o = got[name], got["study"]

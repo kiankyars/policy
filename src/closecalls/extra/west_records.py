@@ -58,7 +58,7 @@ def fetch() -> None:
             web.get(f"https://ospi.k12.wa.us/sites/default/files/{f}", web.DIR / "wa_ospi" / f"{year}_{f.split('/')[1]}")
     for name in LEAGUE.values():
         web.get(f"https://www.cml.org/docs/default-source/municipal-elections-results/2026/{name}.pdf", web.DIR / "co_cml" / f"{name}.pdf", "-L")
-    web.get("https://assets.bouldercounty.gov/wp-content/uploads/2017/06/2013-election-official-results.pdf", web.DIR / "co_boulder" / "2013.pdf", "-L")
+    web.get("https://assets.bouldercounty.gov/wp-content/uploads/2017/06/2013-election-official-results.pdf", web.DIR / "co_boulder" / "2013.pdf")
 
 
 def plain(name: str) -> str:

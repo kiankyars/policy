@@ -28,6 +28,7 @@ def may(monkeypatch, robots, path, state="read"):
     ("User-agent: *\nDisallow: /files/\nAllow: /files/votes/", "/files/votes/2010.pdf", True, 2.0),        # the longer rule wins
     ("User-agent: *\nDisallow: /*.pdf$", "/a/b.pdf", False, 2.0),
     ("User-agent: *\nContent-Signal: search=yes,ai-input=no\nAllow: /", "/results", False, 2.0),           # "do not feed this to an AI"
+    ("User-agent: *\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\n# for all\nContent-Signal: ai-input=no", "/results", False, 2.0),        # the same, below the group of another crawler
     ("User-agent: *\nContent-Signal: search=yes,ai-train=no\nAllow: /", "/results", True, 2.0),
 ])
 def test_the_rules_of_a_site(monkeypatch, robots, path, ok, pause):
@@ -41,7 +42,8 @@ def test_rules_that_cannot_be_read_mean_no(monkeypatch):
 
 @pytest.mark.parametrize("code, page, state", [("404", "gone", "none"), ("400", "<Error/>", "none"), ("200", "<!doctype html><p>Home", "none"), ("403", "no", "no answer"),
                                               ("429", "slow down", "no answer"), ("503", "", "no answer"), ("200", TRAINING, "read"),
-                                              ("200", "<html><title>Laws</title><p>Blocked 192.0.2.7", "no answer"), ("200", "<html>Request Rejected: please consult your administrator", "no answer")])
+                                              ("200", "<html><title>Laws</title><p>Blocked 192.0.2.7", "no answer"), ("200", "<html>Request Rejected: please consult your administrator", "no answer"),
+                                              ("200", "<html><title>One moment, please...</title>Please wait while your request is being verified...", "no answer")])
 def test_what_an_answer_to_robots_txt_means(monkeypatch, tmp_path, code, page, state):
     monkeypatch.setattr(web, "DIR", tmp_path)
     monkeypatch.setattr(web.time, "sleep", lambda s: None)
@@ -70,6 +72,12 @@ def test_what_terms_say_about_programs(words, closed):
 HOME = '<a href="/news/midterms-in-ohio">Midterms</a> <a href="/about/terms-of-use">Terms</a>'
 
 
+@pytest.fixture
+def no_robots(monkeypatch, tmp_path):
+    monkeypatch.setattr(web, "DIR", tmp_path)
+    monkeypatch.setattr(web, "rules", lambda host: ([], "none"))
+
+
 @pytest.mark.parametrize("answers, verdict", [
     ({"/": (200, HOME), "/about/terms-of-use": (200, "<p>You may not scrape or otherwise copy our Content.</p>")}, "closed"),
     ({"/": (200, HOME), "/about/terms-of-use": (200, "<p>Personal use only.</p>")}, "open"),
@@ -78,13 +86,12 @@ HOME = '<a href="/news/midterms-in-ohio">Midterms</a> <a href="/about/terms-of-u
     ({"/": (403, "Forbidden")}, "closed"),
     ({"/": (200, "<title>Just a moment...</title>")}, "closed"),
     ({"/": (200, "<p>Reports of the auditor.</p>" * 50 + '<script src="/_Incapsula_Resource?x=1"></script>')}, "open")])         # the whole page came, with a guard's script in it
-def test_terms_are_read_before_anything_is_taken(monkeypatch, tmp_path, answers, verdict):
+def test_terms_are_read_before_anything_is_taken(monkeypatch, no_robots, answers, verdict):
     asked = []
     def ask(url, out, *args, pause, seconds):
         path = url.removeprefix("https://www.example.com")
         asked.append(path), out.write_text(answers[path][1])
-        return answers[path][0], "text/html"
-    monkeypatch.setattr(web, "DIR", tmp_path)
+        return answers[path][0], "text/html", url
     monkeypatch.setattr(web, "_ask", ask)
     assert web.terms("www.example.com")[0] == verdict and web.terms("example.com")[0] == verdict
     assert asked == [*answers]                                       # each page once, and nothing else
@@ -102,7 +109,7 @@ def test_a_site_that_says_no_is_not_asked_again(monkeypatch, tmp_path, host, cod
     asked = []
     monkeypatch.setattr(web, "DIR", tmp_path)
     monkeypatch.setattr(web, "allowed", lambda url: (True, 0.0, "read"))
-    monkeypatch.setattr(web, "_ask", lambda url, out, *a, pause, seconds: (asked.append(url), out.write_text(page), (code, ""))[2])
+    monkeypatch.setattr(web, "_ask", lambda url, out, *a, pause, seconds, may: (asked.append(url), out.write_text(page), (code, "", url))[2])
     (tmp_path / "_robots").mkdir()
     for name in ("a", "b"):
         try:
@@ -127,28 +134,59 @@ def test_a_busy_site_is_given_a_rest(monkeypatch, tmp_path):
     ((200, '<a href="/policies">Policies</a>'), (200, "You agree not to access any of the website through any automated means"), "closed"),
     ((200, '<a href="/disclaimer">Disclaimer</a>'), (200, "The county is not liable for errors in these results."), "open"),
     ((403, "Directory listing denied"), None, "open")])                                          # a bare file server
-def test_the_terms_of_public_bodies_are_read_too(monkeypatch, tmp_path, home, terms, verdict):
+def test_the_terms_of_public_bodies_are_read_too(monkeypatch, no_robots, home, terms, verdict):
     answers = [home, terms]
     def ask(url, out, *args, pause, seconds):
         code, page = answers.pop(0)
         out.write_text(page)
-        return code, "text/html"
-    monkeypatch.setattr(web, "DIR", tmp_path)
+        return code, "text/html", url
     monkeypatch.setattr(web, "_ask", ask)
     assert web.terms("www.example.gov")[0] == verdict and answers == ([] if terms else [None])
 
 
 @pytest.mark.parametrize("second, verdict", [("https://policies.example.org/web", "open"), ("/policies/web", "closed")])
-def test_a_refused_page_of_somebody_else_does_not_close_a_site(monkeypatch, tmp_path, second, verdict):
+def test_a_refused_page_of_somebody_else_does_not_close_a_site(monkeypatch, no_robots, second, verdict):
     home = f'<a href="/terms">Terms of use</a> <a href="{second}">Web policy</a>'
     answers = [(200, home), (200, "You may read this."), (403, "Forbidden")]
     def ask(url, out, *args, pause, seconds):
         code, page = answers.pop(0)
         out.write_text(page)
-        return code, "text/html"
-    monkeypatch.setattr(web, "DIR", tmp_path)
+        return code, "text/html", url
     monkeypatch.setattr(web, "_ask", ask)
     assert web.terms("www.example.gov")[0] == verdict and not answers
+
+
+def test_a_page_of_terms_that_the_robots_file_closes_is_not_opened(monkeypatch, tmp_path):
+    asked = []
+    def ask(url, out, *args, pause, seconds):
+        asked.append(url), out.write_text(HOME)
+        return 200, "text/html", url
+    monkeypatch.setattr(web, "DIR", tmp_path)
+    monkeypatch.setattr(web, "rules", lambda host: (web._parse("User-agent: *\nDisallow: /about/"), "read"))
+    monkeypatch.setattr(web, "_ask", ask)
+    assert web.terms("www.example.com") == ("closed", "the rules of www.example.com close /about/terms-of-use to *") and asked == ["https://www.example.com/"]
+
+
+@pytest.mark.parametrize("to, asked", [("https://closed.example.org/a.pdf", 1), ("https://example.gov/b.pdf", 2)])
+def test_a_page_that_leads_to_another_site(monkeypatch, tmp_path, to, asked):
+    """The rules of the second site come first. With and without "www." is one site, with one pace and one no."""
+    seen, slept = [], []
+    def curl(url, out, *args, seconds):
+        seen.append(url), out.write_text("moved" if len(seen) == 1 else "the file")
+        return (301, to) if len(seen) == 1 else (200, "application/pdf")
+    monkeypatch.setattr(web, "DIR", tmp_path)
+    monkeypatch.setattr(web.time, "time", lambda: 1000.0)
+    monkeypatch.setattr(web.time, "sleep", slept.append)
+    monkeypatch.setattr(web, "_curl", curl)
+    monkeypatch.setattr(web, "allowed", lambda url: ("closed" not in url, 2.0, "its rules"))
+    try:
+        web.get("https://www.example.gov/a", tmp_path / "a")
+    except web.Refused as e:
+        assert "leads to" in str(e)
+    assert len(seen) == asked and (tmp_path / "a").exists() is (asked == 2) and not (tmp_path / "a.part").exists() and slept == [0.0, 2.0][:asked]
+    (tmp_path / "_robots" / "www.example.gov.no").write_text("403")
+    with pytest.raises(web.Refused, match="has said no before"):
+        web.get("https://example.gov/c", tmp_path / "c")
 
 
 def test_hosts_of_files_have_no_terms_of_their_own(monkeypatch):
@@ -381,7 +419,8 @@ def test_the_last_votes_are_a_set_of_their_own(monkeypatch):
     ((-0.05, -0.01), (-0.04, 0.05), 0.8, False, ("still disagree", "too few to say")),
     ((-0.05, 0.01), (-0.04, 0.05), 0.8, True, ("no longer clearly disagree", "too few to say")),
     ((-0.05, -0.01), (0.01, 0.09), 0.01, False, ("still disagree", "above zero")),
-    ((-0.05, -0.01), (0.01, 0.09), 0.08, False, ("still disagree", "too few to say", "the interval says too much here"))])
+    ((-0.05, -0.01), (0.01, 0.09), 0.08, False, ("still disagree", "too few to say", "the interval says too much here")),
+    ((-0.05, -0.01), (float("nan"), float("nan")), 1 / 2001, False, ("still disagree", "our program gives no number", "too few votes to say"))])
 def test_what_the_last_votes_may_change(monkeypatch, gap, alone, by_chance, at_the_top, words):
     """The plan: the sentence at the top changes only if the gap of the fresh and the last votes together holds zero."""
     from closecalls.extra import report
@@ -395,7 +434,7 @@ def test_what_the_last_votes_may_change(monkeypatch, gap, alone, by_chance, at_t
     monkeypatch.setattr(report, "judged", lambda t: t)
     top, part = report.last_words(tables.__getitem__)
     assert ("no longer clearly disagree" in top) == at_the_top and (top == "") != at_the_top
-    assert all(w in "\n".join(part) for w in words)
+    assert all(w in "\n".join(part) for w in words) and "( to )" not in "\n".join(part)
 
 
 def test_the_bar_for_a_firm_number():

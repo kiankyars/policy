@@ -58,16 +58,22 @@ class Refused(Exception):
     """The site, or its rules, say no. Do not try another way in."""
 
 
+def _site(url: str) -> str:
+    """One name for a site, with or without "www."."""
+    return urlsplit(url).netloc.lower().removeprefix("www.")
+
+
 def _curl(url: str, out: Path, *args: str, seconds: int = 90) -> tuple[int, str]:
-    r = subprocess.run(["curl", "-sSL", "--compressed", "--max-time", str(seconds), "-A", AGENT, "-o", str(out), "-w", "%{http_code}\t%{content_type}", *args, url],
+    """(answer, kind of file). Where the answer is that the page has moved: (answer, the new address)."""
+    r = subprocess.run(["curl", "-sS", "--compressed", "--max-time", str(seconds), "-A", AGENT, "-o", str(out), "-w", "%{http_code}\t%{content_type}\t%{redirect_url}", *args, url],
                        capture_output=True, text=True)
-    code, _, kind = r.stdout.partition("\t")
-    return (int(code) if code.isdigit() else 0), kind if r.returncode == 0 else r.stderr.strip()[:200]
+    code, kind, moved = (r.stdout.split("\t") + ["", ""])[:3]
+    return (int(code) if code.isdigit() else 0), (moved or kind) if r.returncode == 0 else r.stderr.strip()[:200]
 
 
 def _parse(text: str) -> list[tuple[set[str], list[tuple[bool, str]], float]]:
     """Groups of a robots file: the names they speak to, their rules (allow?, path) and the pause they ask for."""
-    groups, names, rules, pause, open_ = [], set(), [], 0.0, False
+    groups, names, rules, pause, open_, shut = [], set(), [], 0.0, False, False
     for line in text.splitlines():
         key, _, value = line.split("#")[0].partition(":")
         key, value = key.strip().lstrip("\ufeff").lower(), value.strip()
@@ -84,8 +90,8 @@ def _parse(text: str) -> list[tuple[set[str], list[tuple[bool, str]], float]]:
             open_ = False
             pause = max(pause, float(re.sub(r"[^\d.]", "", value) or 0))
         elif key == "content-signal" and re.search(r"ai-input\s*=\s*no", value, re.I):
-            rules.append((False, SHUT))
-    return groups + ([(names, rules, pause)] if names else [])
+            shut = True                                                           # for all, wherever it stands: a college wrote it below the group of another crawler
+    return groups + ([(names, rules, pause)] if names else []) + ([({"*"}, [(False, SHUT)], 0.0)] if shut else [])
 
 
 def _fits(rule: str, path: str) -> bool:
@@ -98,7 +104,7 @@ def rules(host: str) -> tuple[list, str]:
     f.parent.mkdir(parents=True, exist_ok=True)
     state = f.with_suffix(".state")
     if not state.exists() or time.time() - state.stat().st_mtime > 86400:
-        code, kind = _curl(f"https://{host}/robots.txt", f, seconds=25)
+        code, kind = _curl(f"https://{host}/robots.txt", f, "-L", seconds=25)
         _log(host, f"https://{host}/robots.txt", code)
         state.write_text(f"{code}\t{kind}")
         time.sleep(1)
@@ -106,7 +112,7 @@ def rules(host: str) -> tuple[list, str]:
     text = f.read_text(encoding="utf8", errors="replace") if f.exists() else ""
     if code == "200" and not re.search(r"<html|<!doctype", text[:2000], re.I):
         return _parse(text), "read"
-    if code == "200" and len(words := _words(text)) < 3000 and NO_PAGE.search(words):
+    if code == "200" and (_is_check(text) or len(words := _words(text)) < 3000 and NO_PAGE.search(words)):
         return [], "no answer (a page that turns us away)"
     # 200 with a web page, or "bad request" from a file store: the site has no such file. RFC 9309 (2.3.1.3) reads every answer from 400 to 499
     # that way. We are stricter: 401, 403 and 429 count as a no.
@@ -115,8 +121,8 @@ def rules(host: str) -> tuple[list, str]:
     return [], f"no answer ({code} {kind})"
 
 
-def allowed(url: str) -> tuple[bool, float, str]:
-    """(may we?, seconds between requests, why)"""
+def _by_rules(url: str) -> tuple[bool, float, str]:
+    """(may we?, seconds between requests, why) by the list above and by the robots file, before anybody has looked for terms."""
     u = urlsplit(url)
     if any(f".{u.netloc}".endswith(f".{name}") for name in TERMS):
         return False, PAUSE, f"the terms of {u.netloc} keep programs out"
@@ -129,8 +135,30 @@ def allowed(url: str) -> tuple[bool, float, str]:
         pause = max([pause, *(wait for names, _, wait in groups if name in names)])
         if found and not max(found)[1]:
             return False, pause, f"the rules of {u.netloc} close {path[:80]} to {name}"
-    verdict, why = terms(u.netloc, pause)
-    return verdict == "open", pause, state if verdict == "open" else f"the terms of {u.netloc} keep programs out: {why}"
+    return True, pause, state
+
+
+def allowed(url: str) -> tuple[bool, float, str]:
+    """(may we?, seconds between requests, why)"""
+    ok, pause, why = _by_rules(url)
+    if not ok:
+        return False, pause, why
+    host = urlsplit(url).netloc
+    verdict, reason = terms(host, pause)
+    return verdict == "open", pause, why if verdict == "open" else f"the terms of {host} keep programs out: {reason}"
+
+
+def _noes(url: str) -> list[Path]:
+    """Where a no of the site is written down. A file host may refuse one file and serve the next, any other site is left alone at the first no."""
+    return [] if FILES.search(urlsplit(url).netloc) else [DIR / "_robots" / f"{n}.no" for n in (_site(url), f"www.{_site(url)}")]
+
+
+def _open(url: str) -> tuple[bool, float, str]:
+    """The same as allowed(), and a no for a site that has said no before."""
+    for no in _noes(url):
+        if no.exists():
+            return False, PAUSE, f"the site has said no before, so it is left alone: {no.read_text()}"
+    return allowed(url)
 
 
 def _words(page: str) -> str:
@@ -157,26 +185,36 @@ def ban(words: str) -> str:
 def terms(host: str, pause: float = PAUSE) -> tuple[str, str]:
     """("open" or "closed", why): what a site's terms say about programs. They are looked for once, behind the links of its home page, before anything else is taken.
     A site that does not let us read its home page or its terms counts as closed; one that links to no terms, as open. A public body's bare file server may have no home page to show."""
-    name = host.removeprefix("www.")
-    f = DIR / "_terms" / f"{name}.txt"
+    f = DIR / "_terms" / f"{host.removeprefix('www.')}.txt"
     if FILES.search(host):
         return "open", "a host of files"
     if not f.exists():
         f.parent.mkdir(parents=True, exist_ok=True)
         verdict, page = ("open", "no link to terms found"), f.with_suffix(f".{os.getpid()}.html")
-        code, _ = _ask(f"https://{host}/", page, pause=pause, seconds=40)
-        home = page.read_text(encoding="utf-8", errors="replace") if page.exists() else ""
+
+        def look(u: str) -> tuple[int, str, str]:
+            """(answer, page, why not). A page that the robots file of its own site closes is not opened, also not a page of terms."""
+            ok, wait, why = _by_rules(u)
+            if not ok:
+                return 403, "", why
+            try:
+                code, _, _ = _ask(u, page, pause=max(pause, wait), seconds=40)
+            except Refused as e:
+                return 403, "", str(e)
+            return code, page.read_text(encoding="utf-8", errors="replace") if page.exists() else "", f"{u} is refused ({code})"
+
+        code, home, _ = look(f"https://{host}/")
         if code in (401, 403, 429) and not PUBLIC.search(host) or CHECK.search(home[:60_000]) and len(_words(home)) < 1000:
             verdict = "closed", f"the home page is refused ({code})"
         links = [urljoin(f"https://{host}/", html.unescape(a)).split("#")[0] for a, b in re.findall(r"""(?is)<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", home)
                  if LINK.search(a + " " + b) and not NO_LINK.search(a)]
         links.sort(key=lambda u: "terms" not in u.lower())                                      # "terms" before "disclaimer" and "policies"
         for u in list(dict.fromkeys(links))[:3]:
-            code, _ = _ask(u, page, pause=pause, seconds=40)
-            words = _words(page.read_text(encoding="utf-8", errors="replace")) if page.exists() else ""
+            code, text, why = look(u)
+            words = _words(text)
             if code in (401, 403, 429):
                 if "says nothing" not in verdict[1] or urlsplit(u).netloc == host:              # its own terms were read; a page of somebody else behind a check does not undo that
-                    verdict = "closed", f"{u} is refused ({code})"
+                    verdict = "closed", why
             elif ban(words):
                 verdict = "closed", f"{u}: ... {ban(words)} ..."
                 break
@@ -194,19 +232,28 @@ def _log(host: str, url: str, code: int) -> None:
         f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())}\t{host}\t{code}\t{url}\n")
 
 
-def _ask(url: str, out: Path, *args: str, pause: float, seconds: int) -> tuple[int, str]:
-    """One request at a time per host, also across programs, with the pause between two of them."""
-    host = urlsplit(url).netloc
+def _ask(url: str, out: Path, *args: str, pause: float, seconds: int, may=_by_rules) -> tuple[int, str, str]:
+    """(answer, kind, last address). One request at a time to one site, from all programs together. Where a page leads to another site, may() is asked about that one first."""
     (DIR / "_robots").mkdir(parents=True, exist_ok=True)
-    with open(DIR / "_robots" / f"{host}.lock", "a+") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        f.seek(0)
-        last = float(f.read() or 0)
-        time.sleep(max(0.0, last + pause - time.time()))
-        code, kind = _curl(url, out, *args, seconds=seconds)
-        f.seek(0), f.truncate(), f.write(str(time.time() + (REST if code in (429, 503) else 0))), f.flush()
-        _log(host, url, code)
-    return code, kind
+    for _ in range(8):
+        with open(DIR / "_robots" / f"{_site(url)}.lock", "a+") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            f.seek(0)
+            last = float(f.read() or 0)
+            time.sleep(max(0.0, last + pause - time.time()))
+            Path(out).unlink(missing_ok=True)                                                   # an empty answer must not leave the page before it
+            code, kind = _curl(url, out, *args, seconds=seconds)
+            f.seek(0), f.truncate(), f.write(str(time.time() + (REST if code in (429, 503) else 0))), f.flush()
+            _log(urlsplit(url).netloc, url, code)
+        if code not in (301, 302, 303, 307, 308) or not kind.startswith("http"):
+            break
+        if _site(kind) != _site(url):
+            ok, pause, why = may(kind)
+            if not ok:
+                raise Refused(f"{url} leads to {kind}: {why}")
+            args = ()                                                                           # what was meant for the first site is not told to the second
+        url = kind
+    return code, kind, url
 
 
 def get(url: str, out: Path, *args: str, pause: float | None = None, seconds: int = 90, least: int = 1, again: bool = False) -> Path:
@@ -214,15 +261,17 @@ def get(url: str, out: Path, *args: str, pause: float | None = None, seconds: in
     out = Path(out)
     if out.exists() and not again:
         return out
-    no = DIR / "_robots" / f"{urlsplit(url).netloc}.no"
-    if no.exists() and not FILES.search(urlsplit(url).netloc):        # a file host may refuse one file and serve the next; any other site is left at the first no
-        raise Refused(f"the site has said no before, so it is left alone: {no.read_text()}")
-    ok, wait, why = allowed(url)
+    ok, wait, why = _open(url)
     if not ok:
         raise Refused(why)
     out.parent.mkdir(parents=True, exist_ok=True)
     part = out.with_name(out.name + ".part")
-    code, kind = _ask(url, part, *args, pause=max(wait, pause or 0), seconds=seconds)
+    try:
+        code, kind, end = _ask(url, part, *args, pause=max(wait, pause or 0), seconds=seconds, may=_open)
+    except Refused:
+        part.unlink(missing_ok=True)
+        raise
+    no = DIR / "_robots" / f"{_site(end)}.no"
     size = part.stat().st_size if part.exists() else 0
     if code in (401, 402, 403, 407, 429, 503) or (code == 202 and size == 0):
         part.unlink(missing_ok=True)
