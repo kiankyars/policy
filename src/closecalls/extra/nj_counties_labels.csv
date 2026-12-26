@@ -1,0 +1,154 @@
+county,election,contest,gov_name,gov_type,mechanism,new_or_renewal,amount,title,known_from,covers
+Atlantic,111509,HAMILTON TWP PROPOSAL,Hamilton,township,property_tax,new,,Town open space tax,"LandVote, same day, counts two votes apart",all
+Burlington,115745,Proposal,Mansfield Township School District,school_district,bond,new,2230000,School bonds of about $2.23 million for school upgrades,"search extract (New Jersey Globe, 6 October 2022); the county's file names the precincts of the town",all
+Cumberland,72006,School Question #1 - Millville,Millville School District,school_district,governance,unknown,,School board leaves the civil service system,NJSBA list of results,all
+Cumberland,111506,Proposal-Greenwich Board of Education,Greenwich Township School District,school_district,governance,unknown,,School board of seven instead of nine members,NJSBA list of results,all
+Cumberland,116177,Bond Proposal Question Board of Education - Downe,Downe Township School District,school_district,bond,new,,"School bonds: heating, ventilation, air conditioning and windows",NJSBA list of results,all
+Cumberland,116177,Bond Proposal Question Board of Education - Lawrence,Lawrence Township School District,school_district,bond,new,,School bonds: improvements and an addition at the elementary school,NJSBA list of results,all
+Cumberland,116177,Municipal Public Question - Millville,Millville,municipality,governance,unknown,,Planning board takes over the work of the zoning board of adjustment,search extract,all
+Cumberland,116177,Proposal Question - Board of Education - Stow Creek,Stow Creek Township School District,school_district,governance,unknown,,School board of seven instead of nine members,search extract,all
+Cumberland,119033,MUNICIPAL QUESTION - CITY OF BRIDGETON,Bridgeton,municipality,property_tax,new,,Town open space tax,"LandVote, same day and counts",all
+Cumberland,119033,SCHOOL QUESTION - BOARD OF EDUCATION - HOPEWELL/SHILOH,Hopewell Township School District,school_district,governance,unknown,,School board of seven instead of nine members,search extract,all
+Cumberland,122757,SCHOOL BOARD QUESTION - DOWNE,Downe Township School District,school_district,levy_limit_override,new,100000,"Additional school taxes, a lasting increase of the tax levy: $100,000 for an armed guard",NJSBA list of results,all
+Cumberland,125661,CUMBERLAND REGIONAL BOND PROPOSAL QUESTION,Cumberland Regional School District,school_district,bond,new,10375337,"School bonds: $10,375,337",NJSBA list of results,all
+Essex,72381,Nutley Public Question No. 1,Nutley School District,school_district,bond,new,70000000,School bonds of about $70 million: additions and improvements at the public schools,CBS News,all
+Essex,74651,~Irvington,Irvington School District,school_district,budget,unknown,,School budget: general fund tax levy for 2018-19,yearly April question of districts that vote on their budget,all
+Essex,74651,~Newark,Newark School District,school_district,budget,unknown,,School budget: general fund tax levy for 2018-19,yearly April question of districts that vote on their budget,all
+Essex,74651,~Fairfield Board,Fairfield School District,school_district,budget,unknown,,School budget: general fund tax levy for 2018-19,yearly April question of districts that vote on their budget,all
+Essex,91801,Cedar Grove Public Question No. 1,Cedar Grove School District,school_district,bond,new,2964816,"School bonds: $2,964,816 of improvements",search extract,all
+Essex,92902,Caldwell-West Caldwell Public Question No. 1,Caldwell-West Caldwell School District,school_district,levy_limit_override,new,600000,"Additional $600,000 for full-day kindergarten, a lasting increase of the tax levy",NJSBA list of results,all
+Essex,92902,Newark Public Question No. 1,Newark School District,school_district,governance,unknown,,Members of the school board appointed by the mayor or elected,search extract,all
+Essex,92902,Nutley Public Question No. 1,Nutley School District,school_district,bond,new,56825000,"School bonds, proposal 1: $56,825,000 for additions and improvements at the middle school and two elementary schools","minutes of the school board, 4 September 2018",all
+Essex,92902,Nutley Public Question No. 2,Nutley School District,school_district,bond,new,10150000,"School bonds, proposal 2: $10,150,000; only takes effect if proposal 1 passes","minutes of the school board, 4 September 2018",all
+Essex,92902,Verona Public Question No. 1,Verona School District,school_district,levy_limit_override,new,,"Additional school taxes, a lasting increase of the tax levy (question 1: full-day kindergarten or school police officers)",NJSBA list of results,all
+Essex,92902,Verona Public Question No. 2,Verona School District,school_district,levy_limit_override,new,,"Additional school taxes, a lasting increase of the tax levy (question 2: full-day kindergarten or school police officers)",NJSBA list of results,all
+Essex,95431,~Irvington,Irvington School District,school_district,budget,unknown,,School budget: general fund tax levy for 2019-20,yearly April question of districts that vote on their budget,all
+Essex,95431,~Newark,Newark School District,school_district,budget,unknown,,School budget: general fund tax levy for 2019-20,yearly April question of districts that vote on their budget,all
+Essex,95431,~Fairfield Board,Fairfield School District,school_district,budget,unknown,,School budget: general fund tax levy for 2019-20,yearly April question of districts that vote on their budget,all
+Essex,98882,Verona Public Question #1,Verona School District,school_district,bond,new,22270000,School bonds of $22.27 million for repairs of the school buildings,"county result lists in the press, search extract",all
+Essex,98882,Verona Public Question #2,Verona School District,school_district,bond,new,5500000,"School bonds of $5.5 million for air conditioning, only if question 1 passes","county result lists in the press, search extract",all
+Essex,98882,Verona Proposal 1,Verona,township,property_tax,new,,Town open space tax of 2 cents per $100 of assessed value,search extract,all
+Essex,98882,North Caldwell Public Question #1,North Caldwell,municipality,property_tax,new,,"Open space tax of 1.5 cents per $100 of assessed value for 15 years, to pay for Walker's Pond",search extract (nj.com and the borough newsletter),all
+Essex,100979,Millburn Proposal No. 1,Millburn School District,school_district,bond,new,20500000,School bonds of $20.5 million,search extract,all
+Essex,103451,~Irvington,Irvington School District,school_district,budget,unknown,,School budget: general fund tax levy for 2020-21,yearly April question of districts that vote on their budget,all
+Essex,103451,~Newark,Newark School District,school_district,budget,unknown,,School budget: general fund tax levy for 2020-21,yearly April question of districts that vote on their budget,all
+Essex,103451,~Fairfield Board,Fairfield School District,school_district,budget,unknown,,School budget: general fund tax levy for 2020-21,yearly April question of districts that vote on their budget,all
+Essex,109146,~Irvington,Irvington School District,school_district,budget,unknown,,School budget: general fund tax levy for 2021-22,yearly April question of districts that vote on their budget,all
+Essex,109146,~Newark,Newark School District,school_district,budget,unknown,,School budget: general fund tax levy for 2021-22,yearly April question of districts that vote on their budget,all
+Essex,109146,~Fairfield Board,Fairfield School District,school_district,budget,unknown,,School budget: general fund tax levy for 2021-22,yearly April question of districts that vote on their budget,all
+Essex,111516,Local Proposal for Maplewood,Maplewood,township,bond,new,1800000,Town bonds of $1.8 million for an artificial turf field at DeHart Park,"search extract (New Jersey Monitor and Village Green, November 2021)",all
+Essex,111516,Local Proposal for Montclair,Montclair School District,school_district,governance,unknown,,Elected instead of appointed school board,search extract,all
+Essex,112121,Bond Proposal Question for Essex Fells School District,Essex Fells School District,school_district,bond,new,1045000,"School bonds: roof, $1,045,000 in all",search extract,all
+Essex,112593,~Irvington,Irvington School District,school_district,budget,unknown,,School budget: general fund tax levy for 2022-23,yearly April question of districts that vote on their budget,all
+Essex,112593,~Newark,Newark School District,school_district,budget,unknown,,School budget: general fund tax levy for 2022-23,yearly April question of districts that vote on their budget,all
+Essex,112593,~Fairfield Board,Fairfield School District,school_district,budget,unknown,,School budget: general fund tax levy for 2022-23,yearly April question of districts that vote on their budget,all
+Essex,116147,Montclair Board of Education Bond Proposal,Montclair School District,school_district,bond,new,187700000,School bonds of $187.7 million for repairs and improvements,search extract,all
+Essex,117752,~Irvington,Irvington School District,school_district,budget,unknown,,School budget: general fund tax levy for 2023-24,yearly April question of districts that vote on their budget,all
+Essex,117752,~Newark,Newark School District,school_district,budget,unknown,,School budget: general fund tax levy for 2023-24,yearly April question of districts that vote on their budget,all
+Essex,117752,~Fairfield Board,Fairfield School District,school_district,budget,unknown,,School budget: general fund tax levy for 2023-24,yearly April question of districts that vote on their budget,all
+Essex,118420,North Caldwell Board of Education Bond Proposal,North Caldwell School District,school_district,bond,new,45947399,"School bonds: $45,947,399",NJSBA list of results,all
+Essex,119027,Fairfield Township School District Proposal No. 1 for Additional Funds,Fairfield School District,school_district,levy_limit_override,new,930008,"Additional school taxes, proposal 1: $930,008",NJSBA list of results,all
+Essex,119027,Fairfield Township School District Proposal No. 2 for Additional Funds,Fairfield School District,school_district,levy_limit_override,new,,"Additional school taxes, proposal 2",NJSBA list of results,all
+Essex,119027,Fairfield Township School District Proposal No. 3 for Additional Funds,Fairfield School District,school_district,levy_limit_override,new,540000,"Additional school taxes, proposal 3: $540,000",NJSBA list of results,all
+Essex,119027,Millburn Board Of Education Bond Proposal Question,Millburn School District,school_district,bond,new,12975262,"School bonds: $12,975,262",NJSBA list of results,all
+Essex,119027,Township of Verona Open Space Proposal,Verona,township,property_tax,new,,Open space tax: increase of the town's open space levy,search extract,all
+Essex,120254,Roseland Board of Education Bond Proposal,Roseland School District,school_district,bond,new,12520022,"School bonds: $12,520,022",NJSBA list of results,all
+Essex,122756,Proposal for Millburn,Millburn,township,property_tax,new,,"Open space, recreation and historic preservation trust fund, paid by a town tax",search extract,all
+Essex,122756,Proposal for South Orange,South Orange,municipality,other,unknown,,Sale of the village water system to New Jersey American Water,search extract,all
+Essex,123240,Bond Proposal Question No. 1 for Caldwell-West Caldwell SD,Caldwell-West Caldwell School District,school_district,bond,new,22875272,"School bonds, question 1: $22,875,272",NJSBA list of results,all
+Essex,123240,Bond Proposal Question No. 2 for Caldwell-West Caldwell SD,Caldwell-West Caldwell School District,school_district,bond,new,13418146,"School bonds, question 2: $13,418,146",NJSBA list of results,all
+Essex,124685,Caldwell-West Caldwell School District Bond Proposal Question,Caldwell-West Caldwell School District,school_district,bond,new,8495100,"School bonds: $8,495,100",NJSBA list of results,all
+Essex,124685,Fairfield Township School District Proposal Question,Fairfield School District,school_district,levy_limit_override,new,,"Additional school taxes, a lasting increase of the tax levy (counselor and other staff)",search extract,all
+Essex,124685,Millburn Charter Study Commission Public Queston,Millburn,township,governance,unknown,,Charter study commission,the county's name for the contest,all
+Essex,124685,South Orange Village Open Space Question,South Orange,municipality,property_tax,new,,"Increase of the village open space tax, now 1 cent per $100 of assessed value",search extract,all
+Essex,126019,Question Number 1,Montclair School District,school_district,levy_limit_override,new,12600000,"Additional school taxes for one year: $12,600,000 to cover an earlier deficit",NJSBA list of results,all
+Essex,126019,Question Number 2,Montclair School District,school_district,levy_limit_override,new,5000000,"Additional school taxes, a lasting increase of the tax levy: $5,000,000 for operating costs",NJSBA list of results,all
+Essex,126190,~Irvington,Irvington School District,school_district,budget,unknown,,School budget: general fund tax levy for 2026-27,yearly April question of districts that vote on their budget,all
+Essex,126190,~Newark,Newark School District,school_district,budget,unknown,,School budget: general fund tax levy for 2026-27,yearly April question of districts that vote on their budget,all
+Essex,126190,~Fairfield Board,Fairfield School District,school_district,budget,unknown,,School budget: general fund tax levy for 2026-27,yearly April question of districts that vote on their budget,all
+Essex,126664,Public Question: Form of Government,Millburn,township,governance,unknown,,Council-manager plan instead of the township form of government,public notice of the county clerk,all
+Essex,127278,Bond Proposal Question No. 1,Cedar Grove School District,school_district,bond,new,37722131,"School bonds, question 1: $37,722,131",public notice of the county clerk,all
+Essex,127278,Bond Proposal Question No. 2,Cedar Grove School District,school_district,bond,new,24477686,"School bonds, question 2; only takes effect if question 1 passes",public notice of the county clerk,all
+Essex,127486,Fairfield - Municipal Public Question,Fairfield,township,property_tax,new,,Town open space tax,"LandVote, same day and counts",all
+Essex,127486,West Essex Regional School District - Bond Proposal 1,West Essex Regional School District,school_district,bond,new,,"School bonds, proposal 1",the county's name for the contest,all
+Essex,127486,West Essex Regional School District - Bond Proposal 2,West Essex Regional School District,school_district,bond,new,,"School bonds, proposal 2",the county's name for the contest,all
+Mercer,122320,Bond Proposal Question - Hopewell Valley Regional,Hopewell Valley Regional School District,school_district,bond,new,87150000,"School bonds: $87,150,000",NJSBA list of results,all
+Mercer,122845,Public Question - West Windsor Township,West Windsor,township,governance,unknown,,Partisan instead of nonpartisan town elections,search extract,all
+Ocean,50446,Proposal,Point Pleasant Borough School District,school_district,bond,new,,School bonds: improvements at four schools,NJSBA list of results,all
+Ocean,53405,Bay Head Proposal,Bay Head School District,school_district,bond,new,,"School bonds: classrooms, gym and safety improvements",NJSBA list of results,all
+Ocean,53405,Lakewood Proposal,Lakewood School District,school_district,bond,new,,School bonds: improvements of the public schools,NJSBA list of results,all
+Ocean,53405,Manchester Proposal,Manchester Township School District,school_district,bond,new,15480257,"School bonds: improvements at five schools, $15,480,257 in all",NJSBA list of results,all
+Ocean,57186,Eagleswood Proposal I,Eagleswood Township School District,school_district,bond,new,,"School bonds, proposal 1 (both proposals together $4,393,010)",NJSBA list of results,all
+Ocean,57186,Eagleswood Proposal II,Eagleswood Township School District,school_district,bond,new,,"School bonds, proposal 2 (both proposals together $4,393,010)",NJSBA list of results,all
+Ocean,57186,Island Heights Proposal,Island Heights School District,school_district,bond,new,4030065,"School bonds: $4,030,065",NJSBA list of results,all
+Ocean,57818,Lacey Question No. 1,Lacey Township School District,school_district,governance,unknown,,School board elections in April instead of November,NJSBA list of results,all
+Ocean,57818,Point Pleasant Beach Proposal,Point Pleasant Beach School District,school_district,bond,new,9900000,School bonds of $9.9 million,search extract,all
+Ocean,58791,Referendum,Lakewood School District,school_district,levy_limit_override,new,6200000,Additional school taxes: about $6.2 million for school buses that the law does not require,NJSBA list of results,all
+Ocean,59378,Eagleswood Proposal,Eagleswood Township School District,school_district,bond,new,2815510,"School bonds, proposal 1: $2,815,510",NJSBA list of results,all
+Ocean,59378,Eagleswood Proposal II,Eagleswood Township School District,school_district,bond,new,1577000,"School bonds, proposal 2: $1,577,000",NJSBA list of results,all
+Ocean,59378,Island Heights Proposal,Island Heights School District,school_district,bond,new,2992252,"School bonds: $2,992,252",NJSBA list of results,all
+Ocean,63889,Bond Proposal,Tuckerton Borough School District,school_district,bond,new,,School bonds,the county's name for the contest,all
+Ocean,64650,Harvey Cedars Question No. 1,Harvey Cedars,municipality,property_tax,new,,Town open space tax,"LandVote, same day and counts",all
+Ocean,64650,Beach Haven Question No. 1,Beach Haven,municipality,property_tax,new,,Town open space tax,"LandVote, same day and counts",all
+Ocean,64650,Pinelands Regional School District Proposal No. 1,Pinelands Regional School District,school_district,bond,new,,"School bonds, proposal 1 (all three together $6,940,000)",NJSBA list of results,34029
+Ocean,64650,Pinelands Regional School District Proposal No. 2,Pinelands Regional School District,school_district,bond,new,,"School bonds, proposal 2 (all three together $6,940,000)",NJSBA list of results,34029
+Ocean,64650,Pinelands Regional School District Proposal No. 3,Pinelands Regional School District,school_district,bond,new,,"School bonds, proposal 3 (all three together $6,940,000)",NJSBA list of results,34029
+Ocean,72001,Long Beach Question No. 2,Long Beach,township,property_tax,new,,Town open space tax,"LandVote, same day and counts",all
+Ocean,72001,Beach Haven Question No.1,Beach Haven,municipality,property_tax,new,,Town open space tax,"LandVote, same day and counts",all
+Ocean,92666,Beach Haven Question No. 1,Beach Haven,municipality,property_tax,new,,Town open space tax,"LandVote, same day and counts",all
+Ocean,92666,Brick Question No. 1,Brick Township School District,school_district,bond,new,12500000,School bonds of $12.5 million for school security,search extract,all
+Ocean,92666,Jackson Question No. 1,Jackson Township School District,school_district,levy_limit_override,new,411611,"Additional school taxes, a lasting increase of the tax levy: $411,611 for school security",NJSBA list of results,all
+Ocean,92666,Point Pleasant Question No. 1,Point Pleasant Borough School District,school_district,levy_limit_override,new,198000,"Additional school taxes, a lasting increase of the tax levy: $198,000 for four police officers in the schools",NJSBA list of results,all
+Ocean,92666,Toms River Question No. 1,Toms River,township,property_tax,new,,Open space tax: 3 instead of 1.5 cents per $100 of assessed value,search extract,all
+Ocean,93876,Proposal,Plumsted Township School District,school_district,bond,new,,School bonds,NJSBA list of results,all
+Ocean,94209,Proposal,Toms River Regional School District,school_district,bond,new,147000000,School bonds of $147 million,search extract,all
+Ocean,98863,Beach Haven Question 1,Beach Haven,municipality,property_tax,new,,Town open space tax,"LandVote, same day and counts",all
+Ocean,98863,County Question 1,Ocean County,county,other,unknown,,County open space tax may also be spent on recreation and historic places,the county's own page on the open space programme,all
+Ocean,99696,Bond Proposal,Long Beach Island Consolidated School District,school_district,bond,new,,School bonds,the county's name for the contest,all
+Ocean,106715,Jackson Question 1,Jackson,township,property_tax,new,,Open space tax: 3 instead of 2 cents per $100 of assessed value,search extract,all
+Ocean,111502,Toms River Question No. 1,Toms River,township,property_tax,new,,Increase of the open space tax,search extract,all
+Ocean,116150,Ocean Question 1,Ocean Township School District,school_district,levy_limit_override,new,840000,"Additional school taxes, a lasting increase of the tax levy: $840,000 to make up for lost state aid",question and answer sheet of the school district,all
+Passaic,111875,BOND PROPOSAL QUESTION,Little Falls School District,school_district,bond,new,35115953,"School bonds: $35,115,953",NJSBA list of results,all
+Passaic,112430,~PASSAIC PUBLIC QUESTION,Passaic City School District,school_district,budget,unknown,,School budget: general fund tax levy for 2022-23,yearly April question of districts that vote on their budget,all
+Passaic,112430,~TOTOWA PUBLIC QUESTION,Totowa School District,school_district,budget,unknown,,School budget: general fund tax levy for 2022-23,yearly April question of districts that vote on their budget,all
+Passaic,116894,BOND PROPOSAL QUESTION,Little Falls School District,school_district,bond,new,29563225,"School bonds: $29,563,225",search extract,all
+Passaic,117746,~PASSAIC PUBLIC QUESTION,Passaic City School District,school_district,budget,unknown,,School budget: general fund tax levy for 2023-24,yearly April question of districts that vote on their budget,all
+Passaic,117746,~TOTOWA PUBLIC QUESTION,Totowa School District,school_district,budget,unknown,,School budget: general fund tax levy for 2023-24,yearly April question of districts that vote on their budget,all
+Passaic,119280,BOND PROPOSAL QUESTION,Pompton Lakes School District,school_district,bond,new,5713890,"School bonds: $5,713,890",NJSBA list of results,all
+Passaic,122594,NORTH HALEDON SCHOOL QUESTION,North Haledon School District,school_district,levy_limit_override,new,525000,"Additional school taxes, a lasting increase of the tax levy: $525,000 for school security",NJSBA list of results,all
+Passaic,123180,BOND PROPOSAL QUESTION,Bloomingdale School District,school_district,bond,new,22613129,"School bonds: $22,613,129",NJSBA list of results,all
+Somerset,59376,Hillsborough-Millstone Public Question,Hillsborough Township School District,school_district,bond,new,2034509,"School bonds: sports field and site work, $2,034,509","NJSBA list of results, search extract",all
+Somerset,59376,Montgomery-Rocky Hill Public Question,Montgomery Township School District,school_district,bond,new,18502580,"School bonds: improvements at five schools, $18,502,580","NJSBA list of results, search extract",all
+Somerset,59376,Watchung Hills Public Question,Watchung Hills Regional High School District,school_district,bond,new,941250,"School bonds: sports field and track, $941,250","NJSBA list of results, search extract",34035
+Somerset,92896,Rocky Hill Municipal Question,Rocky Hill,municipality,property_tax,new,,"A town tax for open space, recreation, farmland and historic preservation",search extract (nj.com),all
+Somerset,92896,Bridgewater Municipal Question,Bridgewater,township,other,unknown,,Use of the open space trust fund for buying and repairing historic properties,search extract (nj.com),all
+Somerset,94533,Warren Public Question,Warren Township School District,school_district,bond,new,6446588,"School bonds: heating, windows and roofs, $6,446,588","NJSBA list of results, search extract",all
+Somerset,95301,Hillsborough School District Question,Hillsborough Township School District,school_district,levy_limit_override,new,8060000,"Additional school taxes, a lasting increase of the tax levy: about $8.06 million for full-day kindergarten and the school budget","local paper, search extract",all
+Somerset,97210,Watchung Hills Public Question,Watchung Hills Regional High School District,school_district,bond,new,3857000,"School bonds: media center and electrical work, $3,857,000","local paper, search extract",34035
+Somerset,98879,Bernardsville Public Question,Bernardsville,municipality,other,unknown,,"Use of the open space tax for recreation, farmland, historic preservation and debt",search extract (nj.com),all
+Somerset,99827,Hillsborough/Millstone Public Question,Hillsborough Township School District,school_district,bond,new,35400000,"School bonds: repairs at the nine buildings of the district, $35.4 million","local paper, search extract",all
+Somerset,111512,Borough of Bound Brook Proposal,Bound Brook,municipality,other,unknown,,Sale of the sewer system to New Jersey American Water,search extract,all
+Somerset,111878,Warren School District Public Question,Warren Township School District,school_district,bond,new,8970699,"School bonds: fire alarms, heating and other improvements, $8,970,699",NJSBA list of results,all
+Somerset,111878,Watchung School District Public Question,Watchung Borough School District,school_district,bond,new,14978371,"School bonds: improvements at both schools, $14,978,371",NJSBA list of results,all
+Somerset,112011,Manville School Bond Proposal,Manville School District,school_district,bond,new,3950000,School bonds of about $3.95 million,search extract,all
+Somerset,115751,Bond Proposal Question,Watchung Hills Regional High School District,school_district,bond,new,7900000,School bonds of $7.9 million,search extract,34035
+Somerset,116175,Borough of Somerville Proposal,Somerville,municipality,other,unknown,,Sale of the sewer system to New Jersey American Water,search extract,all
+Somerset,116175,Green Brook Municipal Public Question,Green Brook,township,property_tax,new,,"Open space tax of half a cent per $100 of assessed value, to replace one that had expired",search extract,all
+Somerset,116175,Montgomery-Rocky Hill School District Proposal,Montgomery Township School District,school_district,levy_limit_override,new,1620152,"Additional school taxes, a lasting increase of the tax levy: $1,620,152 for full-day kindergarten",NJSBA list of results,all
+Somerset,116897,Question No. 1,Watchung Borough School District,school_district,bond,new,12807985,"School bonds, question 1: $12,807,985",question and answer sheet of the school district,all
+Somerset,116897,Question No. 2,Watchung Borough School District,school_district,bond,new,2926503,"School bonds, question 2: $2,926,503",question and answer sheet of the school district,all
+Somerset,117562,Bond Proposal Question No. 1,Bridgewater-Raritan Regional School District,school_district,bond,new,120580869,"School bonds, question 1: $120,580,869",NJSBA list of results,all
+Somerset,117562,Bond Proposal Question No. 2,Bridgewater-Raritan Regional School District,school_district,bond,new,34783460,"School bonds, question 2: $34,783,460",NJSBA list of results,all
+Somerset,119024,Additional Staffing for Hillsborough-Millstone Sc,Hillsborough Township School District,school_district,levy_limit_override,new,1901880,"Additional school taxes, a lasting increase of the tax levy: $1,901,880 for smaller classes and more staff",search extract,all
+Somerset,119024,Security Department for Hillsborough-Millstone Sc,Hillsborough Township School District,school_district,levy_limit_override,new,934636,"Additional school taxes, a lasting increase of the tax levy: $934,636 for a security department",search extract,all
+Somerset,119024,Bridgewater-Raritan Regional School District Addi,Bridgewater-Raritan Regional School District,school_district,levy_limit_override,new,2460000,"Additional school taxes, a lasting increase of the tax levy: about $2.46 million for full-day kindergarten",search extract,all
+Somerset,119024,Sewer Proposal Manville,Manville,municipality,other,unknown,,Sale of the sewer system,the county's name for the contest,all
+Somerset,123242,Bond Proposal Manville,Manville School District,school_district,bond,new,7743311,"School bonds: $7,743,311",NJSBA list of results,all
+Somerset,123242,Bond Proposal Question No. 1 Somerville,Somerville School District,school_district,bond,new,23215000,"School bonds, question 1: $23,215,000",NJSBA list of results,all
+Somerset,123242,Bond Proposal Question No. 2 Somerville,Somerville School District,school_district,bond,new,20805000,"School bonds, question 2: $20,805,000",NJSBA list of results,all
+Somerset,123242,Bond Proposal Warren,Warren Township School District,school_district,bond,new,8540101,"School bonds: $8,540,101",NJSBA list of results,all
+Somerset,124181,Bond Proposal Branchburg,Branchburg Township School District,school_district,bond,new,69885950,"School bonds: $69,885,950",NJSBA list of results,all
+Somerset,124181,Bond Proposal North Plainfield,North Plainfield School District,school_district,bond,new,33981757,"School bonds: $33,981,757",NJSBA list of results,all
+Somerset,126056,Bond Proposal Somerset Hills,Somerset Hills Regional School District,school_district,bond,new,38024257,"School bonds: $38,024,257",NJSBA list of results,all
+Somerset,127569,School Bond 1 Branchburg,Branchburg Township School District,school_district,bond,new,15028799,"School bonds, question 1: improvements at three schools, $15,028,799","report on the school board meeting, search extract",all
+Somerset,127569,School Bond 2 Branchburg,Branchburg Township School District,school_district,bond,new,19852100,"School bonds, question 2: addition at Stony Brook School, $19,852,100; only takes effect if question 1 passes","report on the school board meeting, search extract",all

@@ -1,0 +1,121 @@
+row,date,gov_name,gov_type,district_kind,mechanism,purpose,new_or_renewal,amount,amount_kind,about,leave_out
+10,2020-11-03,Union,county,,sales_tax,public_safety,new,.5,rate_percent,fire and rescue,
+18,,,,,,,,,,,"the counts are those of a city (official page: 142,107 to 57,092)"
+19,2020-03-17,Monroe County School District,school_district,,property_tax,schools,renewal,.5,rate_mills,,
+20,2020-11-03,Pinellas County School District,school_district,,property_tax,schools,renewal,.5,rate_mills,,
+22,2020-11-03,Volusia,county,,property_tax,parks_culture,renewal,.2,rate_mills,"ECHO: environment, culture, history, outdoors",
+23,2020-11-03,Volusia,county,,property_tax,parks_culture,renewal,.2,rate_mills,Volusia Forever: land,
+25,2019-05-21,Osceola,county,,sales_tax,roads,new,1,rate_percent,,
+27,2019-05-21,Volusia,county,,sales_tax,general,new,.5,rate_percent,"roads, storm water and the coast",
+50,,,,,,,,,,,"the no votes are wrong (official page: 53,484 to 20,221)"
+53,2018-08-28,Monroe County School District,school_district,,property_tax,schools,new,.0625,rate_mills,,
+54,2018-08-28,Orange County School District,school_district,,property_tax,schools,renewal,1,rate_mills,,
+60,2017-11-07,Pinellas,county,,sales_tax,general,renewal,1,rate_percent,,
+64,,,,,,,,,,,"the day is not known (a renewal, 430 to 403)"
+76,2016-11-08,Osceola County School District,school_district,,sales_tax,schools,new,.5,rate_percent,,
+79,2016-08-30,Santa Rosa,county,,sales_tax,general,new,.5,rate_percent,,
+81,,,,,,,,,,,"tied to a second tax that lost, so it did not take effect"
+84,2016-08-30,Santa Rosa,county,,sales_tax,public_safety,new,1,rate_percent,courthouse and other works,
+87,2016-08-30,Indian River County School District,school_district,,property_tax,schools,renewal,.5,rate_mills,,
+92,2015-11-03,Lake,county,,sales_tax,general,renewal,1,rate_percent,"schools, county and cities",
+93,2015-04-07,Putnam,county,,sales_tax,general,renewal,1,rate_percent,,
+100,,,,,,,,,,,"the counts are wrong (official page: 5,914 to 4,420)"
+101,,,,,,,,,,,"the day is not known (5,117 to 2,327)"
+103,,,,,,,,,,,"the counts repeat the vote of 2012 (official page: 17,752 to 10,086)"
+104,2014-08-26,Orange County School District,school_district,,sales_tax,schools,renewal,.5,rate_percent,,
+105,2014-05-20,Seminole,county,,sales_tax,general,new,1,rate_percent,"roads, schools and buildings",
+106,2014-08-26,Volusia County School District,school_district,,sales_tax,schools,renewal,.5,rate_percent,,
+109,2014-11-04,Hernando,county,,sales_tax,general,new,1,rate_percent,"half for schools, half for roads and the like",
+110,,,,,,,,,,,"the counts can only be a part: 7,719 votes in a county where 10,334 people voted on a tax in the smaller election of August 2014"
+112,2014-11-04,Pinellas,county,,sales_tax,roads,new,1,rate_percent,buses and rail,
+113,2014-11-04,Polk,county,,sales_tax,roads,new,1,rate_percent,roads and buses,
+116,2014-11-04,Marion County School District,school_district,,property_tax,schools,new,1,rate_mills,,
+117,2014-11-04,Orange County School District,school_district,,property_tax,schools,renewal,1,rate_mills,,
+123,2013-06-18,Manatee,county,,sales_tax,health,new,.5,rate_percent,care for the poor,
+124,,,,,,,,,,,"the day is not known (a renewal, 973 to 801)"
+125,2013-04-30,Hamilton County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+126,2013-05-14,Wakulla County School District,school_district,,property_tax,schools,renewal,.5,rate_mills,,
+127,2013-06-07,Flagler County School District,school_district,,property_tax,schools,renewal,.5,rate_mills,,
+128,2012-08-14,Flagler County School District,school_district,,sales_tax,schools,renewal,.5,rate_percent,,
+129,2012-11-06,Leon County School District,school_district,,sales_tax,schools,renewal,.5,rate_percent,,
+130,2012-11-06,Monroe,county,,sales_tax,general,renewal,1,rate_percent,,
+131,2012-11-06,Pasco,county,,sales_tax,general,renewal,1,rate_percent,"schools, roads and safety",
+132,,,,,,,,,,,no counts
+133,2012-11-06,Alachua,county,,sales_tax,roads,new,.75,rate_percent,,
+134,2012-11-06,Brevard County School District,school_district,,sales_tax,schools,new,.5,rate_percent,,
+135,2012-11-06,Alachua County School District,school_district,,property_tax,schools,renewal,1,rate_mills,,
+136,2012-11-06,Collier County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+137,,,,,,,,,,,not binding: the county asked for advice on two taxes
+138,2012-08-14,Indian River County School District,school_district,,property_tax,schools,renewal,.6,rate_mills,,
+139,,,,,,,,,,,"a straw vote, not binding"
+140,2012-01-31,Monroe County School District,school_district,,property_tax,schools,renewal,.5,rate_mills,,
+141,2012-11-06,Pinellas County School District,school_district,,property_tax,schools,renewal,.5,rate_mills,,
+142,2012-11-06,Seminole County School District,school_district,,property_tax,schools,new,1,rate_mills,,
+143,2012-08-14,Union,county,,property_tax,parks_culture,renewal,.5,rate_mills,library,
+144,2012-11-06,Malabar,municipality,,property_tax,parks_culture,new,1,rate_mills,to buy land,
+145,2012-11-06,Citrus County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+146,,,,,,,,,,,not binding: the county asked for advice on two taxes
+147,2012-11-06,Volusia County School District,school_district,,property_tax,schools,renewal,1,rate_mills,,
+148,2011-05-17,Walton County School District,school_district,,property_tax,schools,renewal,.5,rate_mills,,
+149,,,,,,,,,,,"the counts can only be a part: 7,963 votes in a county of about 170,000 residents, where the neighbouring county had 36,653 on the same day"
+150,2010-11-02,Liberty County School District,school_district,,sales_tax,schools,new,.5,rate_percent,,
+151,2010-11-02,Hillsborough,county,,sales_tax,roads,new,1,rate_percent,roads and rail,
+152,2010-08-24,Okaloosa County School District,school_district,,sales_tax,schools,new,.5,rate_percent,buildings and computers,
+153,2010-11-02,Osceola,county,,sales_tax,roads,new,1,rate_percent,,
+154,2010-11-02,Polk,county,,sales_tax,roads,new,.5,rate_percent,buses,
+155,2010-11-02,Seminole County School District,school_district,,sales_tax,schools,new,.5,rate_percent,,
+156,2010-11-02,Baker County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+157,2010-11-02,Brevard County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+158,2010-11-02,Citrus County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+159,2010-11-02,Clay County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+160,2010-11-02,Dixie County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+161,2010-11-02,Flagler County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+162,2010-11-02,Gadsden County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+163,2010-11-02,Hamilton County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+164,,,,,,,,,,,"the counts can only be a part: 14,226 votes in a county where about twice as many vote in such an election"
+165,2010-11-02,Indian River County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+166,2010-11-02,Orange County School District,school_district,,property_tax,schools,new,1,rate_mills,,
+169,2010-11-02,St. Lucie County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+170,2010-08-24,Union,county,,property_tax,parks_culture,renewal,.5,rate_mills,library,
+171,2010-11-02,Volusia County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+172,2010-11-02,Wakulla County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+173,2010-11-02,Washington County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+174,2010-08-24,Taylor County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+175,2010-11-02,Calhoun County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+176,2010-11-02,DeSoto County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+177,2010-11-02,Gilchrist County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+178,2010-11-02,Hendry County School District,school_district,,property_tax,schools,new,.25,rate_mills,,
+179,2010-11-02,Hernando County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+180,2010-11-02,Jackson County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+181,2010-11-02,Manatee County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+183,2010-11-02,Nassau County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+184,2010-11-02,Okeechobee County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+185,2010-11-02,Pasco County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+186,2010-11-02,Putnam County School District,school_district,,property_tax,schools,renewal,.25,rate_mills,,
+187,2010-11-02,St. Johns County School District,school_district,,property_tax,schools,renewal,.5,rate_mills,,
+188,2010-11-02,DeSoto,county,,other_tax,other,new,2,rate_percent,hotel tax,
+189,2010-11-02,Dixie,county,,other_tax,other,new,2,rate_percent,hotel tax,
+190,,,,,,,,,,,"the counts are those of a city (official page: 142,107 to 57,092)"
+196,2020-11-03,New Smyrna Beach,municipality,,bond,parks_culture,new,15000000,principal,land along Turnbull Creek,
+197,,,,,,,,,,,the same vote as row 22 seen as a bond
+198,,,,,,,,,,,the same vote as row 23 seen as a bond
+205,2019-03-12,Windermere,municipality,,bond,general,new,5200000,principal,town buildings,
+210,,,,,,,,,,,"the counts are wrong (official page: two questions, 95% and 94% no)"
+240,2018-11-06,DeBary,municipality,,bond,parks_culture,new,12500000,principal,community center,
+244,,,,,,,,,,,a tax area of a few streets
+246,2016-03-15,Winter Park,municipality,,bond,parks_culture,new,30000000,principal,library and events center,
+252,2016-03-15,Edgewater,municipality,,bond,parks_culture,new,3500000,principal,parks,
+254,2016-03-15,Windermere,municipality,,bond,general,new,4200000,principal,town buildings,
+255,,,,,,,,,,,a tax area of a few streets
+256,2015-11-03,Longboat Key,municipality,,bond,other,new,25200000,principal,power lines of the main road under the ground,
+261,2014-04-21,Miami Gardens,municipality,,bond,parks_culture,new,60000000,principal,parks and crime prevention,
+265,,,,,,,,,,,a tax area of a few streets
+267,,,,,,,,,,,"the report covers one of two counties, 280 votes"
+268,2012-01-31,Fort Myers Beach,municipality,,bond,general,new,7000000,principal,town hall,
+269,2012-11-06,Marion County Hospital District,special_district,hospital,bond,health,new,65400000,principal,"hospital, paid by a tax of at most one mill",
+270,,,,,,,,,,,a beach district of Longboat Key holds only a part of the voters of the town
+271,,,,,,,,,,,a beach district of Longboat Key holds only a part of the voters of the town
+272,2010-11-02,Hendry County Hospital Authority,special_district,hospital,bond,health,new,14000000,principal,hospital,
+273,2010-08-24,Oviedo,municipality,,bond,water_sewer,new,5000000,principal,water and sewers,
+274,2010-08-24,Ormond Beach,municipality,,bond,parks_culture,new,5000000,principal,park at the beach,
+275,2010-11-02,Tavares,municipality,,bond,parks_culture,new,8800000,principal,open-air theater,
