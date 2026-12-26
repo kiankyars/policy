@@ -446,3 +446,17 @@ The rules are those of section 2. No list is changed.
 **Texas's own test scores: not run** (06:12 UTC). The agency's [site policies](https://tea.texas.gov/about-tea/welcome-and-overview/site-policies) say that everything on its site "is copyrighted by the Texas Education Agency and cannot be used without the express written permission
 of TEA", with exceptions for the state's public schools and for the personal use of its residents. Another page of the agency invites readers to download the whole set. A person has to settle that, for example by writing to the agency. So no score was read, no table was made and nothing was computed.
 The block above stays as it is, for whoever gets the permission. A list that links the agency's district numbers to our places was made from federal files alone and found right in 40 of 40 districts drawn by lot.
+
+**The test scores and new passing marks** (06:33 UTC, after the results). A reader who looked into Texas's scores also worked out our table of test scores again. All 142,284 rows were equal. But the reader pointed at something that we had not thought of.
+The score is zero on average when districts are counted by pupils. The number of section 3 counts each vote alike, so in effect each district once. When a state sets a new passing mark, the typical district then moves even if nothing happened in its schools: in Texas, for made-up
+votes of 2013-14 to 2016-17, by −0.13 to −0.26. The reader thinks that this can move our number by about 0.02. For officers and crimes the state's average change is taken off, for the scores it is not. So these rows are added, for school bonds and years 1 to 4, each with its own window:
+1. the district less the average change of its state's districts over the same years, each district counted once, at least eight of them (as for officers and crimes). The same for years 3 to 2 before the vote, which should be zero;
+2. the same, but only against districts of about its size: below or above the middle number of pupils tested in the state in the years of the base;
+3. without districts with 200 or fewer pupils tested in the years of the base. Their shares are published only as ranges;
+4. without votes with a year, from that of the vote to the fourth after it, in which the district's enrollment differs by more than a quarter from the year before (mergers, online schools).
+
+The number that was planned stays the main number, and the bar for "firm" keeps its 12 rows. If row 1 holds zero, the report says: "Less the average change of the state's districts the number is (…), which holds zero. So a part of the fall may come from new passing marks." If it leaves
+out zero: "New passing marks do not explain it: less the average change of the state's districts the number is (…)." Rows 2 to 4 are shown beside it, whatever they say.
+
+*Two corrections to the blocks above on Texas.* The federal files do not use the lowest passing mark in every year: in 2017-18 the shares fell by about 30 points in every larger district of Texas, which is a higher mark and not worse pupils. So each vote's years should come from one of the
+two sources and never from both. And "no score was read" is true of 26 December only. On 22 December three data files of the agency had been downloaded before its terms were read. Nothing was computed with them, and they are deleted ([conduct.md](conduct.md)).
