@@ -426,6 +426,15 @@ holds zero, that is said there too. We do not say that it *is* chance: drawn by 
 *Number:* the change in home values of the place less that of the rest of its county, as in "The rest of the county", index as in the main number, windows of 5 and of 9 points. *It confirms a fall* if the interval lies below zero in both windows, and still does without the votes within one point. *It speaks against one* if the interval
 in either window leaves out −3%. With as many close votes as now it would see falls of about 1.8% and more.
 
+*Corrected on 26 December, 08:15 UTC, after a reader had held this test against the data. Nobody has run it.*
+
+- *Votes.* 56 of the votes of 2023 had a number three years later already, and it stands in the results. For 352 more, Zillow's index by ZIP code showed it. So the votes start on 1 December 2023: no index on file knows their third year. 724 of them up to the end of 2024
+  lie within five points of the line, and 1,610 up to November 2026.
+- *When.* The test is run at the end of 2027 with the votes up to the end of 2024. If it gives no answer then, it is run once more at the end of 2029 with all of them.
+- *What speaks against a fall.* An interval that lies below −3% "leaves out −3%" too, so a larger fall would have counted against a fall. It must read: the interval in either window lies wholly above −3%.
+- *How much it sees.* "Falls of about 1.8% and more" was far too hopeful. Only 449 of the 724 votes, and 1,011 of the 1,610, have home values for the place and for the rest of its county. [`settle.py`](../src/closecalls/extra/settle.py) tries the test on home values that are lent from older votes. If
+  there is no fall, it speaks against one of 3% in 79 of 100 tries at the end of 2027 and in 98 at the end of 2029. A true fall of 3% passes all conditions in 21 and in 42 of 100. The interval also needs a second, wider window. It is as many times the first as in the main numbers: 10.2 and 15.7 points.
+
 **Two facts on the rules** (05:54 UTC). The reader of section 5 got the same numbers and found two sentences that are not quite true. Only California opened zoning in all its cities; the laws of Oregon and Washington reach their larger ones. And Michigan's list of cannabis shops names the places that told the state they refuse.
 All others count as open to shops, though some refused without saying so, and at least 40 of the 401 opened only later. Both make a difference look smaller, if there is one. No number changes.
 
@@ -436,7 +445,7 @@ about 400 more, and nobody here has seen what followed these votes. So this is t
 - *Table:* the share of all pupils who passed reading (or language arts) and math, all grades together, by the lowest passing mark of the year. The measure is that of section 3: the share becomes a normal score, the average of the state's districts is taken off, the rest is divided by their spread, and reading and math are averaged.
   Average and spread count each district by its pupils tested or, where the files do not give these, by the pupils in the tested grades. There were no tests in spring 2020. Whoever builds the table does not look at any vote.
 - *Votes:* school bonds of Texas districts, the study's and the fresh ones, picked as in section 3.
-- *The number that decides:* years 1 to 4 less the base, only for votes for which the federal files have no such number. It confirms the lower scores if its 95% interval lies below zero. It speaks against them if the interval leaves out −0.11, the number found with the federal files. If neither, it is too small to say, and we write that.
+- *The number that decides:* years 1 to 4 less the base, only for votes for which the federal files have no such number. It confirms the lower scores if its 95% interval lies below zero. It speaks against them if the interval leaves out −0.11, the number found with the federal files. (Corrected on 26 December, 08:26 UTC: it speaks against a fall as large as 0.11 if the interval lies wholly above −0.11. As first written, a larger fall would have counted against a fall.) If neither, it is too small to say, and we write that.
 - *Beside it:* years 5 to 8; the years before the vote; counted by pupils; all votes of Texas with the state's own scores; the votes that both sources serve, with each, as a check of the table; and the number for all states, with Texas's own scores put in where the federal files have none.
 - The code is tried with winners drawn by lot first. The smallest effect that it could find is written here before the real run.
 
@@ -491,3 +500,12 @@ Butler, Grundy and seven more counties in Iowa, and what was left over in six ot
   votes that the study's list lacks. (c) The own sites of the 32 school districts in New Hampshire that vote by ballot and are not in our list. The same rules hold. If one of them is not read and checked by 10:30 UTC, the run is made
   without it, and the table of sources says so.
 - *Second records.* Wisconsin's county reports are set beside the study's close votes there, and tables of taxes in force in Iowa, Missouri and Minnesota beside votes on such taxes, by the rules of section 2.
+
+### After readers had held the report against this plan
+
+*Written down on 26 December, 08:26 UTC, before our own code had computed any of it. The readers' numbers are named here, so all of this decides nothing.*
+
+- *Votes of the same state and year.* This row takes some 280 averages off some 1,400 votes near the line. A reader found the usual interval too narrow for that: with winners drawn by lot it left out zero in 16 of 100 draws, and a number as far from zero as the real one came up in 13. So we draw the winners 1,000 times
+  ourselves. If the interval leaves out zero in more than 8 of 100 draws, the report says that it is too narrow and gives both shares. If more than 5 of 100 draws give a number as far from zero as the real one, it says that votes of the same state and year show no clear difference.
+- *Violent crimes after money for police.* The number is high (+20.5 percent) and was never meant to decide anything. The report gave weak reasons for not reading it as an effect. Four rows are computed again that readers had found: only places with at least 30 violent crimes a year before the vote (+9.3, −8.0 to +23.2);
+  crimes per 1,000 residents in cities and townships (+0.46, −0.39 to +1.33); without the five places that push the number up most (+7.9) and without the five that pull it down most (+30.8); and the same jump at 13 made-up lines. The report shows them whatever they say.
