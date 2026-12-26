@@ -128,7 +128,7 @@ def records_part(read) -> list[str]:
     enough = a[a["votes"] >= 30]
     bad = enough[enough["of_them_wrong_winner"] > 0.01 * enough["votes"]]
     open_ = enough[(enough["of_them_wrong_winner"] + enough["other_winner_not_traced"] > 0.01 * enough["votes"]) & ~enough.index.isin(bad.index)]
-    moved = m[m["worth_saying"].astype(bool)]
+    differ, alone = m.iloc[1:3], m.iloc[3]
     out = ["## 2. Are the study's vote lists right?", "",
            f"**{total:,} votes of the study were found in a second record.** The winner is the same in {'every one' if not other else f'all but {other:,}'} of them. "
            + (f"For these we looked at the originals: the study is wrong in {wrong:,} and right in {right:,}" + (f", and {unsettled:,} could not be settled" if unsettled else "") + ". " if other else "")
@@ -139,8 +139,10 @@ def records_part(read) -> list[str]:
            *(["The extra lists, held against other records in the same way:", "", second_table(extra), ""] if len(extra) else []),
            "What this does to the main number, in percent:", "",
            table([[name[0].upper() + name[1:], percent(r, "raw"), "" if i == 0 else num(r.moves_by, "raw", 2)] for i, (name, r) in enumerate(m.iterrows())], ["Votes used", "Home values, 3 years", "Moves by"]), "",
-           f"{int(m['votes_that_differ'].iloc[0]):,} votes differ by more than 0.1 point between the two records. "
-           + ("**That moves the main number by more than half of its error bar.**" if len(moved) else "That does not move the main number by more than half of its error bar (0.4 points), the mark set in the plan."), ""]
+           f"{int(differ['votes_changed'].iloc[0]):,} votes differ by more than 0.1 point between the two records. "
+           + ("**That moves the main number by more than half of its error bar.**" if differ["worth_saying"].astype(bool).any() else "That does not move the main number by more than half of its error bar (0.4 points), the mark set in the plan."), "",
+           f"The school boards associations of Ohio and Oregon often print the count of election night. {int(alone.votes_changed):,} of their votes came within half a point of the line and have no second record. Without them the main number "
+           + ("**moves by more than that mark.**" if alone.worth_saying else f"moves by {num(alone.moves_by, 'raw', 2)} points."), ""]
     return out
 
 

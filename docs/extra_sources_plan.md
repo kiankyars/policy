@@ -309,3 +309,5 @@ goes with them is in the same commit.
 
 - **The same vote under another name or day.** Two votes from Illinois looked new and were not: the study has one of them under the township of the same name, and the other on a day eleven weeks later. So a vote with exactly
   the same two counts as one of the study's now counts as known if at least 1,000 people voted, in the same state and within 100 days, whatever the name.
+- **Counts of election night** (2). The school boards associations of Ohio and Oregon often print the count of election night. Close to the line such a count can name the wrong winner. 91 of their votes in the sample
+  came within half a point, and so far only 15 of these have a second record. So the main number is also shown without the ones that have none. This row decides nothing.

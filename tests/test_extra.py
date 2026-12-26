@@ -463,6 +463,23 @@ def test_the_second_records_that_are_put_into_the_main_number():
     assert got[["slip", "two records"]].tolist() == [53.0, 47.0] and got[["turnout rule", "winner only"]].isna().all()
 
 
+def test_which_votes_stand_behind_each_row_of_the_main_number(monkeypatch):
+    v = pd.DataFrame([("oh_osba-1", 0.4), ("oh_osba-2", -0.3), ("or_osba-1", 0.6), ("tx_brb-1", 0.1), ("tx_brb-2", 8.0), ("tx_brb-3", 1.0)], columns=["vote_id", "margin"])
+    v = v.assign(source=v["vote_id"].str.split("-").str[0], threshold=50.0)
+    p = pd.DataFrame([("oh_osba-2", 49.7, 49.7, 0.0, True), ("tx_brb-2", 58.0, 46.0, 12.0, False), ("tx_brb-3", 51.0, 51.0, 0.0, False)], columns=["vote_id", "yes_share", "yes_share_2", "points_apart", "same_winner"])
+    p = p.assign(differ=~p["same_winner"], finding="")
+    seen = []
+    monkeypatch.setattr(second_records, "sample_new_money", lambda v: v)
+    monkeypatch.setattr(second_records, "run_jobs", lambda jobs: seen.extend(jobs) or pd.DataFrame([dict(tag, est=0.01 * i, se=0.1, lo=0.0, hi=0.0) for i, (_, tag, _) in enumerate(jobs)]))
+    t = second_records.main_number(p, v)
+    margins = [dict(zip(d["vote_id"], d["margin"].round(6))) for d, _, _ in seen]
+    assert margins[0] == dict(zip(v["vote_id"], v["margin"]))
+    assert margins[1] == {"oh_osba-1": 0.4, "oh_osba-2": -0.3, "or_osba-1": 0.6, "tx_brb-1": 0.1, "tx_brb-2": -4.0}      # tx_brb-3 lost by another rule and is left out
+    assert {*margins[2]} == {"oh_osba-1", "oh_osba-2", "or_osba-1", "tx_brb-1"}
+    assert {*margins[3]} == {*v["vote_id"]} - {"oh_osba-1"}                                          # near the line, from an association, and confirmed by nobody
+    assert t["votes_changed"].tolist() == [0, 2, 2, 1] and t["worth_saying"].tolist() == [False, True, True, True]
+
+
 def test_the_draws_stop_early_only_when_the_answer_is_clear(monkeypatch):
     s = pd.DataFrame(dict(gov_id=["a", "b"], date=pd.Timestamp("2010-11-02"), margin=[1.0, -1.0], votes_cast=[10.0, 10.0]))
     asked = []

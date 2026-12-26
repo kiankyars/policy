@@ -25,6 +25,7 @@ from .sources import LISTS, STUDY
 
 APART = 0.1                                       # points: more than rounding
 WORTH_SAYING = 0.4                                # percent: half of the main number's error bar, fixed in the plan
+EARLY, NEAREST = ["oh_osba", "or_osba"], 0.5      # lists that often print the count of election night; points from the line at which that may name the wrong winner
 
 
 def find_pairs(only: list[str] | None = None) -> None:
@@ -128,17 +129,20 @@ def differing(p: pd.DataFrame) -> pd.Series:
 
 
 def main_number(p: pd.DataFrame, v: pd.DataFrame) -> pd.DataFrame:
-    """The study's main number as it stands, with the second record's share where the two differ, and without the votes on which they differ."""
+    """The study's main number as it stands, with the second record's share where the two differ, without the votes on which they differ, and without
+    the nearest votes of the two school boards associations that nobody else confirms."""
     s = sample_new_money(v)
     shares = differing(p)
     hit = s["vote_id"].isin(shares.index)
+    alone = s["source"].isin(EARLY) & (s["margin"].abs() <= NEAREST) & ~s["vote_id"].isin(p["vote_id"])
     other = s["vote_id"].map(shares) - s["threshold"]
     kw = dict(y="hv_3", covs=ADJ)
     second = s.assign(margin=np.where(hit, other, s["margin"]))
     t = run_jobs([(s, dict(votes_used="as in the study"), kw), (second[second["margin"].notna()], dict(votes_used="the second record where the two differ"), kw),
-                  (s[~hit], dict(votes_used="without the votes on which the two differ"), kw)])
+                  (s[~hit], dict(votes_used="without the votes on which the two differ"), kw),
+                  (s[~alone], dict(votes_used="without the nearest votes that only a school boards association counts"), kw)])
     t[["est", "se", "lo", "hi"]] *= 100
-    return t.assign(votes_that_differ=int(hit.sum()), moves_by=t["est"] - t["est"].iloc[0], worth_saying=(t["est"] - t["est"].iloc[0]).abs() > WORTH_SAYING)
+    return t.assign(votes_changed=[0, int(hit.sum()), int(hit.sum()), int(alone.sum())], moves_by=t["est"] - t["est"].iloc[0], worth_saying=(t["est"] - t["est"].iloc[0]).abs() > WORTH_SAYING)
 
 
 def main(argv=None):
