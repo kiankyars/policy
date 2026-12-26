@@ -167,7 +167,7 @@ def test_second_records_police_and_rules(says):
         says(start.format(r.votes), README), says(start.format(r.votes).replace("record, made", "record made"), PAGE)
     says(f"The winner is the same in all but {r.other_winner:.0f}, and of these the study was wrong in {r.wrong_winner:.0f}")
     looked = X("second_records_looked_up")
-    says(f"For {r.used_before:,.0f} of them the record came from a source that had already helped to mend our lists, so it could hardly show a mistake. {WORDS[int(r.used_before_wrong)].capitalize()} of the {r.wrong_winner:.0f} are among these", README)
+    says(f"({r.used_before:,.0f} of the records had already helped to mend our lists, so they could hardly show a mistake. {r.books:,.0f} are books of a state on taxes and debts.", README)
     says(f"{r.used_before:,.0f} of the records had already helped to mend the lists, so they could hardly show a mistake", PAGE)
     says(f"We also looked up {r.looked_up:.0f} close votes one by one, found out who had won in {looked['found'].sum()} of them, and the study was wrong in {WORDS[looked['wrong_winner'].sum()]}. "
          f"Counting each once, {r.wrong_winner_with_looked_up:.0f} votes are now known to name the wrong winner", README)

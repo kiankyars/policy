@@ -742,6 +742,11 @@ def test_votes_far_apart_and_records_that_the_study_had_used_before():
     assert (t["votes"], t["with_share"], t["apart_a_tenth"], t["apart_a_point"]) == (6, 5, 4, 4)                   # f is no pair, e has no share
     assert (t["far_study_wrong"], t["far_study_right"], t["far_open"]) == (1, 1, 1)                               # nobody looked at c
     assert (t["used_before"], t["used_before_wrong"], t["wrong_winner"]) == (1, 1, 2)                             # b has another record too
+    assert (t["books"], t["books_other_winner"], t["books_wrong"]) == (0, 0, 0)
+    q = pd.DataFrame([("a", "tx_brb_vs_debt_table", np.nan, True, "second right"), ("b", "tx_brb_vs_debt_table", np.nan, True, "study right"), ("b", "another", 0.0, False, ""), ("c", "or_osba_vs_or_tax_tables", np.nan, False, ""),
+                      ("d", "another", 3.0, True, "second right")], columns=["one", "pair", "points_apart", "differ", "finding"])
+    t = second_records.in_all(q).iloc[0]
+    assert (t["books"], t["books_other_winner"], t["books_wrong"], t["wrong_winner"]) == (3, 2, 1, 2)               # d rests on a count, not on a book
 
 
 def test_votes_that_were_looked_up_one_by_one_are_counted_apart():

@@ -576,7 +576,7 @@ def looked_up_words(t, also: int) -> list[str]:
     near, several = (found(t[t["picked"].eq(x)]) for x in ("nearest", "several"))
     return [f"**The nearest votes.** Right at the line a small slip can name the wrong winner. {near[0]} votes of the study within half a point of the line were counted by an association or by LandVote, and by no official source that we had. We looked up each of them. {near[1]}", "",
             f"**Places in several counties.** A list can lack the votes of one county. That can turn a winner farther from the line, too. So we also looked up {several[0]} votes up to three points from the line, in places that reach into a second county. {several[1]}", "",
-            f"All of these were picked because they are close, so they do not say how often a list is wrong. {also} of them also stand in the table above, because a state's tax table says who won.", ""]
+            f"All of these were picked because they are close, so they do not say how often a list is wrong. {also} of them also stand in the table above, because a book on taxes or debts or a county's own report says who won.", ""]
 
 
 def alcohol_lists() -> str:
@@ -614,7 +614,9 @@ def records_part(read) -> list[str]:
             f"**{t.votes:,} votes of the study were found in a second record.** The winner is the same in {'every one' if not t.other_winner else f'all but {t.other_winner:,}'} of them. "
             + (f"For these we looked for a better source, such as the official report, a later vote on the same tax or the tax itself. The study is wrong in {t.wrong_winner:,} and right in {t.right_winner:,}" + (f", and {t.not_settled:,} could not be settled" if t.not_settled else "") + ". " if t.other_winner else "")
             + f"With the votes that we looked up one by one (below), {t.wrong_winner_with_looked_up} votes of the study are known to name the wrong winner. They are listed in [`deviations.md`](deviations.md). The study's lists stay as they are, and the table on the main number shows what the errors do.", "",
-            f"For {t.used_before:,} of the votes the second record comes from a source that had already helped to mend the study's list (California's Treasurer, the comptroller of Texas, Washington's school office). So it could hardly show a mistake: {t.used_before_wrong} wrong winners. "
+            f"For {t.books:,} of these votes the second record is a book that a state or a commission keeps on taxes and debts (in Minnesota, Ohio, Oregon and Texas). Such a book names no vote. But a tax that voters allow soon shows up in it, and so does a bond that is sold. "
+            f"A rule says from that who won. The books do not fit {t.books_other_winner} votes, and in {t.books_wrong} of these the study is wrong. Most of the others are bonds in Texas that won, but were sold late, under another name or not at all.", "",
+            f"For {t.used_before:,} of the votes the second record comes from a source that had already helped to mend the study's list (California's Treasurer, the comptroller of Texas, Washington's school office). So it could hardly show a mistake: {t.used_before_wrong} wrong winner{'' if t.used_before_wrong == 1 else 's'}. "
             f"Among the other {t.votes - t.used_before:,} there were {t.wrong_winner - t.used_before_wrong}.", "",
             (f"Lists with more than one wrong winner in a hundred: {', '.join(NAMES.get(s, s) for s in bad['source'])}. " if len(bad) else "" if len(open_) else "No list has more than one wrong winner in a hundred. ")
             + ("All seven lie in two towns, Mansfield and East Hartford, whose charters ask for more than a majority. We looked for such rules only where a vote had passed, so this is no fair rate. In 51 of the list's votes drawn by lot none was wrong. " if list(bad["source"]) == ["ct_local"] else "")

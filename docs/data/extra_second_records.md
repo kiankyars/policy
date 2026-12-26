@@ -48,6 +48,23 @@ tables read by eye and from other papers, and all 45 have the winner that the li
 
 The files on both states are not in this repository, because the associations' lists may not be passed on.
 
+Four more such books were read last, on 26 December 2026, by `src/closecalls/extra/last_second.py` and `last_second_{mo,mn}.csv` beside it. For each one the rule was written down before anyone looked
+at a winner. A coin would make half of the votes fit.
+
+| Book | Votes that it could judge | Fit | Within five points of the line | File |
+|---|--:|--:|--:|---|
+| Texas: [bonds that local governments owe](https://data.texas.gov/d/3qmf-seku) (Bond Review Board), 2015 to 2023 | 778 of `tx_brb` | 726 | 180 of 189 | `tx_brb_vs_debt_table.csv` |
+| Minnesota: local sales taxes in force ([House of Representatives](https://www.house.mn.gov/hrd/pubs/localsal.pdf) and Department of Revenue) | 69 of `mn_sos` | 69 | 14 of 14 | `mn_sales_taxes_vs_state_lists.csv` |
+| Missouri: [yearly property tax rates](https://auditor.mo.gov/TaxRates/SearchPolysubTaxRates) (State Auditor) | 153 of `mo_more_counties`, `mo_jackson`, `mo_st_charles` | 151 | 61 of 61 | `mo_property_taxes_vs_auditor_rates.csv` |
+| Iowa: [local sales taxes in force](https://revenue.iowa.gov/media/195/download?inline) (Department of Revenue) | 95 of `ia_counties`, `ia_measures` | 91 | 6 of 7 | `ia_sales_taxes_vs_state_sheet.csv` |
+
+- *Texas.* A bond that won shows up as a debt within two years. Only days with one question, or without any new debt, can be judged. Of the 52 votes that do not fit, 45 have the winner that the study has,
+  by a third source: the comptroller's list, a county's report or a news page. Most of these bonds were sold later or under another name. Two are wrong winners in the study: Baytown's golf course (2015) and one bond of the Waelder schools (2023).
+  Five stay open: Commerce (2016, 322 to 106), the Sweetwater schools (2016, 438 to 383), the Sabine Pass schools (2017, 27 to 3), Haltom City (2020, 8,544 to 2,797) and Ivanhoe (2018, 91 to 99).
+- *Iowa.* The four that do not fit are Hills, Lone Tree, Solon and Swisher (5 May 2009). The tax won, began in July 2009 and ran out in 2013, so a sheet of today cannot show it. The list is right.
+- *Missouri.* The two that do not fit are the levies of Jefferson College (2004) and of the Saline Valley fire district (2017). In both the tax came, but the rule looked at the wrong year or at a sum that did not change. The list is right.
+- *What these tests cannot do.* They name a winner and no count. Minnesota's House took part of its list from the Secretary of State, whose file is also ours. And in Iowa a vote on keeping a tax could only have failed the test if the tax had stopped.
+
 **Files made by a program of their own.** Some second records are published as lists, but not in our format. `src/closecalls/extra/west_records.py` reads them. It pairs the votes by place, day and the letter of the question.
 
 - `ca_ceda_vs_debtwatch_all.csv`: California's tax and bond votes beside every line of the State Treasurer's [DebtWatch](https://debtwatch.treasurer.ca.gov/) file since 1995. That file has the share of yes votes and no counts. The study had already used it to correct its own list, so the two are not fully independent.
@@ -55,6 +72,16 @@ The files on both states are not in this repository, because the associations' l
 - `wa_sos_vs_king_county.csv`: Washington's votes in King County (Seattle) beside the [county's results by precinct](https://data.kingcounty.gov/), November elections of 2016 and of 2018 to 2025. Where a place reaches into another county, that file has only the part in King County.
 - `wa_sos_vs_school_office.csv`: Washington's school votes since February 2012 beside the reports of the [state's school office](https://ospi.k12.wa.us/policy-funding/school-apportionment/school-publications/property-tax-levies). They have the share of yes votes and no counts. Many of the shares seem to be early ones or slips. For Seattle's levy of February 2022 the report says 63.3%, the state's count is 123,278 to 33,026, or 78.9%. The study had already used another table of the same office to see which questions passed, so the shares are the independent part.
 - Two files are not in this repository, because Colorado's list may not be passed on. One has Boulder County's official results of November 2013 and November 2021. The other has the Colorado Municipal League's lists of taxes and debts that passed or failed, without counts. There a vote is paired only where the league's mark can belong to no other question.
+
+**Pairs with the last lists.** The last votes were read from the papers of counties, so they show the study's lists from another side. The winner was the same in all of these pairs.
+
+- `mi_treasury_vs_last_michigan.csv` (32 school bonds) and `mi_treasury_vs_last_michigan_scans_left_out.csv` (28): Michigan's treasury beside the papers of eight counties. In 13 of the 60 the state's count is wrong: seven lack the votes of a second county, three those of some towns or precincts, and three are off by a few votes.
+- `wi_dpi_vs_last_counties.csv` (53) and `wi_dpi_vs_last_wisconsin.csv` (27): Wisconsin's school votes beside the reports of more counties. Two counts in the study are wrong: Shorewood (April 2023) and Whitnall (November 2024).
+- `mn_sos_vs_last_minnesota.csv` (32): Minnesota's votes beside the pages of Minneapolis, Bloomington, Bemidji, Duluth and Anoka County. All have the same counts.
+- `ia_doe_vs_last_iowa.csv` (2) and `fl_counties_vs_last_florida.csv` (4).
+- Not in this repository: Oregon's school votes beside seven counties (74) and beside the reports of Portland's tax commission (28, and 44 beside its list of bonds sold and levies charged), Ohio's two lists beside Morrow County (24), and LandVote and TaxWatch beside
+  single counties.
+- Files that end in `_parts` hold votes of which the county has only a part. They are not counted.
 
 **Places with alcohol sales.** Texas and Arkansas keep lists of the places in which alcohol may be sold. Such a list names no vote and no count. But it shows whether a place has what the winner of a vote would have brought, or still
 lacks what the loser had asked for. So these files stand apart, in [`data/extra/alcohol_status`](../../data/extra/alcohol_status), and are not counted among the second records. A vote can be judged only if the list has the place, if the
@@ -73,7 +100,7 @@ sale was not legal there before, and if no other vote on the same kind of sale c
 - *One win without effect.* Barling, Arkansas, voted 1,082 to 546 in November 2012 to allow alcohol, and [a court threw the vote out](https://talkbusiness.net/2014/02/barling-board-seeks-support-to-change-arkansas-liquor-law/) in early 2013, because a city in a dry county may not vote itself wet. The study has it as passed. It was not close.
 - A sheet of the Texas commission of April 2009 could have judged more votes. Our copy came from a web archive that has since turned programs away, so we did not use it in the end. The share of votes that fit was the same with it.
 
-**Who was right.** The files named `*_traced.csv` cover pairs that differ. For each one an agent looked at both originals, or at a third source, and wrote down who was right and how this is known. `study right` and `second right` speak for themselves, `cannot tell` means that no better source was found, and `both right` that the two rows are different questions or different counts of the same one. Of the six votes whose winner was open at first, four were settled later, each time for the study's list. Two votes of Mansfield, Connecticut (8 November 2005), stay open.
+**Who was right.** The files named `*_traced.csv` cover pairs that differ. For each one an agent looked at both originals, or at a third source, and wrote down who was right and how this is known. `study right` and `second right` speak for themselves, `cannot tell` means that no better source was found, and `both right` that the two rows are different questions or different counts of the same one. Of the six votes whose winner was open at first, four were settled later, each time for the study's list. Two votes of Mansfield, Connecticut (8 November 2005), stay open. So do the five votes in Texas named above, where a bond that won left no trace, or one that lost seems to have been sold.
 
 **What to watch.**
 

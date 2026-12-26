@@ -1,0 +1,21 @@
+date,gov_name,gov_type,county,title,mechanism,amount,yes,no,file
+1994-11-08,St. Lucie,county,St. Lucie,Bonds for environmentally significant lands,bond,,35281,17230,StLucie/Documents_Public_20Records_Election_20Results_1990_20to_201999_1994-11-08_20General_20Election.pdf
+1995-07-25,Port St. Lucie,municipality,St. Lucie,Property tax for park lands (headed a non-binding referendum in the county's own document),property_tax,0.25,1136,4295,StLucie/Documents_Public_20Records_Election_20Results_1990_20to_201999_1995-07-25_20Port_20St_20Lucie_20Special_20Election.pdf
+2002-11-05,St. Lucie,county,St. Lucie,SLC Referendum # 14 - Parks,property_tax,0.25,32658,30479,StLucie/Documents_Public_20Records_Election_20Results_2000_20to_202009_General_20Cumulative.pdf
+2004-03-09,Manatee,county,Manatee,Sales Tax Referendum,sales_tax,1,22817,24350,Manatee/download_36_2004_8253_2004-presidential-preference-primary-election-03-09-2004-results-by-precinct.html
+2004-03-09,Pasco,county,Pasco,Penny Sales Tax,sales_tax,1,36449,33690,Pasco/revize_pascocountysupervisorofelectionsfl_portals_pasco_Results_ppp04all.html
+2010-03-09,Hendry County Hospital Authority,special_district,Hendry,Bonds for the hospital,bond,,1542,620,Hendry/Documents_Election_20Information_Election_20Results_2010_2010_20Hospital_20Bond_20Results.xls
+2010-11-02,Hendry County School District,school_district,Hendry,School board to levy 0.25 mills,property_tax,0.25,2413,3392,Hendry/Documents_Election_20Information_Election_20Results_2010_hendryelections.org_portals_hendry_documents_2010_general_total_results.pdf
+2010-11-02,Pasco County School District,school_district,Pasco,Referendum 2: for giving the School Board ...,property_tax,0.25,58131,70024,Pasco/revize_pascocountysupervisorofelectionsfl_portals_pasco_Results_gen10all.html
+2010-11-02,Putnam County School District,school_district,Putnam,County referendum,property_tax,0.25,7063,13279,Putnam/Documents_Election_20Information_Election_20Results_2010_GENERAL_2011_2_2010_20GEMS_20ELECTION_20SUMMARY_20REPORT.pdf
+2010-11-02,St. Lucie County School District,school_district,St. Lucie,School district referendum,property_tax,0.25,42468,26678,StLucie/Documents_Public_20Records_Election_20Results_2010_20to_202019_2010_20General_GEMS_20ELECTION_20SUMMARY_20REPORT_ALL.pdf
+2012-11-06,Pasco,county,Pasco,Penny for Pasco,sales_tax,1,143015,61536,Pasco/revize_pascocountysupervisorofelectionsfl_portals_pasco_Results_gen12all.html
+2014-08-26,Bradford,county,Bradford,2014 tax exemption referendum question,other,,2351,1382,Bradford/Documents_Election_Election_20Results_20Archive_2014_20Primary_20Precinct_20Level.pdf
+2015-04-07,Putnam,county,Putnam,1% Sales Tax Referendum,sales_tax,1,3928,2837,Putnam/Documents_Election_20Information_Election_20Results_2015_2015_20General_20Official_20Summary.pdf
+2018-08-28,Hendry,county,Hendry,Economic Development Ad Valorem Tax Exemptions,other,,2477,1537,Hendry/Documents_Election_20Information_Election_20Results_Official_20Election_20Results.pdf
+2018-11-06,Pasco,county,Pasco,Approving Jail Projects/Improvements,bond,,99173,97601,Pasco/revize_pascocountysupervisorofelectionsfl_portals_pasco_Results_gen18all.html
+2018-11-06,Pasco,county,Pasco,Approving Fire-Rescue Projects/Infrastructure,bond,,150222,48725,Pasco/revize_pascocountysupervisorofelectionsfl_portals_pasco_Results_gen18all.html
+2018-11-06,Pasco,county,Pasco,Approving Parks and Recreation Projects/Improvements,bond,,142400,56609,Pasco/revize_pascocountysupervisorofelectionsfl_portals_pasco_Results_gen18all.html
+2018-11-06,Pasco,county,Pasco,Approving Libraries Projects/Improvements,bond,,132570,66282,Pasco/revize_pascocountysupervisorofelectionsfl_portals_pasco_Results_gen18all.html
+2022-08-23,Pasco County School District,school_district,Pasco,Millage Election for Public School Students,property_tax,1,55274,38956,Pasco/revize_pascocountysupervisorofelectionsfl_portals_pasco_Results_Pri22all.html
+2022-11-08,Pasco,county,Pasco,2025 Penny for Pasco,sales_tax,1,139726,76195,Pasco/revize_pascocountysupervisorofelectionsfl_portals_pasco_Results_2022GEN_BYGROUP.html

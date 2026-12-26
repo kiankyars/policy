@@ -30,6 +30,8 @@ WORTH_SAYING = 0.4                                # percent: half of the main nu
 LOOKED_UP = "_looked_up"
 COUNTED = ["official count", "recount", "newspaper on the official count"]       # looked-up records that give the final count, not only the winner
 USED_BEFORE = {"ca_ceda_vs_debtwatch_all", "tx_brb_comptroller", "wa_sos_vs_school_office"}      # second records from sources that had already helped to mend the study's own lists
+BOOKS = {"oh_osba_vs_oh_income_taxes", "oh_sos_vs_oh_income_taxes", "or_osba_vs_or_tax_tables", "or_osba_vs_last_portland_in_force", "tx_brb_vs_debt_table", "mn_sales_taxes_vs_state_lists",
+         "ia_sales_taxes_vs_state_sheet", "mo_property_taxes_vs_auditor_rates"}      # books on taxes in force and bonds sold: they have no counts, and a rule says from them who won
 EARLY, NEAREST = ["oh_osba", "or_osba"], 0.5      # lists that often print the count of election night; points from the line at which that may name the wrong winner
 FILLED_IN, WIDER = ["oh_osba", "or_osba", "tx_brb", "mi_treasury", "landvote", "nd_leg"], 3.0      # lists that can lack one county's votes; points from the line up to which that was looked into
 
@@ -98,7 +100,8 @@ def of_the_study(p: pd.DataFrame, t: pd.DataFrame, used: pd.Series) -> pd.DataFr
 def in_all(p: pd.DataFrame) -> pd.DataFrame:
     """How many different votes have a second record, on how many of them it names another winner, and what a closer look showed for these: the study is
     wrong, the study is right, or it could not be settled. The same for votes whose shares lie more than a point apart, few of which were traced. And how
-    many votes rest on second records from sources that the study had used before, so that they could hardly show a mistake."""
+    many votes rest on second records from sources that the study had used before, so that they could hardly show a mistake. And how many were held against
+    books on taxes and debts, with how many the book does not fit, and in how many of these the study is wrong."""
     p = p[~p["finding"].str.startswith(("both right", "both partial"))]
 
     def who_was_right(d):
@@ -110,10 +113,13 @@ def in_all(p: pd.DataFrame) -> pd.DataFrame:
     far, far_wrong, far_right = who_was_right(p[p["points_apart"] > 1])
     apart = p.groupby("one")["points_apart"].max().dropna()
     before = p.groupby("one")["pair"].agg(lambda x: set(x) <= USED_BEFORE).astype(bool)
+    books = p[p["pair"].isin(BOOKS)]
+    no_fit = books.loc[books["differ"], "one"].unique()
     return pd.DataFrame([dict(votes=p["one"].nunique(), other_winner=len(other), wrong_winner=int(wrong.sum()), right_winner=int(right.sum()), not_settled=int((~wrong & ~right).sum()),
                               with_share=len(apart), apart_a_tenth=int((apart > APART).sum()), apart_a_point=len(far), far_study_wrong=int(far_wrong.sum()), far_study_right=int(far_right.sum()),
                               far_open=int((~far_wrong & ~far_right & far.map(lambda x: "cannot tell" in x).astype(bool)).sum()),
-                              used_before=int(before.sum()), used_before_wrong=int((wrong & before.reindex(wrong.index)).sum()))])
+                              used_before=int(before.sum()), used_before_wrong=int((wrong & before.reindex(wrong.index)).sum()),
+                              books=books["one"].nunique(), books_other_winner=len(no_fit), books_wrong=int(wrong.reindex(no_fit).sum()))])
 
 
 def by_list(p: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:

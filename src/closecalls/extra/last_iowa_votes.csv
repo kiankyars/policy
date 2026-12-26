@@ -1,0 +1,189 @@
+key,date,county,file,page,read,government,gov_type,district,kind,question,yes,no,amount,whole,unofficial,renewal,note,left_out
+1,2000-11-07,Butler,butler/general/2000-11-07_General.pdf,2,,Butler,county,,unknown,Jail Question,2584,3491,,,,,,the kind of question is not known
+2,2003-08-19,Butler,butler/special/2003-08-10_Aplington_Parkersburg_Special_Election.pdf,1,,Aplington,school_district,,merger,Aplington and Parkersburg schools,366,102,,,,,must pass in both districts; the name of the file gives another day,
+3,2003-08-19,Butler,butler/special/2003-08-10_Aplington_Parkersburg_Special_Election.pdf,1,,Parkersburg,school_district,,merger,Aplington and Parkersburg schools,551,80,,,,,must pass in both districts; the name of the file gives another day,
+4,2003-09-16,Webster,webster_minutes/2003_september.html,,,Fort Dodge,municipality,,losst,half a percent,802,1934,,,,,minutes of the county board,
+5,2003-09-16,Webster,webster_minutes/2003_september.html,,,Badger,municipality,,losst,half a percent,26,27,,,,,minutes of the county board,
+6,2003-09-16,Webster,webster_minutes/2003_september.html,,,Barnum,municipality,,losst,half a percent,9,4,,,,,minutes of the county board,
+7,2003-09-16,Webster,webster_minutes/2003_september.html,,,Callender,municipality,,losst,half a percent,33,15,,,,,minutes of the county board,
+8,2003-09-16,Webster,webster_minutes/2003_september.html,,,Clare,municipality,,losst,half a percent,13,18,,,,,minutes of the county board,
+9,2003-09-16,Webster,webster_minutes/2003_september.html,,,Dayton,municipality,,losst,half a percent,57,21,,,,,minutes of the county board,
+10,2003-09-16,Webster,webster_minutes/2003_september.html,,,Duncombe,municipality,,losst,half a percent,40,8,,,,,minutes of the county board,
+11,2003-09-16,Webster,webster_minutes/2003_september.html,,,Gowrie,municipality,,losst,half a percent,81,45,,,,,minutes of the county board,
+12,2003-09-16,Webster,webster_minutes/2003_september.html,,,Harcourt,municipality,,losst,half a percent,40,6,,,,,minutes of the county board,
+13,2003-09-16,Webster,webster_minutes/2003_september.html,,,Lehigh,municipality,,losst,half a percent,34,13,,,,,minutes of the county board,
+14,2003-09-16,Webster,webster_minutes/2003_september.html,,,Moorland,municipality,,losst,half a percent,49,7,,,,,minutes of the county board,
+15,2003-09-16,Webster,webster_minutes/2003_september.html,,,Otho,municipality,,losst,half a percent,11,15,,,,,minutes of the county board,
+16,2003-09-16,Webster,webster_minutes/2003_september.html,,,Vincent,municipality,,losst,half a percent,8,17,,,,,minutes of the county board,
+17,2003-09-16,Webster,webster_minutes/2003_september.html,,,Webster County (unincorporated area),special_district,sales_tax_area,losst,half a percent,205,407,,,,,minutes of the county board,
+18,2003-11-04,Butler,butler/city/2003-11-04_City_Election.pdf,4,,Shell Rock,municipality,,library levy,27 cents,216,191,,,,,,
+19,2004-03-16,Webster,webster_minutes/2004_march.html,,,Fort Dodge,school_district,,unknown,"measure A, adopted",1917,1489,,,,,,the kind of question is not known
+20,2004-03-23,Webster,webster_minutes/2004_march.html,,,Webster,county,,gambling,gambling games on an excursion boat,6450,4738,,,,,minutes of the county board,
+21,2004-09-14,Webster,webster_minutes/2004_september.html,,,Southeast Webster,school_district,,unknown,measure B,102,28,,,,,,the kind of question is not known
+22,2004-09-14,Webster,webster_minutes/2004_september.html,,,Iowa Central Community College,special_district,college,unknown,measure A,2371,2072,,,,,,the kind of question is not known
+23,2004-10-05,Webster,webster_minutes/2004_october.html,,,Southeast Webster,school_district,,merger,Southeast Webster and Grand schools,280,10,,,,,minutes of the county board; must pass in both districts,
+24,2004-11-02,Butler,butler/general/2004-11-02_General.pdf,6,,Aredale,municipality,,franchise,water,30,8,,,,,,
+25,2004-11-30,Webster,webster_minutes/2004_december.html,,,Dayton,municipality,,utility,sale of the city's cable television system,69,11,,,,,minutes of the county board,
+26,2004-11-30,Webster,webster_minutes/2004_december.html,,,Dayton,municipality,,franchise,cable television,59,15,,,,,minutes of the county board,
+27,2005-03-08,Webster,webster_minutes/2005_march.html,,,Fort Dodge,municipality,,charter,change of the home rule charter,1657,1151,,,,,minutes of the county board,
+28,2005-03-15,Butler,butler/special/2005-03-15_Greene_Special_Election.pdf,1,,Greene,school_district,,ppel,67 cents for five years,68,32,,,x,,,
+29,2005-09-13,Butler,butler/school/2005-09-13_School_Election.pdf,1,,Aplington-Parkersburg,school_district,,ppel,,442,454,,,,,,
+30,2005-09-13,Webster,webster_minutes/2005_september.html,,,Southeast Webster-Grand,school_district,,unknown,"measure B, adopted",108,4,,,,,,the kind of question is not known
+31,2005-10-11,Butler,butler/special/2005-10-11_Allison-Bristow_Greene_Special_Election.pdf,1,,Allison-Bristow,school_district,,merger,Allison-Bristow and Greene schools,206,279,,,x,,,
+32,2005-10-11,Butler,butler/special/2005-10-11_Allison-Bristow_Greene_Special_Election.pdf,1,,Greene,school_district,,merger,Allison-Bristow and Greene schools,352,62,,,x,,the union failed because Allison-Bristow voted no,the union needed both districts and failed in the other one
+33,2005-11-08,Butler,butler/city/2005-11-08_City_Election.pdf,3,,Dumont,municipality,,unknown,Library Question,55,65,,,,,,the kind of question is not known
+34,2005-11-08,Butler,butler/city/2005-11-08_City_Election.pdf,5,,Parkersburg,municipality,,bond,loan agreement for the fire station,314,145,,,x,,the report prints that 60 percent are needed,
+35,2005-11-08,Butler,butler/city/2005-11-08_City_Election.pdf,5,,Parkersburg,municipality,,utility,a municipal utility (measure C),315,136,,,x,,,
+36,2005-11-08,Butler,butler/city/2005-11-08_City_Election.pdf,5,,Parkersburg,municipality,,utility,a board for the utility (measure D),310,134,,,x,,,
+37,2005-11-08,Webster,webster_minutes/2005_november.html,,,place not named,municipality,,unknown,measure A,44,15,,,,,,the kind of question is not known
+38,2005-12-06,Webster,webster_minutes/2005_december.html,,,Fort Dodge,municipality,,unknown,,1104,289,,,,,,the kind of question is not known
+39,2006-11-07,Butler,butler/general/2006-11-07_General.pdf,9,,Clarksville,municipality,,bond,notes for a fire and ambulance station,182,262,450000,,,,,
+40,2006-11-07,Webster,webster/2006_november_7_2006_-_general_election.html,,,Webster,county,,unknown,measure A,6776,3893,,,,,,the kind of question is not known
+41,2006-12-05,Webster,webster/2006_december_5_2006_-_iccc_special.html,,,Iowa Central Community College,special_district,college,unknown,measure A; also only a part of the voters,2143,2175,,,,,,the kind of question is not known
+42,2007-06-12,Webster,webster_minutes/2007_june.html,,,Iowa Central Community College,special_district,college,unknown,"measure A, adopted",7020,3841,,,,,,the kind of question is not known
+43,2007-09-11,Webster,webster_minutes/2007_september.html,,,Manson Northwest Webster,school_district,,losst use,the sales tax for school buildings may also pay for equipment and debts,47,24,,all,,,"minutes of the county board, the final count; the board ordered the vote on 26 June 2007 for all voters of the district; one of its two polling places was the school in Manson, Calhoun County",
+44,2007-09-11,Webster,webster_minutes/2007_september.html,,,Prairie Valley,school_district,,losst use,the sales tax for school buildings may also pay for equipment and debts,88,22,,all,,,"minutes of the county board, the final count; the board ordered the vote on 26 June 2007 for all voters of the district; its three polling places served the whole district",
+45,2007-11-06,Butler,butler/city/2007-11-06_City_Election.pdf,1,,Aplington,municipality,,utility,a municipal utility (measure A),196,26,,,,,,
+46,2007-11-06,Butler,butler/city/2007-11-06_City_Election.pdf,1,,Aplington,municipality,,utility,a board for the utility (measure B),193,27,,,,,,
+47,2007-11-06,Butler,butler/city/2007-11-06_City_Election.pdf,2,,Dumont,municipality,,unknown,Library Question,56,43,,,,,,the kind of question is not known
+48,2007-11-06,Webster,webster/2007_november_6_2007_-_city_election.html,,,Harcourt,municipality,,unknown,measure D,37,6,,,,,,the kind of question is not known
+49,2007-11-06,Webster,webster/2007_november_6_2007_-_city_election.html,,,Otho,municipality,,unknown,measure E,37,22,,,,,,the kind of question is not known
+50,2008-01-22,Webster,webster_minutes/2008_january.html,,,Dayton,municipality,,unknown,"measure A, adopted",108,43,,,,,,the kind of question is not known
+51,2008-04-08,Butler,butler/special/2008-04-08_Aplington_Parkersburg_Special_Election.pdf,1,,Aplington-Parkersburg,school_district,,bond,auditorium,837,283,2600000,,,,,
+52,2008-08-26,Webster,webster_minutes/2008_september.html,,,Fort Dodge,municipality,,bond,"aquatic center, parks and demolition",3972,2517,8950000,,,,"minutes of the county board, the final count; the page of election night has 3,962",
+53,2008-09-09,Butler,butler/school/2008-09-09_School_Election.pdf,1,,Aplington-Parkersburg,school_district,,unknown,measure A,204,22,,,,,,the kind of question is not known
+54,2008-09-09,Webster,webster/2008_september_9_2008_-_school.html,,,Fort Dodge,school_district,,unknown,measure A,841,314,,,,,,the kind of question is not known
+55,2008-09-09,Webster,webster/2008_september_9_2008_-_school.html,,,place not named,school_district,,unknown,measure B,80,10,,,,,,the kind of question is not known
+56,2008-10-07,Webster,webster_minutes/2008_october.html,,,Manson Northwest Webster,school_district,,unknown,"measure A, adopted",100,16,,,,,,the kind of question is not known
+57,2008-10-07,Webster,webster_minutes/2008_october.html,,,Prairie Valley,school_district,,unknown,"measure B, adopted",160,3,,,,,,the kind of question is not known
+58,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Badger,municipality,,losst,1 percent from July 2009,122,135,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+59,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Barnum,municipality,,losst,1 percent from July 2009,50,37,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+60,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Callender,municipality,,losst,1 percent from July 2009,125,48,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+61,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Clare,municipality,,losst,1 percent from July 2009,48,31,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+62,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Dayton,municipality,,losst,1 percent from July 2009,197,156,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+63,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Duncombe,municipality,,losst,1 percent from July 2009,95,63,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+64,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Fort Dodge,municipality,,losst,1 percent from July 2009,6439,3755,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+65,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Gowrie,municipality,,losst,1 percent from July 2009,315,161,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+66,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Harcourt,municipality,,losst,1 percent from July 2009,80,46,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+67,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Lehigh,municipality,,losst,1 percent from July 2009,122,71,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+68,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Moorland,municipality,,losst,1 percent from July 2009,59,26,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+69,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Otho,municipality,,losst,1 percent from July 2009,134,96,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+70,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Vincent,municipality,,losst,1 percent from July 2009,53,27,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+71,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Webster County (unincorporated area),special_district,sales_tax_area,losst,1 percent from July 2009,1737,2049,,,x,,"the page gives letters; kind and rate from the minutes of the county board of August 2008, the city from the precinct; the minutes of 2 December 2008 name the same three places that had said no",
+72,2008-11-04,Webster,webster/2008_november_4_2008_-_general.html,,,Gowrie,municipality,,unknown,measure I,413,59,,,,,,the kind of question is not known
+73,2009-03-03,Webster,webster/2009_2009LOSST.pdf,,,Badger,municipality,,losst,1 percent,82,5,,,,,,
+74,2009-03-03,Webster,webster/2009_2009LOSST.pdf,,,Webster County (unincorporated area),special_district,sales_tax_area,losst,1 percent,526,57,,,,,,
+75,2009-09-08,Butler,butler/school/2009-09-08_School_Election.pdf,1,eye,Greene,school_district,,unknown,measure A,49,13,,,,,,the kind of question is not known
+76,2010-09-14,Webster,webster_minutes/2010_september.html,,,Iowa Central Community College,special_district,college,college levy,20.25 cents for ten years (measure A),1623,1527,,all,,,"minutes of the county board, which is the canvass board of the whole college",
+77,2010-09-14,Webster,webster_minutes/2010_september.html,,,Iowa Central Community College,special_district,college,college levy,6 cents for ten years for shared programs or equipment (measure B),1630,1490,,all,,,"minutes of the county board, which is the canvass board of the whole college",
+78,2010-11-02,Butler,butler/general/2010-11-02_Results.pdf,12,eye,place not named,municipality,,unknown,measure A,150,49,,,,,,the kind of question is not known
+79,2010-11-02,Webster,webster/2010_november_2_2010_-_general.html,,,Webster,county,,gambling,gambling games go on,6850,5395,,,,,,
+80,2011-02-08,Butler,butler/special/2011-02-08_North_Butler_Revenue_Purpose_Special_Election.pdf,1,eye,North Butler,school_district,,rps,,109,9,,,,,,
+81,2011-05-03,Webster,webster_minutes/2011_may.html,,,Gowrie,municipality,,unknown,"measure A, adopted",264,7,,,,,,the kind of question is not known
+82,2011-09-13,Butler,butler/school/2011-09-13_School_Election.pdf,1,eye,Clarksville,school_district,,ppel,,121,26,,,,,,
+83,2011-09-13,Webster,webster_minutes/2011_september.html,,,Manson Northwest Webster,school_district,,unknown,"measure A, adopted",200,167,,,,,,the kind of question is not known
+84,2012-11-06,Webster,webster/2012_november_6_2012_-_general.html,,,Webster,county,,e911,,9097,6504,,,,,,
+85,2012-12-04,Webster,webster_minutes/2012_december.html,,,Fort Dodge,school_district,,unknown,"measure A, not adopted",584,726,,,,,,the kind of question is not known
+86,2013-02-05,Webster,webster_minutes/2013-02-11_Board_Minutes.pdf,1,,Fort Dodge,school_district,,unknown,"measure A, adopted",1708,1597,,,,,,the kind of question is not known
+87,2013-09-10,Buena Vista,buena_vista/2013_school_election_2013_09_10_93676_.pdf,1,,Newell-Fonda,school_district,,ppel,,109,86,,,,,,
+88,2013-09-10,Butler,butler/school/2013-09-10_School_Election.pdf,1,,Clarksville,school_district,,unknown,measure A,215,37,,,,,,the kind of question is not known
+89,2013-09-10,Webster,webster_minutes/2013-09-13_Board_Minutes.pdf,,,Southeast Webster-Grand,school_district,,unknown,measure A,67,64,,,,,,the kind of question is not known
+90,2013-09-10,Webster,webster_minutes/2013-09-13_Board_Minutes.pdf,,,Southeast Webster-Grand,school_district,,unknown,measure B,64,65,,,,,,the kind of question is not known
+91,2013-09-10,Webster,webster_minutes/2013-09-13_Board_Minutes.pdf,,,Manson Northwest Webster,school_district,,unknown,"measure C, adopted",212,132,,,,,,the kind of question is not known
+92,2013-11-05,Webster,webster_minutes/2013-11-12_Board_Minutes.pdf,3,,Dayton,municipality,,library levy,27 cents,34,16,,,,,minutes of the county board,
+93,2014-11-04,Webster,webster/2014_november_4_2014_-_general.html,,,place not named,municipality,,unknown,measure A,30,29,,,,,,the kind of question is not known
+94,2014-12-02,Butler,butler/special/2014-02-12_North_Butler_PPEL_Special_Election.pdf,1,,North Butler,school_district,,ppel,67 cents for ten years,54,33,,,,,the name of the file gives day and month the other way round,
+95,2015-02-03,Buchanan,buchanan/2015-02-03_Official_Hawkeye_Community_College_Special_Election_Results.pdf,1,eye,Hawkeye Community College,special_district,college,bond,,252,69,,,,,,only a part of the voters
+96,2015-02-03,Webster,webster_minutes/2015-02-06_Board_Minutes.pdf,1,,Prairie Valley,school_district,,unknown,"measure A, not adopted",148,155,,,,,,the kind of question is not known
+97,2015-02-03,Webster,webster_minutes/2015-02-06_Board_Minutes.pdf,1,,Southeast Webster-Grand,school_district,,unknown,"measure B, adopted",201,143,,,,,,the kind of question is not known
+98,2015-04-07,Webster,webster_minutes/2015-04-10_Board_Minutes.pdf,1,,Prairie Valley,school_district,,unknown,"measure A, adopted",260,245,,,,,,the kind of question is not known
+99,2015-05-05,Davis,davis/2015-Special-Jail-Bond-Results.pdf,1,eye,Davis,county,,bond,county law enforcement center with a jail,663,252,5800000,,,,,
+100,2015-08-04,Buchanan,buchanan/2015-08-04_Official_City_of_Independence_Special_Election_Results.pdf,1,eye,Independence,municipality,,bond,swimming pool,769,245,3000000,,,,,
+101,2015-09-08,Buchanan,buchanan/2015-09-08_Official_School_Election_Results.pdf,,eye,Hawkeye Community College,special_district,college,college levy,,1028,556,,,,,,only a part of the voters
+102,2015-09-08,Buchanan,buchanan/2015-09-08_Official_School_Election_Results.pdf,1,,East Buchanan,school_district,,bond,school buildings,440,485,7150000,,,,,
+103,2015-09-08,Davis,davis/2015-School-Results.pdf,6,eye,Davis County,school_district,,bond,school athletic stadium and other school buildings,750,749,9600000,,,,,
+104,2015-11-03,Buena Vista,buena_vista/2015_school_election_2015_09_08_21347_.pdf,4,,Alta,municipality,,losst,the 1 percent tax goes on after June 2020,117,67,,,,renewal,the results of the city election stand in the file of the school election,
+105,2015-11-03,Buena Vista,buena_vista/2015_school_election_2015_09_08_21347_.pdf,4,,Lakeside,municipality,,losst use,all of the money for any lawful purpose,100,44,,,,,the results of the city election stand in the file of the school election,
+106,2015-11-03,Buena Vista,buena_vista/2015_school_election_2015_09_08_21347_.pdf,5,,Buena Vista County (cities that touch each other),special_district,sales_tax_area,losst,the 1 percent tax goes on after June 2020 in Lakeside and Storm Lake,87,53,,,,renewal,the results of the city election stand in the file of the school election; Lakeside's part,
+107,2015-11-03,Buena Vista,buena_vista/2015_school_election_2015_09_08_21347_.pdf,7,,Rembrandt,municipality,,losst,the 1 percent tax goes on after June 2020,24,0,,,,renewal,the results of the city election stand in the file of the school election,
+106,2015-11-03,Buena Vista,buena_vista/2015_school_election_2015_09_08_21347_.pdf,8,,Buena Vista County (cities that touch each other),special_district,sales_tax_area,losst,the 1 percent tax goes on after June 2020 in Lakeside and Storm Lake,503,225,,,,renewal,the results of the city election stand in the file of the school election; Storm Lake's part,
+108,2015-11-03,Buena Vista,buena_vista/2015_school_election_2015_09_08_21347_.pdf,9,,Buena Vista County (unincorporated area),special_district,sales_tax_area,losst,the 1 percent tax goes on after June 2020,52,22,,,,renewal,the results of the city election stand in the file of the school election,
+109,2015-11-03,Davis,davis/2015-City-Results.pdf,1,eye,Bloomfield,municipality,,library board,members of the library board may live outside the city,207,14,,,,,,
+110,2015-11-03,Webster,webster_minutes/2015-11-09_Board_Minutes.pdf,,,place not named,municipality,,unknown,"measure A, adopted",57,20,,,,,,the kind of question is not known
+111,2016-02-09,Webster,webster_minutes/2016-02-16_Board_Minutes.pdf,1,,Fort Dodge,school_district,,unknown,"measure A, adopted",2621,833,,,,,,the kind of question is not known
+112,2016-02-09,Webster,webster_minutes/2016-02-16_Board_Minutes.pdf,1,,Fort Dodge,school_district,,unknown,"measure B, adopted",2405,1036,,,,,,the kind of question is not known
+113,2016-04-05,Davis,davis/2016-Special-School-Bond-Results.pdf,1,eye,Davis County,school_district,,bond,"school stadium, sports fields, art and music rooms",793,554,6000000,,,,,
+114,2016-11-08,Webster,webster/2016_2016General_2016-11-08_Summary.pdf,,,Gowrie,municipality,,unknown,"Gowrie Library, adopted",319,127,,,,,,the kind of question is not known
+115,2016-12-06,Buchanan,buchanan/2016-12-06_Official_East_Buchanan_School_Special_Election_Results.pdf,1,,East Buchanan,school_district,,bond,school buildings,592,351,6500000,,,,"the file is called official, its heading says unofficial",
+116,2016-12-06,Davis,davis/2016-IHCC-Special-Bond-Results.pdf,,eye,Indian Hills Community College,special_district,college,bond,,80,159,36000000,,,,,only a part of the voters
+117,2017-02-07,Davis,davis/2017-Special-School-Bond-Results.pdf,1,eye,Davis County,school_district,,bond,"school stadium, sports fields, art and music rooms, west wing of the middle school",990,590,7400000,,,,,
+118,2017-06-27,Butler,butler/special/2017-06-27_North_Butler_Revenue_Purpose_Special_Election.pdf,1,,North Butler,school_district,,rps,,80,22,,,,,,
+119,2017-09-12,Buena Vista,buena_vista/2017_school_election_2017_09_12_58214_.pdf,1,,Newell-Fonda,school_district,,ppel,1.34 dollars for ten years,56,10,,,,,,
+120,2017-09-12,Buena Vista,buena_vista/2017_school_election_2017_09_12_58214_.pdf,1,,Alta-Aurelia,school_district,,rps,,240,16,,,,,the paper counts only the voters of Alta,only a part of the voters
+121,2017-09-12,Buena Vista,buena_vista/2017_school_election_2017_09_12_58214_.pdf,1,,Alta,school_district,,merger,Alta and Aurelia schools,257,8,,,,,must pass in both districts; the count of Aurelia is not in the paper,
+122,2017-09-12,Buena Vista,buena_vista/2017_school_election_2017_09_12_58214_.pdf,2,,Sioux Central,school_district,,isl,for ten years,356,163,,,,,,
+123,2017-11-07,Buchanan,buchanan/2017-11-07_Official_City_Election_Results.pdf,1,,Aurora,municipality,,library board,size of the library board,25,8,,,,,,
+124,2017-11-07,Butler,butler/city/2017-11-07_City_Election.pdf,3,,Parkersburg,municipality,,hotel,7 percent,249,28,,,,,,
+125,2018-02-06,Webster,webster_minutes/2018-02-12_Board_Minutes.pdf,1,,Iowa Central Community College,special_district,college,unknown,measure A; also only a part of the voters,2483,1055,,,,,,the kind of question is not known
+126,2018-09-11,Webster,webster/2018_2018MNWSchool_2018-09-11_FinalResults.pdf,4,eye,Manson Northwest Webster,school_district,,bond,school buildings (measure B),376,376,8800000,,,,"the report gives a letter; kind and amount from the title of a news story of 12 August 2018, before the vote",
+127,2018-11-06,Webster,webster/2018_2018General_2018-11-06_Summary.pdf,14,,place not named,municipality,,unknown,measure A,63,120,,,,,,the kind of question is not known
+128,2019-03-05,Butler,butler/special/2019-03-05_Shell_Rock_Special_Election.pdf,1,,Shell Rock,municipality,,bond,aquatic center,161,23,2000000,,,,,
+129,2019-04-02,Buchanan,buchanan/2019-04-02_East_Buchanan_School_Special_Election_Official_Results.pdf,1,,East Buchanan,school_district,,ppel,,89,14,,,,,,
+130,2019-11-05,Buchanan,buchanan/2019-11-05_City_School_Official_Results.pdf,,eye,Oelwein,school_district,,unknown,measure HK,62,24,,,,,,only a part of the voters
+131,2019-11-05,Buchanan,buchanan/2019-11-05_City_School_Official_Results.pdf,,eye,Wapsie Valley,school_district,,rps,measure BX,99,26,,,,,,only a part of the voters
+132,2019-11-05,Buena Vista,buena_vista/2019_cityschool_election_2019_11_05_14251_.pdf,,,Albert City,municipality,,unknown,measure A,65,12,,,,,,the kind of question is not known
+133,2019-11-05,Buena Vista,buena_vista/2019_cityschool_election_2019_11_05_14251_.pdf,,,Albert City,municipality,,unknown,measure B,76,4,,,,,,the kind of question is not known
+134,2019-11-05,Grundy,grundy/2019_ABSTRACTS--2ND_CANVASS_SCHOOL_DISTRICTS.pdf,8,eye,Dike-New Hartford,school_district,,unknown,measure IO,390,40,,,,,,the kind of question is not known
+135,2019-11-05,Grundy,grundy/2019_Official_City_and_School_Election_Results_11-5-19.pdf,9,,Wellsburg,municipality,,unknown,measure IP,93,139,,,,,,the kind of question is not known
+136,2019-11-05,Grundy,grundy/2019_Official_City_and_School_Election_Results_11-5-19.pdf,9,,Wellsburg,municipality,,unknown,measure IQ,94,140,,,,,,the kind of question is not known
+137,2019-11-05,Grundy,grundy/2019_Official_City_and_School_Election_Results_11-5-19.pdf,29,,Reinbeck,municipality,,losst,,211,76,,,,,the paper gives a letter (IR); the county board called this vote on the local option sales tax in August 2019,
+138,2019-11-05,Webster,webster/2019_2019CitySchool_2019-11-05_Summary.pdf,,,place not named,municipality,,unknown,measure VM,69,29,,,,,,the kind of question is not known
+139,2019-11-05,Webster,webster/2019_2019CitySchool_2019-11-05_Summary.pdf,,,Eagle Grove,school_district,,unknown,measure WQ; also only a part of the voters,18,8,,,,,,the kind of question is not known
+140,2019-11-05,Webster,webster/2019_2019CitySchool_2019-11-05_Summary.pdf,,,place not named,school_district,,unknown,measure JA; also only a part of the voters,37,21,,,,,,the kind of question is not known
+141,2019-11-05,Webster,webster/2019_2019CitySchool_2019-11-05_Summary.pdf,,,Iowa Central Community College,special_district,college,unknown,measure VL; also only a part of the voters,1723,684,,,,,,the kind of question is not known
+142,2020-03-03,Buchanan,buchanan/2020-03-03_Independence_Starmont_School_Special_Election_Official_Results.pdf,,eye,Starmont,school_district,,rps,,13,0,,,,,,only a part of the voters
+143,2020-03-03,Buchanan,buchanan/2020-03-03_Independence_Starmont_School_Special_Election_Official_Results.pdf,1,eye,Independence,school_district,,rps,measure CC,211,25,,,,,,
+144,2020-03-03,Grundy,grundy/2020_Official_Dike-New_Hartford_School_Special_Election_Results_3-3-2020.pdf,1,eye,Dike-New Hartford,school_district,,unknown,measure IO; also only a part of the voters,560,218,,,,,,the kind of question is not known
+145,2020-09-08,Buena Vista,buena_vista/2020_general_election_2020_11_03_29686_.pdf,2,,Albert City-Truesdale,school_district,,rps,,32,2,,all,,,the canvass gives the ballots of the whole district,
+146,2020-09-08,Buena Vista,buena_vista/2020_general_election_2020_11_03_29686_.pdf,2,,Albert City-Truesdale,school_district,,ppel,,30,4,,all,,,the canvass gives the ballots of the whole district,
+147,2020-09-08,Buena Vista,buena_vista/2020_general_election_2020_11_03_29686_.pdf,2,,Storm Lake,school_district,,rps,,213,17,,,,,,
+148,2020-09-08,Buena Vista,buena_vista/2020_general_election_2020_11_03_29686_.pdf,3,,Alta-Aurelia,school_district,,rps,,79,8,,all,,,the second canvass adds up all counties,
+148,2020-09-08,Buena Vista,buena_vista/2020_general_election_2020_11_03_29686_.pdf,3,,Alta-Aurelia,school_district,,rps,,39,5,,all,,,the second canvass adds up all counties,
+149,2020-09-08,Buena Vista,buena_vista/2020_general_election_2020_11_03_29686_.pdf,3,,Newell-Fonda,school_district,,rps,,31,2,,all,,,the second canvass adds up all counties,
+149,2020-09-08,Buena Vista,buena_vista/2020_general_election_2020_11_03_29686_.pdf,3,,Newell-Fonda,school_district,,rps,,18,5,,all,,,the second canvass adds up all counties,
+150,2020-09-08,Buena Vista,buena_vista/2020_general_election_2020_11_03_29686_.pdf,4,,Sioux Central,school_district,,rps,,52,2,,all,,,the second canvass adds up all counties,
+150,2020-09-08,Buena Vista,buena_vista/2020_general_election_2020_11_03_29686_.pdf,4,,Sioux Central,school_district,,rps,,54,6,,all,,,the second canvass adds up all counties,
+151,2020-09-08,Grundy,grundy/2020_Grundy_Center_Special_Election_Official_Results_9-8-2020pdf.pdf,1,,Grundy Center,municipality,,hotel,,42,10,,,,,,
+152,2020-09-08,Webster,webster_minutes/2020-09-15_Canvass_School_Minutes.pdf,1,,Fort Dodge,school_district,,rps,measure A,869,214,,,,,minutes of the county board,
+153,2020-09-08,Webster,webster_minutes/2020-09-15_Canvass_School_Minutes.pdf,1,,Fort Dodge,school_district,,ppel,the levy goes on (measure B),753,302,,,,renewal,minutes of the county board,
+154,2021-03-02,Webster,webster_minutes/2021-03-08_Board_Minutes.pdf,1,,Manson Northwest Webster,school_district,,unknown,measure WA; also only a part of the voters,99,73,,,,,,the kind of question is not known
+155,2021-03-02,Webster,webster_minutes/2021-03-08_Board_Minutes.pdf,1,,Manson Northwest Webster,school_district,,unknown,measure WB; also only a part of the voters,99,73,,,,,,the kind of question is not known
+156,2021-03-02,Webster,webster_minutes/2021-03-08_Board_Minutes.pdf,1,,Stratford,school_district,,unknown,measure A; also only a part of the voters,5,2,,,,,,the kind of question is not known
+157,2021-09-14,Butler,butler/special/2021-09-14_North_Butler_Special_Election.pdf,1,,North Butler,school_district,,bond,school buildings,190,734,19305000,all,,,Butler and Floyd together,
+158,2021-09-14,Butler,butler/special/2021-09-14_North_Butler_Special_Election.pdf,1,,North Butler,school_district,,debt levy,,192,732,,all,,,Butler and Floyd together,
+159,2022-03-01,Webster,webster/2022_2022SchoolSpecial_2022-03-01_MNW.pdf,1,,Manson Northwest Webster,school_district,,unknown,also only a part of the voters,30,8,,,,,,the kind of question is not known
+160,2022-03-01,Webster,webster/2022_2022SchoolSpecial_2022-03-01_PV.pdf,1,,Prairie Valley,school_district,,unknown,first question; also only a part of the voters,350,11,,,,,,the kind of question is not known
+161,2022-03-01,Webster,webster/2022_2022SchoolSpecial_2022-03-01_PV.pdf,1,,Prairie Valley,school_district,,unknown,second question; also only a part of the voters,342,15,,,,,,the kind of question is not known
+162,2022-03-01,Webster,webster/2022_2022SchoolSpecial_2022-03-01_SEW.pdf,1,,Southeast Webster-Grand,school_district,,unknown,first question; also only a part of the voters,321,29,,,,,,the kind of question is not known
+163,2022-03-01,Webster,webster/2022_2022SchoolSpecial_2022-03-01_SEW.pdf,1,,Southeast Webster-Grand,school_district,,unknown,second question; also only a part of the voters,319,20,,,,,,the kind of question is not known
+164,2022-09-13,Buchanan,buchanan/2022-09-13_Independence_School_Special_Election_Unoffical_Results.pdf,1,,Independence,school_district,,ppel,,200,217,,,x,,"the paper gives a letter; the school board called this vote on the plant and equipment levy on 18 July 2022; papers from after the count say that a levy in force would end and that this one asked for 27 cents more, which is not used for the label",
+165,2022-09-13,Buena Vista,buena_vista/special_election_storm_lake_school_district_2022_09_13_83279.pdf,1,,Storm Lake,school_district,,bond,school buildings,665,234,9950000,,,,,
+166,2022-09-13,Davis,davis/2022-Special-School-Election.pdf,1,eye,Davis County,school_district,,ppel,1.34 dollars for ten years (measure FX),175,333,,,,,,
+167,2022-09-13,Grundy,grundy/2022_Official__School_Special_Election_Results_9-13-22.pdf,2,,BCLUW,school_district,,rps,measure IO,105,26,,all,,,"the canvass adds up Grundy, Hardin and Marshall; the words come from Marshall's sample ballot",
+168,2022-09-13,Grundy,grundy/2022_Official__School_Special_Election_Results_9-13-22.pdf,3,,BCLUW,school_district,,ppel,1.34 dollars for ten years (measure IP),87,43,,all,,,"the canvass adds up Grundy, Hardin and Marshall; the words come from Marshall's sample ballot",
+169,2022-11-08,Buchanan,buchanan/2022-11-08_Unofficial_General_Election_Results.pdf,,eye,place not named,municipality,,unknown,measure CE,231,83,,,,,,the kind of question is not known
+170,2023-03-07,Butler,butler/special/2023-03-07_Aplington_Parkersburg_Special_Election.pdf,1,eye,Aplington-Parkersburg,school_district,,ppel,57 cents for ten years,118,15,,all,,,Butler and Grundy together,
+171,2023-03-07,Butler,butler/special/2023-03-07_Aplington_Parkersburg_Special_Election.pdf,2,eye,North Butler,school_district,,bond,school buildings,400,389,12600000,all,,,Butler and Floyd together,
+172,2024-09-10,Van Buren,van_buren/UNOFFICIAL_Results_-_9-10-2024_Special_VBCCSD_School_Election.pdf,1,eye,Van Buren County,school_district,,debt levy,,337,1574,,,,,,only a part of the voters
+173,2025-03-04,Buena Vista,buena_vista/2025_storm_lake_community_school_special_election_2025_03_04_72899_.pdf,1,eye,Storm Lake,school_district,,ppel,1.34 dollars for ten years,133,10,,,x,,,
+174,2025-03-04,Butler,butler/special/2025-03-04_North_Butler_Special_Election.pdf,1,,North Butler,school_district,,ppel,1.34 dollars for ten years,91,126,,all,x,,Butler and Floyd together,
+175,2025-03-04,Grundy,grundy/2025_Official_Gladbrook_Reinbeck_Special_Election_Results_3-4-25.pdf,1,eye,Gladbrook-Reinbeck,school_district,,unknown,measure UA,813,56,,,,,,only a part of the voters
+176,2025-03-04,Webster,webster/2025_2025_Special_Election_Special_Election_Official_Results.pdf,1,eye,Webster,county,,ems,,3451,682,,,,new,"the paper gives a letter; the county board called this vote on a property tax for emergency medical services on 3 December 2024; its minutes of 11 March 2025 print 3,447 to 676, the count of election night",
+177,2026-09-08,Butler,butler/special/2026-09-08_HDU_PPEL_Results.pdf,1,,Hampton-Dumont,school_district,,ppel,,10,24,,,,,,only a part of the voters
+178,2026-09-08,Grundy,grundy/2026_Official_Reinbeck_City_Special_Election_Results_9-8-26.pdf,2,,Reinbeck,municipality,,capital levy,67.5 cents,142,57,,,,,,
+179,2011-09-13,Buena Vista,buena_vista/2011_school_election_2011_09_13_35876_.pdf,2,,Sioux Central,school_district,,isl,,133,194,,,,,,
+180,2021-03-02,Buena Vista,buena_vista/minutes_2021-03-16.pdf,3,,Alta-Aurelia,school_district,,perl,13.5 cents (measure CI),118,164,,all,,,"the second canvass adds up Buena Vista, Cherokee and Sac",
+181,2021-11-02,Buena Vista,buena_vista/2021_cityschool_election_2021_11_02_66680_.pdf,2,,Alta,municipality,,utility,the utility board ends (measure CJ),121,274,,,,,the state's list has only the letter of this question,
+182,2021-11-02,Buena Vista,buena_vista/2021_cityschool_election_2021_11_02_66680_.pdf,4,,Storm Lake,municipality,,library board,reduced to five members (measure CK),390,76,,,,,the state's list has only the letter of this question,
+183,2018-04-03,Webster,webster_minutes/2018-04-10_Board_Minutes.pdf,1,,Manson Northwest Webster,school_district,,unknown,measure A,155,19,,,,,,the kind of question is not known
+184,2026-09-08,Buchanan,buchanan/2023-11-07_Unofficial_City_School_Election_Results.pdf,1,,East Buchanan,school_district,,unknown,measure CC,148,20,,,x,,the county put this paper behind its link for November 2023,the kind of question is not known

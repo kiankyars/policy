@@ -1,0 +1,131 @@
+id,date,label,gov_name,gov_type,district_kind,covers,words,mechanism,purpose,new_or_renewal,amount,other_yes,other_no,other_from,left_out
+68ae-08dd210b1fb2,2020-11-03,Lynn Township Road Millage Renewal,Lynn,township,,26147,,property_tax,roads,renewal,,,,,
+0a1f-08dd210b1fc5,2020-11-03,Village of Capac Roads and Streets Millage,Capac,municipality,,26147,,property_tax,roads,unknown,,,,,
+9867-08dd210b2001,2020-11-03,Berlin Township Fire Department Equipment Millage,Berlin,township,,26147,,property_tax,public_safety,unknown,,,,,
+2415-08dd210b200b,2020-11-03,China Township Fire and Police Millage,China,township,,26147,,property_tax,public_safety,unknown,,,,,
+0f0a-08dd210b20cc,2020-11-03,Port Huron City Marihuana Proposal,Port Huron,municipality,,26147,,cannabis,unknown,unknown,,,,,
+61a6-08dd210b20ec,2020-11-03,Burtchville Township Bus Millage,Burtchville,township,,26147,the bus tax voted in August 2018 ran from 2019 to 2020,property_tax,roads,renewal,,,,,
+e9dc-08dd210b2140,2020-11-03,Kenockee Township Road Improvement Millage,Kenockee,township,,26147,,property_tax,roads,unknown,,,,,
+38e2-08dd210ad237,2021-11-02,Yale Public Schools Bonding Proposal,Yale Public Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+76b6-08dd210ad23b,2021-11-02,St. Clair City Charter Amendment Proposal No. 1,St. Clair,municipality,,26147,,governance,unknown,unknown,,,,,
+cd63-08dd210ad23e,2021-11-02,St. Clair City Charter Amendment Proposal No. 2,St. Clair,municipality,,26147,,governance,unknown,unknown,,,,,
+a680-08dd210ad240,2021-11-02,St. Clair City Charter Amendment Proposal No. 3,St. Clair,municipality,,26147,,governance,unknown,unknown,,,,,
+5f30-08dd210aaae7,2022-05-03,Local School District Proposals for East China Schools St. Clair County Michigan,East China School District,school_district,,26147,,unknown,unknown,unknown,,,,,no words
+50ab-08dd210a57b8,2022-08-02,Renewal of the St. Clair County Parks and Recreation Millage,St. Clair County,county,,26147,"renewal, 2022 to 2027",property_tax,parks_culture,renewal,0.4944,,,,
+3512-08dd210a57bb,2022-08-02,Renewal of St. Clair County Senior Citizens Millage,St. Clair County,county,,26147,"renewal, 2022 to 2025",property_tax,health,renewal,0.7983,,,,
+321a-08dd210a57be,2022-08-02,St. Clair County Library System Millage,St. Clair County,county,,26147,"new millage of 1.2 mills, replaces a previously authorized millage which expired in 2021",property_tax,parks_culture,renewal,1.2,,,,
+40f9-08dd210a57c1,2022-08-02,St. Clair County Ambulance Services Millage,St. Clair County,county,,26147,"a new millage of .5 mills, 2022 to 2025",property_tax,public_safety,new,0.5,,,,
+34a5-08dd210a57c4,2022-08-02,Renewal of St. Clair County Community College District Millage,St. Clair County Community College,special_district,community_college,26147,,property_tax,schools,renewal,,,,,
+8ea8-08dd210a57eb,2022-08-02,Capac Community Schools Bonding Proposal,Capac Community Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+f8c8-08dd210a57f5,2022-08-02,Brockway Township Renewal of Millage to Provide Funding for the Enhancement of Public Safety Services,Brockway,township,,26147,,property_tax,public_safety,renewal,,,,,
+ee85-08dd210a57f7,2022-08-02,Brockway Township Renewal of Millage to Provide Funding for Chloride Applications to Construction on and Improvements to Towns,Brockway,township,,26147,,property_tax,roads,renewal,,,,,
+0dea-08dd210a5880,2022-08-02,Proposal for a Millage to Provide Funding for Fire Protection Services within the Township of Emmett,Emmett,township,,26147,,property_tax,public_safety,unknown,,,,,
+4a0d-08dd210a5882,2022-08-02,Proposal for a Millage to Provide Funding for Road Improvements within the Township of Emmett,Emmett,township,,26147,,property_tax,roads,unknown,,,,,
+9a09-08dd210a589f,2022-08-02,Millage Renewal Proposal for Maintenance and Construction of Roads and Bridges in Grant Township,Grant,township,,26147,,property_tax,roads,renewal,,,,,
+ea87-08dd210a58a6,2022-08-02,Greenwood Township Tax Millage Renewal Proposition,Greenwood,township,,26147,,property_tax,other,renewal,,,,,
+0fab-08dd210a58c0,2022-08-02,Renewal of Fire Protection Millage Kenockee,Kenockee,township,,26147,,property_tax,public_safety,renewal,,,,,
+6909-08dd210a58cc,2022-08-02,Fire Services New Millage Ballot Proposal Kimball,Kimball,township,,26147,,property_tax,public_safety,new,,,,,
+3a60-08dd210a5945,2022-08-02,Local Fire Millage Proposal Port Huron Township,Port Huron,township,,26147,the fire tax voted in August 2018 ran from 2018 to 2022,property_tax,public_safety,renewal,,,,,
+5356-08dd210a598b,2022-08-02,Proposition for Renewal and Increase of Millage for Fire Protection Services within the Township of Wales,Wales,township,,26147,,property_tax,public_safety,renewal,,,,,
+294d-08dd210a0c08,2022-11-08,Armada Area Schools Bonding Proposal,Armada Area Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+22d3-08dd210a0c0a,2022-11-08,Armada Area Schools Operating Millage Renewal Proposal,Armada Area Schools,school_district,,26099|26147,,property_tax,schools,renewal,,2209,1654,macomb contest 125,
+411f-08dd210a0c0c,2022-11-08,Armada Area Schools Sinking Fund Millage Proposal,Armada Area Schools,school_district,,26099|26147,the district's newsletter of October 2022 says it has had this tax for 18 years,property_tax,schools,renewal,,1720,2091,macomb contest 133,
+1f19-08dd210a0c0e,2022-11-08,Macomb Intermediate School District Proposal,Macomb Intermediate School District,special_district,intermediate_school,26147,,other,schools,new,,,,,"part, Oakland missing"
+b208-08dd210a0c61,2022-11-08,Anchor Bay School District Bonding Proposal,Anchor Bay School District,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+8a87-08dd210a0c74,2022-11-08,Clay Township Proposal,Clay,township,,26147,,unknown,unknown,unknown,,,,,no words
+1c05-08dd210a0c9d,2022-11-08,Brown City Community Schools Sinking Fund Millage Proposal,Brown City Community Schools,school_district,,26147,,property_tax,schools,unknown,,,,,"part, Sanilac and Lapeer missing"
+3203-08dd210a0cb7,2022-11-08,City of Marysville Proposal Amendment 14.1,Marysville,municipality,,26147,,governance,unknown,unknown,,,,,
+3dfa-08dd210a0cbf,2022-11-08,City of Memphis Proposal Prohibit Adult Use Marihuana Establishments,Memphis,municipality,,26099|26147,,cannabis,unknown,unknown,,152,213,macomb contest 127,
+8f80-08dd210a0cc1,2022-11-08,City of Memphis Proposal Initiative Referendum,Memphis,municipality,,26099|26147,Macomb's title: Repeal Marihuana Establishment Ordinances,cannabis,unknown,unknown,,148,206,macomb contest 132,
+239b-08dd2109ca51,2023-05-02,Armada Area Schools Bonding Proposal,Armada Area Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+f401-08dd2109ca53,2023-05-02,Armada Area Schools Sinking Fund Millage Proposal,Armada Area Schools,school_district,,26099|26147,the district's newsletter of October 2022 says it has had this tax for 18 years,property_tax,schools,renewal,,816,629,macomb contest 60,
+a53f-08dd2109ca55,2023-05-02,Algonac Community Schools Operating Millage Proposal,Algonac Community Schools,school_district,,26147,the operating tax voted in May 2019 ran from 2020 to 2023,property_tax,schools,renewal,,,,,
+52ba-08dd2109ca5e,2023-05-02,Port Huron City Charter Amendment Proposition Renewal of Police Department and Fire Department Millage,Port Huron,municipality,,26147,,property_tax,public_safety,renewal,,,,,
+a6a1-08dd2109ca68,2023-05-02,Port Huron City Charter Amendment Proposition Renewal of Department of Parks and Recreation Millage,Port Huron,municipality,,26147,,property_tax,parks_culture,renewal,,,,,
+8085-08dd2109ca6a,2023-05-02,Port Huron City Proposition No. 3,Port Huron,municipality,,26147,,unknown,unknown,unknown,,,,,no words
+d4af-08dd21098ac8,2023-08-03,Port Huron Area School District Operating Millage Renewal Proposal,Port Huron Area School District,school_district,,26147,,property_tax,schools,renewal,,,,,
+70fa-08dd21094a27,2023-11-07,Anchor Bay School District Operating Millage Proposal,Anchor Bay School District,school_district,,26099|26147,the district's page of 2 October 2023 calls it a renewal,property_tax,schools,renewal,,2989,1993,macomb contest 13,
+def0-08dd21094a2a,2023-11-07,Yale City Elmwood Cemetery Proposal,Yale,municipality,,26147,,unknown,unknown,unknown,,,,,no words
+2614-08dd21094a2d,2023-11-07,Yale City Marihuana Proposal,Yale,municipality,,26147,,cannabis,unknown,unknown,,,,,
+0457-08dd30eb75de,2024-02-27,City of Algonac Fire Special Assessment District Proposal,Algonac,municipality,,26147,,other_tax,public_safety,unknown,,,,,
+bae3-08dd30eb75df,2024-02-27,City of Algonac Voter Initiated Marihuana Ordinance Amendment Proposal,Algonac,municipality,,26147,,cannabis,unknown,unknown,,,,,
+da61-08dd30eb75e3,2024-02-27,Almont Community Schools Bond Proposal,Almont Community Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+7f3a-08dd30eb75e5,2024-02-27,East China School District Operating Millage Renewal Proposal,East China School District,school_district,,26147,,property_tax,schools,renewal,,,,,
+3801-08dd30eb75e7,2024-02-27,Clay Township Harsens Island Transportation Operating Millage Renewal Proposal,Clay,township,,26147,,property_tax,roads,renewal,,,,,asked on Harsens Island only
+07ca-08dd30eb75e9,2024-02-27,Ira Township Proposal to Approve Ordinance NO. 131,Ira,township,,26147,,unknown,unknown,unknown,,,,,no words
+65b5-08ddc9ee1056,2024-05-07,Port Huron Area School District Building and Site Sinking Fund Tax Proposal,Port Huron Area School District,school_district,,26147,,property_tax,schools,unknown,,,,,
+88d6-08ddc9ee106c,2024-05-07,Fort Gratiot Township Renewal of Blue Water Area Transportation Millage,Fort Gratiot,township,,26147,,property_tax,roads,renewal,,,,,
+279a-08ddc9ee1070,2024-05-07,Port Huron City Renewal of Blue Water Area Transportation Millage,Port Huron,municipality,,26147,,property_tax,roads,renewal,,,,,
+ac22-08ddc9ee1073,2024-05-07,Port Huron City Charter Amendment Proposition Renewal of Streets Millage,Port Huron,municipality,,26147,,property_tax,roads,renewal,,,,,
+a014-cbc645c25a89,2024-08-06,St. Clair County Veterans Affairs Millage,St. Clair County,county,,26147,"be increased by .10 mills, this new millage, 2024 to 2029",property_tax,health,new,0.1,,,,
+87ce-7dfe262354d2,2024-08-06,St. Clair County Renewal of Road Improvement Millage,St. Clair County,county,,26147,,property_tax,roads,renewal,0.2495,,,,
+a6c5-26916ca95f08,2024-08-06,St. Clair County Renewal of Drug Investigation and Prosecution Task Force Millage,St. Clair County,county,,26147,,property_tax,public_safety,renewal,0.5598,,,,
+9c25-c8eb5c3e7d65,2024-08-06,St. Clair County Additional St. Clair County Parks & Recreation Millage,St. Clair County,county,,26147,"additional millage, this new millage, 2025 to 2027",property_tax,parks_culture,new,0.4944,,,,
+9757-0120bdb5a89e,2024-08-06,Burtchville Township Bus Millage Renewal and Increase to Original Rate,Burtchville,township,,26147,,property_tax,roads,renewal,0.5,,,,
+a5f7-0732f6470f3f,2024-08-06,Casco Township Renewal of Millage for Road Improvements and Maintenance,Casco,township,,26147,,property_tax,roads,renewal,1.0,,,,
+9e6a-106d130fd339,2024-08-06,China Township New Millage for Road and Ditch Improvement and Maintenance,China,township,,26147,,property_tax,roads,new,1.0,,,,
+b84e-1e50e3b0bab5,2024-08-06,Clyde Township Fire Department General Operating Expense,Clyde,township,,26147,the regional council's list of all questions of that day says renewal,property_tax,public_safety,renewal,0.25,,,,
+bba8-c6454a5ced43,2024-08-06,Clyde Township Renewal of Millage Increase of the Clyde Township Fire Department,Clyde,township,,26147,,property_tax,public_safety,renewal,0.75,,,,
+837f-cdc4cde95ad2,2024-08-06,Fort Gratiot Township Police Protection Millage With Headlee Restoration,Fort Gratiot,township,,26147,the regional council's list of all questions of that day says renewal,property_tax,public_safety,renewal,2.5,,,,
+8362-f594d9ef367e,2024-08-06,Mussey Township Fire Service Millage,Mussey,township,,26147,the regional council's list of all questions of that day says increase,property_tax,public_safety,new,1.0,,,,
+a1af-f8d5873ca7e0,2024-08-06,Port Huron Township Public Bus Transportation Service Millage Renewal Proposition,Port Huron,township,,26147,,property_tax,roads,renewal,0.875,,,,
+b6a3-badd693fa0b2,2024-08-06,Port Huron Township Local Road Improvement Millage Renewal Proposition,Port Huron,township,,26147,,property_tax,roads,renewal,1.0,,,,
+a78d-0ca2d38e3e58,2024-08-06,Almont Community Schools I. Bond Proposal,Almont Community Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+ad0f-ff17a8cec5da,2024-08-06,Almont Community Schools II. Bond Proposal,Almont Community Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+afc9-398bb8ec60e9,2024-08-06,St. Clair Community College Headlee Override Millage Restoration Proposal,St. Clair County Community College,special_district,community_college,26147,,levy_limit_override,schools,new,,,,,
+a32a-08dcea1d2a39,2024-11-05,Marine City - Proposal No. 1,Marine City,municipality,,26147,,unknown,unknown,unknown,,,,,no words
+a455-08dcea1d2a39,2024-11-05,Marine City - Proposal No. 2,Marine City,municipality,,26147,,unknown,unknown,unknown,,,,,no words
+a585-08dcea1d2a39,2024-11-05,Marine City - Proposal No. 3,Marine City,municipality,,26147,,unknown,unknown,unknown,,,,,no words
+a6ae-08dcea1d2a39,2024-11-05,Marine City - Proposal No. 4,Marine City,municipality,,26147,,unknown,unknown,unknown,,,,,no words
+a7d6-08dcea1d2a39,2024-11-05,Marine City - Proposal No. 5,Marine City,municipality,,26147,,unknown,unknown,unknown,,,,,no words
+a904-08dcea1d2a39,2024-11-05,Yale City - Proposal for Renewal of Millage for Street Improvements,Yale,municipality,,26147,,property_tax,roads,renewal,,,,,
+aa2e-08dcea1d2a39,2024-11-05,Yale City - Proposal for Renewal of Millage for Sidewalk Improvements,Yale,municipality,,26147,,property_tax,roads,renewal,,,,,
+ab54-08dcea1d2a39,2024-11-05,Yale City - Proposal for Continuation of Millage Increase for Law Enforcement Purposes,Yale,municipality,,26147,,property_tax,public_safety,renewal,,,,,
+ac83-08dcea1d2a39,2024-11-05,China Township - New Millage for Road and Ditch Improvement and Maintenance,China,township,,26147,,property_tax,roads,new,,,,,
+adb0-08dcea1d2a39,2024-11-05,Kenockee Township - Resolution No. 24-1,Kenockee,township,,26147,,unknown,unknown,unknown,,,,,no words
+aed8-08dcea1d2a39,2024-11-05,Lynn Township - Renewal of Road Millage,Lynn,township,,26147,,property_tax,roads,renewal,,,,,
+b007-08dcea1d2a39,2024-11-05,Almont Community Schools - Sinking Fund Millage Proposal,Almont Community Schools,school_district,,26087|26099|26125|26147,"to create a sinking fund, 2024 to 2028; the one voted in August 2014 ran from 2014 to 2023",property_tax,schools,renewal,2,2149,2542,last_michigan lapeer/2024-11-05_precincts.pdf 1942-2210 + macomb contest 11806 and clarity Oakland_122321 question 24 207-332,
+b14d-08dcea1d2a39,2024-11-05,East China School District - Sinking Fund Millage Proposal,East China School District,school_district,,26147,,property_tax,schools,unknown,,,,,
+b426-08dcea1d2a39,2024-11-05,Marysville Public Schools - School Improvement Bond Proposition,Marysville Public Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+b6b8-08dcea1d2a39,2024-11-05,Memphis Community Schools - Bond Proposal,Memphis Community Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+334b-08dd7921317b,2025-05-06,Kenockee Township Authorization of Road Improvement Millage,Kenockee,township,,26147,,property_tax,roads,unknown,,,,,
+5022-08dd7921317b,2025-05-06,Algonac Community Schools Operating Millage Renewal Proposal,Algonac Community Schools,school_district,,26147,,property_tax,schools,renewal,,,,,
+5072-08dd7921317b,2025-05-06,Yale Public Schools Sinking Fund Millage Renewal Proposal,Yale Public Schools,school_district,,26147|26151,,property_tax,schools,renewal,,,,,
+10bf-08ddb4b294fc,2025-08-05,Armada Area Schools Bond Proposal,Armada Area Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+2ec7-08ddb4b294fc,2025-08-05,Marysville Public Schools District School Improvement Bond Proposition,Marysville Public Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+e9b8-08ddf624b491,2025-11-04,Ira Township Millage Renewal and Increase for Police Protection,Ira,township,,26147,,property_tax,public_safety,renewal,,,,,
+214a-08ddf624b492,2025-11-04,Richmond Community Schools Bond Proposal,Richmond Community Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+a84d-08de8c1588d8,2026-05-05,Croswell-Lexington Community Schools Counties of Sanilac and St. Clair State of Michigan School Improvement Bonding Proposal,Croswell-Lexington Community Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+a8b2-08de8c1588d8,2026-05-05,Richmond Community Schools Bond Proposal,Richmond Community Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+a8e0-08de8c1588d8,2026-05-05,Yale Public Schools Bond Proposal,Yale Public Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+819c-08ded6ae9ed1,2026-08-04,Renewal of St. Clair County Senior Citizens Millage,St. Clair County,county,,26147,"renewal, 2026 to 2029",property_tax,health,renewal,0.7971,,,,
+8203-08ded6ae9ed1,2026-08-04,Renewal of St. Clair County Ambulance Services Millage,St. Clair County,county,,26147,"renewal, 2026 to 2029",property_tax,public_safety,renewal,0.4993,,,,
+8268-08ded6ae9ed1,2026-08-04,St Clair City Proposal to Amend the City Charter to Allow for a Local Road Millage,St. Clair,municipality,,26147,the road tax voted in March 2016 ran for ten years from 2017,property_tax,roads,renewal,,,,,
+82d7-08ded6ae9ed1,2026-08-04,Brockway Township Proposal 1 Renewal Of Millage To Provide Funding For The Enhancement Of Public Safety Services,Brockway,township,,26147,,property_tax,public_safety,renewal,,,,,
+833c-08ded6ae9ed1,2026-08-04,"Brockway Township Proposal 2 Renewal Of Millage To Provide Funding For Chloride Application To, Construction On, and Improve...",Brockway,township,,26147,,property_tax,roads,renewal,,,,,
+83a2-08ded6ae9ed1,2026-08-04,China Township Millage For Road and Ditch Improvements and Maintenance,China,township,,26147,,property_tax,roads,unknown,,,,,
+8412-08ded6ae9ed1,2026-08-04,Cottrellville Township Road Improvement Millage Proposal,Cottrellville,township,,26147,,property_tax,roads,unknown,,,,,
+8478-08ded6ae9ed1,2026-08-04,Emmett Township Millage Renewal Fire Protection Services,Emmett,township,,26147,,property_tax,public_safety,renewal,,,,,
+84dd-08ded6ae9ed1,2026-08-04,Emmett Township Millage Renewal Road Improvements,Emmett,township,,26147,,property_tax,roads,renewal,,,,,
+854a-08ded6ae9ed1,2026-08-04,Fort Gratiot Township Renewal of Township Fire Department Capital Improvement Millage,Fort Gratiot,township,,26147,,property_tax,public_safety,renewal,,,,,
+85af-08ded6ae9ed1,2026-08-04,Grant Township 1. Millage Renewal Proposal For Maintenance and Construction of Roads and Bridges in Grant Township,Grant,township,,26147,,property_tax,roads,renewal,,,,,
+8613-08ded6ae9ed1,2026-08-04,Grant Township 2. Millage Renewal Proposal For Maintenance and Construction of Roads and Bridges in Grant Township,Grant,township,,26147,,property_tax,roads,renewal,,,,,
+8683-08ded6ae9ed1,2026-08-04,Grant Township Millage Renewal Fire Vehicles & Equipment Proposal,Grant,township,,26147,,property_tax,public_safety,renewal,,,,,
+86e8-08ded6ae9ed1,2026-08-04,Greenwood Township Tax Millage Renewal Proposition,Greenwood,township,,26147,,property_tax,other,renewal,,,,,
+874d-08ded6ae9ed1,2026-08-04,Ira Township Millage for Police Protection,Ira,township,,26147,the police tax voted in May 2019 ran from 2020 to 2025,property_tax,public_safety,renewal,,,,,
+87b9-08ded6ae9ed1,2026-08-04,Kenockee Township Renewal of Fire Protection Mileage,Kenockee,township,,26147,,property_tax,public_safety,renewal,,,,,
+881e-08ded6ae9ed1,2026-08-04,Port Huron Township Fire Millage Renewal Proposal,Port Huron,township,,26147,,property_tax,public_safety,renewal,,,,,
+8883-08ded6ae9ed1,2026-08-04,Wales Township Proposition for Renewal of Millage for Fire Protection Services within the Township of Wales,Wales,township,,26147,,property_tax,public_safety,renewal,,,,,
+88e9-08ded6ae9ed1,2026-08-04,Algonac Community Schools Sinking Fund Millage Renewal Proposal,Algonac Community Schools,school_district,,26147,,property_tax,schools,renewal,,,,,
+8958-08ded6ae9ed1,2026-08-04,Almont Community Schools Operating Millage Renewal Proposal,Almont Community Schools,school_district,,26087|26099|26125|26147,,property_tax,schools,renewal,,1305,856,last_michigan lapeer/2026-08-04_summary.pdf page 31 1156-745 + clarity Macomb_126774 question 7 and Oakland_127074 question 37 149-111,
+89be-08ded6ae9ed1,2026-08-04,Marysville Public Schools Operating Millage Renewal Proposal,Marysville Public Schools,school_district,,26147,,property_tax,schools,renewal,,,,,
+8a24-08ded6ae9ed1,2026-08-04,Renewal of St. Clair County Community College District Millage,St. Clair County Community College,special_district,community_college,26147,,property_tax,schools,renewal,,,,,
+66af-08df1d7337ae,2026-11-03,Marine City Public Safety Fire Protection Millage Proposal,Marine City,municipality,,26147,,property_tax,public_safety,unknown,,,,,
+6727-08df1d7337ae,2026-11-03,Memphis City Police Protection Millage Renewal,Memphis,municipality,,26099|26147,,property_tax,public_safety,renewal,,234,116,clarity Macomb_127293 question 7,
+67a5-08df1d7337ae,2026-11-03,City of Yale Proposal for Millage Increase for Fire Department Equipment/Operations,Yale,municipality,,26147,,property_tax,public_safety,new,,,,,
+6846-08df1d7337ae,2026-11-03,Burtchville Township Road Millage Renewal Request of One (1.000) MIL,Burtchville,township,,26147,,property_tax,roads,renewal,1.0,,,,
+68fe-08df1d7337ae,2026-11-03,Casco Township Renewal Millage for Road Improvement and Maintenance,Casco,township,,26147,,property_tax,roads,renewal,,,,,
+69c4-08df1d7337ae,2026-11-03,Emmett Township Millage Renewal Operating Millage Proposal,Emmett,township,,26147,,property_tax,general,renewal,,,,,
+6a80-08df1d7337ae,2026-11-03,Village of Capac Proposition for Renewal of Roads and Streets Millage,Capac,municipality,,26147,,property_tax,roads,renewal,,,,,
+6b35-08df1d7337ae,2026-11-03,Yale Public Schools Bond Proposal,Yale Public Schools,school_district,,26147,,bond,schools,new,,,,,in mi_treasury
+6bef-08df1d7337ae,2026-11-03,Almont Community Schools Sinking Fund Millage Proposal,Almont Community Schools,school_district,,26087|26099|26125|26147,,property_tax,schools,unknown,,1916,2033,last_michigan lapeer/2026-11-03_summary.pdf page 25 1697-1774 + clarity Macomb_127293 question 13 and Oakland_127284 question 32 219-259,

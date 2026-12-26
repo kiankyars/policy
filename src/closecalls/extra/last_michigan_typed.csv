@@ -1,0 +1,100 @@
+county,date,file,page,label,yes,no,total
+Barry,2010-11-02,barry/2010-11_precincts.pdf,59,County Proposal,7146,13119,20265
+Barry,2010-11-02,barry/2010-11_precincts.pdf,60,Rutland Twp Prop,1048,429,1477
+Barry,2010-11-02,barry/2010-11_precincts.pdf,61,Thornapple Twp Prop,1050,1706,2756
+Barry,2010-11-02,barry/2010-11_precincts.pdf,62,Woodland Village Prop,83,53,136
+Barry,2024-11-05,barry/2024-11_summary.pdf,48,Millage Renewal Proposition for Funding Barry County Transit,20283,14348,34631
+Barry,2024-11-05,barry/2024-11_summary.pdf,48,Carlton Township Emergency Services Millage,1061,390,1451
+Barry,2024-11-05,barry/2024-11_summary.pdf,49,Maple Grove Township Proposal No. 1,558,221,779
+Barry,2024-11-05,barry/2024-11_summary.pdf,49,Maple Grove Township Proposal No. 2,439,331,770
+Barry,2024-11-05,barry/2024-11_summary.pdf,49,Hastings Area School System Sinking Fund Millage Renewal Proposal,6336,4461,10797
+Barry,2024-11-05,barry/2024-11_summary.pdf,50,Plainwell Community Schools Bond Proposal,29,44,73
+Lapeer,2020-11-03,lapeer/2020-11-03_summary.pdf,39,County 911 Surcharge Proposal,23705,23395,47100
+Lapeer,2020-11-03,lapeer/2020-11-03_summary.pdf,39,County Animal Control Millage Proposal,21834,25019,46853
+Lapeer,2020-11-03,lapeer/2020-11-03_summary.pdf,40,County Veteran Affairs Millage Proposal,29319,17636,46955
+Lapeer,2020-11-03,lapeer/2020-11-03_summary.pdf,40,City of Imlay City Street and Sidewalk Millage Proposal,921,546,1467
+Lapeer,2020-11-03,lapeer/2020-11-03_summary.pdf,40,Almont Township Fire Department Millage Proposal,2669,1090,3759
+Lapeer,2020-11-03,lapeer/2020-11-03_summary.pdf,40,Goodland Township Library Millage Proposal,506,559,1065
+Lapeer,2020-11-03,lapeer/2020-11-03_summary.pdf,41,Mayfield Township Annual Meeting Proposal,3162,721,3883
+Lapeer,2020-11-03,lapeer/2020-11-03_summary.pdf,41,Metamora Township Fire Millage Renewal Proposal,2009,600,2609
+Lapeer,2020-11-03,lapeer/2020-11-03_summary.pdf,41,North Branch Area Schools Operating Millage Proposal,3001,2855,5856
+Lapeer,2020-11-03,lapeer/2020-11-03_summary.pdf,41,Mayville Community Schools Operating Millage Proposal,133,186,319
+Lapeer,2022-05-03,lapeer/2022-05-03_summary.pdf,1,Goodland Township Library Millage Proposal,98,45,143
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,29,Lapeer County Millage For Senior Citizen Services Renewal And Increase,11725,8963,20688
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,29,City of Imlay City Street And Sidewalk Improvement Millage Renewal,285,274,559
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,30,Dryden Township Library Millage Proposal,729,680,1409
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,30,Hadley Township Increase Of Millage For Fire Protection And Medical First Responder Services,976,537,1513
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,30,Imlay Township Proposition To Authorize A New Millage In The Amount Of 1.3 Mills For The Purpose Of Providing Fire Protection,371,331,702
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,31,Metamora Township Police Protection Millage Proposal,854,536,1390
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,31,North Branch Township Library Millage Proposal,382,330,712
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,31,Almont Community Schools Operating Millage Renewal Proposal,1156,745,1901
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,32,Davison Community Schools Operating Millage Renewal Proposal,19,17,36
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,32,Lakeville Community Schools Operating Millage Renewal Proposition Exempting Principal Residence And Other Homestead Property,627,659,1286
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,33,Marlette Community Schools Bond Proposal,62,116,178
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,33,Oxford Community Schools Counties Of Oakland And Lapeer State Of Michigan Operating Millage Replacement Proposal,105,162,267
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,33,Oakland Schools Intermediate School District State Of Michigan Regional Enhancement Millage Proposal,106,282,388
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,34,Renewal of St. Clair County Community College District Millage,9,11,20
+Lapeer,2026-08-04,lapeer/2026-08-04_summary.pdf,34,Almont District Library Millage Renewal Proposal,1107,694,1801
+Lapeer,2026-11-03,lapeer/2026-11-03_summary.pdf,25,Goodland Township Millage for Ordinance Enforcement,207,679,886
+Lapeer,2026-11-03,lapeer/2026-11-03_summary.pdf,25,Marathon Township Road Improvement Millage,863,1071,1934
+Lapeer,2026-11-03,lapeer/2026-11-03_summary.pdf,25,Almont Community Schools Sinking Fund Millage Proposal,1697,1774,3471
+Lapeer,2026-11-03,lapeer/2026-11-03_summary.pdf,26,Goodrich Area Schools Operating Millage Renewal Proposal,367,322,689
+Lapeer,2026-11-03,lapeer/2026-11-03_summary.pdf,26,Imlay City Community Schools Operating Millage Renewal Proposal,3023,2286,5309
+Lapeer,2026-11-03,lapeer/2026-11-03_summary.pdf,26,Oxford Community Schools Operating Millage Replacement Proposal,256,256,512
+Lapeer,2026-11-03,lapeer/2026-11-03_summary.pdf,27,Mott Community College Millage Renewal Proposition,1302,1808,3110
+Lapeer,2022-11-08,lapeer/2022-11-08_summary.pdf,,Lapeer County Road Proposal,19053,22564,41617
+Montcalm,2020-08-04,montcalm/docs/1325.pdf,64,Montcalm County Department of Veterans Affairs Millage Proposal,8019,6604,14623
+Montcalm,2020-08-04,montcalm/docs/1325.pdf,66,Millage Renewal Proposition for Ambulance and Medical First Response Services,10045,4637,14682
+Montcalm,2020-08-04,montcalm/docs/1325.pdf,296,Carson City-Crystal Area Schools Operating Millage Renewal Proposal,1118,625,1743
+Montcalm,2014-02-25,montcalm/docs/1548.pdf,1,Central Montcalm Public School Operating Millage Renewal,245,71,316
+Montcalm,2017-08-08,montcalm/305.html,1,Crystal Township Police Protection Millage Renewal,144,84,
+Montcalm,2017-08-08,montcalm/305.html,1,"Vestaburg Community School District Proposal 1, Operating Millage Renewal Proposal",284,176,
+Montcalm,2017-08-08,montcalm/305.html,1,"Vestaburg Community School District Proposal 2, Sinking Fund Millage Proposal",181,280,
+Montcalm,2019-11-05,montcalm/282.html,1,Crystal Township I. Fire Proposal,342,113,
+Montcalm,2019-11-05,montcalm/282.html,1,Crystal Township Prohibition of Adult Use (Recreational) Marihuana Establishments,211,242,
+Montcalm,2010-02-23,montcalm/495.html,1,Montabella Bond Proposal,698,453,
+Grand Traverse,2016-08-02,grand_traverse/930.pdf,436,Blair Twp Amb Prop,1030,242,1272
+Grand Traverse,2016-08-02,grand_traverse/930.pdf,440,Fife Lk Twp Amb Prop,161,62,223
+Grand Traverse,2016-08-02,grand_traverse/930.pdf,444,Buckley School Prop,142,37,179
+Grand Traverse,2016-08-02,grand_traverse/930.pdf,448,TAD Library Prop,12644,4104,16748
+Grand Traverse,2016-11-08,grand_traverse/1003.pdf,332,County Road Prop,32563,13920,46483
+Grand Traverse,2016-11-08,grand_traverse/1003.pdf,336,County Vets Prop,32146,13923,46069
+Grand Traverse,2016-11-08,grand_traverse/1003.pdf,336,City of TC Prop 1,5510,1539,7049
+Grand Traverse,2016-11-08,grand_traverse/1003.pdf,340,City of TC Prop 2,4755,2319,7074
+Grand Traverse,2016-11-08,grand_traverse/1003.pdf,340,City of TC Prop 3,4405,3945,8350
+Grand Traverse,2016-11-08,grand_traverse/1003.pdf,344,Paradise Twp Prop,1587,553,2140
+Grand Traverse,2020-08-04,grand_traverse/1748.pdf,36,Blair Township Ambulance Millage Renewal,1150,259,
+Grand Traverse,2020-08-04,grand_traverse/1748.pdf,36,Green Lake Township Emergency Services Facility Bond Proposal,945,640,
+Grand Traverse,2020-08-04,grand_traverse/1748.pdf,36,"Long Lake Township Ambulance, Advanced Life Support and Additional Emergency Services Operating and Capital Expense Millage Proposal",1761,1336,
+Grand Traverse,2020-08-04,grand_traverse/1748.pdf,37,Union Township Fire and Rescue Renewal Millage Levy Proposition,96,13,
+Grand Traverse,2020-11-03,grand_traverse/1637.pdf,59,Countywide 911 Public Safety Call Answering and Dispatch Services System Surcharge Ballot Proposal,32162,22948,55110
+Grand Traverse,2020-11-03,grand_traverse/1637.pdf,61,"Countywide Local Streets, Roads, Highways, and Bridges Repair and Improvement Millage Renewal",35757,19357,55114
+Montcalm,2018-05-08,montcalm/docs/1424.pdf,1,Montabella Community Schools Bonding Proposal,606,396,1002
+Montcalm,2018-05-08,montcalm/docs/1424.pdf,2,Tri County Area Schools Operating Millage Proposal,783,425,1208
+Montcalm,2018-05-08,montcalm/docs/1424.pdf,3,Morley Stanwood Community Schools Operating Millage Renewal Proposal,4,2,6
+Montcalm,2004-11-02,montcalm/600.html,1,Road Millage Renewal Proposition Belvidere Township,638,394,
+Montcalm,2004-11-02,montcalm/600.html,1,Community Center (School) New Millage Proposition Belvidere Township,394,644,
+Montcalm,2004-11-02,montcalm/600.html,1,Township Hall Fire Station Construction Project Home Township,502,545,
+Montcalm,2004-11-02,montcalm/600.html,1,"Referendum on Pierson Township Ordinance No. 04-04Z Adopted June 1, 2004",405,932,
+Montcalm,2026-05-05,montcalm/docs/5828.pdf,1,Carson City-Crystal Area Schools Operating Millage Proposal,509,334,843
+Grand Traverse,2018-08-07,grand_traverse/1264.pdf,"42, 83 and 109",Grand Traverse Conservation District Millage Proposal,17266,8540,25806
+Grand Traverse,2018-08-07,grand_traverse/1264.pdf,"43, 84 and 110",Grand Traverse County Animal Control Agency Millage Proposal,18017,7841,25858
+Grand Traverse,2015-11-03,grand_traverse/807.pdf,8,Traverse City Proposal 1,2986,382,3368
+Grand Traverse,2015-11-03,grand_traverse/807.pdf,12,Union Township Fire and Rescue Renewal Millage Levy Proposition,27,6,33
+Grand Traverse,2014-11-04,grand_traverse/753.pdf,63,TCAPS Operating Millage Renewal Proposal,18838,8967,27805
+Barry,2018-11-06,barry/2018-11_precincts.pdf,65,Prairieville Twp Police Prot,722,797,1519
+Barry,2018-11-06,barry/2018-11_precincts.pdf,66,Prairieville Twp Police Officer,672,853,1525
+Barry,2018-11-06,barry/2018-11_precincts.pdf,67,Woodland Twp Road Renewal,590,320,910
+Barry,2018-11-06,barry/2018-11_precincts.pdf,68,Caledonia School Prop,43,66,109
+Calhoun,2020-03-10,calhoun/2020-03-10.html,1,City of Battle Creek Charter Amendment 1,4837,2544,
+Calhoun,2020-03-10,calhoun/2020-03-10.html,1,City of Battle Creek Charter Amendment 2,5202,2027,
+Calhoun,2020-03-10,calhoun/2020-03-10.html,1,Litchfield Community Schools Sinking Fund Millage,4,2,
+Calhoun,2020-03-10,calhoun/2020-03-10.html,1,Hillsdale County ISD Proposal,6,0,
+Grand Traverse,2017-05-02,grand_traverse/1057.pdf,1,Forest Sch Sink Prop,117,132,249
+Grand Traverse,2019-11-05,grand_traverse/1338.pdf,2 to 14 added up,Traverse City Proposal 1,3028,962,
+Grand Traverse,2019-11-05,grand_traverse/1338.pdf,6,Early Childhood Services Millage Proposal,62,49,
+Grand Traverse,2019-11-05,grand_traverse/1338.pdf,15,Bonding Proposal Benzie County Central Schools,0,1,
+Grand Traverse,2020-08-04,grand_traverse/1748.pdf,37,Benzie County Central Schools Bonding Proposal,4,12,
+Grand Traverse,2020-08-04,grand_traverse/1748.pdf,37,Buckley Community Schools Operating Millage Renewal Proposal,171,79,
+Montcalm,2021-08-03,montcalm/docs/1277.pdf,1,Carson City-Crystal Area Schools,628,310,938
+Montcalm,2021-08-03,montcalm/docs/1277.pdf,1,Ithaca Public Schools,0,2,2

@@ -1,0 +1,257 @@
+date,printed,use,gov_name,gov_type,district_kind,mechanism,purpose,new_or_renewal,amount,amount_kind,more_yes,more_no,covers,words
+2017-11-07,Morrow County EMS (Additional 2 Mills Continuing),yes,Morrow County,county,,property_tax,public_safety,new,2,rate_mills,,,39117,title
+2017-11-07,Morrow County 911 (Increase $50.00 Per Parcel Continuing),yes,Morrow County,county,,other_tax,public_safety,new,,unknown,,,39117,title
+2017-11-07,Morrow County Sheriff (Additional 1 Mill Continuing),yes,Morrow County,county,,property_tax,public_safety,new,1,rate_mills,,,39117,title
+2017-11-07,Chesterville Village (Replacement Current Exp. 3 Mills 5 Yrs),yes,Chesterville,municipality,,property_tax,general,renewal,3,rate_mills,,,39117,title
+2017-11-07,Chesterville Village Fire (Additional 1.5 Mills 5 Yrs),yes,Chesterville,municipality,,property_tax,public_safety,new,1.5,rate_mills,,,39117,title
+2017-11-07,Edison Village (Replacement Current Exp. 1 Mill 5 Yrs),yes,Edison,municipality,,property_tax,general,renewal,1,rate_mills,,,39117,title
+2017-11-07,Edison Village (Renewal Streets 2 Mills 5 Yrs),yes,Edison,municipality,,property_tax,roads,renewal,2,rate_mills,,,39117,title
+2017-11-07,Edison Village Fire (Replacement Increase 2.5 mills 5 Yrs),yes,Edison,municipality,,property_tax,public_safety,renewal,2.5,rate_mills,,,39117,title
+2017-11-07,Sparta Village (Renewal Current Exp. 3.4 Mills 5 Yrs),yes,Sparta,municipality,,property_tax,general,renewal,3.4,rate_mills,,,39117,title
+2017-11-07,Sparta Village (Replacement Current Exp. 3.4 Mills 5 Yrs),yes,Sparta,municipality,,property_tax,general,renewal,3.4,rate_mills,,,39117,title
+2017-11-07,Perry Township (Additional Cemeteries 0.5 Mill 5 Yrs),yes,Perry Township,township,,property_tax,other,new,0.5,rate_mills,,,39117,title
+2017-11-07,South Bloomfield Fire (Replacement Increase 3.25 Mills 5 Yrs),yes,South Bloomfield Township,township,,property_tax,public_safety,renewal,3.25,rate_mills,,,39117,title
+2017-11-07,Washington Township Fire (Renewal 1 Mill 3 Yrs),yes,Washington Township,township,,property_tax,public_safety,renewal,1,rate_mills,,,39117,title
+2017-11-07,First Consolidated Fire (Replacement 4 Mills 5 Yrs),part,First Consolidated Fire District,special_district,fire,property_tax,public_safety,renewal,4,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2017-11-07,River Valley School (Renewal Emergency Requirements 2.43 Mills 5,part,River Valley Local,school_district,,property_tax,schools,renewal,2.43,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2017-11-07,Cardington Lincoln Local School (Renewal Income Tax 0.75% 5 Yrs),part,Cardington-Lincoln Local,school_district,,income_tax,schools,renewal,0.75,rate_percent,,,39117,"the district reaches into another county, whose votes are not in this report"
+2017-11-07,Tri-Rivers Joint Vocational District Current Operating Expenses (Renewal,part,Tri-Rivers Joint Vocational School District,special_district,other,property_tax,schools,renewal,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2017-11-07,"Delaware Area Career Center Current Exp, Improving, etc. (Renewal 1.7 Mills",part,Delaware Area Career Center,special_district,other,property_tax,schools,renewal,1.7,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2017-11-07,Bennington Township Revitalization District Local Option,yes,Bennington Township Revitalization District (liquor option area),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2017-11-07,Bennington West Local Option (Wine Mixed Beverages),yes,Bennington Township West (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2017-11-07,Bennington Township West Local Option (Sunday Sales),yes,Bennington Township West (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2017-11-07,Congress Township West Local Option (Beer Wine Mixed Beverages),yes,Congress Township West (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2017-11-07,Congress Township West Local Option (Sunday Sales),yes,Congress Township West (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2017-11-07,Franklin Township Local Option (Beer Wine Mixed Beverages),yes,Franklin Township (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2017-11-07,Franklin Township Local Option (Sunday Sales),yes,Franklin Township (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2018-05-08,Morrow County 911 (Increase from $25.00 to $50.00 Per Parcel),yes,Morrow County,county,,other_tax,public_safety,new,,unknown,,,39117,title
+2018-05-08,Bennington Twp (Roads Renewal. 2 Mills 3 Yrs),yes,Bennington Township,township,,property_tax,roads,renewal,2,rate_mills,,,39117,title
+2018-05-08,Washington Twp Repeal of County Zoning,yes,Washington Township,township,,land_use,other,unknown,,unknown,,,39117,title; yes means that the county zoning ends in the township
+2018-11-06,Mount Gilead Village School,yes,Mount Gilead Exempted Village,school_district,,income_tax,schools,new,0.5,rate_percent,,,39117,"kind: the answer line FOR THE TAX (a levy has FOR THE TAX LEVY); new or renewal, and the amount: the state report of that day, which says it for every question"
+2018-11-06,Lexington Local School District 8.6mill,part,Lexington Local,school_district,,bond,schools,unknown,8.6,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2018-11-06,Delaware County District Library,part,Delaware County District Library,special_district,library,property_tax,parks_culture,unknown,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2018-11-06,Morrow County 911 Increase,yes,Morrow County,county,,other_tax,public_safety,new,,unknown,,,39117,title
+2018-11-06,Morrow County OSU Extention,yes,Morrow County,county,,property_tax,other,renewal,0.5,rate_mills,,,39117,"new or renewal, and the amount: the state report of that day, which says it for every question"
+2018-11-06,Cardington Village 2.1mill,yes,Cardington,municipality,,property_tax,general,renewal,2.1,rate_mills,,,39117,"purpose, and new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Cardington Village 3.9mill,yes,Cardington,municipality,,property_tax,general,renewal,3.9,rate_mills,,,39117,"purpose, and new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Village of Mt Gilead Fire 1.5mill,yes,Mount Gilead,municipality,,property_tax,public_safety,renewal,1.5,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Cardington Township 1mill,yes,Cardington Township,township,,property_tax,roads,renewal,1,rate_mills,,,39117,"purpose, and new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Franklin Township Fire 1.5mill,yes,Franklin Township,township,,property_tax,public_safety,renewal,1.5,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Franklin Township Roads 2.5mill,yes,Franklin Township,township,,property_tax,roads,renewal,2.5,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Fredericktown Park District,part,Fredericktown Recreation District,special_district,park,property_tax,unknown,unknown,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2018-11-06,Gilead Township Fire 2.5mill,yes,Gilead Township,township,,property_tax,public_safety,renewal,2.5,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Gilead Township Roads 1mill,yes,Gilead Township,township,,property_tax,roads,renewal,1,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Harmony Township Fire 1mill,yes,Harmony Township,township,,property_tax,public_safety,renewal,1,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Lincoln Township Fire 1.5mill,yes,Lincoln Township,township,,property_tax,public_safety,renewal,1.5,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2018-11-06,North Bloomfield Township Fire 1mill,yes,North Bloomfield Township,township,,property_tax,public_safety,renewal,1,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Perry Township Cemetery 0.5mill,yes,Perry Township,township,,property_tax,other,new,0.5,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Perry-Congress Joint Fire 0.5mills,yes,Perry-Congress Joint Fire District,special_district,fire,property_tax,public_safety,renewal,0.5,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Perry-Congress Joint Fire 1mill,yes,Perry-Congress Joint Fire District,special_district,fire,property_tax,public_safety,renewal,1,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Troy Township Fire 2.3mill,yes,Troy Township,township,,property_tax,public_safety,renewal,2.3,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2018-11-06,Washington Township Cemetery 0.5mill,yes,Washington Township,township,,property_tax,other,renewal,0.5,rate_mills,,,39117,"new or renewal: the state report of that day, which says it for every question"
+2019-05-07,"Cardington Vill (Curr Exps, 3.9 mills, 5 yrs, Ren'l)",yes,Cardington,municipality,,property_tax,general,renewal,3.9,rate_mills,,,39117,title
+2019-05-07,"Mt. Gilead Schools, Inc Tax, 0.75% 5 yrs",yes,Mount Gilead Exempted Village,school_district,,income_tax,schools,new,0.75,rate_percent,,,39117,"new: the request of 6 November 2018 for such a tax had been turned down, and the school boards' own list of that day calls this one additional, too"
+2019-05-07,"River Valley Local Schools, Inc Tax, 1%, 5 yrs, Curr Oper Exp",part,River Valley Local,school_district,,income_tax,schools,unknown,1,rate_percent,,,39117,"the district reaches into another county, whose votes are not in this report"
+2019-11-05,"1. Cardington Township (Cemeteries, Renewal, 2.6 Mills 3 Yrs)",yes,Cardington Township,township,,property_tax,other,renewal,2.6,rate_mills,,,39117,title
+2019-11-05,"2. Chester Township (Roads, Renewal, 3.5 Mills 5 Yrs)",yes,Chester Township,township,,property_tax,roads,renewal,3.5,rate_mills,,,39117,title
+2019-11-05,"3. Chester Township (Cemeteries, Renewal, 1.5 Mills 5 Yrs)",yes,Chester Township,township,,property_tax,other,renewal,1.5,rate_mills,,,39117,title
+2019-11-05,"4. Congress Township (Cemeteries, Renewal, 0.2 Mills 3 Yrs)",yes,Congress Township,township,,property_tax,other,renewal,0.2,rate_mills,,,39117,title
+2019-11-05,"5. Congress Township (Roads, Renewal, 0.5 Mill 5 Yrs)",yes,Congress Township,township,,property_tax,roads,renewal,0.5,rate_mills,,,39117,title
+2019-11-05,"6. Perry Township (Cemeteries, Additional, 0.4 Mill 5 Yrs)",yes,Perry Township,township,,property_tax,other,new,0.4,rate_mills,,,39117,title
+2019-11-05,"7. Troy Township (Roads, Renewal, 1.25 Mills 5 Yrs)",yes,Troy Township,township,,property_tax,roads,renewal,1.25,rate_mills,,,39117,title
+2019-11-05,"8. Westfield Township (Roads, Renewal, 2 Mills 5 Yrs)",yes,Westfield Township,township,,property_tax,roads,renewal,2,rate_mills,,,39117,title
+2019-11-05,"9. Highland Local School District (Classroom Facilities, Additional, 0.5",yes,Highland Local,school_district,,property_tax,schools,new,0.5,rate_mills,33,43,39117|39041,"title; the part in Delaware County from delaware/20191105_summary.pdf, p. 12"
+2019-11-05,"10. Big Walnut Joint Fire District (Fire, Replacement and Increase, 2.5 Mills 5",part,Big Walnut Joint Fire District,special_district,fire,property_tax,public_safety,renewal,2.5,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2019-11-05,"11. Elm Valley Joint Fire District (Fire, Replacement, 2.9 Mills 5 Yrs)",part,Elm Valley Joint Fire District,special_district,fire,property_tax,public_safety,renewal,2.9,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2019-11-05,12. First Consolidated Fire District (Replacement and Increase 4 Mills),part,First Consolidated Fire District,special_district,fire,property_tax,public_safety,renewal,4,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2019-11-05,"13. Perry-Congress Joint Fire District (Fire, Renewal, 0.5 Mill 5 Yrs)",yes,Perry-Congress Joint Fire District,special_district,fire,property_tax,public_safety,renewal,0.5,rate_mills,,,39117,title
+2019-11-05,14. Morrow County OSU Extension (Renewal 0.5 Mill 5 Yrs),yes,Morrow County,county,,property_tax,other,renewal,0.5,rate_mills,,,39117,title
+2019-11-05,"15. Morrow County EMS (Renewal, 2 Mills 5 Yrs)",yes,Morrow County,county,,property_tax,public_safety,renewal,2,rate_mills,,,39117,title
+2019-11-05,"16. Morrow County EMS (Additional, 1 Mill 5 Yrs)",yes,Morrow County,county,,property_tax,public_safety,new,1,rate_mills,,,39117,title
+2019-11-05,"17. Chesterville Village (Current Expenses, Replacement, 4 Mills 5 Yrs)",yes,Chesterville,municipality,,property_tax,general,renewal,4,rate_mills,,,39117,title
+2019-11-05,"18. Sparta Village (Current Expenses, Renewal, 2 Mills 5 Yrs)",yes,Sparta,municipality,,property_tax,general,renewal,2,rate_mills,,,39117,title
+2019-11-05,19. Mt. Gilead Village North Local Option (Wine Mixed Beverages,yes,Mount Gilead North (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2019-11-05,"20. Mt. Gilead Village North Local Option (Sunday Sales, Wine Mixed",yes,Mount Gilead North (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2020-03-17,1. Bennington Twp West Local Liquor Option (Wine/Mixed Bev and spirituous,yes,Bennington Township West (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2020-03-17,2. Bennington Twp West Local Liquor Option (Sunday Sales),yes,Bennington Township West (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2020-03-17,"3. South Bloomfield Twp (Roads, Rep. 2.5 Mills 5 Yrs)",yes,South Bloomfield Township,township,,property_tax,roads,renewal,2.5,rate_mills,,,39117,title; Rep. is read as replacement
+2020-03-17,4. Morrow County Board of Developmental Disabilities (Add. 1.5,yes,Morrow County,county,,property_tax,health,new,1.5,rate_mills,,,39117,title
+2020-11-03,"1. Cardington Village (Replacement, fire protection 1.5 Mills 5 Yrs)",yes,Cardington,municipality,,property_tax,public_safety,renewal,1.5,rate_mills,,,39117,title
+2020-11-03,"2. Cardington Village (Renewal, current expenses 1.5 Mills 5 Yrs)",yes,Cardington,municipality,,property_tax,general,renewal,1.5,rate_mills,,,39117,title
+2020-11-03,"3. Chesterville Village (Replacement, current expenses 3 Mills 5 Yrs",yes,Chesterville,municipality,,property_tax,general,renewal,3,rate_mills,,,39117,title
+2020-11-03,"4. Chesterville Village (Replacement, current expenses 1 Mill 5 Yrs)",yes,Chesterville,municipality,,property_tax,general,renewal,1,rate_mills,,,39117,title
+2020-11-03,"5. Edison Village (Renewal, current expenses 3 Mills 5 Yrs)",yes,Edison,municipality,,property_tax,general,renewal,3,rate_mills,,,39117,title
+2020-11-03,"6. Edison Village (Renewal, stret and storm sewers 1.5 Mills 5 Yrs)",yes,Edison,municipality,,property_tax,roads,renewal,1.5,rate_mills,,,39117,title
+2020-11-03,"7. Marengo Village (Renewal, current expenses 2.5 Mills 5 Yrs)",yes,Marengo,municipality,,property_tax,general,renewal,2.5,rate_mills,,,39117,title
+2020-11-03,"8. Mt. Gilead Village (Renewal, recreational purposes 1 Mill 5 Yrs)",yes,Mount Gilead,municipality,,property_tax,parks_culture,renewal,1,rate_mills,,,39117,title
+2020-11-03,9. Mt. Gilead Village NW (Local Option Wine Mixed Beverages),yes,Mount Gilead NW (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2020-11-03,"10. Bennington Township (Renewal, maintaining and operating cemeteries",yes,Bennington Township,township,,property_tax,other,renewal,,unknown,,,39117,title
+2020-11-03,"11. Bennington Township (Renewal, general construction 2 Mills 3 Yrs)",yes,Bennington Township,township,,property_tax,roads,renewal,2,rate_mills,,,39117,title
+2020-11-03,"12. Canaan Township (Renewal, fire protection 2.5 Mills 5 Yrs)",part,Canaan Township,township,,property_tax,public_safety,renewal,2.5,rate_mills,,,39117,only the voters of the township outside the First Consolidated Fire District were asked (words/20260505_canaan_fire.pdf)
+2020-11-03,"13. Cardington Township (Renewal, fire protection 1.5 Mills 5 Yrs)",yes,Cardington Township,township,,property_tax,public_safety,renewal,1.5,rate_mills,,,39117,title
+2020-11-03,14. Chester Township-Chester Crossing (Local Option sale of beer liquor),yes,Chester Crossing (liquor option area),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2020-11-03,"15. North Bloomfield Township (Renewal, general construction 0.5 Mill",yes,North Bloomfield Township,township,,property_tax,roads,renewal,0.5,rate_mills,,,39117,title
+2020-11-03,"16. Washington Township (Renewal, fire protection 1 Mill 5 Yrs)",yes,Washington Township,township,,property_tax,public_safety,renewal,1,rate_mills,,,39117,title
+2020-11-03,"17. Washington Township (Renewal, cemeteries 0.5 Mill 5 Yrs)",yes,Washington Township,township,,property_tax,other,renewal,0.5,rate_mills,,,39117,title
+2020-11-03,"18. Galion City School District (Renewal, current expenses 7.73 Mills 5",part,Galion City,school_district,,property_tax,schools,renewal,7.73,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2020-11-03,"19. Mt. Gilead Public Library (Renewal, current expenses 1 Mill 5 Yrs)",yes,Mount Gilead Public Library,special_district,library,property_tax,parks_culture,renewal,1,rate_mills,,,39117,title
+2020-11-03,"20. Morrow County MRDD (Whetstone) (Additional, operations programs",yes,Morrow County,county,,property_tax,health,new,1.5,rate_mills,,,39117,"title; amount: the same title in the report by precinct, where it is not cut off"
+2021-08-03,PROPOSED MUNICIPAL INCOME TAX,yes,Mount Gilead,municipality,,income_tax,unknown,unknown,,unknown,,,39117,"place: the four precincts of the village of Mount Gilead (2,429 registered voters); no words on the purpose, or on new or renewal"
+2021-11-02,1. MORROW COUNTY SENIORS (RENEWAL),yes,Morrow County,county,,property_tax,health,renewal,,unknown,,,39117,title
+2021-11-02,2. MORROW COUNTY ROADS (RENEWAL),yes,Morrow County,county,,property_tax,roads,renewal,,unknown,,,39117,title
+2021-11-02,3. MORROW COUNTY HOSP (RENEWAL),yes,Morrow County,county,,property_tax,health,renewal,,unknown,,,39117,title
+2021-11-02,4. MORROW COUNTY MRDD (REPL & INCREASE),yes,Morrow County,county,,property_tax,health,renewal,,unknown,,,39117,title
+2021-11-02,5. DEL-MORROW HEALTH (CUR EXP 1.5 MIL),part,Delaware-Morrow Mental Health and Recovery Services Board,special_district,other,property_tax,health,unknown,1.5,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2021-11-02,25. JVS TRI-RIVERS (CURRENT EXP 1.3 MIL),part,Tri-Rivers Joint Vocational School District,special_district,other,property_tax,schools,unknown,1.3,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2021-11-02,14. SPEC ELECTION - BULLSEYE PETE'S,out,,,,property_tax,unknown,unknown,,unknown,,,39117,the title does not say what was asked
+2021-11-02,15. SPEC ELECTION - BULLSEYE PETE'S,out,,,,property_tax,unknown,unknown,,unknown,,,39117,the title does not say what was asked
+2021-11-02,26. FIRST CONS FIRE (REPL AND INCREASE),part,First Consolidated Fire District,special_district,fire,property_tax,public_safety,renewal,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2021-11-02,16. CARDINGTON TWP (CEMETERIES 2.6 MIL),yes,Cardington Township,township,,property_tax,other,renewal,2.6,rate_mills,,,39117,"new or renewal: the same tax was put to the voters as a renewal for 3 years on 5 November 2019 (20191105_summary.pdf, p. 5)"
+2021-11-02,6. CHESTERVILLE VLG (CURRENT EXP 3 MIL),yes,Chesterville,municipality,,property_tax,general,renewal,3,rate_mills,,,39117,new or renewal: the same tax was put to the voters as a replacement on 7 November 2017 and 3 November 2020 (summaries of those days)
+2021-11-02,27. PERRY-CONGRESS FIRE (RENEWAL),yes,Perry-Congress Joint Fire District,special_district,fire,property_tax,public_safety,renewal,,unknown,,,39117,title
+2021-11-02,17. FRANKLIN TWP (ROADS 2.5 MIL),yes,Franklin Township,township,,property_tax,roads,renewal,2.5,rate_mills,,,39117,new or renewal: the same tax was a renewal for 3 years in the state report of 6 November 2018
+2021-11-02,7. VLG OF EDISON (FIRE 2.5 MIL),yes,Edison,municipality,,property_tax,public_safety,renewal,2.5,rate_mills,,,39117,"new or renewal: the same tax was voted for 5 years on 7 November 2017 (20171107_summary.pdf, p. 5)"
+2021-11-02,8. SPEC ELECTION,out,,,,property_tax,unknown,unknown,,unknown,,,39117,the title does not say what was asked
+2021-11-02,9. SPEC ELECTION,out,,,,property_tax,unknown,unknown,,unknown,,,39117,the title does not say what was asked
+2021-11-02,18. HARMONY TWP (FIRE 1 MIL),yes,Harmony Township,township,,property_tax,public_safety,renewal,1,rate_mills,,,39117,new or renewal: a state report of November 2010 calls the same tax a replacement
+2021-11-02,10. VLG OF FULTON (SEWAGE 4 MIL),yes,Fulton,municipality,,property_tax,water_sewer,unknown,4,rate_mills,,,39117,"no words on new or renewal; state reports of 2006 and 2011 have a 4-mill tax of the village as a renewal, but for current expenses"
+2021-11-02,11. VLG OF FULTON (ROADS 3.5 MIL),yes,Fulton,municipality,,property_tax,roads,unknown,3.5,rate_mills,,,39117,no words on new or renewal
+2021-11-02,12. VLG OF FULTON (CURRENT EXP 3 MIL),yes,Fulton,municipality,,property_tax,general,renewal,3,rate_mills,,,39117,new or renewal: state reports of 2006 and 2011 call the 3-mill tax a renewal
+2021-11-02,19. LINCOLN TWP (CEMETERIES 0.7 MIL),yes,Lincoln Township,township,,property_tax,other,renewal,0.7,rate_mills,,,39117,new or renewal: state reports of 2006 and 2011 call the same tax a renewal
+2021-11-02,20. N BLOOMFIELD TWP (FIRE 1 MIL),yes,North Bloomfield Township,township,,property_tax,public_safety,renewal,1,rate_mills,,,39117,new or renewal: state reports of 2007 and 2011 call the same tax a renewal
+2021-11-02,21. PERRY TWP (ROADS 2 MIL),yes,Perry Township,township,,property_tax,roads,renewal,2,rate_mills,,,39117,"new or renewal: state reports of 2006, 2007 and 2011 call the same tax a renewal or replacement"
+2021-11-02,28. FREDERICKTOWN LOCAL (PARKS 1.5 MIL),part,Fredericktown Recreation District,special_district,park,property_tax,parks_culture,unknown,1.5,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2021-11-02,22. SOUTH BLOOMFIELD TWP (FIRE 3.25 MIL),yes,South Bloomfield Township,township,,property_tax,public_safety,renewal,3.25,rate_mills,,,39117,"new or renewal: the same tax was voted for 5 years on 7 November 2017 (20171107_summary.pdf, p. 6)"
+2021-11-02,13. VLG OF SPARTA (CURRENT EXP 3.4 MIL),yes,Sparta,municipality,,property_tax,general,renewal,3.4,rate_mills,,,39117,"new or renewal: the same tax was put to the voters as a renewal for 5 years on 7 November 2017 (20171107_summary.pdf, p. 6)"
+2021-11-02,23. WASHINGTON TWP (ROADS 1 MIL),yes,Washington Township,township,,property_tax,roads,renewal,1,rate_mills,,,39117,new or renewal: state reports of 2006 and 2010 call the 1-mill road tax a renewal or replacement
+2021-11-02,24. WASHINGTON TWP (FIRE 1 MIL),yes,Washington Township,township,,property_tax,public_safety,renewal,1,rate_mills,,,39117,"new or renewal: a state report of November 2010 calls the 1-mill fire tax for 5 years a renewal; the other 1-mill fire tax of the township was a renewal each time, too (2009, 2011, 2017, 2020)"
+2022-05-03,1. PROPOSED TAX LEVY BW FIRE,part,Big Walnut Joint Fire District,special_district,fire,property_tax,public_safety,unknown,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2022-05-03,2. MORROW COUNTY ELECTRIC RESOL,out,Morrow County,county,,other,unknown,unknown,,unknown,,,39117,asked in 18 of 33 precincts only; no words on what was asked
+2022-05-03,3. MORROW COUNTY MRDD (REPL & INCR),yes,Morrow County,county,,property_tax,health,renewal,,unknown,,,39117,title
+2022-05-03,4. MT GILEAD FIRE INCOME TAX,yes,Mount Gilead,municipality,,income_tax,public_safety,unknown,,unknown,,,39117,no words on new or renewal
+2022-05-03,5. CARDINGTON VLG EAST WINE & MB,yes,Cardington East (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2022-05-03,6. CARDINGTON VLG EAST BY GLASS,yes,Cardington East (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2022-05-03,7. CARDINGTON VLG WEST WINE & MB,yes,Cardington West (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2022-05-03,8. CARDINGTON VLG WEST BY GLASS,yes,Cardington West (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2022-08-02,1. PROPOSED INCOME TAX (RENEWAL) C-L SCHOOLS,part,Cardington-Lincoln Local,school_district,,income_tax,schools,renewal,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2022-08-02,2. SPECIAL ELECTION BY PETITION ENGLEFIELD BEER,yes,Franklin Township (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title; precinct: the report by precinct
+2022-08-02,3. SPECIAL ELECTION BY PETITION ENGLEFIELD SUNDAY,yes,Franklin Township (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title; precinct: the report by precinct
+2022-08-02,4. SPECIAL ELECTION BY PETITION EZ IN BEER,yes,Franklin Township (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title; precinct: the report by precinct
+2022-08-02,5. SPECIAL ELECTION BY PETITION EZ IN SUNDAY,yes,Franklin Township (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title; precinct: the report by precinct
+2022-11-08,3. RIVER VALLEY LOCAL (RENEWAL),part,River Valley Local,school_district,,property_tax,schools,renewal,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2022-11-08,4. CARDINGTON PUBLIC LIBRARY (ADDITIONAL),part,Cardington-Lincoln Public Library,special_district,library,property_tax,parks_culture,new,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2022-11-08,5. CONSOLIDATED FIRE (RENEWAL),part,First Consolidated Fire District,special_district,fire,property_tax,public_safety,renewal,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2022-11-08,6. IBERIA JOINT FIRE (ADDITIONAL),yes,Iberia Joint Fire District,special_district,fire,property_tax,public_safety,new,,unknown,,,39117,"title; the district is Washington and North Bloomfield townships, whose three precincts voted; both lie in the county"
+2022-11-08,7. BOARD OF HEALTH (RENEWAL),yes,Morrow County Health District,special_district,other,property_tax,health,renewal,,unknown,,,39117,title
+2022-11-08,8. VLG OF CHESTERVILLE (RENEWAL),yes,Chesterville,municipality,,property_tax,unknown,renewal,,unknown,,,39117,title; no words on the purpose
+2022-11-08,9. VILLAGE OF EDISON (RENEWAL),yes,Edison,municipality,,property_tax,unknown,renewal,,unknown,,,39117,title; no words on the purpose
+2022-11-08,10. VILLAGE OF EDISON (REPLACEMENT),yes,Edison,municipality,,property_tax,unknown,renewal,,unknown,,,39117,title; no words on the purpose
+2022-11-08,11. VILLAGE OF SPARTA (RENEWAL),yes,Sparta,municipality,,property_tax,unknown,renewal,,unknown,,,39117,title; no words on the purpose
+2022-11-08,12. CONGRESS TWP (RENEWAL),yes,Congress Township,township,,property_tax,unknown,renewal,,unknown,,,39117,title; no words on the purpose
+2022-11-08,13. HARMONY TWP (ADDITIONAL),yes,Harmony Township,township,,property_tax,unknown,new,,unknown,,,39117,title; no words on the purpose
+2022-11-08,14. SPECIAL ELECTION SHEETZ BEER,yes,Bennington Township West (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title; precinct: the report by precinct
+2022-11-08,15. SPECIAL ELECTION SHEETZ SUNDAY,yes,Bennington Township West (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title; precinct: the report by precinct
+2023-05-02,"River Valley Local School District Bond Issue and Tax Levy (Marion, Morrow) 3.56 mills / 25 years and 2.5 mills / continuous",part,River Valley Local,school_district,,bond,schools,unknown,3.56,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2023-05-02,"River Valley Local School District Income Tax Renewal (Marion, Morrow) 1% / 20 years",part,River Valley Local,school_district,,income_tax,schools,renewal,1,rate_percent,,,39117,"the district reaches into another county, whose votes are not in this report"
+2023-05-02,"First Consolidated Fire District Tax Levy Replacement and Increase (Marion, Morrow) 5 mills / continuous",part,First Consolidated Fire District,special_district,fire,property_tax,public_safety,renewal,5,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2023-11-07,3. CARDINGTON TWP (REPLACEMENT) 1 MIL,yes,Cardington Township,township,,property_tax,roads,renewal,1,rate_mills,,,39117,title; purpose: the 1-mill tax of 6 November 2018
+2023-11-07,4. FRANKLIN TWP (RENEWAL) 1.5 MIL,yes,Franklin Township,township,,property_tax,public_safety,renewal,1.5,rate_mills,,,39117,title; purpose: the 1.5-mill fire tax of 6 November 2018
+2023-11-07,5. FRANKLIN TWP ZONING PLAN,yes,Franklin Township,township,,land_use,other,unknown,,unknown,,,39117,title
+2023-11-07,6. GILEAD TWP (RENEWAL) 2.5 MIL FIRE,yes,Gilead Township,township,,property_tax,public_safety,renewal,2.5,rate_mills,,,39117,title
+2023-11-07,7. GILEAD TWP (RENEWAL) 1 MIL,yes,Gilead Township,township,,property_tax,roads,renewal,1,rate_mills,,,39117,title; purpose: the 1-mill road tax of 6 November 2018
+2023-11-07,8. HARMONY TWP (RENEWAL) 1 MIL FIRE,yes,Harmony Township,township,,property_tax,public_safety,renewal,1,rate_mills,,,39117,title
+2023-11-07,9. LINCOLN TWP (RENEWAL) 1.5 MIL FIRE,yes,Lincoln Township,township,,property_tax,public_safety,renewal,1.5,rate_mills,,,39117,title
+2023-11-07,10..WASHINGTON TWP (RENEWAL) 0.5 MIL,yes,Washington Township,township,,property_tax,other,renewal,0.5,rate_mills,,,39117,title; purpose: the 0.5-mill cemetery tax of 6 November 2018
+2023-11-07,11. MT GILEAD EXEMPTED VLG SCHOOL (RENEWAL),yes,Mount Gilead Exempted Village,school_district,,income_tax,schools,renewal,,unknown,,,39117,"title; kind: the income tax of 7 May 2019 for 5 years, and the school boards' own list of that day"
+2023-11-07,12. PROPOSED TAX LEVY (ADDITIONAL) KNOX CAREER,part,Knox County Career Center,special_district,other,property_tax,schools,new,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2023-11-07,13. RIVER VALLEY INCOME TAX (RENEWAL),part,River Valley Local,school_district,,income_tax,schools,renewal,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2023-11-07,14. RIVER VALLEY BOND ISSUE AND TAX LEVY,part,River Valley Local,school_district,,bond,schools,unknown,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2023-11-07,15. CONSOLIDATED FIRE (RENEWAL),part,First Consolidated Fire District,special_district,fire,property_tax,public_safety,renewal,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2023-11-07,16. PERRY-CONGRESS FIRE (RENEWAL),yes,Perry-Congress Joint Fire District,special_district,fire,property_tax,public_safety,renewal,,unknown,,,39117,title
+2023-11-07,17. CARDINGTON-LINCOLN PUBLIC LIBRARY (ADDITIONAL),part,Cardington-Lincoln Public Library,special_district,library,property_tax,parks_culture,new,,unknown,,,39117,"the district reaches into another county, whose votes are not in this report"
+2023-11-07,18. MORROW COUNTY MRDD (REPLACEMENT),yes,Morrow County,county,,property_tax,health,renewal,,unknown,,,39117,title
+2023-11-07,19. VLG OF CARDINGTON (RENEWAL) 2.1 MIL,yes,Cardington,municipality,,property_tax,general,renewal,2.1,rate_mills,,,39117,title; purpose: the 2.1-mill tax of 6 November 2018
+2023-11-07,20. VLG OF CARDINGTON (RENEWAL) 3.9 MIL,yes,Cardington,municipality,,property_tax,general,renewal,3.9,rate_mills,,,39117,title; purpose: the 3.9-mill tax of 7 May 2019
+2023-11-07,21. VLG OF EDISON (REPLACEMENT) 2 MIL,yes,Edison,municipality,,property_tax,roads,renewal,2,rate_mills,,,39117,title; purpose: the 2-mill street tax of 7 November 2017
+2023-11-07,22. VLG OF MT GILEAD (RENEWAL) 1.5 MIL FIRE,yes,Mount Gilead,municipality,,property_tax,public_safety,renewal,1.5,rate_mills,,,39117,title
+2024-03-19,CARDINGTON VILLAGE (RENEWAL) 3.9 MIL CURRENT EXPSPENSE,yes,Cardington,municipality,,property_tax,general,renewal,3.9,rate_mills,,,39117,title
+2024-03-19,CARDINGTON VILLAGE (RENEWAL) 2.1 MIL CURRENT EXPSPENSE,yes,Cardington,municipality,,property_tax,general,renewal,2.1,rate_mills,,,39117,title
+2024-03-19,PROPOSED TAX LEVY (RENEWAL) 6.4 MIL LEXINGTON SCHOOL DISTRICT,part,Lexington Local,school_district,,property_tax,schools,renewal,6.4,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2024-03-19,PROPOSED INCOME TAX (RENEWAL) .75% MT GILEAD VLG SCHOOL DISTRICT,yes,Mount Gilead Exempted Village,school_district,,income_tax,schools,renewal,0.75,rate_percent,,,39117,title
+2024-03-19,PROPOSED TAX LEVY (RENEWAL) MIL 0.5 MIL OSU EXTENSION OFFICE,yes,Morrow County,county,,property_tax,other,renewal,0.5,rate_mills,,,39117,title
+2024-11-05,"02 - Village of Cardington Renewal, Current Expenses, 3.9 Mills, 5 Years",yes,Cardington,municipality,,property_tax,general,renewal,3.9,rate_mills,,,39117,title
+2024-11-05,"03 - Village of Cardington Renewal, Current Expenses, 2.1 Mills, 5 Years",yes,Cardington,municipality,,property_tax,general,renewal,2.1,rate_mills,,,39117,title
+2024-11-05,"04 - Village of Chesterville Renewal, Current Expenses, 4.0 Mills, 5 Years",yes,Chesterville,municipality,,property_tax,general,renewal,4,rate_mills,,,39117,title
+2024-11-05,"05 - Sparta Village Renewal, Current Expenses, 2.0 Mills, 5 Years",yes,Sparta,municipality,,property_tax,general,renewal,2,rate_mills,,,39117,title
+2024-11-05,"06 - Bennington Township Renewal, General Road Construction, 2.0 Mills, 3 Years",yes,Bennington Township,township,,property_tax,roads,renewal,2,rate_mills,,,39117,title
+2024-11-05,"07 - Local Liquor Option by Petition, Bennington Twp W",yes,Bennington Township West (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2024-11-05,"08 - Cardington Township Renewal, Operating Cemeteries, 2.6 Mills, 3 Years",yes,Cardington Township,township,,property_tax,other,renewal,2.6,rate_mills,,,39117,title
+2024-11-05,"09 - Chester Township Renewal, General Road Contruction, 3.5 Mills, 5 Years",yes,Chester Township,township,,property_tax,roads,renewal,3.5,rate_mills,,,39117,title
+2024-11-05,"10 - Chester Township Renewal, Operating Cemeteries, 1.5 Mills, 5 Years",yes,Chester Township,township,,property_tax,other,renewal,1.5,rate_mills,,,39117,title
+2024-11-05,"11 - Congress Township Renewal, General Road Contruction, 0.5 Mill, 5 Years",yes,Congress Township,township,,property_tax,roads,renewal,0.5,rate_mills,,,39117,title
+2024-11-05,"12 - Franklin Township Renewal, General Road Construction, 2.5 Mills, 3 Years",yes,Franklin Township,township,,property_tax,roads,renewal,2.5,rate_mills,,,39117,title
+2024-11-05,"13 - Harmony Township Renewal, General Road Construction, 2.5 Mills, 3 Years",yes,Harmony Township,township,,property_tax,roads,renewal,2.5,rate_mills,,,39117,title
+2024-11-05,"14 - Harmony Township Additional, Fire Operation Cost, 2.5 Mills, 5 Years",yes,Harmony Township,township,,property_tax,public_safety,new,2.5,rate_mills,,,39117,title
+2024-11-05,"15 - South Bloomfield Township, General Construction Roads, 2.5 Mills, 5 Years",yes,South Bloomfield Township,township,,property_tax,roads,renewal,2.5,rate_mills,,,39117,"new or renewal: the same tax was a replacement for 5 years on 17 March 2020 (20200317_summary.pdf, p. 3)"
+2024-11-05,"16 - Troy Township, General Road Construction, 1.25 Mills, 5 Years",yes,Troy Township,township,,property_tax,roads,renewal,1.25,rate_mills,,,39117,"new or renewal: the same tax was a renewal for 5 years on 5 November 2019 (20191105_summary.pdf, p. 6)"
+2024-11-05,"17 - Westfield Township Renewal, General Road Construction, 2 Mills, 5 Years",yes,Westfield Township,township,,property_tax,roads,renewal,2,rate_mills,,,39117,title
+2024-11-05,"18 - Buckeye Valley Schools, 4.46 Mills, 39 Years",yes,Buckeye Valley Local,school_district,,bond,schools,new,4.46,rate_mills,4382,6863,39117|39041,"title; bond issue: the answer line; the part in Delaware County from delaware/20241105_summary.pdf, p. 6"
+2024-11-05,"19 - Galion City Schools, 5 Mills, Continually",part,Galion City,school_district,,property_tax,schools,unknown,5,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2024-11-05,"20 - Big Walnut Joint Fire District Renewal Renewal, 2.5 Mills, 5 Years",part,Big Walnut Joint Fire District,special_district,fire,property_tax,public_safety,renewal,2.5,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2024-11-05,"21 - Elm Valley Fire District Replacement, General Cost, 2.9 Mills, 5 Years",part,Elm Valley Joint Fire District,special_district,fire,property_tax,public_safety,renewal,2.9,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2024-11-05,"22 - First Consolidated Fire Additional, General, 3 Mills, 5 Years",part,First Consolidated Fire District,special_district,fire,property_tax,public_safety,new,3,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2024-11-05,"23 - Perry-Congress Joint Fire District Renewal, General Cost, 0.5 Mills, 5 Years",yes,Perry-Congress Joint Fire District,special_district,fire,property_tax,public_safety,renewal,0.5,rate_mills,,,39117,title
+2024-11-05,"24 - Perry-Congress Fire District Renewal, General Cost, 1 Mills, 3 Years",yes,Perry-Congress Joint Fire District,special_district,fire,property_tax,public_safety,renewal,1,rate_mills,,,39117,title
+2024-11-05,"25 - Fredericktown Recreational District Replacement, General Cost, 1.5 Mills, 3 Years",part,Fredericktown Recreation District,special_district,park,property_tax,parks_culture,renewal,1.5,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2024-11-05,"26 - Morrow County EMS Renewal, Ambulance-Medical, 2 Mills, 5 Years",yes,Morrow County,county,,property_tax,public_safety,renewal,2,rate_mills,,,39117,title
+2024-11-05,"27 - Morrow County EMS Renewal, Ambulance-Medical, 1 Mills, 5 Years",yes,Morrow County,county,,property_tax,public_safety,renewal,1,rate_mills,,,39117,title
+2024-11-05,"28 - OSU Extension Office Renewal, Programs, 0.5 Mills, 5 Years",yes,Morrow County,county,,property_tax,other,renewal,0.5,rate_mills,,,39117,title
+2025-05-06,"01 - Chester Township, Renewal, Operating & Maintaining Cemeteries, 1.5 Mills, 5 Years",yes,Chester Township,township,,property_tax,other,renewal,1.5,rate_mills,,,39117,title
+2025-05-06,"02 - Cardington-Lincoln Local School District, Additional, General Permanent Improvements, 2.1 Mills, Continuing Period of Time",part,Cardington-Lincoln Local,school_district,,property_tax,schools,new,2.1,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2025-05-06,"03 - Delaware County District Library, Additional, Current Expenses, 1 Mill, 15 Years Buckeye Valley Local",part,Delaware County District Library,special_district,library,property_tax,parks_culture,new,1,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2025-05-06,"04 - Fredericktown Recreation District, Renewal, Parks & Recreation Operating, 1.5 Mills, 3 years",part,Fredericktown Recreation District,special_district,park,property_tax,parks_culture,renewal,1.5,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2025-05-06,"05 - Galion City Schools, Additional, General Permanent Improvements, 3.5 Mills, Continuing Period of Time",part,Galion City,school_district,,property_tax,schools,new,3.5,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2025-11-04,"1. Morrow County Board of Development Disabilities/Whestone, Replacement & Decrease, Programs Etc., 2.75 Mills, Continuing",yes,Morrow County,county,,property_tax,health,renewal,2.75,rate_mills,,,39117,title
+2025-11-04,"2. Cardington Village, Renewal, Current Expenses, 1.5 Mills, 5 Years",yes,Cardington,municipality,,property_tax,general,renewal,1.5,rate_mills,,,39117,title
+2025-11-04,"3. Cardington Village, Replacement, Fire, 1.5 Mills, 5 Years",yes,Cardington,municipality,,property_tax,public_safety,renewal,1.5,rate_mills,,,39117,title
+2025-11-04,"4. Edison Village, Replacement & Increase, Fire, 3 Mills, 5 Years",yes,Edison,municipality,,property_tax,public_safety,renewal,3,rate_mills,,,39117,title
+2025-11-04,"5. Edison Village, Renewal, Current Expenses, 3 Mills, 5 Years",yes,Edison,municipality,,property_tax,general,renewal,3,rate_mills,,,39117,title
+2025-11-04,"6. Edison Village, Replacement, Streets & Sewers, 1.5 Mills, 5 Years",yes,Edison,municipality,,property_tax,roads,renewal,1.5,rate_mills,,,39117,title
+2025-11-04,"7. Mt. Gilead Village, Renewal, Recreational Purposes, 1 Mill, 5 Years",yes,Mount Gilead,municipality,,property_tax,parks_culture,renewal,1,rate_mills,,,39117,title
+2025-11-04,"8. Bennington Township, Renewal, Cemeteries, 0.75 Mill, 5 Years",yes,Bennington Township,township,,property_tax,other,renewal,0.75,rate_mills,,,39117,title
+2025-11-04,"9. Canaan Township, Additional, Fire, 3 Mills, 5 Years",part,Canaan Township,township,,property_tax,public_safety,new,3,rate_mills,,,39117,only the voters of the township outside the First Consolidated Fire District were asked (words/20260505_canaan_fire.pdf)
+2025-11-04,"10. Cardington Township, Replacement, Fire, 1.5 mills, 5 Years",yes,Cardington Township,township,,property_tax,public_safety,renewal,1.5,rate_mills,,,39117,title
+2025-11-04,"11. Franklin Township, Additional, Fire, 1.5 Mills, 5 Years",yes,Franklin Township,township,,property_tax,public_safety,new,1.5,rate_mills,,,39117,title
+2025-11-04,"12. Franklin Township, Zoning Plan",yes,Franklin Township,township,,land_use,other,unknown,,unknown,,,39117,title
+2025-11-04,"13. Harmony Township, Replacement, Fire, 1 Mill 5, Years",yes,Harmony Township,township,,property_tax,public_safety,renewal,1,rate_mills,,,39117,title
+2025-11-04,"14. North Bloomfield Township, Renewal, Roads, 0.5 Mill, 5 Years",yes,North Bloomfield Township,township,,property_tax,roads,renewal,0.5,rate_mills,,,39117,title
+2025-11-04,"15. Washington Township, Renewal, Roads, 1 Mill, 5 Years",yes,Washington Township,township,,property_tax,roads,renewal,1,rate_mills,,,39117,title
+2025-11-04,"16. Washington Township, Renewal, Cemeteries, 0.5 Mill, 5 Years",yes,Washington Township,township,,property_tax,other,renewal,0.5,rate_mills,,,39117,title
+2025-11-04,"17. Cardington-Lincoln School District, Additional, Permanent Improvements, 2.1 Mills, 5 Years",part,Cardington-Lincoln Local,school_district,,property_tax,schools,new,2.1,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2025-11-04,"18. Galion City School District, Crawford, Morrow, and Ricland Counties, Renewal, Current Expenses, 7.73 Mills, 5 Years",part,Galion City,school_district,,property_tax,schools,renewal,7.73,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2025-11-04,"19. Mt. Gilead Public Library, Renewal, Current Expenses, 1 Mill, 5 Years",yes,Mount Gilead Public Library,special_district,library,property_tax,parks_culture,renewal,1,rate_mills,,,39117,title
+2025-11-04,"20. Mt. Gilead Village North, Local Option Sunday Sales",yes,Mount Gilead North (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2025-11-04,"21. Troy Township, Local Option, Sunday Sales",yes,Troy Township (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2026-05-05,"01. Cardington-Lincoln School District, Additional, General Improvements, 2.1 Mills, 5 Years",part,Cardington-Lincoln Local,school_district,,property_tax,schools,new,2.1,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2026-05-05,"02. Lexington Local School District, Income Tax, Current Expenses, 1.50%, Contuning",part,Lexington Local,school_district,,income_tax,schools,unknown,1.5,rate_percent,,,39117,"the district reaches into another county, whose votes are not in this report"
+2026-05-05,"03. Morrow County, Renewal, Road Levy, 2 Mills, 5 Years",yes,Morrow County,county,,property_tax,roads,renewal,2,rate_mills,,,39117,title
+2026-05-05,"04. Canaan Township, Renewal, Fire, 2.5 Mills, 5 Years",part,Canaan Township,township,,property_tax,public_safety,renewal,2.5,rate_mills,,,39117,only the voters of the township outside the First Consolidated Fire District were asked (words/20260505_canaan_fire.pdf)
+2026-05-05,"05. Congress Township, Renewal, Maintaining and Operating Cemeteries, 0.2 Mill, 3 Years",yes,Congress Township,township,,property_tax,other,renewal,0.2,rate_mills,,,39117,title
+2026-11-03,"01. Lexington Local School District, Renewal, Operating Expenses, 4.8 Mills, 5 Years",part,Lexington Local,school_district,,property_tax,schools,renewal,4.8,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2026-11-03,"02. Lexington Local School District, Income Tax, Current Expenses, 0.75%, 10 Years",part,Lexington Local,school_district,,income_tax,schools,unknown,0.75,rate_percent,,,39117,"the district reaches into another county, whose votes are not in this report"
+2026-11-03,"03. Delaware Area Career Center, Renewal & Decrease, Current Expenses & Renovating, 0.75 Mill, 10 Years",part,Delaware Area Career Center,special_district,other,property_tax,schools,renewal,0.75,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2026-11-03,"04. Morrow County, Seniors on Center, Renewal, Services, 0.5 Mill, 5 Years",yes,Morrow County,county,,property_tax,health,renewal,0.5,rate_mills,,,39117,title
+2026-11-03,"05. Delaware-Morrow Mental Health, Renewal & Increase, Operating Expenses, 4.8 Mills, 5 Years",part,Delaware-Morrow Mental Health and Recovery Services Board,special_district,other,property_tax,health,renewal,4.8,rate_mills,,,39117,"the district reaches into another county, whose votes are not in this report"
+2026-11-03,"06. Cardington Village East, Special Election, Englefield, Inc, Sunday Sales",yes,Cardington East (precinct),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2026-11-03,"07. Chesterville Village, Renewal, Current Expenses, 1 Mill, 5 Years",yes,Chesterville,municipality,,property_tax,general,renewal,1,rate_mills,,,39117,title
+2026-11-03,"08. Chesterville Village, Renewal, Current Expenses, 3 Mills, 5 Years",yes,Chesterville,municipality,,property_tax,general,renewal,3,rate_mills,,,39117,title
+2026-11-03,"09. Fulton Village, Renewal, Current Expenses, 3 Mills, 5 Years",yes,Fulton,municipality,,property_tax,general,renewal,3,rate_mills,,,39117,title
+2026-11-03,"10. Fulton Village, Renewal, Sewage System, 4 Mills, 5 Years",yes,Fulton,municipality,,property_tax,water_sewer,renewal,4,rate_mills,,,39117,title
+2026-11-03,"11. Fulton Village, Renewal, General Road Construction, 3.5 Mills, 5 Years",yes,Fulton,municipality,,property_tax,roads,renewal,3.5,rate_mills,,,39117,title
+2026-11-03,"12. Marengo Village, Renewal, Current Expenses, 2.5 Mills, 5 Years",yes,Marengo,municipality,,property_tax,general,renewal,2.5,rate_mills,,,39117,title
+2026-11-03,"13. Sparta Village, Renewal, Current Expenses, 3.4 Mills, 5 Years",yes,Sparta,municipality,,property_tax,general,renewal,3.4,rate_mills,,,39117,title
+2026-11-03,"14. Franklin Township, Proposed, Zoning Plan",yes,Franklin Township,township,,land_use,other,unknown,,unknown,,,39117,title
+2026-11-03,"15. Franklin Township, Additional, Fire, 1.5 Mills, 5 Years",yes,Franklin Township,township,,property_tax,public_safety,new,1.5,rate_mills,,,39117,title
+2026-11-03,"16. Franklin Township, Special Election, Economic Revitalization District, Liquor Sales",yes,Franklin Township Economic Revitalization District (liquor option area),special_district,other,alcohol,other,unknown,,unknown,,,39117,title
+2026-11-03,"17. Lincoln Township, Renewal, Cemetery, 0.7 Mill, 5 Years",yes,Lincoln Township,township,,property_tax,other,renewal,0.7,rate_mills,,,39117,title
+2026-11-03,"18. South Bloomfield Township, Renewal, Fire, 3.25 Mills, 5 Years",yes,South Bloomfield Township,township,,property_tax,public_safety,renewal,3.25,rate_mills,,,39117,title

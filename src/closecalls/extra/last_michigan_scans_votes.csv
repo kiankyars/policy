@@ -1,0 +1,339 @@
+county,date,file,pages,gov_name,gov_type,district_kind,covers,label,words,mechanism,purpose,new_or_renewal,amount,yes,no,parts,printed,other_yes,other_no,other_from,left_out
+St. Clair,2012-02-28,february_2012_pdf,2-4,Casco,township,,26147,Road Improvement and Maintenance Proposal (Road Improvement Millage),,property_tax,roads,unknown,,315,305,,passed,,,,
+St. Clair,2012-08-07,august_2012_local_a_pdf,7-11,Brockway,township,,26147,"Proposal for Renewal of Millage to provide funding for the enhancement of public safety services (fire trucks, firefighting equipment, fire hall)",,property_tax,public_safety,renewal,1.8358,267,154,,passed,,,,
+St. Clair,2012-08-07,august_2012_local_a_pdf,"7-10,12",Brockway,township,,26147,"Proposal for Renewal of Millage to provide funding for chloride applications to, construction on, and improvements to, Township roads",,property_tax,roads,renewal,1.7344,295,126,,passed,,,,
+St. Clair,2012-08-07,august_2012_local_a_pdf,14-18,Burtchville,township,,26147,Burtchville Township Bus Millage Renewal,,property_tax,roads,renewal,0.5,399,176,147-82 135-64 117-30,passed,,,,
+St. Clair,2012-08-07,august_2012_local_a_pdf,35-39,Clyde,township,,26147,Increase for Fire Department Millage,"increase, 2012 to 2015",property_tax,public_safety,new,0.75,518,623,332-442 186-181,defeated,,,,
+St. Clair,2012-08-07,august_2012_local_a_pdf,66-70,Grant,township,,26147,Proposition 1 Renewal of Millage for the Maintenance and Construction of Roads and Bridges,,property_tax,roads,renewal,1.0,173,80,,passed,,,,
+St. Clair,2012-08-07,august_2012_local_a_pdf,"66-69,71",Grant,township,,26147,Proposition 2 Renewal of Millage for the Maintenance and Construction of Roads and Bridges,,property_tax,roads,renewal,1.0,141,89,,passed,,,,
+St. Clair,2012-08-07,august_2012_local_b_pdf,7-11,Ira,township,,26147,Road Millage,"be raised by one-half mill, 2012 to 2015",property_tax,roads,unknown,0.5,262,312,92-135 126-137 44-40,defeated,,,,
+St. Clair,2012-08-07,august_2012_local_b_pdf,23-27,Lynn,township,,26147,Renewal of Road Millage,,property_tax,roads,renewal,1.0,94,64,,passed,,,,
+St. Clair,2012-08-07,august_2012_local_b_pdf,33-36,Port Huron,municipality,,26147,"Proposition 1 Selling, Leasing of West Quay Lot",sell or lease the West Quay Street parking lot,other,other,unknown,,1733,1209,308-183 289-175 269-172 167-108 112-78 102-111 92-82 141-122 148-106 105-72,passed,,,,
+St. Clair,2012-08-07,august_2012_primary_state_and_federal_pdf,23-24,St. Clair County,county,,26147,Road Improvement Millage,"impose an additional .25 of a mill, 2012 to 2015",property_tax,roads,new,0.25,12009,11371,8213-8299 3796-3072,passed,,,,
+St. Clair,2012-08-07,august_2012_primary_state_and_federal_pdf,23-24,St. Clair County,county,,26147,Conservation District Millage,"impose an additional .10 of a mill, 2012 to 2015",property_tax,other,unknown,0.1,10113,13001,6850-9488 3263-3513,defeated,,,,
+St. Clair,2012-08-07,august_2012_primary_state_and_federal_pdf,23-24,St. Clair County,county,,26147,Senior Citizens Millage,"increase, additional .3 mills, 2012 and 2013",property_tax,health,new,0.3,15115,8397,10162-6416 4953-1981,passed,,,,
+St. Clair,2012-11-06,november_2012_local_pdf_1,39-40,Clyde,township,,26147,Fire Dept. Millage Renewal,,property_tax,public_safety,renewal,,1794,859,1127-590 667-269,passed,,,,
+St. Clair,2012-11-06,november_2012_local_pdf_1,90,Kimball,township,,26147,Incorporate as a Charter Township,incorporate as a charter township,governance,unknown,unknown,,906,2765,271-682 217-637 220-834 198-612,,,,,
+St. Clair,2012-11-06,november_2012_schools_pdf,2-9,Algonac Community Schools,school_district,,26147,Operating Millage,"continue to levy the statutory rate of 18 mills, 2013 to 2015",property_tax,schools,renewal,18.0,4031,3093,2510-1940 475-449 1046-704,passed,,,,
+St. Clair,2012-11-06,november_2012_schools_pdf,56-67,East China School District,school_district,,26147,Millage Renewal,"renewal, building and site sinking fund, ten years",property_tax,schools,renewal,,7899,6016,367-352 964-874 311-346 830-717 1156-805 128-126 976-688 1509-1084 1658-1024,passed,,,,
+St. Clair,2012-11-06,november_2012_schools_pdf,117-143,Yale Public Schools,school_district,,26147|26151,Bonding Proposal,technology and school buses,bond,schools,new,1940000.0,2462,2526,461-473 154-181 292-279 95-98 299-331 523-606 113-122 1-0 83-100 409-305 1-3 31-28,defeated,,,,
+St. Clair,2012-11-06,november_2012_schools_pdf,78-96,Memphis Community Schools,school_district,,26099|26147,Operating Millage Renewal,,property_tax,schools,renewal,18.0,1504,1170,29-18 7-6 0-0 416-366 597-430 105-63 206-125 144-162,passed,,,,
+St. Clair,2012-11-06,november_2012_schools_pdf,46-52,Croswell-Lexington Community Schools,school_district,,26147,Operating Millage Renewal,,property_tax,schools,renewal,,378,312,193-171 172-126 13-15,,,,,"part, Sanilac missing"
+St. Clair,2012-11-06,november_2012_state_and_federal_pdf_2,"75,88-89,91",St. Clair County,county,,26147,Renewal of the Drug Investigation and Prosecution Task Force Millage,,property_tax,public_safety,renewal,0.2803,39634,30202,26549-21329 13085-8873,,,,,
+St. Clair,2013-02-26,february_2013_pdf,"2,4-6",Yale Public Schools,school_district,,26147|26151,Bonding Proposal,,bond,schools,new,,676,508,108-92 245-230 323-186,passed,,,,
+St. Clair,2013-08-06,august_2013_pdf,3,Capac Community Schools,school_district,,26147,Bonding Proposal,,bond,schools,new,,458,321,266-179 192-142,passed,,,,in mi_treasury
+St. Clair,2013-08-06,august_2013_pdf,6-11,Port Huron Area School District,school_district,,26147,Millage Renewal,,property_tax,schools,renewal,,2716,1585,97-75 171-150 629-275 279-321 1115-471 425-293,passed,,,,
+St. Clair,2013-11-05,november_2013_pdf,2-4,Armada Area Schools,school_district,,26147,Armada Schools - Millage Renewal,,property_tax,schools,renewal,,24,22,,passed,,,,Macomb holds the whole count
+St. Clair,2013-11-05,november_2013_pdf,2-4,Armada Area Schools,school_district,,26147,Armada Schools - Operating Millage Renewal,,property_tax,schools,renewal,,23,23,,,,,,Macomb holds the whole count
+St. Clair,2013-11-05,november_2013_pdf,7-9,Columbus,township,,26147,Bonding Proposal,,bond,unknown,new,,334,420,,defeated,,,,part of the Richmond schools bond in mi_counties
+St. Clair,2013-11-05,november_2013_pdf,11-13,Croswell-Lexington Community Schools,school_district,,26147,College Annexation Proposal,,land_use,schools,unknown,,75,63,,passed,,,,"part, Sanilac missing"
+St. Clair,2013-11-05,november_2013_pdf,11-13,Croswell-Lexington Community Schools,school_district,,26147,Adoption of Community College Maximum Tax Rate,,property_tax,schools,unknown,,56,82,,defeated,,,,"part, Sanilac missing"
+St. Clair,2013-11-05,november_2013_pdf,16-18,Marine City,municipality,,26147,City Proposal,,unknown,unknown,unknown,,172,477,99-217 73-260,defeated,,,,no words
+St. Clair,2013-11-05,november_2013_pdf,31-33,Port Huron,municipality,,26147,Charter Amendment Proposition Renewal of Street Millage,,property_tax,roads,renewal,,2152,1076,247-87 258-127 261-105 120-70 127-41 202-137 106-93 159-91 101-51 571-274,passed,,,,
+St. Clair,2013-11-05,november_2013_pdf,41-43,Yale,municipality,,26147,Millage Increase for Law Enforcement Purposes,,property_tax,public_safety,new,,159,93,,passed,,,,
+St. Clair,2013-11-05,november_2013_pdf,41-43,Yale,municipality,,26147,Millage Increase for General Operating Purposes,,property_tax,general,new,,129,121,,passed,,,,
+St. Clair,2014-02-25,2014_feb_special_pdf,1-2,St. Clair County Regional Educational Service Agency,special_district,intermediate_school,26147,Area Vocational-Technical Education Millage,,property_tax,schools,unknown,,4218,7541,2525-4980 1693-2561,defeated,,,,
+St. Clair,2014-02-25,2014_feb_special_pdf,"1,34",Ira,township,,26147,Increase of Millage for Police Protection,,property_tax,public_safety,new,,162,264,62-81 78-159 22-24,defeated,,,,
+St. Clair,2014-02-25,2014_feb_special_pdf,1,Anchor Bay School District,school_district,,26147,Operating Millage Renewal,,property_tax,schools,renewal,,70,91,8-23 39-46 23-22,,,,,in mi_counties
+St. Clair,2014-08-05,2014_official_statement_of_votes_pdf,32-33,St. Clair County,county,,26147,County Proposition Senior Citizen Millage,the board's resolution 14-21 calls it a renewal,property_tax,health,renewal,,16902,4844,10985-3633 5917-1211,,,,,
+St. Clair,2014-08-05,2014_official_statement_of_votes_pdf,34-35,St. Clair County,county,,26147,County Proposition Library Operating Millage,"renewal of a previously authorized millage of .7 mills, 2014 to 2021",property_tax,parks_culture,renewal,0.7,14788,6947,9567-5044 5221-1903,,,,,
+St. Clair,2014-08-05,2014_official_statement_of_votes_pdf,36-37,St. Clair County Community College,special_district,community_college,26147,Community College (Millage),,property_tax,schools,unknown,,12303,7772,7578-5465 4725-2307,,,,,
+St. Clair,2014-11-04,2014_nov_general_pdf,97-100,Ira,township,,26147,Police Protection Millage Renewal,,property_tax,public_safety,renewal,0.5,933,439,200-107 350-194 149-46 88-39 96-44 50-9,passed,,,,
+St. Clair,2014-11-04,2014_nov_general_pdf,106-109,Memphis,municipality,,26099|26147,Roads & Street Millage,"be increased 2 mills, 2015 to 2030",property_tax,roads,unknown,2.0,62,46,,,122,107,macomb contest 5427,
+St. Clair,2014-11-04,2014_nov_general_pdf,116-119,Port Huron,municipality,,26147,Amend City Charter to add new Section 3-13 entitled Marijuana,"add a new section 3-13, Marijuana, to the city charter",cannabis,unknown,unknown,,3383,3192,255-341 348-353 315-365 271-175 255-136 314-208 197-108 329-217 311-263 259-142 94-197 70-119 58-129 67-87 45-67 40-45 17-44 53-74 46-68 39-54,passed,,,,
+St. Clair,2014-11-04,2014_nov_general_pdf,121-124,Riley,township,,26147,Millage for Fire Protection and Emergency Rescue Services,"new millage not to exceed 1 mill, 2014 to 2023",property_tax,public_safety,new,1.0,428,723,,defeated,,,,
+St. Clair,2014-11-04,2014_nov_general_pdf,130-135,Algonac Community Schools,school_district,,26147,Operating Millage,"continue to levy the statutory rate of 18 mills, 2015 to 2017",property_tax,schools,renewal,18.0,3346,1898,2018-1260 429-244 899-394,passed,,,,
+St. Clair,2014-11-04,2014_nov_general_pdf,177-188,East China School District,school_district,,26147,Bonding Proposal,,bond,schools,new,,5431,4771,249-260 688-620 208-247 591-580 93-91 1020-937 621-559 1140-851 821-626,passed,,,,in mi_treasury
+St. Clair,2014-11-04,2014_nov_general_pdf,231-248,Yale Public Schools,school_district,,26147|26151,Operating Millage Renewal Proposal,,property_tax,schools,renewal,18.0,2138,1557,402-295 169-114 252-196 73-65 280-202 433-380 98-83 0-0 64-59 336-149 3-0 28-14,passed,,,,
+St. Clair,2014-11-04,2014_nov_general_pdf,137-140,Almont Community Schools,school_district,,26147,Operating Millage Renewal,,property_tax,schools,renewal,,251,148,,,,,,"part, Lapeer missing"
+St. Clair,2014-11-04,2014_nov_general_pdf,170-175,Croswell-Lexington Community Schools,school_district,,26147,Operating Millage Renewal,,property_tax,schools,renewal,,331,174,171-97 149-67 11-10,,,,,"part, Sanilac missing"
+St. Clair,2015-08-04,2015_aug_special_pdf,2,Ira,township,,26147,Renewal Millage Fire Dept. (0.5 Mill),,property_tax,public_safety,renewal,0.5,188,97,66-36 88-55 34-6,passed,,,,
+St. Clair,2015-08-04,2015_aug_special_pdf,2,Ira,township,,26147,Renewal Millage Fire Dept. (1.0 Mill),,property_tax,public_safety,renewal,1.0,182,99,63-38 87-55 32-6,passed,,,,
+St. Clair,2015-08-04,2015_aug_special_pdf,2,Ira,township,,26147,"Renewal Millage for Fire Dept Vehicles, etc.",,property_tax,public_safety,renewal,,171,110,56-44 80-61 35-5,passed,,,,
+St. Clair,2015-08-04,2015_aug_special_pdf,5,Wales,township,,26147,Renewal Millage of Fire Protection,,property_tax,public_safety,renewal,,217,38,,passed,,,,
+St. Clair,2015-08-04,2015_aug_special_pdf,12-14,Yale Public Schools,school_district,,26147|26151,Millage Renewal Building & Site Sinking Fund,,property_tax,schools,renewal,,577,426,244-245 21-10 312-171,passed,,,,
+St. Clair,2015-11-03,2015_nov_special_pdf,2-5,Armada Area Schools,school_district,,26147,"Armada Schools - Millage Renewal (the ballot's words: Bonding Proposal, $4,100,000)",,bond,schools,new,,64,47,,passed,,,,in mi_treasury
+St. Clair,2015-11-03,2015_nov_special_pdf,11-14,Fort Gratiot,township,,26147,Police Protection Millage,"be increased up to 2 mills from the previous 1.5 mills, four years",property_tax,public_safety,renewal,,822,363,161-74 160-98 211-54 214-113 76-24,passed,,,,
+St. Clair,2015-11-03,2015_nov_special_pdf,21-24,St. Clair,municipality,,26147,Proposal to Amend the City Charter to Allow for a Local Road Millage,continue the voted road debt millage of 2.4902 mills for ten more years and levy an additional 1.5 mills,property_tax,roads,renewal,,351,442,131-141 142-148 78-153,defeated,,,,
+St. Clair,2016-03-08,2016_march_pres_primary_pdf,12-14,Casco,township,,26147,Renewal of Millage for Road Improvement and Maintenance,,property_tax,roads,renewal,0.9974,774,231,244-82 303-89 95-24 132-36,passed,,,,
+St. Clair,2016-03-08,2016_march_pres_primary_pdf,16-18,Marine City,municipality,,26147,Special Assessment District for police and fire protection,"establish a special assessment district, 0 to 5 mills, five years",other_tax,public_safety,new,,430,641,237-300 193-341,defeated,,,,
+St. Clair,2016-03-08,2016_march_pres_primary_pdf,20-22,St. Clair,municipality,,26147,Proposal to Amend the City Charter to Allow for a Local Road Millage,continue the voted road debt millage of 2.4902 mills for ten more years,property_tax,roads,renewal,2.4902,1217,525,397-159 455-192 365-174,passed,,,,
+St. Clair,2016-03-08,2016_march_pres_primary_pdf,8-10,Algonac,municipality,,26147,Twenty year lease with USCG for 200 feet of Riverfront Park dockage,,other,parks_culture,unknown,,998,87,492-45 506-42,passed,,,,
+St. Clair,2016-05-03,2016_may_special_pdf,2-12,East China School District,school_district,,26147,Bonding Proposal,,bond,schools,new,,2515,3063,226-135 241-404 39-129 197-370 425-430 27-46 455-515 276-471 629-563,defeated,,,,in mi_treasury
+St. Clair,2016-05-03,2016_may_special_pdf,14-19,Marysville Public Schools,school_district,,26147,Renewal of Non Homestead Property Operating Millage,,property_tax,schools,renewal,18.0,1390,350,2-2 93-70 77-45 1218-233,passed,,,,
+St. Clair,2016-05-03,2016_may_special_pdf,21-25,Memphis Community Schools,school_district,,26099|26147,Operating Millage Proposal (renewal),renews 17.9532 mills and adds 0.0468 mill,property_tax,schools,renewal,,259,173,10-8 0-0 249-165,passed,,,,
+St. Clair,2016-05-03,2016_may_special_pdf,21-26,Memphis Community Schools,school_district,,26099|26147,Building and Site Sinking Fund Tax Levy,"to create a sinking fund, five years",property_tax,schools,unknown,1.0,188,244,8-10 0-0 180-234,defeated,,,,
+St. Clair,2016-05-03,2016_may_special_pdf,28-35,Port Huron Area School District,school_district,,26147,Proposal 1 District-Wide Learning Environment Improvements,,other,schools,new,,4394,4885,216-300 313-421 1258-1067 283-691 591-815 1733-1591,defeated,,,,in mi_treasury
+St. Clair,2016-05-03,2016_may_special_pdf,28-36,Port Huron Area School District,school_district,,26147,Proposal 2 Additional Improvements and Climate Control,,other,schools,new,,4274,4981,212-303 300-430 1228-1082 288-688 575-831 1671-1647,defeated,,,,in mi_treasury
+St. Clair,2016-05-03,2016_may_special_pdf,38-39,Fort Gratiot,township,,26147,Renewal of Blue Water Area Transportation Millage,this is a renewal of a 2012 millage,property_tax,roads,renewal,0.6214,1603,692,325-123 340-171 293-109 504-231 141-58,passed,,,,
+St. Clair,2016-05-03,2016_may_special_pdf,"38,40-41",Port Huron,municipality,,26147,Renewal of Blue Water Area Transportation Millage,this is a renewal of a 2012 millage,property_tax,roads,renewal,0.6214,2284,1024,,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,"27-28,34,36",St. Clair County,county,,26147,Parks and Recreation Millage,"renewal, 2016 to 2021",property_tax,parks_culture,renewal,0.4954,17792,7688,11789-5575 6003-2113,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,"27-28,34,36",St. Clair County,county,,26147,Road Improvement Millage,"renewal, 2016 to 2019",property_tax,roads,renewal,0.25,17901,7551,12044-5303 5857-2248,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,"29-30,34,36",St. Clair County,county,,26147,Veterans Affairs Millage,"renewal, 2017 to 2022",property_tax,health,renewal,0.1,20701,4683,13863-3430 6838-1253,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,"29-30,34,36",St. Clair County,county,,26147,Drug Task Force Millage,"be increased by .5610 mills, this new millage, 2016 to 2019",property_tax,public_safety,new,0.561,15181,10097,10007-7239 5174-2858,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,38-42,Berlin,township,,26147,Road and Ditch Repair and Maintenance Assistance,requesting to levy .50 mills,property_tax,roads,unknown,0.5,222,108,,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,49-53,Burtchville,township,,26147,Bus Millage Renewal,,property_tax,roads,renewal,0.5,472,224,169-96 154-58 149-70,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,70-73,Clyde,township,,26147,Renewal of Millage for the Clyde Township Fire Department General Operating,,property_tax,public_safety,renewal,,880,213,608-155 272-58,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,100-104,Grant,township,,26147,Proposition 1 Renewal of Millage for the Maintenance and Construction of Roads and Bridges,,property_tax,roads,renewal,1.0,221,78,,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,"100-103,105",Grant,township,,26147,Proposition 2 Renewal of Millage for the Maintenance and Construction of Roads and Bridges,,property_tax,roads,renewal,1.0,195,90,,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,"49,70,95,100,117,122,142,146,163",Port Huron Area School District,school_district,,26147,Port Huron School Board Bond Proposal,,bond,schools,new,,5712,5499,262-318 436-551 1557-1127 63-92 0-0 415-755 2204-1774 751-835 24-47,,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,146-151,Port Huron,township,,26147,Public Bus Transportation Service Millage Renewal,,property_tax,roads,renewal,0.875,982,588,206-137 204-141 114-93 59-36 78-31 94-51 92-42 83-30 21-16 31-11,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,146-150,Port Huron,township,,26147,Local Road Improvement Millage Renewal,,property_tax,roads,renewal,1.0,1020,546,229-113 215-128 116-91 53-41 76-33 105-38 98-39 75-37 23-15 30-11,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,168-172,Yale,municipality,,26147,Renewal of Millage for Street Improvements,,property_tax,roads,renewal,1.5,152,59,,passed,,,,
+St. Clair,2016-08-02,2016_aug_primary_pdf,168-171,Yale,municipality,,26147,Millage Increase for Sidewalk Improvements,"this millage would be a new millage, 2016 to 2020",property_tax,roads,new,0.25,132,79,,passed,,,,
+St. Clair,2016-11-08,2016_nov_general_7z,129-132,Ira,township,,26147,Police Protection Millage Renewal,,property_tax,public_safety,renewal,,1490,634,272-125 442-231 240-113 165-64 250-84 121-17,passed,,,,
+St. Clair,2016-11-08,2016_nov_general_7z,129-132,Ira,township,,26147,Additional Police Protection Millage,,property_tax,public_safety,new,,1048,1045,196-197 336-335 199-149 85-135 144-181 88-48,passed,,,,
+St. Clair,2016-11-08,2016_nov_general_7z,144-147,Lynn,township,,26147,Renewal of Road Millage,,property_tax,roads,renewal,,320,214,,passed,,,,
+St. Clair,2016-11-08,2016_nov_general_7z,153-155,Memphis,municipality,,26099|26147,Charter Amendment Residence Requirement for Appointive Officers,,governance,unknown,unknown,,98,37,,passed,192,132,macomb contest 4527,
+St. Clair,2016-11-08,2016_nov_general_7z,153-155,Memphis,municipality,,26099|26147,Charter Amendment Purchase & Sale of Property,,governance,unknown,unknown,,97,37,,passed,200,111,macomb contest 4528,
+St. Clair,2016-11-08,2016_nov_general_7z,158-161,Capac,municipality,,26147,Village of Capac Roads Millage Renewal,,property_tax,roads,renewal,,467,244,,passed,,,,
+St. Clair,2016-11-08,2016_nov_general_7z,172-175,Riley,township,,26147,Road Millage,,property_tax,roads,unknown,,706,905,,defeated,,,,
+St. Clair,2016-11-08,november_2016_results_2_of_2_pdf,2-6,Algonac Community Schools,school_district,,26147,Bonding Proposal,,bond,schools,new,,3334,3935,1958-2430 439-535 937-970,defeated,,,,in mi_treasury
+St. Clair,2016-11-08,november_2016_results_2_of_2_pdf,2-6,Algonac Community Schools,school_district,,26147,Millage Proposal,,property_tax,schools,unknown,,3062,4191,1784-2584 375-592 903-1015,defeated,,,,
+St. Clair,2016-11-08,november_2016_results_2_of_2_pdf,49-59,East China School District,school_district,,26147,Operating Millage Renewal,,property_tax,schools,renewal,,7479,6348,303-382 939-792 267-330 801-785 990-786 101-157 1464-1242 956-797 1658-1077,passed,,,,
+St. Clair,2016-11-08,november_2016_results_2_of_2_pdf,61-67,Marysville Public Schools,school_district,,26147,Sinking Fund Millage Proposal,,property_tax,schools,unknown,,3442,3317,16-40 331-540 316-507 17-18 2762-2212,passed,,,,
+St. Clair,2016-11-08,november_2016_results_2_of_2_pdf,100-104,Richmond Community Schools,school_district,,26099|26147,Operating Millage Renewal Proposal,,property_tax,schools,renewal,,1120,718,,passed,2781,1499,macomb contest 4523,
+St. Clair,2017-05-02,2017_may_special_pdf,2-6,Algonac Community Schools,school_district,,26147,Sinking Fund Millage Proposal,"to create a sinking fund, ten years",property_tax,schools,unknown,2.0,1317,1347,818-802 128-179 371-366,defeated,,,,
+St. Clair,2017-05-02,2017_may_special_pdf,8-12,Capac Community Schools,school_district,,26087|26147,Bonding Proposal,,bond,schools,new,5850000.0,285,188,80-58 174-73 31-57,passed,,,,
+St. Clair,2017-05-02,2017_may_special_pdf,14-16,Memphis Community Schools,school_district,,26099|26147,Building & Site Sinking Fund Tax Levy,"to create a sinking fund, 2017 to 2021",property_tax,schools,unknown,1.0,263,309,,defeated,,,,
+St. Clair,2017-08-08,2017_aug_special_pdf,2-3,Fort Gratiot,township,,26147,Fire Dept. Millage,,property_tax,public_safety,unknown,,947,611,185-93 188-147 252-106 236-210 86-55,passed,,,,
+St. Clair,2017-08-08,2017_aug_special_pdf,5-6,Port Huron,municipality,,26147,Police and Fire Millage,,property_tax,public_safety,unknown,,1920,1197,,passed,,,,
+St. Clair,2017-08-08,2017_aug_special_pdf,5-6,Port Huron,municipality,,26147,Parks and Recs. Millage,,property_tax,parks_culture,unknown,,1755,1359,,passed,,,,
+St. Clair,2017-08-08,2017_aug_special_pdf,8-9,Memphis Community Schools,school_district,,26099|26147,Building & Site Sinking Fund Millage,,property_tax,schools,unknown,,445,412,,passed,,,,
+St. Clair,2017-11-07,2017_nov_special_pdf,2-4,Cottrellville,township,,26147,Fire Department Millage,,property_tax,public_safety,unknown,,237,291,,defeated,,,,
+St. Clair,2017-11-07,2017_nov_special_pdf,10-13,Yale,municipality,,26147,Medical First Response Service Millage,,property_tax,public_safety,unknown,,173,150,,passed,,,,
+St. Clair,2017-11-07,2017_nov_special_pdf,10-13,Yale,municipality,,26147,Fire Dept. Millage,,property_tax,public_safety,unknown,,181,141,,passed,,,,
+St. Clair,2017-11-07,2017_nov_special_pdf,15-19,Algonac Community Schools,school_district,,26147,Operating Millage Proposal,the operating tax voted in November 2014 ran from 2015 to 2017,property_tax,schools,renewal,,1408,857,413-201 845-532 150-124,passed,,,,
+St. Clair,2017-11-07,2017_nov_special_pdf,21-23,Armada Area Schools,school_district,,26147,Bonding Proposal,,bond,schools,new,,77,33,,passed,,,,in mi_treasury
+St. Clair,2018-05-08,2018_may_pdf,2-4,Algonac Community Schools,school_district,,26147,Sinking Fund Millage Proposal,"to create a sinking fund, 2018 to 2027",property_tax,schools,unknown,2.0,1940,1340,307-179 292-159 353-184 250-270 168-164 384-215 186-169,passed,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"36,49",St. Clair County,county,,26147,Proposition 1: Renewal of St. Clair County Senior Citizens Millage,,property_tax,health,renewal,0.8,25316,7205,,passed,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"37,49",Berlin,township,,26147,Millage Renewal for Fire Department Operation,"special assessment of up to $2 per $1,000 renewed",other_tax,public_safety,renewal,,493,121,,passed,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"38,49",Burtchville,township,,26147,Road Millage Request of One (1.000) Mil,"be approved, 2018 to 2027",property_tax,roads,unknown,1.0,600,335,,passed,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"38,49",Burtchville,township,,26147,Bus Millage Renewal and Increase Back to the Original Rate of One Half Mil,,property_tax,roads,renewal,0.5,659,277,,passed,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"39,49",China,township,,26147,Renewal of Millage for Road and Ditch Improvement and Maintenance,,property_tax,roads,renewal,1.0,678,202,,passed,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"40,49",Clay,township,,26147,Bond Proposal (acquiring and installing equipment for the fire department),,bond,public_safety,new,2070000.0,1105,1226,,defeated,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"41,49",Grant,township,,26147,Fire Vehicles & Equipment Proposal (new additional millage),"new additional millage of up to one mill, 2018 to 2027",property_tax,public_safety,new,1.0,246,164,,passed,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"42,49",Greenwood,township,,26147,"Tax Millage Renewal Proposition (rubbish collection, chloride, road improvement and fire protection)",,property_tax,other,renewal,2.0,286,56,,passed,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"43,49",Kenockee,township,,26147,Renewal of Fire Protection Millage,,property_tax,public_safety,renewal,1.5892,354,135,,passed,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"44,49",Port Huron,township,,26147,Fire Protection Millage Renewal Proposition,,property_tax,public_safety,renewal,1.5,1569,402,,passed,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"45,49",Brown City Community Schools,school_district,,26147,Operating Millage Proposal (renewal and increase),,property_tax,schools,renewal,,19,11,,passed,,,,"part, Sanilac and Lapeer missing"
+St. Clair,2018-08-07,2018_aug_pdf_1,"46,49",Croswell-Lexington Community Schools,school_district,,26147,Renewal of Operational Non-Homestead Millage,,property_tax,schools,renewal,,213,123,,passed,,,,"part, Sanilac missing"
+St. Clair,2018-08-07,2018_aug_pdf_1,"47,49",Port Huron Area School District,school_district,,26147,Operating Millage Proposal (renewal and increase),renews 18 mills and adds 1 mill,property_tax,schools,renewal,,7193,5495,,passed,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"48,49",St. Clair County Community College,special_district,community_college,26147,Millage Renewal Proposition,,property_tax,schools,renewal,0.4951,16266,14090,,passed,,,,
+St. Clair,2018-08-07,2018_aug_pdf_1,"48,49",St. Clair County Community College,special_district,community_college,26147,Facilities Improvement and Program Support Millage Proposition,be increased in the amount of one-half mill for four years,property_tax,schools,new,0.5,12356,17002,,defeated,,,,
+St. Clair,2018-11-06,2018_nov_pdf_1,"67,69",Burtchville,township,,26147,Fire Protection Renewal Request of One (1.000) Mill,,property_tax,public_safety,renewal,1.0,1360,434,,passed,,,,
+St. Clair,2018-11-06,2018_nov_pdf_1,67-69,Burtchville,township,,26147,Fire Vehicles Request of One-Half (0.5000) Mill,"be approved, 2019 to 2028",property_tax,public_safety,unknown,0.5,1234,541,363-207 419-198 452-136,passed,,,,
+St. Clair,2018-11-06,2018_nov_pdf_1,100-102,Marine City,municipality,,26147,Roads and Infrastructure Millage Request (Headlee restoration),"additional 3.2893 mills to restore the charter-authorized millage, five years",levy_limit_override,roads,new,3.2893,762,877,401-417 361-460,defeated,,,,
+St. Clair,2018-11-06,2018_nov_pdf_1,182-183,Almont Community Schools,school_district,,26147,Operational Non-Homestead Millage,,property_tax,schools,renewal,,281,243,,,,,,"part, Lapeer missing"
+St. Clair,2018-11-06,2018_nov_pdf_1,"182,184",Almont Community Schools,school_district,,26147,Sinking Fund Headlee Override Millage Proposal,,levy_limit_override,schools,new,,233,290,,,,,,"part, Lapeer missing"
+St. Clair,2019-05-07,2019_may_pdf,2-3,Ira,township,,26147,Renewal and Increase of Millage for Operation of the Fire Department,renews 2.25 mills and adds .25 mill,property_tax,public_safety,renewal,,361,257,123-65 158-131 80-61,passed,,,,
+St. Clair,2019-05-07,2019_may_pdf,"2,4",Ira,township,,26147,Renewal and Increase of Millage for Police Protection,renews 1.0 mill and adds .5 mill,property_tax,public_safety,renewal,,348,272,144-135 204-137,passed,,,,
+St. Clair,2019-05-07,2019_may_pdf,6-7,Algonac Community Schools,school_district,,26147,Operating Millage Proposal (renewal and increase),renews 17.8524 mills and adds .5 mill,property_tax,schools,renewal,,1138,1023,323-229 163-110 388-388 137-134 127-162,passed,,,,
+St. Clair,2019-05-07,2019_may_pdf,9-10,Croswell-Lexington Community Schools,school_district,,26147,Building and Site Sinking Fund Tax Proposition,,property_tax,schools,unknown,,109,81,,,,,,"part, Sanilac missing"
+St. Clair,2019-05-07,2019_may_pdf,12-13,East China School District,school_district,,26147,Bonding Proposal,,bond,schools,new,,3980,5045,131-213 565-656 68-226 378-664 317-315 344-377 55-86 265-318 223-360 349-290 361-278 249-282 675-980,defeated,,,,in mi_treasury
+St. Clair,2019-08-06,2019_aug_pdf,2-3,Wales,township,,26147,Renewal of Millage for Fire Protection Services within the Township of Wales,,property_tax,public_safety,renewal,0.6,199,60,,passed,,,,
+St. Clair,2019-11-05,2019_nov_pdf,2-3,Anchor Bay School District,school_district,,26099|26147,Operating Millage Proposal (restores millage lost to the Headlee rollback),restores millage lost to the Headlee rollback,levy_limit_override,schools,new,2.0,111,99,,,3434,2101,macomb contest 1346,
+St. Clair,2019-11-05,2019_nov_pdf,4-5,Richmond Community Schools,school_district,,26147,Bonding Proposal,,bond,schools,new,,406,430,,,,,,in mi_treasury
+St. Clair,2019-11-05,2019_nov_pdf,7-8,Fort Gratiot,township,,26147,Police Protection Millage (replaces a millage that expired in 2018),replaces a voter authorized millage of 2.0 mills which expired in 2018,property_tax,public_safety,renewal,2.5,1368,613,255-104 273-162 341-73 366-220 133-54,passed,,,,
+St. Clair,2019-11-05,2019_nov_pdf,14-15,St. Clair,municipality,,26147,City Employee Pension Millage Renewal,,property_tax,general,renewal,1.0,348,226,58-41 56-48 52-41 62-33 66-36 54-27,passed,,,,
+St. Clair,2019-11-05,2019_nov_pdf,20,Yale,municipality,,26147,Law Enforcement Millage Increase (a renewal of an existing millage),this millage is a renewal of an existing millage,property_tax,public_safety,renewal,2.9781,94,47,,passed,,,,
+St. Clair,2020-03-10,2020_march_pdf,12-13,Casco,township,,26147,Road Improvements/Maintenance Renewal Millage,,property_tax,roads,renewal,0.9949,734,214,323-89 411-125,passed,,,,
+St. Clair,2020-03-10,2020_march_pdf,15-16,Memphis,municipality,,26099|26147,Capital Improvement/Capital Project Millage,fifteen years,property_tax,general,unknown,1.25,50,42,,,89,99,"macomb contest 1160, precinct 1; precinct 2 is the same 50-42",
+St. Clair,2020-03-10,2020_march_pdf,18-19,East China School District,school_district,,26147,Bonding Proposal,,bond,schools,new,,5337,4850,114-127 109-102 430-372 270-280 49-104 102-122 524-614 491-369 312-340 56-55 24-38 338-279 268-355 300-168 357-167 277-161 106-94 109-78 100-80 358-216 250-240 275-262 118-227,passed,,,,in mi_treasury
+St. Clair,2020-03-10,2020_march_pdf,21-22,Macomb Intermediate School District,special_district,intermediate_school,26147,Regional Enhancement Millage,,property_tax,schools,new,,693,846,66-68 76-91 114-194 123-200 47-80 135-81 84-98 0-1 48-33,,,,,"part, Oakland missing"
+St. Clair,2020-03-10,2020_march_pdf,"24,26-29",Yale Public Schools,school_district,,26147|26151,Operating Millage Renewal Proposal,,property_tax,schools,renewal,18.0,1556,660,291-118 105-56 167-82 49-28 237-90 308-137 69-31 2-0 50-39 252-74 2-0 24-5,passed,,,,
+St. Clair,2020-03-10,2020_march_pdf,25-29,Yale Public Schools,school_district,,26147|26151,Sinking Fund Millage Renewal Proposal,,property_tax,schools,renewal,0.999,1498,731,,passed,,,,
+St. Clair,2020-05-05,may_2020_results_pdf,2-3,Fort Gratiot,township,,26147,Renewal of Blue Water Area Transportation Millage,this is a renewal of a 2016 millage,property_tax,roads,renewal,0.6173,1669,720,473-164 312-172 406-117 478-267,passed,,,,
+St. Clair,2020-05-05,may_2020_results_pdf,"2,8",Port Huron,municipality,,26147,Renewal of Blue Water Area Transportation Millage,this is a renewal of a 2016 millage,property_tax,roads,renewal,0.6173,2618,1051,835-270 325-159 244-93 220-70 322-168 484-224 188-67,passed,,,,
+St. Clair,2020-08-04,2020_aug_pdf,41,St. Clair County,county,,26147,Proposition 1: Renewal of Road Improvement Millage,,property_tax,roads,renewal,0.25,27153,12254,,passed,,,,
+St. Clair,2020-08-04,2020_aug_pdf,42,St. Clair County,county,,26147,Proposition 2: Renewal of Drug Investigation & Prosecution Task Force Millage,,property_tax,public_safety,renewal,0.561,25753,13579,,passed,,,,
+St. Clair,2020-08-04,2020_aug_pdf,45,Clyde,township,,26147,Proposal 1: Renewal of Millage for the Clyde Twp. Fire Dept. General Operating Expenses,,property_tax,public_safety,renewal,0.25,1211,419,,passed,,,,
+St. Clair,2020-08-04,2020_aug_pdf,46,Clyde,township,,26147,Proposal 2: Proposal for Millage Increase for the Clyde Township Fire Dept.,"millage increase, 2021 to 2024",property_tax,public_safety,new,0.75,855,661,,passed,,,,
+St. Clair,2020-08-04,2020_aug_pdf,49,Grant,township,,26147,Millage Renewal Fire Protection Services,,property_tax,public_safety,renewal,1.0,398,141,,passed,,,,
+St. Clair,2020-08-04,2020_aug_pdf,52,Port Huron,township,,26147,Proposal 1: Public Bus Transportation Service Millage Renewal Proposition,,property_tax,roads,renewal,0.875,1458,742,,passed,,,,
+St. Clair,2020-08-04,2020_aug_pdf,53,Port Huron,township,,26147,Proposal 2: Local Road Improvement Millage Renewal Proposition,,property_tax,roads,renewal,1.0,1440,611,,passed,,,,
+St. Clair,2020-08-04,2020_aug_pdf,56,Yale,municipality,,26147,Proposal 1: Proposal for Renewal of Millage for Street Improvements,,property_tax,roads,renewal,1.5,303,104,,passed,,,,
+St. Clair,2020-08-04,2020_aug_pdf,57,Yale,municipality,,26147,Proposal 2: Proposal for Renewal of Millage for Sidewalk Improvements,,property_tax,roads,renewal,0.25,289,99,,passed,,,,
+St. Clair,2020-08-04,2020_aug_pdf,60,Capac Community Schools,school_district,,26087|26147,Operating Millage Proposal (renewal and increase),renews 17.7008 mills and adds .5 mill,property_tax,schools,renewal,,1164,883,,passed,,,,
+St. Clair,2020-11-03,2020_nov_pdf,185,Memphis,municipality,,26099|26147,Memphis Police Protection Millage,"be increased by up to 2.9871 mills, 2021 to 2026",property_tax,public_safety,unknown,2.9871,90,89,,,211,191,macomb contest 257,
+St. Clair,2021-05-04,2021_may_pdf,"2,5",Marysville Public Schools,school_district,,26147,Renewal of Non Homestead Property Operating Millage Proposal,,property_tax,schools,renewal,18.0,1467,372,,passed,,,,
+St. Clair,2021-05-04,2021_may_pdf,"2-3,5",Memphis Community Schools,school_district,,26099|26147,Operating Millage Renewal Proposal,,property_tax,schools,renewal,18.0,546,291,,passed,,,,
+St. Clair,2021-05-04,2021_may_pdf,"3,5",Memphis Community Schools,school_district,,26099|26147,Sinking Fund Millage Renewal Proposal,,property_tax,schools,renewal,1.0,503,333,,passed,,,,
+St. Clair,2021-08-03,2021_aug_pdf,1-3,Port Huron,municipality,,26147,Amendment to Initiated Ordinance Number 2020-0001 Compliance with the MRTMA,amendment of the city's voter-initiated marihuana ordinance,cannabis,unknown,unknown,,1588,1140,42-120 474-246 20-58 168-88 23-45 134-80 17-44 94-50 41-94 170-63 39-88 249-114 14-19 103-31,passed,,,,
+Oakland,2004-11-02,2004-11-02,22,Addison,township,,26125,Reauthorization Fire Department Operating Proposition,,property_tax,public_safety,renewal,,2095,1021,,,,,,
+Oakland,2004-11-02,2004-11-02,22,Bloomfield,township,,26125,Public Services Building Bond Proposition,,bond,general,new,,11479,13948,,,,,,
+Oakland,2004-11-02,2004-11-02,22,Commerce,township,,26125,Proposal for Public Library Services and Creation and Acquisition of Open Space,,property_tax,parks_culture,unknown,,9590,9359,,,,,,
+Oakland,2004-11-02,2004-11-02,22,Commerce,township,,26125,Proposal for Park Improvements,,property_tax,parks_culture,unknown,,10835,8080,,,,,,
+Oakland,2004-11-02,2004-11-02,22,Lyon,township,,26125,Lyon Charter Township Library Millage Proposal,,property_tax,parks_culture,unknown,,1750,4200,,,,,,
+Oakland,2004-11-02,2004-11-02,22,Milford,township,,26125,Recreational Trail Millage Proposal,,property_tax,parks_culture,unknown,,4347,3809,,,,,,
+Oakland,2004-11-02,2004-11-02,22,Oakland,township,,26125,Oakland Charter Township Road Improvement Millage Proposal,,property_tax,roads,unknown,,4191,4502,,,,,,
+Oakland,2004-11-02,2004-11-02,22,Oakland,township,,26125,Oakland Charter Township Non-Motorized Transportation Improvement Proposal,,property_tax,roads,unknown,,4215,4480,,,,,,
+Oakland,2004-11-02,2004-11-02,22,Orion,township,,26125,Orion Charter Township Proposal P,,unknown,unknown,unknown,,6104,11076,,,,,,no words
+Oakland,2004-11-02,2004-11-02,22,Royal Oak,township,,26125,Ballot Proposal No. 2004-01 (Annexation of Bridgewater Apartments),,land_use,unknown,unknown,,200,79,,,,,,asked in two of the township's four precincts only
+Oakland,2004-11-02,2004-11-02,23,Royal Oak,township,,26125,Ballot Proposal No. 2004-02 (Annexation of Lincoln Woods Apartments),,land_use,unknown,unknown,,188,80,,,,,,asked in two of the township's four precincts only
+Oakland,2004-11-02,2004-11-02,23,Springfield,township,,26125,Springfield Charter Township Police Millage Renewal,,property_tax,public_safety,renewal,,4370,2745,,,,,,
+Oakland,2004-11-02,2004-11-02,23,Waterford,township,,26125,New Police Department Millage Proposal,,property_tax,public_safety,new,,16245,18800,,,,,,
+Oakland,2004-11-02,2004-11-02,23,West Bloomfield,township,,26125,Safety Path Millage Proposal,,property_tax,roads,unknown,,16704,16698,,,,,,
+Oakland,2004-11-02,2004-11-02,23,Farmington,municipality,,26125,Farmington City Proposal Charter Amendment 1,,governance,unknown,unknown,,3717,824,,,,,,
+Oakland,2004-11-02,2004-11-02,23,Farmington,municipality,,26125,Farmington City Proposal Charter Amendment 2,,governance,unknown,unknown,,2911,1447,,,,,,
+Oakland,2004-11-02,2004-11-02,23,Farmington,municipality,,26125,Farmington City Proposal Charter Amendment 3,,governance,unknown,unknown,,2848,1562,,,,,,
+Oakland,2004-11-02,2004-11-02,23,Farmington,municipality,,26125,Farmington City Proposal Charter Amendment 4,,governance,unknown,unknown,,2730,1656,,,,,,
+Oakland,2004-11-02,2004-11-02,23,Ferndale,municipality,,26125,Ferndale City Proposal A,,unknown,unknown,unknown,,6348,2573,,,,,,no words
+Oakland,2004-11-02,2004-11-02,23,Ferndale,municipality,,26125,Ferndale City Proposal B,,unknown,unknown,unknown,,6522,2828,,,,,,no words
+Oakland,2004-11-02,2004-11-02,24,(not printed),municipality,,26125,Charter Amendment Ballot Language Proposal,,unknown,unknown,unknown,,505,506,,,,,,place not printed
+Oakland,2004-11-02,2004-11-02,24,(not printed),municipality,,26125,Proposed Amendment to Section 5.7 of the City Charter,,unknown,unknown,unknown,,7484,3995,,,,,,place not printed
+Oakland,2004-11-02,2004-11-02,24,Oak Park,municipality,,26125,Oak Park City Proposal 04-1,,unknown,unknown,unknown,,6547,5868,,,,,,no words
+Oakland,2004-11-02,2004-11-02,24,Oak Park,municipality,,26125,Oak Park City Proposal No. 2004-02,,unknown,unknown,unknown,,7041,5287,,,,,,no words
+Oakland,2004-11-02,2004-11-02,24,Rochester Hills,municipality,,26125,Rochester Hills City Proposal 1 - Proposed City Charter Amendment to Eliminate City,,governance,unknown,unknown,,16122,19801,,,,,,
+Oakland,2004-11-02,2004-11-02,24,Rochester Hills,municipality,,26125,Rochester Hills City Proposal 2 - Local Streets Millage,,property_tax,roads,unknown,,11949,23710,,,,,,
+Oakland,2004-11-02,2004-11-02,24,Rochester Hills,municipality,,26125,Rochester Hills City Proposal 3 - Open Space Land Acquisition Ballot Question,,property_tax,parks_culture,unknown,,15468,18265,,,,,,
+Oakland,2004-11-02,2004-11-02,24,Royal Oak,municipality,,26125,Royal Oak City Proposal,,unknown,unknown,unknown,,18244,15088,,,,,,no words
+Oakland,2004-11-02,2004-11-02,24,South Lyon,municipality,,26125,South Lyon City Proposal 1,,unknown,unknown,unknown,,3244,1561,,,,,,no words
+Oakland,2004-11-02,2004-11-02,24,South Lyon,municipality,,26125,South Lyon City Proposal 2,,unknown,unknown,unknown,,3170,1064,,,,,,no words
+Oakland,2004-11-02,2004-11-02,24,South Lyon,municipality,,26125,South Lyon City Proposal 3,,unknown,unknown,unknown,,2952,1317,,,,,,no words
+Oakland,2004-11-02,2004-11-02,25,South Lyon,municipality,,26125,South Lyon City Proposal 4,,unknown,unknown,unknown,,2958,1261,,,,,,no words
+Oakland,2004-11-02,2004-11-02,25,South Lyon,municipality,,26125,South Lyon City Proposal 5,,unknown,unknown,unknown,,3114,1046,,,,,,no words
+Oakland,2004-11-02,2004-11-02,25,South Lyon,municipality,,26125,South Lyon City Proposal 6,,unknown,unknown,unknown,,2903,1234,,,,,,no words
+Oakland,2004-11-02,2004-11-02,25,Walled Lake,municipality,,26125,Walled Lake City Library Millage Proposal,,property_tax,parks_culture,unknown,,2259,856,,,,,,
+Oakland,2005-05-03,2005-05-03,7,Addison,township,,26125,Addison Township Proposal,,unknown,unknown,unknown,,281,615,,,,,,no words
+Oakland,2005-05-03,2005-05-03,7,Bloomfield Hills,municipality,,26125,Bloomfield Hills Proposal A,,unknown,unknown,unknown,,607,205,,,,,,no words
+Oakland,2005-05-03,2005-05-03,7,Farmington,municipality,,26125,Farmington City Millage,,property_tax,unknown,unknown,,1263,588,,,,,,
+Oakland,2005-05-03,2005-05-03,7,Farmington Hills,municipality,,26125,Farmington City Millage (28 precincts),,property_tax,unknown,unknown,,6081,3511,,,,,,
+Oakland,2005-05-03,2005-05-03,7,Oxford,township,,26125,Oxford Fire Emergency,,property_tax,public_safety,unknown,,1878,1402,,,,,,
+Oakland,2005-05-03,2005-05-03,7,Oxford,township,,26125,Oxford Life Support,,unknown,unknown,unknown,,1839,1444,,,,,,no words
+Oakland,2005-05-03,2005-05-03,7,Oxford,township,,26125,Oxford Bond Fire Vehicle,,bond,public_safety,new,,1625,1652,,,,,,
+Oakland,2005-05-03,2005-05-03,8,Oxford,township,,26125,Oxford Bond Fire Station Addition,,bond,public_safety,new,,1238,2038,,,,,,
+Oakland,2005-05-03,2005-05-03,8,Oxford Community Schools,school_district,,26125,Oxford School Millage,,property_tax,schools,unknown,,2583,1645,,,,,,part of the district
+Oakland,2005-05-03,2005-05-03,8,Almont Community Schools,school_district,,26125,Almont School Proposal A,,other,schools,unknown,,8,7,,,,,,part of the district
+Oakland,2005-05-03,2005-05-03,8,Birmingham Public Schools,school_district,,26125,Birmingham School District,,unknown,unknown,unknown,,5971,6003,,,,,,no words
+Oakland,2005-05-03,2005-05-03,8,Bloomfield Hills Schools,school_district,,26125,Bloomfield Hills Millage I,,property_tax,schools,unknown,,8177,2042,,,,,,
+Oakland,2005-05-03,2005-05-03,8,Bloomfield Hills Schools,school_district,,26125,Bloomfield Hills Millage II,,property_tax,schools,unknown,,7472,2638,,,,,,
+Oakland,2005-05-03,2005-05-03,8,Brandon School District,school_district,,26125,Brandon School Millage I,,property_tax,schools,unknown,,1440,541,,,,,,part of the district
+Oakland,2005-05-03,2005-05-03,8,Brandon School District,school_district,,26125,Brandon School Millage II,,property_tax,schools,unknown,,1286,692,,,,,,part of the district
+Oakland,2005-05-03,2005-05-03,8,Clarenceville School District,school_district,,26125,Clarenceville School District,,unknown,unknown,unknown,,132,50,,,,,,no words
+Oakland,2005-05-03,2005-05-03,9,Walled Lake Consolidated Schools,school_district,,26125,Walled Lake Consolidated School Dist,,unknown,unknown,unknown,,6122,2112,,,,,,no words
+Oakland,2005-05-03,2005-05-03,9,Lake Orion Community Schools,school_district,,26125,Lake Orion Community School District,,unknown,unknown,unknown,,2896,1037,,,,,,no words
+Oakland,2005-05-03,2005-05-03,9,Pontiac City School District,school_district,,26125,Pontiac School District Proposal,,other,schools,new,,3543,5174,,,,,,in mi_treasury
+Oakland,2005-05-03,2005-05-03,9,Rochester Community School District,school_district,,26125,Rochester Community School District,,unknown,unknown,unknown,,9659,2241,,,,,,no words
+Oakland,2005-05-03,2005-05-03,9,Romeo Community Schools,school_district,,26125,Romeo School Romeo Community Schools,,other,schools,unknown,,80,41,,,,,,part of the district
+Oakland,2005-05-03,2005-05-03,9,Troy School District,school_district,,26125,Troy School Troy School District,,unknown,unknown,unknown,,7606,1371,,,,,,no words
+Oakland,2005-05-03,2005-05-03,9,Goodrich Area Schools,school_district,,26125,Goodrich Area Schools,,other,schools,unknown,,3,7,,,,,,part of the district
+Oakland,2005-05-03,2005-05-03,9,Grand Blanc Community Schools,school_district,,26125,Grand Blanc Comm Schools Proposal,,other,schools,unknown,,6,2,,,,,,part of the district
+Oakland,2005-11-08,2005-11-08_northville,1,Northville Public Schools,school_district,,26125,Operating Millage Proposal,,property_tax,schools,unknown,,1147,540,,,,,,part of the district
+Oakland,2005-11-08,2005-11-08_royal_oak,1,School District of the City of Royal Oak,school_district,,26125,Bond Proposal,,bond,schools,new,,8918,7696,,,,,,
+Oakland,2007-11-06,2007-11-06,1,Berkley,municipality,,26125,Berkley Charter Amendment,,governance,unknown,unknown,,1861,2275,,,,,,
+Oakland,2007-11-06,2007-11-06,2,Berkley,municipality,,26125,Berkley DDA,,other,unknown,unknown,,6,1,,,,,,fewer than 20 votes
+Oakland,2007-11-06,2007-11-06,3,Farmington,municipality,,26125,Farmington Charter Amendment 1,,governance,unknown,unknown,,1086,116,,,,,,
+Oakland,2007-11-06,2007-11-06,3,Farmington,municipality,,26125,Farmington Charter Amendment 2,,governance,unknown,unknown,,1032,158,,,,,,
+Oakland,2007-11-06,2007-11-06,3,Farmington,municipality,,26125,Farmington Charter Amendment 3,,governance,unknown,unknown,,765,414,,,,,,
+Oakland,2007-11-06,2007-11-06,3,Farmington,municipality,,26125,Farmington Charter Amendment 4,,governance,unknown,unknown,,1003,185,,,,,,
+Oakland,2007-11-06,2007-11-06,4,Ferndale,municipality,,26125,Ferndale Charter Amendment 07-01,,governance,unknown,unknown,,2112,1405,,,,,,
+Oakland,2007-11-06,2007-11-06,4,Ferndale,municipality,,26125,Ferndale Charter Amendment 07-02,,governance,unknown,unknown,,1946,1385,,,,,,
+Oakland,2007-11-06,2007-11-06,4,Ferndale,municipality,,26125,Ferndale Charter Amendment 07-03,,governance,unknown,unknown,,1817,1491,,,,,,
+Oakland,2007-11-06,2007-11-06,5,Keego Harbor,municipality,,26125,Keego Harbor Bond Proposal,,bond,unknown,new,,168,357,,,,,,
+Oakland,2007-11-06,2007-11-06,7,Novi,municipality,,26125,Novi Bond Proposal,,bond,unknown,new,,3929,2225,,,,,,
+Oakland,2007-11-06,2007-11-06,7,Rochester,municipality,,26125,Rochester Charter Amendment 1,,governance,unknown,unknown,,1682,584,,,,,,
+Oakland,2007-11-06,2007-11-06,8,Rochester,municipality,,26125,Rochester Charter Amendment 2,,governance,unknown,unknown,,1897,192,,,,,,
+Oakland,2007-11-06,2007-11-06,8,Rochester,municipality,,26125,Rochester Charter Amendment 3,,governance,unknown,unknown,,1891,185,,,,,,
+Oakland,2007-11-06,2007-11-06,9,Royal Oak,municipality,,26125,Royal Oak Charter Amendment 1,,governance,unknown,unknown,,2906,4921,,,,,,
+Oakland,2007-11-06,2007-11-06,9,Royal Oak,municipality,,26125,Royal Oak Charter Amendment 2,,governance,unknown,unknown,,4889,2951,,,,,,
+Oakland,2007-11-06,2007-11-06,9,Royal Oak,municipality,,26125,Royal Oak Charter Amendment 3,,governance,unknown,unknown,,4095,3528,,,,,,
+Oakland,2007-11-06,2007-11-06,9,Royal Oak,municipality,,26125,Royal Oak Charter Amendment 4,,governance,unknown,unknown,,4259,3303,,,,,,
+Oakland,2007-11-06,2007-11-06,9,Royal Oak,municipality,,26125,Royal Oak Charter Amendment 5,,governance,unknown,unknown,,6310,1109,,,,,,
+Oakland,2007-11-06,2007-11-06,9,Royal Oak,municipality,,26125,Royal Oak Ordinance,,unknown,unknown,unknown,,6676,790,,,,,,no words
+Oakland,2007-11-06,2007-11-06,10,Southfield,municipality,,26125,Southfield Charter Amendment A,,governance,unknown,unknown,,7604,845,,,,,,
+Oakland,2007-11-06,2007-11-06,10,Southfield,municipality,,26125,Southfield Charter Amendment B,,governance,unknown,unknown,,4245,3922,,,,,,
+Oakland,2007-11-06,2007-11-06,11,Walled Lake,municipality,,26125,Walled Lake Charter Amendment 1,,governance,unknown,unknown,,560,223,,,,,,
+Oakland,2007-11-06,2007-11-06,11,Walled Lake,municipality,,26125,Walled Lake Charter Amendment 2,,governance,unknown,unknown,,447,409,,,,,,
+Oakland,2007-11-06,2007-11-06,11,Walled Lake,municipality,,26125,Walled Lake Charter Amendment 3,,governance,unknown,unknown,,534,295,,,,,,
+Oakland,2007-11-06,2007-11-06,12,Walled Lake,municipality,,26125,Walled Lake Charter Amendment 4,,governance,unknown,unknown,,648,198,,,,,,
+Oakland,2007-11-06,2007-11-06,12,Walled Lake,municipality,,26125,Walled Lake Charter Amendment 5,,governance,unknown,unknown,,673,137,,,,,,
+Oakland,2007-11-06,2007-11-06,12,Royal Oak,township,,26125,Royal Oak Township Prop 1,,unknown,unknown,unknown,,237,96,,,,,,no words
+Oakland,2007-11-06,2007-11-06,12,Royal Oak,township,,26125,Royal Oak Township Prop 2,,unknown,unknown,unknown,,237,96,,,,,,no words
+Oakland,2007-11-06,2007-11-06,13,Avondale School District,school_district,,26125,Avondale Operating Millage,,property_tax,schools,unknown,,2171,1719,,,,,,
+Oakland,2007-11-06,2007-11-06,13,Avondale School District,school_district,,26125,Avondale Sinking Fund,,property_tax,schools,unknown,,2096,1774,,,,,,
+Oakland,2008-01-15,2008-01-15,1,Pontiac,municipality,,26125,Charter Amendment 08-1 Fireman Tax,,property_tax,public_safety,unknown,,2899,4818,,,,,,
+Oakland,2008-01-15,2008-01-15,1,Pontiac,municipality,,26125,Charter Amendment 08-2 Budget,,governance,unknown,unknown,,4783,2905,,,,,,
+Oakland,2008-01-15,2008-01-15,1,Pontiac,municipality,,26125,Charter Amendment 08-3 Youth Recreation,,governance,parks_culture,unknown,,3382,4106,,,,,,
+Oakland,2008-01-15,2008-01-15,1,Pontiac,municipality,,26125,Charter Amendment 08-4 Police Tax,,property_tax,public_safety,unknown,,3739,3782,,,,,,
+Oakland,2008-01-15,2008-01-15,2,Pontiac,municipality,,26125,Charter Amendment 08-5 Fire Dept Manning,,governance,public_safety,unknown,,2429,5230,,,,,,
+Oakland,2008-01-15,2008-01-15,2,Romeo Community Schools,school_district,,26125,Romeo Schools Sinking Fund Tax Renewal,,property_tax,schools,renewal,,202,206,,,,,,part of the district
+Oakland,2008-05-06,2008-05-06,1,Almont Community Schools,school_district,,26125,Almont Schools Operating Millage,,property_tax,schools,unknown,,14,6,,,,,,part of the district
+Oakland,2008-05-06,2008-05-06,2,Fenton Area Public Schools,school_district,,26125,Fenton Schools Operating Millage Renew,,property_tax,schools,renewal,,58,43,,,,,,part of the district
+Oakland,2008-05-06,2008-05-06,2,Fenton Area Public Schools,school_district,,26125,Fenton Schools Operating Millage Prop,,property_tax,schools,unknown,,45,55,,,,,,part of the district
+Oakland,2008-05-06,2008-05-06,3,Goodrich Area Schools,school_district,,26125,Goodrich Schools Operating Millage Prop,,property_tax,schools,unknown,,2,7,,,,,,part of the district
+Oakland,2008-05-06,2008-05-06,4,Oak Park City School District,school_district,,26125,Oak Park School District Bond Proposal,,bond,schools,new,,634,340,,,,,,in mi_treasury
+Oakland,2008-08-05,2008-08-05_summary,2,Oakland County Zoological Authority,special_district,other,26125,Oakland County Zoological Authority,,property_tax,unknown,unknown,,140898,47276,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,2,Farmington,municipality,,26125,Downtown Improvement Bond Proposal,,bond,general,new,,1894,905,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,2,Farmington,municipality,,26125,Charter Amendment Proposal 1,,governance,unknown,unknown,,1667,820,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,3,Farmington Hills,municipality,,26125,Charter Amendment Parks and Recreation M,,property_tax,parks_culture,unknown,,10056,3679,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,3,Oak Park,municipality,,26125,Ballot Proposal No. 08-01,,unknown,unknown,unknown,,2038,1458,,,,,,no words
+Oakland,2008-08-05,2008-08-05_summary,3,Oak Park,municipality,,26125,Ballot Proposal No. 08-02,,unknown,unknown,unknown,,1578,1856,,,,,,no words
+Oakland,2008-08-05,2008-08-05_summary,3,Royal Oak,municipality,,26125,Proposal 08-01,,unknown,unknown,unknown,,8079,1755,,,,,,no words
+Oakland,2008-08-05,2008-08-05_summary,3,Royal Oak,municipality,,26125,Proposal 08-02,,unknown,unknown,unknown,,4811,4878,,,,,,no words
+Oakland,2008-08-05,2008-08-05_summary,3,Walled Lake,municipality,,26125,Charter Amendment Proposal No. 1,,governance,unknown,unknown,,576,134,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,3,Walled Lake,municipality,,26125,Charter Amendment Proposal No. 2,,governance,unknown,unknown,,569,129,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,3,Walled Lake,municipality,,26125,Charter Amendment Proposal No. 3,,governance,unknown,unknown,,481,224,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,3,Addison,township,,26125,Fire Dept Operating and Ambulance Serv,,property_tax,public_safety,unknown,,829,543,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,4,Addison,township,,26125,Fire Department Capital Millage,,property_tax,public_safety,unknown,,737,620,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,4,Bloomfield,township,,26125,Safety Path Millage Renewal,,property_tax,roads,renewal,,5730,3641,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,4,Highland,township,,26125,Renewal of Millage for Police Services,,property_tax,public_safety,renewal,,2556,631,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,4,Independence,township,,26125,Fire and Emergency Serv Millage Renewal,,property_tax,public_safety,renewal,,4723,1212,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,4,Independence,township,,26125,Safety Path Mill Renewal,,property_tax,roads,renewal,,3681,2215,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,4,Milford,township,,26125,Senior Center Millage Renewal,,property_tax,health,renewal,,1637,705,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,4,Oakland,township,,26125,Fire Department Millage,,property_tax,public_safety,unknown,,1858,1041,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,4,Orion,township,,26125,Fire Millage Renewal,,property_tax,public_safety,renewal,,4257,1199,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,5,Orion,township,,26125,Police Millage Renewal,,property_tax,public_safety,renewal,,3998,1444,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,5,Orion,township,,26125,Safety Millage Renewal,,property_tax,public_safety,renewal,,3359,2082,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,5,Oxford,township,,26125,Parks and Recreation Millage Renewal,,property_tax,parks_culture,renewal,,1841,1024,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,5,Oxford,township,,26125,Safety Path,,unknown,unknown,unknown,,1164,1686,,,,,,no words
+Oakland,2008-08-05,2008-08-05_summary,5,West Bloomfield,township,,26125,Renewal of Existing Parks Millage,,property_tax,parks_culture,renewal,,8899,3039,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,5,White Lake,township,,26125,Prop No 1. Fire and Police Millage Renew,,property_tax,public_safety,renewal,,3288,1704,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,5,Beverly Hills,municipality,,26125,Charter Amendment,,governance,unknown,unknown,,1465,492,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,5,Oxford,municipality,,26125,Incorporation Process,,governance,unknown,unknown,,244,333,,,,,,
+Oakland,2008-08-05,2008-08-05_summary,6,Madison District Public Schools,school_district,,26125,Building and Site Sinking Fund Tax Levy,,property_tax,schools,unknown,,531,691,,,,,,
+Macomb,2013-11-05,macomb contest 7569,,Armada Area Schools,school_district,,26099|26147,Operating Millage Renewal Proposal,,property_tax,schools,renewal,,610,338,,,,,,
+Macomb,2013-11-05,macomb contest 7570,,Armada Area Schools,school_district,,26099|26147,Millage Renewal Proposal Building and Site Sinking Fund Tax Levy,,property_tax,schools,renewal,,553,397,,,,,,
+Macomb,2019-11-05,macomb contest 1341,,Memphis,municipality,,26099|26147,City of Memphis - Millage Proposal Capital Improvement / Capital Project Millage,"be increased up to 1.25 mills, 2019 to 2034",property_tax,general,unknown,1.25,72,84,,,,,,
+Macomb,1994-08-02,1994-08-02-PRIMARY-ELECTION,"285,350",Chesterfield,township,,26099,Fire Dept Operating Millage,"renewal of funds for the fire department, 1.5 mills, 1994 to 2013",property_tax,public_safety,renewal,1.5,2321,1058,,passed,,,,
+Macomb,1994-08-02,1994-08-02-PRIMARY-ELECTION,"284,351",Chesterfield,township,,26099,Fire Dept Equipment,"renewal of funds for fire apparatus, 0.5 mill, 1994 to 2013",property_tax,public_safety,renewal,0.5,2147,1184,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"454,547,584",Bruce,township,,26099,Recreation and Senior Citizen Capital Improvements and Initial Operation,"be increased by three fourths of one mill for one year, 1995, to build a multipurpose building",property_tax,parks_culture,unknown,0.75,1277,1102,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"455,585",Bruce,township,,26099,Improvements of Parks and Recreation Facilities and Purchase of Park Land,"be increased by one half of one mill for one year, 1995",property_tax,parks_culture,unknown,0.5,1329,1073,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"456,550,586",Chesterfield,township,,26099,Proposal L Library,establish a free public library with an annual tax of not more than 0.7 mill,property_tax,parks_culture,new,0.7,3682,3653,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"457,587",Lenox,township,,26099,Recycling and Garbage Pickup Proposal,contract with one company for a flat fee,other,other,unknown,,606,815,,defeated,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"458,588",Lenox,township,,26099,Library Millage Proposal,"be increased by one half mill, an increase from the one mill authorized by the voters in 1988",property_tax,parks_culture,new,0.5,832,623,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"459,555,589",Shelby,township,,26099,Library Proposal,a tax of not more than one mill from 1995 for the establishment of a free public library,property_tax,parks_culture,new,1,8198,9558,,defeated,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"460,590",Washington,township,,26099,Recreation and Senior Citizen Capital Improvements and Initial Operation,"be increased by three fourths of one mill for one year, 1995",property_tax,parks_culture,unknown,0.75,2577,2222,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"461,558,591",Washington,township,,26099,Improvements of Parks and Recreation Facilities and Purchase of Park Land,"be increased by one half of one mill for one year, 1995",property_tax,parks_culture,unknown,0.5,2778,2048,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"462,560,592",Mount Clemens,municipality,,26099,Proposition 1 Charter Amendment to Increase the Property Tax Levy Limitation,"to seventeen mills, the additional two mills for police and fire pensions",property_tax,public_safety,new,2,1032,3271,,defeated,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"463,593",Mount Clemens,municipality,,26099,Proposition 2 Charter Amendment,no difference between men and women in the benefits for a death in the line of duty,governance,unknown,unknown,,3038,1245,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"464,594",Mount Clemens,municipality,,26099,Proposition 3 Charter Amendment,who is a member of the retirement system,governance,unknown,unknown,,2651,1668,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"465,595",Mount Clemens,municipality,,26099,Proposition 4 Charter Amendment,no difference between men and women in the benefits for a death off duty,governance,unknown,unknown,,2729,1517,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"466,565,596",St. Clair Shores,municipality,,26099,Proposition Street Repairs,one mill per year for five years,property_tax,roads,unknown,1,15577,9976,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"469,567,597",Sterling Heights,municipality,,26099,Proposed Charter Amendment to Fill Vacancies,,governance,unknown,unknown,,27046,9193,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"472,568,598",Sterling Heights,municipality,,26099,Proposed Charter Amendment Mayor Pro Tem,,governance,unknown,unknown,,28022,7959,,passed,,,,
+Macomb,1994-11-08,1994-11-08-GENERAL-ELECTION,"473,570,599",Utica,municipality,,26099,Proposal General Charter Revision,,governance,unknown,unknown,,596,559,,passed,,,,
+Macomb,1995-05-23,1995-05-23-SPECIAL-ELECTION,"1,19",Macomb County,county,,26099,Macomb County Public Transportation Millage Proposal,"be increased by 0.33 mill, 1995 to 1997, for the regional buses (SMART)",property_tax,roads,unknown,0.33,43634,27889,30787-17993 12847-9896,passed,,,,
+Macomb,1996-03-19,1996-03-19-PRESIDENTIAL-PRIMARY-ELECTION,"64,120",Chesterfield,township,,26099,Proposal P Increase of Limit on Township Police Protection Special Assessment,"from $2.50 to $5.00 per $1,000",other_tax,public_safety,new,,1668,1853,,defeated,,,,
+Macomb,1996-03-19,1996-03-19-PRESIDENTIAL-PRIMARY-ELECTION,"65,121",Macomb,township,,26099,Proposal F Fire Dept Renewal of Special Assessment,"$2.00 per $1,000, 1996 to 2005",other_tax,public_safety,renewal,,1784,592,,passed,,,,
+Macomb,1996-08-06,1996-08-06-PRIMARY-ELECTION,"435,715",Macomb Community College,special_district,community_college,26099,Millage Renewal Proposal,0.31 mill for four years,property_tax,schools,renewal,0.31,51424,32378,30188-20296 21236-12082,passed,,,,
+Macomb,1996-08-06,1996-08-06-PRIMARY-ELECTION,"451,716",Macomb Community College,special_district,community_college,26099,Bond Continuation Proposal,"borrow $19,600,000",bond,schools,new,19600000,47810,34767,28079-21665 19731-13102,passed,,,,
+Macomb,1996-08-06,1996-08-06-PRIMARY-ELECTION,"488,724",Bruce,township,,26099,Millage Renewal for Operation of Parks and Recreation,"1996 to 1999, no taxes unless approved in both Bruce and Washington townships",property_tax,parks_culture,renewal,0.75,809,319,,passed,,,,needed a majority in each of two townships
+Macomb,1996-08-06,1996-08-06-PRIMARY-ELECTION,"490,725",Bruce,township,,26099,Millage Renewal for Senior Citizen Transportation (STAR),"1996 to 1999, no taxes unless approved in both Bruce and Washington townships",property_tax,roads,renewal,0.25,815,251,,passed,,,,needed a majority in each of two townships
+Macomb,1996-08-06,1996-08-06-PRIMARY-ELECTION,"508,730",Chesterfield,township,,26099,Confirmation of Public Utility Franchise,Michigan Consolidated Gas Company,other,other,unknown,,1386,743,,passed,,,,
+Macomb,1996-08-06,1996-08-06-PRIMARY-ELECTION,"675,753",Shelby,township,,26099,Solid Waste Collection and Disposal Proposition,a contract for all single-family homes,other,other,unknown,,5508,3484,,passed,,,,
+Macomb,1996-08-06,1996-08-06-PRIMARY-ELECTION,"697,758",Washington,township,,26099,Millage Renewal for Operation of Parks and Recreation,"1996 to 1999, no taxes unless approved in both Bruce and Washington townships",property_tax,parks_culture,renewal,0.75,1792,676,,passed,,,,needed a majority in each of two townships
+Macomb,1996-08-06,1996-08-06-PRIMARY-ELECTION,"699,759",Washington,township,,26099,Millage Renewal for Senior Citizen Transportation (STAR),"1996 to 1999, no taxes unless approved in both Bruce and Washington townships",property_tax,roads,renewal,0.25,1930,543,,passed,,,,needed a majority in each of two townships
+Macomb,1996-08-06,1996-08-06-PRIMARY-ELECTION,"701,760",Washington,township,,26099,Renewal of Special Assessment for the Fire Dept,"$3.00 per $1,000, 1996 to 1999",other_tax,public_safety,renewal,,1855,336,,passed,,,,
+Macomb,1996-08-06,1996-08-06-PRIMARY-ELECTION,"703,761",Washington,township,,26099,Renewal of Special Assessment for the Ambulance,"$2.00 per $1,000, 1998 to 2001",other_tax,public_safety,renewal,,1936,286,,passed,,,,
+Macomb,1996-11-05,1996-11-05-GENERAL-ELECTION,"668,797",Eastpointe,municipality,,26099,Proposal R Street Repair,"be increased by one mill, 1997 to 2001",property_tax,roads,unknown,1,6341,6623,,defeated,,,,
+Macomb,1996-11-05,1996-11-05-GENERAL-ELECTION,"670,798",Eastpointe,municipality,,26099,Proposal S Advanced Life Support and Fire Equipment Replacement,"be increased by one mill, 1997 to 1998",property_tax,public_safety,unknown,1,9334,3792,,passed,,,,
+Macomb,1996-11-05,1996-11-05-GENERAL-ELECTION,"672,799",Richmond,municipality,,26099,Proposal 1 Charter Amendment,"purchasing limit from $500 to $1,000",governance,unknown,unknown,,896,788,,passed,,,,
+Macomb,1996-11-05,1996-11-05-GENERAL-ELECTION,"675,800",Sterling Heights,municipality,,26099,Proposal P Park Improvements,"borrow $2,000,000",bond,parks_culture,new,2000000,20365,22719,,defeated,,,,
+Macomb,1996-11-05,1996-11-05-GENERAL-ELECTION,"678,801",Sterling Heights,municipality,,26099,Proposal L Library,"borrow $5,150,000",bond,parks_culture,new,5150000,20930,21708,,defeated,,,,
+Macomb,1996-11-05,1996-11-05-GENERAL-ELECTION,"684,804",Sterling Heights,municipality,,26099,Proposal N Neighborhood Streets,"borrow $2,400,000",bond,roads,new,2400000,24411,18380,,passed,,,,
+Macomb,1996-11-05,1996-11-05-GENERAL-ELECTION,"705,775,812,846",Romeo District Library,special_district,library,26099,Proposal 1 Bond,"borrow $3,500,000 for a new library building",bond,parks_culture,new,3500000,5602,3351,1871-1260 3731-2091,passed,,,,
+Macomb,1996-11-05,1996-11-05-GENERAL-ELECTION,"706,776,813,847",Romeo District Library,special_district,library,26099,Proposal 2 Millage,"1.35 mills, replaces the previously authorized 1 mill",property_tax,parks_culture,renewal,1.35,4994,3812,1682-1450 3312-2362,passed,,,,
+Macomb,1996-11-05,1996-11-05-GENERAL-ELECTION,"741,833",Macomb,township,,26099,Proposal 1 Millage Proposal for Parks and Recreation,"be increased by one mill, 1996 to 2001",property_tax,parks_culture,unknown,1,6394,5819,,passed,,,,
+Macomb,1996-11-05,1996-11-05-GENERAL-ELECTION,"753,837",Ray,township,,26099,Proposal 1 Public Utility Franchise,,other,other,unknown,,855,475,,passed,,,,
+Macomb,1996-11-05,1996-11-05-GENERAL-ELECTION,"754,838",Ray,township,,26099,"Proposal 2 Millage Increase for Fire Extinguishing Apparatus, Equipment and Housing","from one quarter mill to one mill, 1996 to 2000",property_tax,public_safety,new,0.75,916,490,,passed,,,,

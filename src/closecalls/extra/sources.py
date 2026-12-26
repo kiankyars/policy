@@ -50,6 +50,9 @@ LAST = {                                            # read after the results of 
     "last_portland": (1, "Oregon, Portland's tax commission"),
     "last_wisconsin": (1, "Wisconsin, counties"),
     "last_ohio": (1, "Ohio, Morrow County"),
+    "last_short_names": (1, "Missouri, Cole, Christian and St. Francois counties, and Kansas, Douglas County"),
+    "last_minnesota": (1, "Minnesota, counties and cities"),
+    "last_nh_schools": (1, "New Hampshire, more school districts"),
 }
 STUDY = {
     "ar_sos": "Arkansas, secretary of state", "ca_ceda": "California, elections data archive", "co_clarity": "Colorado, counties and associations",

@@ -329,50 +329,56 @@ The headlines of the page and the README were written after the results were vis
 
 ### Found while the extra sources were read
 
-On 25 and 26 December 2026, about 15,600 votes of the study were held against a second record, made by someone else. The results were known by then, so no vote was changed.
+On 25 and 26 December 2026, about 16,100 votes of the study were held against a second record, made by someone else. The results were known by then, so no vote was changed.
 [`extra_sources.md`](extra_sources.md) computes the main number again with the second records in place. Counts from lists that may not be passed on are not repeated here.
 
 - **Twenty-three wrong winners.** For four votes in Connecticut (the sewer question of Mansfield in 2011 and the three of East Hartford) the rule and the numbers show that they failed, but no paper says so.
-  - *A rule that we had missed, seven votes in Connecticut.* Mansfield's charter asks for yes votes from 15% of all registered voters. So two bond votes of 3 November 2009 and two of 8 November 2011 failed, though most
+  - *A rule that we had missed, seven votes in Connecticut.* For bonds above 1% of the town's yearly budget, Mansfield's charter asks for yes votes from 15% of all registered voters. So two bond votes of 3 November 2009 and two of 8 November 2011 failed, though most
     voters said yes. East Hartford's charter asked until 2022 that a fifth of the registered voters take part. On 3 November 2015 fewer did, so its three questions failed.
   - *Only a part of the votes, seven.* The list has one county where the place lies in two or three. Waelder schools, Texas, twice (6 May 2023): 146 to 59 and 139 to 62 in the list, really 155 to 185 and 149 to 187
-    ([Gonzales Inquirer](https://gonzalesinquirer.com/stories/waelder-isd-voters-reject-bond-measures-for-third-time,62794)). Baytown, Texas, a golf course bond (3 November 2015): 1,602 to 1,550 in one county,
+    ([Gonzales Inquirer](https://gonzalesinquirer.com/stories/waelder-isd-voters-reject-bond-measures-for-third-time,62794)). Baytown, Texas, a golf course bond (3 November 2015): 1,602 to 1,550 in one county, 1,764 to 1,819 in both,
     ["Failed"](https://www.baytown.org/DocumentCenter/View/20469/City-of-Baytown-Election-History-2026-PDF) in the city's register. Four in Ohio: Logan Elm schools (5 November 2013) passed in the list and lost by
-    [1,742 to 1,992](https://www.logandaily.com/news/logan-elm-construction-levy-fails/article_f26cfad7-c998-5813-b356-bcf494a9a807.html) in both counties. Riverdale schools (7 November 2023) passed in the list and lost by six votes in all three counties, as a web search quotes a local TV station.
+    [1,742 to 1,992](https://www.logandaily.com/news/logan-elm-construction-levy-fails/article_f26cfad7-c998-5813-b356-bcf494a9a807.html) in both counties. Riverdale schools (7 November 2023) passed in the list and lost by six votes when its three counties are counted together, as a web search quotes a local TV station.
     Licking Heights schools (7 May 2013) lost in the list, which lacks the other county's 1,110 to 495. The board [charged the levy](https://www.lhschools.org/Downloads/January%2017,%202017%20Regular%20Meeting%20Minutes.pdf). Alexander schools (7 May 2019) lost in the list and
     [passed by one vote](https://www.bricker.com/compliance-connections/One-vote-claims-victory-for-Athens-County-school-district) after the recount.
   - *Yes and no exchanged, five, all in Ohio.* Genoa schools (4 November 2014) lost by 1,365 to 1,671. Cloverleaf schools (5 November 2013) lost by 2,606 to 3,244. The income tax of the Pleasant schools and a levy of the River Valley schools, both in Marion County
-    (4 May 2010), [both failed](https://www.mariononline.com/news/2010/05/pleasant-rv-school-levies-fail-pleasant-fire-passes/). A levy of the Clyde-Green Springs schools (2 August 2011) was defeated, as a web search quotes the TV station WTOL. The district asked for it again three months later.
+    (4 May 2010), [both failed](https://www.mariononline.com/news/2010/05/pleasant-rv-school-levies-fail-pleasant-fire-passes/). A levy of the Clyde-Green Springs schools (2 August 2011) was defeated too: after a vote in May 2013 the newspaper The Courier (Findlay) wrote of the fifth defeat in a row, as a web search quotes it.
+    The district had asked again three months after the vote. We found no final count.
     All five passed in the list.
   - *The count of election night, four.* Amity schools, Oregon (17 May 2022), lost in the list and won by 781 to 757 in the end. Three in Ohio: Huber Heights schools (6 May 2025) passed in the list, lost by three votes in the end, and
     [a recount confirmed it](https://www.whio.com/news/local/local-school-levy-fails-by-3-votes-after-recount/WGAW2KFUZ5E2BKSL5ETMBASQBU/). Buckeye Valley schools (3 November 2015) lost in the list, had a tie of 3,312 to 3,312 in the official count, and passed by
     [3,312 to 3,310 after the recount](https://www.bricker.com/insights/publications/Buckeye-Valley-School-District-bond-issue-passes-after-recount). The income tax of the Ridgedale schools (17 March 2020) lost in the list and passed by 538 to 536
     in the official count, as a web search quotes the radio station [WMRN](https://wmrn.iheart.com/content/2020-05-18-ridgedale-levy-passes-recount-ordered-next-week/). The state charges the tax since January 2021.
-- **Two that we could not settle.** Two more votes of Mansfield, Connecticut (8 November 2005). They failed if the rule on registered voters held then, which is likely. Four others were open at first and turned out as the study has them: Clovis schools and a service area in Marin County,
+- **Seven that we could not settle.** Two are votes of Mansfield, Connecticut (8 November 2005). They failed if the rule on registered voters held then, which is likely. Five are bonds in Texas that do not fit the state's table of debts. Commerce and the Sweetwater schools (7 May 2016),
+  the Sabine Pass schools (7 November 2017) and Haltom City (3 November 2020) said yes in the list, but no such bond was sold in the next two years. Ivanhoe (5 May 2018) said no, and yet such a bond seems to have been sold. A town need not sell a bond that has passed, so most of the five are probably right.
+  Four others were open at first and turned out as the study has them: Clovis schools and a service area in Marin County,
   California (both 2001), the Central Point schools, Oregon (1998), and a sales tax of Cedaredge, Colorado (2015).
 - **Early counts.** The school boards associations of Ohio and Oregon often print the count of election night. In about half of their votes the share of yes votes differs from the official one by more than
   0.1 points, and in one of twenty by more than one point. California's archive has such counts too, for example for Sonoma County in November 2014.
-- **One county missing.** Michigan's treasury, the Texas Bond Review Board and the two associations sometimes have the votes of one county only. In Michigan ten of the 60 school votes in two or more counties lack part of the votes that the counties' own reports have, always with the same winner.
-  35 more lack a county, too, and nobody has the whole count of most of them. In Texas it is so for Northwest schools (1 May 2021, four questions), Friendswood (2013) and Austin (2012, seven questions). In
+- **One county missing.** Michigan's treasury, the Texas Bond Review Board and the two associations sometimes have the votes of one county only. In Michigan we know of 54 school votes that lack a county. The winner is the same wherever the whole count is known,
+  but for 25 of them we have not found it. About ten more lack votes of their own county: Harper Creek schools (7 May 2024) have 470 to 805 in the list and 885 to 1,325 in the county's table, Algonac schools (8 November 2016) 937 to 970 and 3,334 to 3,935. In Texas it is so for Northwest schools (1 May 2021, four questions), Friendswood (2013) and Austin (2012, seven questions). In
   Ohio we know of more than 20 such votes.
 - **Counts of another question, or with a slip,** all with the same winner:
-  - LandVote: Fremont Township, Illinois (2002), DuPage County, Illinois (2022), Verona, New Jersey (2019), Brevard County, Florida (2022), Laguna Beach, California (1990), West Jordan and Draper, Utah (2004).
+  - LandVote: Fremont Township, Illinois (2002), Glen Ellyn Park District, Illinois (2022), Verona and Tinton Falls, New Jersey (2019 and 2005), North Whitehall, Pennsylvania (2026), Rye, New Hampshire (2014),
+    Brevard County, Florida (2022), St. Lucie County and Pasco County, Florida (2002 and March 2004, by 70 and 15 votes), Laguna Beach, California (1990), and West Jordan, Utah (2004). The count for Draper, Utah (2004), lacks its few voters in a second county.
   - California: Patterson (2004), West Sonoma schools (2010) and Amador County (2012).
-  - Texas: Elgin schools (2 November 2021: 1,466 to 808, not 1,143 to 1,118).
+  - Texas: Elgin schools (2 November 2021: 1,466 to 808, not 1,143 to 1,118), El Paso (6 November 2012: 109,256 to 36,013, not 59,548 to 22,563) and San Antonio (12 May 2007: 48,057 to 22,025, not 19,477 to 8,501).
   - Ohio: Tecumseh schools (2013: about 1,000 yes votes are missing, so a close loss looks like a clear one), Ayersville schools (2021: two questions exchanged), Van Buren schools (2020), and Richmond Township (2011: the no votes and the total stand in place of yes and no).
   - Oregon: Gervais schools (May 2022), Gladstone (May 2025) and Cascade schools (May 2026, the count of another question).
-  - Michigan: Galesburg-Augusta schools (2021: 1,176 to 594 in the list, 1,176 to 1,032 in the county's report, so 3 points from the line and not 16).
-  - Elsewhere: the two questions of Berkeley County, South Carolina (2014), which are exchanged, three votes of Bethlehem and Newburgh, New York, by a few ballots, and two votes of the Elkhorn schools, Wisconsin (2023 and 2024).
+  - Michigan: Galesburg-Augusta schools (2021: 1,176 to 594 in the list, 1,176 to 1,032 in the county's report, so 3 points from the line and not 16). Three votes of the Port Huron and Marysville schools (2016 and 2024) are off by at most ten votes.
+  - Elsewhere: the two questions of Berkeley County, South Carolina (2014), which are exchanged, three votes of Bethlehem and Newburgh, New York, by 1 to 93 ballots, and five votes in Wisconsin:
+    two of the Elkhorn schools (2023 and 2024), one of the North Lakeland schools (2 April 2024, without the 109 no votes of one town), Shorewood schools (4 April 2023: 4,540 to 1,804, not 2,620 to 924) and Whitnall schools (5 November 2024: 7,160 to 3,944, not 7,160 to 3,844).
 - **Amounts.** Mansfield, Connecticut (2006): $200,000, not $2,000,000. New London, Connecticut (2014): $1,100,000, not $11,000,000. Morrow schools, Oregon (2025): the bond was $204.4 million, the list has only the part that the state would add.
-- **Labels and days.** Sarasota's school tax of 2018 is labeled a renewal, though it was new. Of 856 votes that stand in both lists of Ohio, the school boards association calls 15 new that the state calls renewals, and 9 the other way round. The study uses the state's label for all of them. But 2,669 votes stand in the
+- **Labels and days.** The bonds of Sarasota County, Florida, for the Legacy Trail (6 November 2018) are labeled a renewal, though they were new. Of 856 votes that stand in both lists of Ohio, the school boards association calls 15 new that the state calls renewals, and 9 the other way round. The study uses the state's label for all of them. But 2,669 votes stand in the
   association's list only, and a few in a hundred of these may have a wrong label too. 85 income taxes of Ohio's schools passed as "new" where the district already had such a tax, and after 30 of these votes the rate did not rise: they only kept an old tax. Nobody can say this for votes that lost, so the labels stay.
-  An income tax of the village of Genoa, Ohio (2005), counts as new and only moved the money of an old one. 61 school levies in Ohio that renew an old tax and lower it at the same time are not marked as lower. They enter only where renewals are kept in.
-  45 votes in Oregon's list stand one day late, one of 2011 stands on a Monday, and a vote of Stookey Township, Illinois (2004), stands on 1 June and was on 16 March.
+  An income tax of the village of Genoa, Ohio (2005), counts as new and only moved the money of an old one. At least 45 levies in Ohio, 20 of them of townships, renew an old tax and lower it at the same time and are not marked as lower. They enter only where renewals are kept in.
+  45 votes in Oregon's list stand one day late, one of 2011 stands on a Monday, and a vote of Stookey Township, Illinois (2004), stands on 1 June and was on 16 March. The bond vote of Mascoutah, Illinois, stands on 2 April 2001 and was a day later. One of the Gillett schools, Wisconsin, stands on 9 November 2022 and was a day earlier.
+  A park tax of Port St. Lucie, Florida (July 1995), was a vote that did not bind the city. For a question on liquor in Minneapolis (6 November 2018) the list asks for 51%, and the city's page says 55%. It had 72%.
 - **Votes given to another place of the same name.** Smithfield, a former village in Ohio (five questions), and LaMoure and Willow, two cities in North Dakota (four), were linked to townships. None of the nine has a home
-  value on file and none came within five points, so no number changes. The bond vote of Mascoutah, Illinois (2001), was held by the city and is linked to the township. One vote of 1998 under "Monroe" in Oregon probably belongs to Molalla River schools.
+  value on file and none came within five points, so no number changes. The bond vote of Mascoutah was held by the city and is linked to the township.
 - **A win that had no effect.** Barling, Arkansas, voted 1,082 to 546 on 6 November 2012 to allow alcohol, and a court [threw the vote out](https://talkbusiness.net/2014/02/barling-board-seeks-support-to-change-arkansas-liquor-law/). The list has it as passed. It was far from the line.
 
-The files in [`data/extra/second_source/`](../data/extra/second_source/) name every difference in lists that we may share, and who was right where that could be found out.
+The files in [`data/extra/second_source/`](../data/extra/second_source/) name most differences in lists that we may share, and who was right where that could be found out. Votes that were looked up one by one have no note there.
 
 ## Changes to published files that leave every number alone, or nearly
 

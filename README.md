@@ -99,10 +99,10 @@ pupils per teacher, where 12.5 is usual.
 
 ## What the extra sources say
 
-So far we have found 530 sources of local votes and other public data. The study used 88 of them. Afterwards we went through all the others. [This
-table](docs/all_sources.md) says for each one what became of it: 76 more are used below, and 46 helped to check votes or labels. 155 are open but not
+So far we have found 536 sources of local votes and other public data. The study used 94 of them. Afterwards we went through all the others. [This
+table](docs/all_sources.md) says for each one what became of it: 73 more are used below, and 49 helped to check votes or labels. 156 are open but not
 used, nearly all because they hold nothing that this study needs. 105 are closed to programs, 39 need a person who signs up, pays or asks for
-permission, and 21 are gone.
+permission, and 20 are gone.
 
 What to compute, and what decides, was [written down first](docs/extra_sources_plan.md). The study's own results were known by then, and they are
 unchanged. The main tables are in [`docs/extra_sources.md`](docs/extra_sources.md), and all of them in
@@ -147,12 +147,13 @@ spread between the districts of a state (−0.22 to −0.04). [Biasi, Lafortune 
 We had not expected this, and it is not firm. It comes from small districts, and counted by pupils, as in their study, it is −0.03 (−0.13 to +0.05).
 New passing marks in the states' tests do not explain it. Five to eight years after the vote there is no clear change (−0.02, −0.21 to +0.14).
 
-**Are the study's own lists right?** Mostly. For 15,625 of its votes we found a second record, made by someone else. The winner is the same in all but
-87, and of these the study was wrong in 19. (For 9,337 of them the record came from a source that had already helped to mend our lists, so it could
-hardly show a mistake. Two of the 19 are among these.) We also looked up 268 close votes one by one, found out who had won in 162 of them, and the
-study was wrong in six. Counting each once, 23 votes are now known to name the wrong winner. Seven of them lie in Connecticut, in two towns whose
-charters ask for more than a majority. Slips are most likely right at the line, where one missing county or an early count is enough. The votes stay
-as they were, and [every wrong winner is listed](docs/deviations.md). With the second records put in, the main number moves by less than 0.1 points.
+**Are the study's own lists right?** Mostly. For 16,113 of its votes we found a second record, made by someone else. The winner is the same in all but
+138, and of these the study was wrong in 20. (8,729 of the records had already helped to mend our lists, so they could hardly show a mistake. 1,667
+are books of a state on taxes and debts. They show whether a tax came or a bond was sold, and a bond that has passed may be sold late or never.) We
+also looked up 268 close votes one by one, found out who had won in 162 of them, and the study was wrong in six. Counting each once, 23 votes are now
+known to name the wrong winner. Seven of them lie in Connecticut, in two towns whose charters ask for more than a majority. Slips are most likely
+right at the line, where one missing county or an early count is enough. The votes stay as they were, and [every wrong winner is
+listed](docs/deviations.md). With the second records put in, the main number moves by less than 0.1 points.
 
 **Police, alcohol, incomes and jobs.** After narrow votes on money for police we see no clear change in the number of officers (+1%, −7% to +8%), but
 this number failed one of our own tests and counts for nothing. Violent crimes come out 20% higher (5% to 43%). We do not read that as an effect

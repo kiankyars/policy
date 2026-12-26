@@ -1,0 +1,65 @@
+gov_name,approved,kind,amount,seen_in,first,last,words
+Portland,1998-11,bond,53825000,detail,2011-12,2017-18,Emergency Facilities
+Troutdale,1998-11,bond,16000000,detail,2011-12,2019-20,Sewer Plant/Property Acquisition
+Centennial SD 28J,2000-11,bond,31000000,detail,2011-12,2019-20,School Repairs/Imp.
+David Douglas SD 40,2000-11,bond,39900000,detail,2011-12,2015-16,School Facilities & Equipment
+Gresham-Barlow SD 10J,2000-11,bond,40200000,detail,2011-12,2019-20,School Repairs/Imp.
+Portland Community College,2000-11,bond,144000000,detail,2011-12,2015-16,Refunding Bonds Series 2005
+Reynolds SD 7,2000-11,bond,45000000,detail,2011-12,2019-20,School Facilities
+Metro,2006-11,bond,227400000,detail,2011-12,2021-22,Natural Areas Acquisition
+Metro,2008-11,bond,125000000,detail,2011-12,2021-22,Zoo Infrastructure
+Portland,2008-11,levy,0.4026,detail,2012-13,2015-16,Children's Investment
+Portland Community College,2008-11,bond,374000000,detail,2011-12,2021-22,Education Facilities
+Riverdale RFPD 11J,2008-11,levy,0.43,detail,2012-13,2015-16,Operations
+Riverdale SD 51J,2008-11,bond,21500000,detail,2011-12,2019-20,Grade School
+Lusted Water District,2009-05,bond,900000,detail,2011-12,2021-22,Water Tank Replacement
+Sauvie Island RFPD 30,2010-05,levy,0.46,detail,2012-13,2015-16,Operations
+Multnomah County,2010-11,levy,0.05,detail,2012-13,2015-16,Historical Society Operations
+Portland,2010-11,bond,72400000,detail,2011-12,2021-22,Public Safety Infrastructure
+Riverdale SD 51J,2010-11,levy,1.07,detail,2012-13,2015-16,Operations
+Troutdale,2010-11,bond,7540000,detail,2011-12,2021-22,Police Facility
+Parkrose SD 3,2011-05,bond,63000000,detail,2011-12,2021-22,New Middle & School Upgrades
+Portland SD 1J,2011-05,levy,1.99,detail,2012-13,2015-16,Operations
+Alto Park Water District,2011-11,levy,0.60,detail,2012-13,2016-17,Operations
+David Douglas SD 40,2012-05,bond,49500000,detail,2012-13,2021-22,Building Maint. & Repair
+Multnomah County,2012-05,levy,0.89,detail,2012-13,2015-16,Library Operations
+Portland SD 1J,2012-11,bond,482000000,detail,2013-14,2021-22,School Improvement Bonds
+Metro,2013-05,levy,0.096,detail,2013-14,2017-18,Parks and Natural Areas
+Portland,2013-05,levy,0.4026,detail,2013-14,2017-18,Children's Investment
+Riverdale RFPD 11J,2013-11,levy,0.50,detail,2014-15,2018-19,Operations
+Portland,2014-11,bond,68000000,detail,2016-17,2021-22,Parks Improvement
+Portland SD 1J,2014-11,levy,1.99,detail,2015-16,2019-20,Operations (the report says Nov. 2015)
+Sauvie Island RFPD 30,2014-11,levy,0.35,detail,2015-16,2019-20,Operations
+Reynolds SD 7,2015-05,bond,125000000,detail,2016-17,2021-22,School Facilities Bond
+Riverdale SD 51J,2015-11,levy,1.37,detail,2016-17,2020-21,Operations
+Multnomah County,2016-05,levy,0.05,detail,2016-17,2020-21,Historical Society Operations
+Gresham-Barlow SD 10J,2016-11,bond,291200000,detail,2020-21,2021-22,School Repairs/Imp
+Metro,2016-11,levy,0.096,detail,2018-19,2021-22,Parks and Natural Areas
+Portland,2016-11,bond,258400000,detail,2017-18,2021-22,Affordable Housing
+Portland SD 1J,2017-05,bond,790000000,detail,2017-18,2021-22,School Improvement Bonds
+Alto Park Water District,2017-11,levy,0.60,detail,2018-19,2021-22,Operations
+Portland Community College,2017-11,bond,185000000,detail,2018-19,2021-22,Education Facilities
+Portland,2018-05,levy,0.4026,detail,2018-19,2021-22,Children's Investment
+Metro,2018-11,bond,652800000,detail,2019-20,2021-22,Affordable Housing
+Riverdale RFPD 11J,2018-11,levy,0.50,detail,2019-20,2021-22,Operations
+Metro,2019-11,bond,475000000,detail,2020-21,2021-22,Natural Areas
+Portland SD 1J,2019-11,levy,1.99,detail,2020-21,2021-22,Operations
+Sauvie Island RFPD 30,2019-11,levy,0.35,detail,2020-21,2021-22,Operations
+Centennial SD 28J,2020-05,bond,,register,2025-26,2025-26,"Facilities Impvt Bond, series of September 2020"
+Corbett SD 39,2020-11,bond,4000000,detail,2021-22,2021-22,School Repairs/Imp
+Multnomah County,2020-11,bond,387000000,detail,2021-22,2021-22,Library Facilities (two series)
+Portland,2020-11,levy,0.80,detail,2021-22,2021-22,Parks Maint and Ops
+Portland SD 1J,2020-11,bond,1208000000,detail,2021-22,2021-22,School Improvement Bonds
+Riverdale SD 51J,2020-11,levy,1.37,detail,2021-22,2021-22,Operations
+Multnomah County,2021-05,levy,0.05,detail,2021-22,2021-22,Historical Society Operations
+Alto Park Water District,2022-11,levy,0.60,charged,2023-24,2023-24,General Operations (the levy before it ended in 2022-23)
+Corbett Fire District 14,2022-11,bond,,register,2025-26,2025-26,"General obligation bonds, series of June 2023"
+David Douglas SD 40,2022-11,bond,,register,2025-26,2025-26,"General obligation bonds, series of March 2023"
+Metro,2022-11,levy,0.096,charged,2023-24,2025-26,Parks & Natural Areas (the levy before it ended in 2022-23)
+Portland Community College,2022-11,bond,,register,2025-26,2025-26,"Capital Expenditures, series of March 2023"
+Portland,2023-05,levy,0.4026,charged,2024-25,2025-26,"Parks & Children's Programs, $1.2026 for both (the levy before it ended in 2023-24)"
+Riverdale RFPD 11J,2023-11,levy,0.50,charged,2024-25,2025-26,General Operations (the levy before it ended in 2023-24)
+Gresham,2024-05,levy,1.35,charged,2024-25,2025-26,Public Safety
+Metro,2024-05,bond,,register,2025-26,2025-26,"OR Zoo Infrastructure, series of April 2025"
+Portland SD 1J,2024-05,levy,1.99,charged,2025-26,2025-26,General Operations (the levy before it ended in 2024-25)
+Urban Flood Safety and Water Quality District,2024-05,bond,,register,2025-26,2025-26,"General Obligation Bond, bank borrowing of September 2024"
