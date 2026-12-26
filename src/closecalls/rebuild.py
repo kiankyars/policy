@@ -25,7 +25,7 @@ OUTCOMES = ["home_values", "permits_population", "schools", "ma_finance", "local
             "local_finance_pa", "baseline", "crashes"]        # the later ones read what the earlier ones wrote
 
 EXTRA = sorted(f.stem for f in (HERE / "extra").glob("*.py") if 'if __name__ == "__main__":' in f.read_text() and "save_extra(" in f.read_text())
-EXTRA_TABLES = ["test_scores", "police", "zip_outcomes", "tx_crashes", "rules_lists_a", "rules_lists_b"]
+EXTRA_TABLES = ["test_scores", "police", "zip_outcomes", "tx_crashes", "rules_lists_a", "rules_lists_b", "west_records"]
 
 REAL = "--unblind"
 RESULTS = [("analysis", REAL), ("method_test", REAL), ("explore", REAL), ("after_a_loss", REAL), ("look_alike_schools", REAL), ("added", REAL),

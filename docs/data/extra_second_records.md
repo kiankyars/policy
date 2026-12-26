@@ -21,9 +21,17 @@
 - `la_sos_parish_records.csv`: Louisiana's votes beside the pages of parish clerks, minutes of parish governments and news. Most come from Acadia Parish.
 - `nj_counties_school_boards_association.csv`: the new list of New Jersey's counties beside the results that the state's School Boards Association lists. The association's own site turns programs away, so these results come from what a search engine shows of it.
 
+**Files made by a program of their own.** Some second records are published as lists, but not in our format. `src/closecalls/extra/west_records.py` reads them. It pairs the votes by place, day and the letter of the question.
+
+- `ca_ceda_vs_debtwatch_all.csv`: California's tax and bond votes beside every line of the State Treasurer's [DebtWatch](https://debtwatch.treasurer.ca.gov/) file since 1995. That file has the share of yes votes and no counts. The study had already used it to correct its own list, so the two are not fully independent.
+- `ca_ceda_vs_sonoma_county.csv`: California's votes in Sonoma County beside the [county's own database](https://electionstats.sonomacounty.ca.gov/), 2009 to 2024.
+- `wa_sos_vs_king_county.csv`: Washington's votes in King County (Seattle) beside the [county's results by precinct](https://data.kingcounty.gov/), November elections of 2016 and of 2018 to 2025. Where a place reaches into another county, that file has only the part in King County.
+- Two files are not in this repository, because Colorado's list may not be passed on. One has Boulder County's official results of November 2013 and November 2021. The other has the Colorado Municipal League's lists of taxes and debts that passed or failed, without counts. There a vote is paired only where the league's mark can belong to no other question.
+
 **Who was right.** The files named `*_traced.csv` cover pairs that differ. For each one an agent looked at both originals, or at a third source, and wrote down who was right and how this is known. `study right` and `second right` speak for themselves, `cannot tell` means that no better source was found, and `both right` that the two rows are different questions or different counts of the same one.
 
 **What to watch.**
 
+- A county's record has only its own part of a vote that was held in several counties. The shares then differ although both records are right.
 - Two lists can share a source. The school boards associations of Ohio and Oregon asked districts and counties on election night, so their counts are often early ones. The winner is what matters most.
 - The study's own rows were not changed. They were fixed before any result was seen. Where a second record shows that a row is wrong, the row stays as it is and the main number is computed once more with the second record in its place.

@@ -1,6 +1,6 @@
 state,name,list,status,printed,adopted,date,date_kind,full,ended,why
 AR,Ward,rm_min,adopted,2025-11-18,1,,none,1,,the code before this one had no parking rules either
-CA,Emeryville,rm_min,adopted,2019-07-19,1,2020-05-21,own date,1,,"in July 2019 it was only talked about; the city code has the rule since 21 May 2020 (Ordinance 20-005)"
+CA,Emeryville,rm_min,adopted,2019-07-19,1,,none,1,,"in July 2019 it was only talked about, and we found the true day only on a site whose terms keep programs out"
 FL,Miami,reduce_min,repealed,,1,,none,0,2022,taken back in part
 FL,Winter Haven,rm_min,adopted,2000-01-01,1,2000-07-01,year only,0,,"the list prints 1 January, its text names only the year"
 GA,Chattahoochee Hills,rm_min,adopted,2021-10-05,1,,none,1,,"the text says since at least 2014, the day printed is that of a new code"
@@ -19,7 +19,7 @@ NC,Gastonia,rm_min,adopted,2021-08-18,1,2021-05-18,own date,1,,"passed on 18 May
 NC,Mount Airy,rm_min,repealed,2022-12-02,1,2022-12-02,own date,0,2025,taken back in part
 NH,Dover,rm_min,adopted,2020-01-14,1,2015-11-17,own date,1,,"changed on 17 November 2015; the city's rules of 2018 print no minimum any more"
 NM,Ruidoso,rm_min,repealed,2025-01-14,1,,none,0,2025,the day printed is that of its end
-NY,Hudson,rm_min,adopted,2019-02-01,1,2019-06-18,own date,1,,"the city code names Local Law 2 of 18 June 2019"
+NY,Hudson,rm_min,adopted,2019-02-01,1,2019-06-18,own date,1,,"the zoning tracker has 18 June 2019"
 NY,Kingston,rm_min,adopted,2023-08-02,1,2023-08-02,own date,0,,not in special districts
 OH,Portsmouth,rm_min,adopted,2023-03-15,1,2022-12-12,own date,1,,"passed on 12 December 2022 (Ordinance 2022-110)"
 OK,Yukon,rm_min,repealed,,1,,none,0,2017,"given up after two years, in July 2017"

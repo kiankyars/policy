@@ -21,6 +21,8 @@ from ..geo import RAW
 DIR = RAW / "extra"
 AGENT = "natural-experiments-research/0.1"
 NAMES = ("*", "claude-user")
+# Sites whose terms keep programs out, though their robots files do not say so. We found this out by reading the terms.
+TERMS = ("ecode360.com", "codepublishing.com", "municipal.codes", "scribd.com", "ballotready.org", "minnesota.publicradio.org", "patch.com", "news.yahoo.com")
 SHUT = "*" * 1000                                 # "do not give this to an AI" (Content-Signal: ai-input=no) outweighs any "Allow: /" beside it
 PAUSE = 2.0                                       # seconds between two requests to one host, unless its rules ask for more
 
@@ -87,6 +89,8 @@ def rules(host: str) -> tuple[list, str]:
 def allowed(url: str) -> tuple[bool, float, str]:
     """(may we?, seconds between requests, why)"""
     u = urlsplit(url)
+    if any(f".{u.netloc}".endswith(f".{name}") for name in TERMS):
+        return False, PAUSE, f"the terms of {u.netloc} keep programs out"
     groups, state = rules(u.netloc)
     if state.startswith("no answer"):
         return False, PAUSE, f"the rules of {u.netloc} could not be read: {state}"

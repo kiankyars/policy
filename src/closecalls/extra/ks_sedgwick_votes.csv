@@ -1,0 +1,141 @@
+date,title,gov_name,gov_type,district_kind,mechanism,purpose,new_or_renewal,amount,more_yes,more_no,left_out
+2000-08-01,CITY OF DERBY,,,,,,,,,,the county's file does not say what was asked
+2000-11-07,"GREELEY TOWNSHIP ""THE RIFLEMAN""",,,,,,,,,,the county's file does not say what was asked
+2000-11-07,CITY OF PARK CITY ESTABLISH STAGGERED FOUR YEAR TERMS,Park City,municipality,,governance,general,unknown,,,,
+2000-11-07,UNIFIED SCHOOL DISTRICT #264 BONDS FOR NEW HIGH SCHOOL,,,,,,,,,,only this county's part of the vote
+2000-11-07,UNIFIED SCHOOL DISTRICT #266 BONDS FOR NEW MIDDLE SCHOOL,Maize USD 266,school_district,,bond,schools,new,,,,
+2000-11-07,RETIREMENT & PENSION PLANS TO BE BANKING INSTITUTION STO,,,,,,,,,,a change of the state constitution
+2000-11-07,SEPARATE CLASSIFICATION & TAXATION OF AIRCRAFT & WATERCR,,,,,,,,,,a change of the state constitution
+2001-04-03,UNIFIED SCHOOL DISTRICT #268 SCHOOL IMPROVEMENTS BONDS,,,,,,,,,,only this county's part of the vote
+2001-04-03,UNIFIED SCHOOL DISTRICT #260 OPERATION OF A HISTORICAL M,Derby USD 260,school_district,,property_tax,schools,new,1,,,
+2001-04-03,UNIFIED SCHOOL DISTRICT #312 LOCAL OPTION BUDGET,,,,,,,,,,only this county's part of the vote
+2002-08-06,SHERMAN-ANDALE LIBRARY DISTRICT,Sherman-Andale Library District,special_district,library,governance,parks_culture,unknown,,,,
+2002-11-05,DERBY AQUATIC PARK,,,,,,,,,,the county's file does not say whether a tax or a bond was asked for
+2002-11-05,USD 264 PROPOSITION 1 BONDS FOR A NEW HIGH SCHOOL,,,,,,,,,,only this county's part of the vote
+2002-11-05,USD 264 PROPOSITION 2 BONDS FOR A FINE ARTS AUDITORIUM,,,,,,,,,,only this county's part of the vote
+2002-11-05,USD 264 PROPOSITION 3 BONDS FOR A PRACTICE GYMNASIUM,,,,,,,,,,only this county's part of the vote
+2003-02-25,CITY OF PARK CITY MILL INCREASE FOR BALL FIELD LIGHTING,Park City,municipality,,property_tax,parks_culture,new,,,,
+2003-04-01,RESOLUTION NO. 2003-01 RENOVATE SUMNER COUNTY BUILDINGS,,,,,,,,,,only this county's part of the vote
+2003-04-01,USD #440 BONDS FOR BUILDING IMPROVEMENTS,,,,,,,,,,only this county's part of the vote
+2004-11-02,1% SALES TAX FOR NEW ARENA & COLISEUM IMPROVEMENTS,Sedgwick County,county,,sales_tax,parks_culture,new,1,,,
+2004-11-02,CITY OF VALLEY CENTER PACKAGED LIQUOR,Valley Center,municipality,,alcohol,other,unknown,,,,
+2004-11-02,EAGLE TOWNSHIP ROAD MAINTENANCE,,,,,,,,,,the county's file does not say whether a tax was asked for
+2004-11-02,CITY OF BENTLEY BONDS FOR PARK IMPROVEMENTS,Bentley,municipality,,bond,parks_culture,new,,,,
+2004-11-02,"USD #206 (REMINGTON)-PROP #1 BONDS FOR SCHOOL ADDITIONS,",,,,,,,,,,only this county's part of the vote
+2004-11-02,USD #206 (REMINGTON)-PROP #2 BONDS FOR NEW HIGH SCHOOL G,,,,,,,,,,only this county's part of the vote
+2006-08-01,City of Bentley Public Bldg Commission,Bentley,municipality,,governance,general,unknown,,,,
+2006-08-01,USD 375 Recreation System USD 375 (CIRCLE),,,,,,,,,,only this county's part of the vote
+2006-11-07,Clearwater - Packaged Liquor,Clearwater,municipality,,alcohol,other,unknown,,,,
+2006-11-07,Clearwater - EMS Funding by Billing,Clearwater,municipality,,other,public_safety,unknown,,,,
+2006-11-07,Clearwater - EMS Monthly Fee,Clearwater,municipality,,other,public_safety,unknown,,,,
+2006-11-07,Haysville - Bonds for New Library,Haysville,municipality,,bond,parks_culture,new,,,,
+2006-11-07,Kechi - Sunday Liquor Sales,Kechi,municipality,,alcohol,other,unknown,,,,
+2006-11-07,Park City - Sunday Liquor Sales,Park City,municipality,,alcohol,other,unknown,,,,
+2006-11-07,USD 265 (Goddard) - Voting Plan Change,Goddard USD 265,school_district,,governance,general,unknown,,,,
+2006-11-07,USD 369 (Burrton) - Voting Plan Change,,,,,,,,,,only this county's part of the vote
+2006-11-07,USD 375 (Circle) - Proposition No. 1,,,,,,,,,,only this county's part of the vote
+2006-11-07,USD 375 (Circle) - Proposition No. 2,,,,,,,,,,only this county's part of the vote
+2007-04-03,City of Mulvane - Retail Liquor Sales,,,,,,,,,,only this county's part of the vote
+2007-04-03,USD 266 (Maize) - Bonds for Improvements,Maize USD 266,school_district,,bond,schools,new,,,,
+2007-04-03,USD 369 (Burrton) - Recreation System,,,,,,,,,,only this county's part of the vote
+2007-04-03,City of Sedgwick - Sunday Liquor Sales,,,,,,,,,,only this county's part of the vote
+2007-08-07,Sedgwick County Proposition #1,Sedgwick County,county,,other,other,unknown,,,,
+2007-08-07,Sedgwick County Proposition #2,Sedgwick County,county,,other,other,unknown,,,,
+2007-09-25,Valley Center Retailers' Sales Tax,Valley Center,municipality,,sales_tax,unknown,new,,,,
+2007-10-16,Derby City-Wide Sales Tax,Derby,municipality,,sales_tax,unknown,renewal,,,,
+2007-11-06,USD 265 (Goddard) Bond Question,Goddard USD 265,school_district,,bond,schools,new,,,,
+2007-11-06,USD 267 (Renwick) Proposition No. 1,,,,,,,,,,only this county's part of the vote
+2007-11-06,USD 267 (Renwick) Proposition No. 2,,,,,,,,,,only this county's part of the vote
+2007-11-06,USD 267 (Renwick) Proposition No. 3,,,,,,,,,,only this county's part of the vote
+2008-03-11,USD 261 (Haysville) LOB Question USD 261-HAYSVILLE,Haysville USD 261,school_district,,levy_limit_override,schools,unknown,,,,
+2008-06-03,USD 262-Valley Center Bond Question,Valley Center USD 262,school_district,,bond,schools,new,,,,
+2008-11-04,Abolish Ohio Township Question,Ohio Township,township,,governance,general,unknown,,,,
+2008-11-04,USD 259 (Wichita) Bond Question,Wichita USD 259,school_district,,bond,schools,new,370000000,,,
+2008-11-04,Bel Aire Sales Tax Question,Bel Aire,municipality,,sales_tax,unknown,new,,,,
+2008-11-04,Park City Sales Tax Question,Park City,municipality,,sales_tax,unknown,new,,,,
+2009-04-07,USD 261-Haysville LOB Question,Haysville USD 261,school_district,,levy_limit_override,schools,unknown,,,,
+2009-10-13,City of Park City Question,,,,,,,,,,the county's file does not say what was asked
+2009-12-08,USD 263 Bond (Mulvane) USD 263-MULVANE,,,,,,,,,,only this county's part of the vote
+2010-11-02,Morton Township,,,,,,,,,,the county's file does not say what was asked
+2011-04-05,USD 267-Renwick LOB Question,,,,,,,,,,only this county's part of the vote
+2012-02-28,Ballot Question WICHITA,,,,,,,,,,the county's file does not say what was asked
+2012-04-03,USD 260 Bond Question USD 260-DERBY,Derby USD 260,school_district,,bond,schools,new,,,,
+2012-05-08,USD 263 Bond Issue USD 263-MULVANE,,,,,,,,,,only this county's part of the vote
+2012-07-10,Viola Special Question Submitted,,,,,,,,,,the county's file does not say what was asked
+2012-08-07,USD 385 Question Submitted USD385-ANDOVER,,,,,,,,,,only this county's part of the vote
+2012-11-06,Wichita Water Flouridation WICHITA MAYOR,Wichita,municipality,,other,health,unknown,,,,
+2012-11-06,Payne,,,,,,,,,,the county's file does not say what was asked
+2012-11-06,VC Quest VALLEY CENTER MAYOR,,,,,,,,,,the county's file does not say what was asked
+2013-04-02,Sumner Co Question Submitted SUMNER COUNTY,,,,,,,,,,only this county's part of the vote
+2013-10-08,Derby Sales Tax Question,Derby,municipality,,sales_tax,unknown,renewal,,,,
+2013-10-08,Colwich Bond Question,Colwich,municipality,,bond,unknown,new,,,,
+2014-04-01,Haysville Question HAYSVILLE,Haysville,municipality,,sales_tax,unknown,new,1,,,
+2014-06-10,USD268 Question USD268-CHENEY,,,,,,,,,,only this county's part of the vote
+2014-06-24,Mulvane Sales Tax MULVANE,,,,,,,,,,only this county's part of the vote
+2014-08-05,City of Goddard Sales Tax,Goddard,municipality,,sales_tax,unknown,unknown,,,,
+2014-11-04,Bel Aire Sales Tax,Bel Aire,municipality,,sales_tax,unknown,new,,,,
+2014-11-04,Wichita Sales Tax,Wichita,municipality,,sales_tax,unknown,new,,,,
+2014-11-04,Valley Center Sales Tax,Valley Center,municipality,,sales_tax,unknown,new,,,,
+2015-03-10,USD 267 Question Submitted USD 267-RENWICK,,,,,,,,,,only this county's part of the vote
+2015-04-07,USD 369 Bond USD 369-BURRTON,,,,,,,,,,only this county's part of the vote
+2015-04-07,Wichita Question,,,,,,,,,,the county's file does not say what was asked
+2015-04-07,Oaklawn Improvement District,,,,,,,,,,the county's file does not say what was asked
+2015-06-09,USD 261 Bond Question USD 261-HAYSVILLE,Haysville USD 261,school_district,,bond,schools,new,59000000,,,
+2015-06-09,USD 263 Question Submitted USD 263-MULVANE,,,,,,,,,,only this county's part of the vote
+2015-06-09,USD 266 Proposition 1 USD 266-MAIZE,Maize USD 266,school_district,,bond,schools,new,,,,
+2015-06-09,USD 266 Proposition 2 USD 266-MAIZE,Maize USD 266,school_district,,bond,schools,new,,,,
+2016-05-05,USD 262 Bond Question USD 262-VALLEY CENTER,Valley Center USD 262,school_district,,bond,schools,new,18000000,,,
+2017-04-25,USD 264 Bond Question USD 264,,,,,,,,,,only this county's part of the vote
+2017-04-25,USD 265 Bond Question USD 265,Goddard USD 265,school_district,,bond,schools,new,52000000,,,
+2017-05-09,USD 385 Proposition 1 0385,,,,,,,,,,only this county's part of the vote
+2017-05-09,USD 385 Proposition 2 0385,,,,,,,,,,only this county's part of the vote
+2017-07-11,MINNEHA TOWNSHIP MINNEHA,,,,,,,,,,the county's file does not say what was asked
+2017-11-07,USD 394 Bond Question USD 394,,,,,,,,,,only this county's part of the vote
+2018-02-20,Proposition No. 1 USD 260,Derby USD 260,school_district,,bond,schools,new,114020000,,,
+2018-02-20,Proposition No. 2 USD 260,Derby USD 260,school_district,,bond,schools,new,,,,
+2018-02-20,Proposition No. 3 USD 260,Derby USD 260,school_district,,bond,schools,new,,,,
+2018-08-07,Eagle Township Question Eagle,,,,,,,,,,the county's file does not say what was asked
+2018-11-06,Rose Hill Historical Society Question USD 394,,,,,,,,,,only this county's part of the vote
+2019-03-05,USD 206 Bond Question USD 206,,,,,,,,,,only this county's part of the vote
+2019-04-02,USD 267 Bond Question USD 267,Renwick USD 267,school_district,,bond,schools,new,28000000,15,49,
+2019-08-27,Proposition No. 1 USD 266,Maize USD 266,school_district,,bond,schools,new,,,,
+2019-08-27,Proposition No. 2 USD 266,Maize USD 266,school_district,,bond,schools,new,,,,
+2019-11-05,Sedgwick City Sales Tax - East Park Project SEDGWICK,,,,,,,,,,only this county's part of the vote
+2019-11-05,Sedgwick City Sales Tax - Streets SEDGWICK,,,,,,,,,,only this county's part of the vote
+2019-11-05,USD 356 Question USD 356,,,,,,,,,,only this county's part of the vote
+2020-11-03,Valley Center Question,,,,,,,,,,the county's file does not say what was asked
+2020-11-03,Proposition No. 1,,,,,,,,,,only this county's part of the vote
+2020-11-03,Proposition No. 2,,,,,,,,,,only this county's part of the vote
+2021-04-20,USD 375 Bond Question,,,,,,,,,,only this county's part of the vote
+2021-11-02,Garden Plain City Tax Question,Garden Plain,municipality,,sales_tax,unknown,new,1,,,
+2021-11-02,Sumner County Retail Tax SUMNER COUNTY,,,,,,,,,,only this county's part of the vote
+2022-01-18,Mulvane City Tax Question,,,,,,,,,,only this county's part of the vote
+2022-08-30,USD 394 Bond Tax Question,,,,,,,,,,only this county's part of the vote
+2022-11-08,USD 259 Question,,,,,,,,,,the county's file does not say what was asked
+2023-02-07,Kechi Tax Question,Kechi,municipality,,sales_tax,unknown,new,1,,,
+2023-08-01,Park City Local Sales Tax,Park City,municipality,,sales_tax,unknown,new,1,,,
+2023-08-29,Clearwater Sales Tax,Clearwater,municipality,,sales_tax,unknown,new,1,,,
+2023-08-29,USD 262 Bond Question,Valley Center USD 262,school_district,,bond,schools,new,,,,
+2023-11-07,Derby Sales Tax,Derby,municipality,,sales_tax,unknown,new,1,,,
+2023-11-07,Haysville Sales Tax,Haysville,municipality,,sales_tax,unknown,renewal,1,,,
+2023-11-07,Mount Hope Sales Tax,Mount Hope,municipality,,sales_tax,unknown,new,1,,,
+2023-11-07,Sedgwick Sales Tax,,,,,,,,,,only this county's part of the vote
+2024-05-07,Haysville Sales Tax,Haysville,municipality,,sales_tax,roads,renewal,1,,,
+2024-05-07,USD 262 School Bond,Valley Center USD 262,school_district,,bond,schools,new,58900000,,,
+2024-08-06,Charter Ordinance No. 25 Bel Aire,Bel Aire,municipality,,governance,general,unknown,,,,
+2024-11-05,Ohio Township Question OHIO,Ohio Township,township,,other,general,unknown,,,,
+2024-11-05,USD 394 Bond USD 394 School Bond,,,,,,,,,,only this county's part of the vote
+2025-02-25,USD 259 Bond Question,Wichita USD 259,school_district,,bond,schools,new,450000000,,,
+2025-04-08,USD 261 Bond,Haysville USD 261,school_district,,bond,schools,new,79725000,,,
+2025-04-08,USD 263 Bond Proposition 1:,,,,,,,,,,only this county's part of the vote
+2025-04-08,USD 263 Bond Proposition 2:,,,,,,,,,,only this county's part of the vote
+2025-05-13,USD 265 Bond Election,Goddard USD 265,school_district,,bond,schools,new,196000000,,,
+2025-08-05,Maize Sales Tax,Maize,municipality,,sales_tax,roads,new,1,,,
+2025-11-04,USD 263 School Bond,,,,,,,,,,only this county's part of the vote
+2025-11-04,Payne Township Special,Payne Township,township,,other,general,unknown,,,,
+2026-03-03,City-Wide Retailers' Sales Tax,Wichita,municipality,,sales_tax,general,new,1,,,
+2026-11-03,Andale Sales Tax,Andale,municipality,,sales_tax,general,new,1,,,
+2026-11-03,Kechi Township Question,Kechi Township,township,,other,general,unknown,,,,
+2026-11-03,USD 259 Proposition No. 1,Wichita USD 259,school_district,,bond,schools,new,407100000,,,
+2026-11-03,USD 259 Proposition No. 2,Wichita USD 259,school_district,,bond,schools,new,207900000,,,
+2026-11-03,Valley Center Sales Tax Question,Valley Center,municipality,,sales_tax,public_safety,new,1,,,

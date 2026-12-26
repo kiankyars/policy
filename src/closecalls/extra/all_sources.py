@@ -6,6 +6,8 @@ The CSV was written by hand from the notes of the agents who tried the sources. 
 """
 from __future__ import annotations
 
+import re
+
 import pandas as pd
 
 from ..geo import ROOT
@@ -17,20 +19,34 @@ MEANS = {"S": "Votes, outcomes or links between places in the study itself.",
          "H": "Read to check other data, to label a question or to trace a pair of towns.",
          "N": "We could read it. The last column says why we left it out.",
          "P": "An account, a key, money, or terms that only a person can accept.",
-         "C": "A robots file, the terms or a check for browsers keep programs out, or the site refuses them. We did not try to get around that.",
+         "C": "A robots file (the rules that a site sets for programs), the terms or a check for browsers keep programs out, or the site refuses them. We did not try to get around that.",
          "G": "Taken offline, or looked for and not found."}
+CARDS = (dict.fromkeys(("cannabis_shops", "casino_refused", "four_day_week"), "extra_rules_a")
+         | dict.fromkeys(("smoke_free", "parking", "zoning_reform", "public_broadband"), "extra_rules_b") | {"oh_web_archive": "extra_oh_more_counties"})
+
+
+def linked(why: str) -> str:
+    """The name of a list or table becomes a link to its card in docs/data. CARDS has the names that share a card."""
+    def card(m: re.Match) -> str:
+        for name in (f"votes_{m[1]}", f"extra_{m[1]}", m[1], CARDS.get(m[1])):
+            if (ROOT / "docs" / "data" / f"{name}.md").exists():
+                return f"[`{m[1]}`](data/{name}.md)"
+        return m[0]
+    return re.sub(r"`(\w+)`", card, why)
 
 
 def page(d: pd.DataFrame) -> str:
     cell = lambda x: str(x).replace("|", "/").strip()
     count = d["fate"].value_counts()
-    out = ["# Every source we tried", "", f"{len(d)} sources, and what became of each. The table was made on 25 December 2026. Links lead to the place where we found a source, or tried to.", "",
+    out = ["# Every source we tried", "", f"{len(d)} sources, and what became of each. The table was made on 26 December 2026. Links lead to the place where we found a source, or tried to. "
+           + linked("Names such as `wa_sos` are our own lists and tables. Each leads to a page that describes it. \"Not shared\" marks a list that we may not pass on. ") +
+           f"{d['name'].duplicated().sum()} sources stand in two rows, because we came across them twice.", "",
            "| What became of it | Sources | What that means |", "|---|--:|---|", *[f"| {name} | {count.get(k, 0)} | {MEANS[k]} |" for k, name in FATES.items()], ""]
     for group, g in d.groupby("group", sort=False):
         out += [f"## {group}", "", "| Source | What it holds | Years | What became of it |", "|---|---|---|---|"]
         for r in g.fillna("").itertuples():
             name = f"[{cell(r.name)}]({r.link})" if r.link else cell(r.name)
-            out.append(f"| {name} | {cell(r.holds)} | {cell(r.years)} | **{FATES[r.fate]}.** {cell(r.why)} |".replace("  ", " "))
+            out.append(f"| {name} | {cell(r.holds)} | {cell(r.years)} | **{FATES[r.fate]}.** {linked(cell(r.why))} |".replace("  ", " "))
         out.append("")
     return "\n".join(out)
 

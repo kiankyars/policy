@@ -15,6 +15,7 @@ LISTS = {                                           # source: (rank, name for th
     "sd_results": (0, "South Dakota, secretary of state"),
     "il_counties": (1, "Illinois, counties"),
     "oh_more_counties": (1, "Ohio, more counties"),
+    "oh_web_archive": (1, "Ohio, counties whose reports a web archive has"),
     "or_counties": (1, "Oregon counties"),
     "mi_counties": (1, "Michigan, counties"),
     "fl_counties": (1, "Florida, counties"),
