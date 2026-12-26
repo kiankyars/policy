@@ -462,11 +462,12 @@ def test_a_pair_starts_from_the_copy_that_the_study_kept():
 def test_votes_that_were_looked_up_one_by_one_are_counted_apart():
     p = pd.DataFrame([("oh_osba-1", False), ("oh_osba-2", True), ("or_osba-1", False)], columns=["vote_id", "same_winner"]).assign(differ=lambda d: ~d["same_winner"], pair="x_looked_up")
     p["source"], p["finding"] = p["vote_id"].str.split("-").str[0], ["second right", "study right", "cannot tell"]
-    asked = pd.DataFrame(dict(source=["oh_osba"] * 4 + ["or_osba"] * 2 + ["landvote"]))
-    t = second_records.looked_up(p, asked).set_index("source")
-    assert t.loc["oh_osba"].tolist() == [4, 2, 1, 1] and t.loc["or_osba"].tolist() == [2, 1, 1, 0] and t.loc["landvote"].tolist() == [1, 0, 0, 0]
-    said = report.looked_up_words(t.reset_index())[0]
-    assert "7 votes of the study" in said and "found it for 3, and the study has the wrong winner in 1 of these" in said and "In 1 more the winner differs too" in said
+    asked = pd.DataFrame(dict(vote_id=["oh_osba-1", "oh_osba-2", "oh_osba-3", "oh_osba-4", "or_osba-1", "or_osba-2", "landvote-1"])).assign(source=lambda d: d["vote_id"].str.split("-").str[0], picked=["nearest"] * 6 + ["several"])
+    t = second_records.looked_up(p, asked).set_index(["picked", "source"])
+    assert t.loc[("nearest", "oh_osba")].tolist() == [4, 2, 1, 1] and t.loc[("nearest", "or_osba")].tolist() == [2, 1, 1, 0] and t.loc[("several", "landvote")].tolist() == [1, 0, 0, 0]
+    near, _, several, *_ = report.looked_up_words(t.reset_index())
+    assert "6 votes of the study" in near and "found it for 3, and the study has the wrong winner in 1 of these" in near and "In 1 more the winner differs too" in near
+    assert "looked up 1 votes" in several and "found it for 0" in several
 
 
 def test_the_second_records_that_are_put_into_the_main_number():

@@ -123,12 +123,15 @@ def second_table(a) -> str:
 
 
 def looked_up_words(t) -> list[str]:
-    """The votes nearest to the line, whose official count was looked for one by one."""
-    asked, found, other, wrong = (int(t[c].sum()) for c in ("asked", "found", "other_winner", "wrong_winner"))
-    each = "; ".join(f"{NAMES.get(r.source, r.source)}: found for {r.found} of {r.asked}, {r.wrong_winner} wrong" for r in t.itertuples())
-    return [f"**The nearest votes.** Right at the line a small slip can name the wrong winner. {asked} votes of the study within half a point of the line were counted only by an association or by LandVote. We looked for the official count "
-            f"of each. We found it for {found}, and the study has the wrong winner in {wrong} of these ({each})."
-            + (f" In {other - wrong} more the winner differs too, and it could not be settled who is right." if other > wrong else "") + " These votes were picked because they are close, so they are not in the numbers above.", ""]
+    """The votes whose official count was looked for one by one: the nearest ones, and close ones in places of several counties."""
+    def found(t):
+        asked, found, other, wrong = (int(t[c].sum()) for c in ("asked", "found", "other_winner", "wrong_winner"))
+        each = "; ".join(f"{NAMES.get(r.source, r.source)}: found for {r.found} of {r.asked}, {r.wrong_winner} wrong" for r in t.itertuples())
+        return asked, (f"We found it for {found}, and the study has the wrong winner in {wrong} of these ({each})." + (f" In {other - wrong} more the winner differs too, and it could not be settled who is right." if other > wrong else ""))
+    near, several = (found(t[t["picked"].eq(x)]) for x in ("nearest", "several"))
+    return [f"**The nearest votes.** Right at the line a small slip can name the wrong winner. {near[0]} votes of the study within half a point of the line were counted only by an association or by LandVote. We looked for the official count of each. {near[1]}", "",
+            f"**Places in several counties.** A list can lack the votes of one county. That can turn a winner farther from the line, too. So we also looked up {several[0]} votes up to three points from the line, in places that reach into a second county. {several[1]}", "",
+            "All of these were picked because they are close, so they are not in the numbers above.", ""]
 
 
 def records_part(read) -> list[str]:

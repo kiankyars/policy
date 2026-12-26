@@ -122,10 +122,12 @@ def by_list(p: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
 
 
 def looked_up(p: pd.DataFrame, asked: pd.DataFrame) -> pd.DataFrame:
-    """The votes nearest to the line whose official count was looked for: how many, for how many it was found, and how many of these have another winner. `p` has the pairs that were found."""
+    """The votes whose official count was looked for one by one: how many, for how many it was found, and how many of these have another winner. `asked` has all
+    of them and says why each was picked (`picked`: "nearest" to the line, or a place in "several" counties). `p` has the pairs that were found."""
     p = p[~p["finding"].str.startswith("both right")].drop_duplicates("vote_id")
-    found = p.groupby("source").agg(found=("vote_id", "size"), other_winner=("differ", "sum"), wrong_winner=("finding", lambda f: int((f.eq("second right") & p.loc[f.index, "differ"]).sum())))
-    return asked.groupby("source").size().rename("asked").to_frame().join(found).fillna(0).astype(int).reset_index()
+    found = asked[["vote_id", "picked", "source"]].merge(p[["vote_id", "differ", "finding"]], on="vote_id").assign(wrong=lambda d: d["differ"] & d["finding"].eq("second right"))
+    found = found.groupby(["picked", "source"]).agg(found=("vote_id", "size"), other_winner=("differ", "sum"), wrong_winner=("wrong", "sum"))
+    return asked.groupby(["picked", "source"]).size().rename("asked").to_frame().join(found).fillna(0).astype(int).reset_index()
 
 
 def differing(p: pd.DataFrame) -> pd.Series:
