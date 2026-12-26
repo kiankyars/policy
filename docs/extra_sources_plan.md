@@ -304,3 +304,8 @@ goes with them is in the same commit.
 - **Seventeen places that once had a public network** and sold it, or are missing from the map for another reason, are on neither side.
 - **Zoning is shown once more without California, Oregon and Washington,** whose own laws opened zoning in all their cities.
 - **What nothing is drawn from:** the smaller parking reforms. For 243 of the 420 with a day, no text backs that day.
+
+**Settled while the new vote lists were read a second time** (1 and 2), before any of them was set beside an outcome.
+
+- **The same vote under another name or day.** Two votes from Illinois looked new and were not: the study has one of them under the township of the same name, and the other on a day eleven weeks later. So a vote with exactly
+  the same two counts as one of the study's now counts as known if at least 1,000 people voted, in the same state and within 100 days, whatever the name.

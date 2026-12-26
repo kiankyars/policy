@@ -31,6 +31,7 @@ from .sources import BY_TOWN, RANK
 
 OUT = RESULTS / "extra"
 WEEK, TYPO, SHARES = 7, 45, 3.0                  # days between two records of one vote; days a mistyped date may be off; points
+ONE_VOTE = 1000, 100                             # ballots and days: the same two counts under any name are one vote
 CLOSE, UNLIKELY = 5.0, 0.01                      # the test for missing defeats: points from the line; how rarely chance may do it
 SMALL, PER_PUPIL = 10.0, 6.5                     # dollars per resident; residents per pupil, for school districts
 GAP = "gap: fresh less study"
@@ -114,13 +115,16 @@ def one_copy(v: pd.DataFrame, sound: pd.Series | None = None) -> pd.DataFrame:
 
 
 def may_be_known(v: pd.DataFrame, study: pd.DataFrame) -> pd.Series:
-    """Questions that the study may have: a money question of the same government within a week of one of the study's, or the same counts within 45 days."""
-    old = study.loc[study["gov_id"].notna(), ["gov_id", "date", "yes", "no", "is_money"]].assign(is_money=lambda d: d["is_money"].astype(bool))
-    m = v[["vote_id", "gov_id", "date", "yes", "no", "is_money"]].merge(old, on="gov_id", suffixes=("", "_s"))
-    apart = (m["date"] - m["date_s"]).dt.days.abs()
-    same_week = m["is_money"].astype(bool) & m["is_money_s"] & (apart <= WEEK)
-    same_counts = m["yes"].eq(m["yes_s"]) & m["no"].eq(m["no_s"]) & (apart <= TYPO)
-    return v["vote_id"].isin(m.loc[same_week | same_counts, "vote_id"])
+    """Questions that the study may have: a money question of the same government within a week of one of the study's, or the same counts within 45 days.
+    Lists can also give a vote to another place or a date that is months off: 1,000 ballots or more, split alike in the same state within 100 days, are one vote."""
+    names = ["vote_id", "state", "gov_id", "date", "yes", "no", "is_money"]
+    old = study.loc[study["gov_id"].notna(), names[1:]].assign(is_money=lambda d: d["is_money"].astype(bool))
+    apart = lambda m: (m["date"] - m["date_s"]).dt.days.abs()
+    m = v[names].merge(old, on="gov_id", suffixes=("", "_s"))
+    same_week = m["is_money"].astype(bool) & m["is_money_s"] & (apart(m) <= WEEK)
+    same_counts = m["yes"].eq(m["yes_s"]) & m["no"].eq(m["no_s"]) & (apart(m) <= TYPO)
+    x = v.loc[v["yes"] + v["no"] >= ONE_VOTE[0], names].merge(old, on=["state", "yes", "no"], suffixes=("", "_s"))
+    return v["vote_id"].isin({*m.loc[same_week | same_counts, "vote_id"], *x.loc[apart(x) <= ONE_VOTE[1], "vote_id"]})
 
 
 def too_small(v: pd.DataFrame) -> pd.Series:

@@ -49,7 +49,7 @@ def test_what_an_answer_to_robots_txt_means(monkeypatch, tmp_path, code, page, s
 
 def rows(*r):
     names = ["vote_id", "source", "gov_id", "date", "yes", "no", "is_money"]
-    d = pd.DataFrame([dict(zip(names, x)) for x in r]).assign(new_or_renewal="unknown", purpose="unknown", amount=np.nan, amount_kind="unknown")
+    d = pd.DataFrame([dict(zip(names, x)) for x in r]).assign(state="IL", new_or_renewal="unknown", purpose="unknown", amount=np.nan, amount_kind="unknown")
     return d.assign(date=pd.to_datetime(d["date"]), yes_share=100 * d["yes"] / (d["yes"] + d["no"]))
 
 
@@ -60,8 +60,15 @@ def test_a_vote_that_the_study_may_have_is_left_out():
              ("c", "x", "M1", "2010-12-10", 510.0, 490.0, True),         # same counts, five weeks later: a mistyped date
              ("d", "x", "M1", "2011-05-03", 510.0, 490.0, True),         # same counts half a year later: another vote
              ("e", "x", "M2", "2010-11-02", 700.0, 300.0, True),         # the study has no money question of that day
-             ("f", "x", "M3", "2010-11-02", 510.0, 490.0, True))
+             ("f", "x", "M3", "2010-11-02", 520.0, 490.0, True))
     assert v.loc[fresh.may_be_known(v, study), "vote_id"].tolist() == ["a", "c"]
+    study = rows(("s1", "old", "M1", "2001-04-02", 671.0, 678.0, True))
+    v = rows(("a", "x", "M9", "2001-04-03", 671.0, 678.0, True),         # the same 1,349 ballots, given to another place
+             ("b", "x", "M9", "2001-07-01", 671.0, 678.0, True),         # and three months later
+             ("c", "x", "M9", "2002-04-02", 671.0, 678.0, True))         # a year later: chance
+    assert v.loc[fresh.may_be_known(v, study), "vote_id"].tolist() == ["a", "b"]
+    assert not fresh.may_be_known(v.assign(state="IN"), study).any()
+    assert not fresh.may_be_known(v.assign(yes=71.0, no=78.0), study.assign(yes=71.0, no=78.0)).any()                      # small counts agree by chance
 
 
 def test_one_copy_stays_and_it_is_the_better_one(monkeypatch):
