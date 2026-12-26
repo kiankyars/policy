@@ -129,13 +129,13 @@ among them −1.4% (−3.3% to −0.3%) with the votes within nine points, as in
 the same county.
 
 And we cannot explain it. Two readers (AI agents) held the 60 votes that move the number most against their originals. In five something was wrong,
-and in 19 something could not be settled. No winner is known to be wrong, but in three of the 60 it is open who won. Ten more votes with such flaws
-turned up beside them. Without all of these the number is still −2.0% (−3.8% to −0.8%). That the later votes come from other places does not seem to
-be the reason: in the 98 counties with close votes of both sets the later ones give −3.2% (−6.2% to −1.0%) and the study's +1.3% (−0.8% to +3.8%). But
-when we compare only votes of the same state and year there is no clear difference, so a part may come from where and when winners and losers happened
-to vote. [A second program](replication/later_votes.py), which works from the same votes and home values and shares no code with ours, gives the same
-number. If the votes did nothing at all, one this far from zero would come up about once in 2,000 tries. (That is not the chance that the votes did
-nothing.)
+and in 19 something could not be settled. No winner among the 60 is known to be wrong, but for three it is open who won. Eleven more votes with such
+flaws turned up beside them, one of them with a wrong winner. Without all of these the number is still −2.0% (−3.9% to −0.8%). That the later votes
+come from other places does not seem to be the reason: in the 98 counties with close votes of both sets the later ones give −3.2% (−6.2% to −1.0%) and
+the study's +1.3% (−0.8% to +3.8%). But when we compare only votes of the same state and year there is no clear difference, so a part may come from
+where and when winners and losers happened to vote. [A second program](replication/later_votes.py), which works from the same votes and home values
+and shares no code with ours, gives the same number. If the votes did nothing at all, one this far from zero would come up about once in 2,000 tries.
+(That is not the chance that the votes did nothing.)
 
 Only new votes can settle it. The plan fixes a test on votes whose three years are not over, so nobody can know the answer yet: 724 close votes up to
 the end of 2024, to be tried at the end of 2027, and 1,610 up to November 2026, at the end of 2029. It is a small test. A true fall of 3% would be

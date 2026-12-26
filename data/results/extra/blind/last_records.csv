@@ -1,0 +1,104 @@
+source,record,measures,lost,usual,close_days,close_passed,expected,p,verdict
+last_florida,12007,3,1,0.199,0,0,0.519,,shows its defeats
+last_florida,12037,3,2,0.417,2,0,0.519,0.23175745553516194,shows its defeats
+last_florida,12041,1,0,0.625,0,0,0.519,,shows its defeats
+last_florida,12051,8,2,0.227,4,3,0.519,0.6260358316867863,shows its defeats
+last_florida,12055,2,1,0.412,1,0,0.519,0.4814119395436324,shows its defeats
+last_florida,12081,18,2,0.199,1,0,0.519,0.4814119395436324,shows its defeats
+last_florida,12089,4,1,0.149,1,1,0.519,1.0,shows its defeats
+last_florida,12101,70,14,0.202,4,3,0.519,0.6260358316867863,shows its defeats
+last_florida,12107,8,2,0.252,1,1,0.519,1.0,shows its defeats
+last_florida,12109,1,0,0.199,0,0,0.519,,shows its defeats
+last_florida,12111,41,12,0.278,9,4,0.519,0.7461655626390549,shows its defeats
+last_florida,whole list,159,37,0.212,23,12,0.519,1.0,shows its defeats
+last_four_counties,17001,62,33,0.393,11,5,0.532,0.7649016367924815,shows its defeats
+last_four_counties,29027,18,6,0.385,3,0,0.532,0.10273313612790361,shows its defeats
+last_four_counties,34015,21,8,0.387,2,1,0.532,1.0,shows its defeats
+last_four_counties,whole list,234,81,0.256,42,21,0.532,0.7577947838435763,shows its defeats
+last_iowa,19019,2,1,0.178,1,0,0.561,0.4393868246258109,shows its defeats
+last_iowa,19021,8,1,0.105,0,0,0.561,,shows its defeats
+last_iowa,19023,2,1,0.178,0,0,0.561,,shows its defeats
+last_iowa,19051,2,1,0.294,0,0,0.561,,shows its defeats
+last_iowa,19075,3,0,0.294,0,0,0.561,,shows its defeats
+last_iowa,19187,34,6,0.251,2,0,0.561,0.19306078165475313,shows its defeats
+last_iowa,whole list,103,22,0.272,9,4,0.561,0.518731368755557,shows its defeats
+last_michigan,26015,137,11,0.16,12,6,0.602,0.5590290512777173,shows its defeats
+last_michigan,26015|26025,6,1,0.142,2,1,0.602,1.0,shows its defeats
+last_michigan,26015|26025|26077,2,1,0.26,2,1,0.602,1.0,shows its defeats
+last_michigan,26019|26055|26089,1,0,0.024,0,0,0.602,,shows its defeats
+last_michigan,26023|26025,3,0,0.103,0,0,0.602,,shows its defeats
+last_michigan,26023|26025|26059|26075,1,0,0.024,0,0,0.602,,shows its defeats
+last_michigan,26023|26025|26077,1,0,0.26,0,0,0.602,,shows its defeats
+last_michigan,26023|26025|26077|26149,3,0,0.024,0,0,0.602,,shows its defeats
+last_michigan,26025,81,10,0.148,15,11,0.602,0.43037071299298774,shows its defeats
+last_michigan,26025|26075,3,1,0.181,2,1,0.602,1.0,shows its defeats
+last_michigan,26025|26077,2,1,0.142,1,0,0.602,0.397797279227894,shows its defeats
+last_michigan,26037|26057|26067|26117,7,0,0.159,0,0,0.602,,shows its defeats
+last_michigan,26055,26,3,0.224,2,2,0.602,0.5208907922664422,shows its defeats
+last_michigan,26055|26089,2,0,0.44,0,0,0.602,,shows its defeats
+last_michigan,26055|26165,1,0,0.024,0,0,0.602,,shows its defeats
+last_michigan,26057|26073|26117,5,3,0.166,0,0,0.602,,shows its defeats
+last_michigan,26067|26081|26117,1,0,0.024,0,0,0.602,,shows its defeats
+last_michigan,26073|26107|26117,9,0,0.103,0,0,0.602,,shows its defeats
+last_michigan,26081|26107|26117,5,1,0.118,1,0,0.602,0.397797279227894,shows its defeats
+last_michigan,26081|26117,2,1,0.26,2,1,0.602,1.0,shows its defeats
+last_michigan,26081|26117|26123,19,7,0.136,7,3,0.602,0.44706723509585655,shows its defeats
+last_michigan,26087,60,14,0.237,12,9,0.602,0.3844069935267188,shows its defeats
+last_michigan,26117,144,27,0.116,17,7,0.602,0.13699634130558705,shows its defeats
+last_michigan,whole list,521,81,0.2,75,42,0.602,0.48000559104139795,shows its defeats
+last_michigan_scans,26087|26099|26125|26147,3,2,0.141,2,0,0.6,0.1603618935405589,shows its defeats
+last_michigan_scans,26087|26147,2,0,0.196,0,0,0.6,,shows its defeats
+last_michigan_scans,26099,34,7,0.257,10,6,0.6,1.0,shows its defeats
+last_michigan_scans,26099|26147,24,7,0.167,7,3,0.6,0.4487080468919835,shows its defeats
+last_michigan_scans,26125,82,19,0.231,16,10,0.6,1.0,shows its defeats
+last_michigan_scans,26147,193,23,0.133,29,20,0.6,0.35056033578741574,shows its defeats
+last_michigan_scans,26147|26151,7,1,0.125,1,0,0.6,0.40045211141977877,shows its defeats
+last_michigan_scans,whole list,345,59,0.186,65,39,0.6,1.0,shows its defeats
+last_minnesota,27053,13,1,0.077,1,1,0.5,1.0,shows its defeats
+last_minnesota,27137,3,0,0.0,1,1,0.5,1.0,shows its defeats
+last_minnesota,whole list,16,1,0.232,2,2,0.5,0.5,shows its defeats
+last_nh_schools,whole list,172,22,0.302,20,12,0.5,0.5034446716308594,shows its defeats
+last_ohio,39117,158,33,0.207,40,27,0.604,0.4206191131472432,shows its defeats
+last_ohio,39117|39041,2,1,0.625,1,1,0.604,1.0,shows its defeats
+last_ohio,whole list,160,34,0.127,41,28,0.604,0.3408871779754624,shows its defeats
+last_oregon,41011,64,27,0.355,12,5,0.531,0.5657277573685229,shows its defeats
+last_oregon,41017,36,7,0.311,4,4,0.531,0.12781525934662347,shows its defeats
+last_oregon,41027,19,4,0.36,4,2,0.531,1.0,shows its defeats
+last_oregon,41029,129,49,0.327,19,8,0.531,0.36611128065430865,shows its defeats
+last_oregon,41053,44,15,0.364,13,7,0.531,1.0,shows its defeats
+last_oregon,41053|41047|41003,5,2,0.448,3,2,0.531,1.0,shows its defeats
+last_oregon,41053|41071|41057,2,2,0.448,0,0,0.531,,shows its defeats
+last_oregon,41059,67,21,0.355,18,12,0.531,0.3455360978904359,shows its defeats
+last_oregon,41061,23,6,0.309,3,2,0.531,1.0,shows its defeats
+last_oregon,whole list,389,133,0.249,76,42,0.531,0.7313819335954561,shows its defeats
+last_portland,41051,9,1,0.366,3,2,0.51,1.0,shows its defeats
+last_portland,whole list,73,34,0.278,19,9,0.51,0.8209579706496823,shows its defeats
+last_short_names,20045,2,0,0.144,2,2,0.557,0.506497688307715,shows its defeats
+last_short_names,20045|20059,1,1,0.289,1,0,0.557,0.44300136708781923,shows its defeats
+last_short_names,20045|20091|20103,1,0,0.289,0,0,0.557,,shows its defeats
+last_short_names,29043,21,7,0.261,6,2,0.557,0.416178989721094,shows its defeats
+last_short_names,29051,19,2,0.198,1,1,0.557,1.0,shows its defeats
+last_short_names,29187,10,3,0.289,3,1,0.557,0.5876798305725945,shows its defeats
+last_short_names,whole list,54,13,0.274,13,6,0.557,0.5808217653649812,shows its defeats
+last_wisconsin,55005,13,2,0.274,2,1,0.561,1.0,shows its defeats
+last_wisconsin,55013,3,2,0.26,1,1,0.561,1.0,shows its defeats
+last_wisconsin,55017,9,4,0.385,5,2,0.561,0.6598133159618769,shows its defeats
+last_wisconsin,55017|55035,1,0,0.26,0,0,0.561,,shows its defeats
+last_wisconsin,55021,3,2,0.26,0,0,0.561,,shows its defeats
+last_wisconsin,55029,2,0,0.26,0,0,0.561,,shows its defeats
+last_wisconsin,55033,2,0,0.447,0,0,0.561,,shows its defeats
+last_wisconsin,55045,2,0,0.25,0,0,0.561,,shows its defeats
+last_wisconsin,55053,5,2,0.335,0,0,0.561,,shows its defeats
+last_wisconsin,55055,4,2,0.354,3,2,0.561,1.0,shows its defeats
+last_wisconsin,55055|55127,1,0,0.447,1,1,0.561,1.0,shows its defeats
+last_wisconsin,55057,2,0,0.26,0,0,0.561,,shows its defeats
+last_wisconsin,55079,4,1,0.354,2,1,0.561,1.0,shows its defeats
+last_wisconsin,55083,3,1,0.26,2,1,0.561,1.0,shows its defeats
+last_wisconsin,55093,2,0,0.26,2,2,0.561,0.5073712476291531,shows its defeats
+last_wisconsin,55097,20,5,0.306,6,3,0.561,1.0,shows its defeats
+last_wisconsin,55109,8,4,0.4,2,2,0.561,0.5073712476291531,shows its defeats
+last_wisconsin,55113,1,1,0.447,0,0,0.561,,shows its defeats
+last_wisconsin,55125,1,0,0.26,0,0,0.561,,shows its defeats
+last_wisconsin,55127,15,7,0.347,5,2,0.561,0.6598133159618769,shows its defeats
+last_wisconsin,55141,18,5,0.291,4,2,0.561,1.0,shows its defeats
+last_wisconsin,whole list,119,38,0.236,35,20,0.561,1.0,shows its defeats

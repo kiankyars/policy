@@ -76,9 +76,9 @@ def test_where_the_fall_sits_and_what_does_not_explain_it(says):
     read = pd.read_csv(ROOT / "data" / "extra" / "readers_votes.csv")
     sixty = read["one_of_the_60"].astype(bool)
     bad = read[read["verdict"].ne("right")]
-    assert sixty.sum() == 60 and not read["winner"].eq("wrong").any()
+    assert sixty.sum() == 60 and list(read.loc[read["winner"].eq("wrong"), "one_of_the_60"]) == [False]
     says(f"In {WORDS[(bad['one_of_the_60'] & bad['verdict'].eq('wrong')).sum()]} something was wrong, and in {(bad['one_of_the_60'] & bad['verdict'].eq('open')).sum()} something could not be settled. "
-         f"No winner is known to be wrong, but in {WORDS[(sixty & read['winner'].eq('open')).sum()]} of the 60 it is open who won. {WORDS[(~bad['one_of_the_60']).sum()].capitalize()} more votes with such flaws turned up beside them. Without all of these the number is still {signed(100 * flawed.est)}% ({rng(flawed, 100)})", README)
+         f"No winner among the 60 is known to be wrong, but for {WORDS[(sixty & read['winner'].eq('open')).sum()]} it is open who won. {WORDS[(~bad['one_of_the_60']).sum()].capitalize()} more votes with such flaws turned up beside them, one of them with a wrong winner. Without all of these the number is still {signed(100 * flawed.est)}% ({rng(flawed, 100)})", README)
     says(f"Without those in which they found a mistake or an open question it is still {signed(100 * flawed.est)}%", PAGE)
     lot = X("why_lot").iloc[0]
     assert round(lot["as_far_from_zero"] * (lot["draws"] + 1) - 1) == 1                                  # one draw of 2,000

@@ -141,6 +141,8 @@ analysis was frozen. [`deviations.md`](deviations.md) says how, what followed, a
   file server, Washington's online voters' guide and the server of Wisconsin's school referendums, among others. That was read as "no robots file"
   when the study's own lists were gathered. Five of these servers answer "forbidden", which we have counted as a no since 25 December: California's file server, the server of Wisconsin's school
   referendums, Arkansas's results, Washington's laws and the list of the Texas comptroller. What the study had from them stays, and nothing more was taken there.
+- Some school districts in New Hampshire keep their results on Google Drive. 83 votes of the last list from there rest on 44 such files. Google's robots file closes the direct download address to programs and leaves the pages of the viewer open. Our program used only the open ones.
+  [Google's terms](https://policies.google.com/terms), as a web search quotes them, forbid programs that go against such a file.
 - The older site of Barron County, Wisconsin, answers a request for its front page with "forbidden" and serves the 59 pages of results that the county's new site links to. Our program reads that as a server without a front page,
   if the site belongs to a public body.
 - The result tables of the Ohio and Oregon school boards associations only work in a browser, so an automated browser opened them, Ohio's
