@@ -20,6 +20,7 @@ from ..votes.common import without_names
 
 PUBLIC = ROOT / "data" / "extra" / "votes"          # committed: public election records
 PRIVATE = ROOT / "data" / "interim" / "extra"       # not committed: the source gives no license to pass the list on
+LAST = ROOT / "data" / "extra" / "votes_last"       # lists whose names begin with "last_": read after the results were known, and kept apart from the fresh votes
 SECOND = ROOT / "data" / "extra" / "second_source"  # the study's votes beside a second record of the same vote
 NOT_SHARED = {"co_clarity", "landvote", "nd_leg", "oh_osba", "oh_sos", "or_osba"}      # lists that we may not pass on
 NEARLY_ALL = 0.995
@@ -104,7 +105,7 @@ def save_extra(source: str, raw: pd.DataFrame, public: bool, percent_only: float
     if percent_only is not None:
         for d in (clean, rejected):
             d[["yes", "no", "votes_cast"]] = np.nan
-    folder = PUBLIC if public else PRIVATE
+    folder = LAST if source.startswith("last_") else PUBLIC if public else PRIVATE
     folder.mkdir(parents=True, exist_ok=True)
     for d, end in ((clean, ""), (rejected, ".rejected")):
         d.to_csv(folder / f"{source}{end}.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})      # without the time, so that a second build gives the same bytes
