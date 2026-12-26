@@ -159,6 +159,7 @@ Of the 547, 530 are served by the network of another place or body (224), a util
 - A network of one place counts as its own if the map calls it municipal. The one in Bozeman (Montana) may belong to a non-profit.
 - For 124 of the 408 the map names no service to homes (`serves_homes` = 0). They link public buildings, serve businesses or lease lines to companies. 91 of them have a year all the same.
 - The year is that of the whole network. A part of the town, or a partner, may have waited longer.
+- The year is that of the first home connected, not that of the decision. At least 17 hill towns in Massachusetts voted the money in 2015 to 2019 and have a year from 2018 to 2021 here. So a part of what the decision did, if it did anything, lies before our date.
 - The year may also be that of the founding. In all 331 rows that have both years, "first resident connected" and "established" are the same. For old cable companies it is the start of cable television, as in Williamstown (1984) and Glasgow (1988) in Kentucky.
 - The map has only networks that are there today. So a comparison speaks about networks that lasted, not about all that were built.
 

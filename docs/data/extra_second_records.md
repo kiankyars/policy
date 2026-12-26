@@ -30,7 +30,7 @@
 **Votes looked up one by one.** The votes closest to the line matter most, and three lists are kept by private bodies: the school boards associations of Ohio
 and Oregon, and LandVote. So agents looked for the official count of every vote in them that lies within half a point of the line and that no other list
 holds, whoever won: 129 votes. Lists that others fill in can also lack the votes of one county where a place lies in two. So agents looked for the whole
-count of 140 more votes: those within three points of the line, without a second record, in places with more than 5% of their residents in a second county.
+count of 139 more votes: those within three points of the line, without a second record, in places with more than 5% of their residents in a second county. (The plan speaks of 140. One vote, Erie in Colorado in 1999, had been counted twice.)
 They come from the two associations, the Texas Bond Review Board, Michigan's treasury, LandVote, North Dakota's legislature and California's archive. For each round a
 second agent tried to prove every changed winner wrong. These files are not in this repository, because some of the lists may not be passed on. The report
 counts these votes apart, since they were not chosen by chance.
@@ -42,7 +42,7 @@ allow starts on 1 January after the vote. So for a district that had no such tax
 Oregon's Department of Revenue prints [every year](https://www.oregon.gov/dor/gov-research/Pages/property_tax_statistics.aspx) what each district charges, from 1997-98 on. A bond or a
 levy that won shows up there as a new tax. `src/closecalls/extra/or_tax_tables.py` states the rule, which was written down before any winner was looked at, and holds the list of
 Oregon's school boards association against the tables. They can tell who won in 488 of 762 votes, and in 485 of these the list has the same winner. Of the other three, one is a
-wrong winner in the list (Amity schools, 2022), one is a gap of a year in the state's own table (Creswell schools, 2023), and one cannot be settled (Central Point schools, 1998). A second
+wrong winner in the list (Amity schools, 2022), one is a gap of a year in the state's own table (Creswell schools, 2023), and one is a loss that was made good two years later (Central Point schools, 1998: the new tax of 2000-01 comes from a bond that passed in 2000). A second
 agent tried to prove this wrong. It read the tables with a program of its own. Of the 48 votes within two points of the line that the rule leaves open, it settled 45 from the
 tables read by eye and from other papers, and all 45 have the winner that the list has.
 
@@ -56,7 +56,7 @@ The files on both states are not in this repository, because the associations' l
 - `wa_sos_vs_school_office.csv`: Washington's school votes since February 2012 beside the reports of the [state's school office](https://ospi.k12.wa.us/policy-funding/school-apportionment/school-publications/property-tax-levies). They have the share of yes votes and no counts. Many of the shares seem to be early ones or slips. For Seattle's levy of February 2022 the report says 63.3%, the state's count is 123,278 to 33,026, or 78.9%. The study had already used another table of the same office to see which questions passed, so the shares are the independent part.
 - Two files are not in this repository, because Colorado's list may not be passed on. One has Boulder County's official results of November 2013 and November 2021. The other has the Colorado Municipal League's lists of taxes and debts that passed or failed, without counts. There a vote is paired only where the league's mark can belong to no other question.
 
-**Who was right.** The files named `*_traced.csv` cover pairs that differ. For each one an agent looked at both originals, or at a third source, and wrote down who was right and how this is known. `study right` and `second right` speak for themselves, `cannot tell` means that no better source was found, and `both right` that the two rows are different questions or different counts of the same one.
+**Who was right.** The files named `*_traced.csv` cover pairs that differ. For each one an agent looked at both originals, or at a third source, and wrote down who was right and how this is known. `study right` and `second right` speak for themselves, `cannot tell` means that no better source was found, and `both right` that the two rows are different questions or different counts of the same one. Of the six votes whose winner was open at first, four were settled later, each time for the study's list. Two votes of Mansfield, Connecticut (8 November 2005), stay open.
 
 **What to watch.**
 
