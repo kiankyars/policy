@@ -1,4 +1,5 @@
-"""Gather what the web page shows into site/: results.json, and close_votes.csv with every close vote from the lists that may be shared.
+"""Gather what the web page shows into site/: results.json, and close_votes.csv with every close vote from the lists that may be shared, the study's
+and those collected later (docs/extra_sources.md).
 
     python -m closecalls.site_data [--blind]
 
@@ -18,7 +19,7 @@ from .analysis import RESULTS, sample_new_money
 from .geo import ROOT, load_govs
 
 SITE = ROOT / "site"
-PUBLIC = {f.name.split(".")[0] for f in (ROOT / "data" / "votes").glob("*.csv.gz")}
+PUBLIC, LATER = ({f.name.split(".")[0] for f in (ROOT / folder).glob("*.csv.gz")} for folder in ("data/votes", "data/extra/votes"))
 CLOSE = 2.0
 SHOWN = ["est", "lo", "hi"]
 # What the page draws from each table: the rows, and the columns beside the estimate. Everything else is in data/results/real.
@@ -71,13 +72,14 @@ def county_name(county, counties) -> str:
     return ", ".join(out)
 
 
-def close_votes(v: pd.DataFrame) -> pd.DataFrame:
-    """Votes within CLOSE points of the share they needed, from lists that may be shared, closest first.
+def close_votes(v: pd.DataFrame, later: pd.DataFrame) -> pd.DataFrame:
+    """Votes within CLOSE points of the share they needed, from lists that may be shared, closest first. `later` holds the votes found after the study was
+    finished. They are in none of its numbers and carry a 1 in the column of that name.
 
     `by` is the gap between yes and no where half is enough, and otherwise the number of yes votes above or below what was needed.
     """
-    s = sample_new_money(v)
-    s = s[(s["margin"].abs() <= CLOSE) & s["source"].isin(PUBLIC) & s["yes"].notna() & s["no"].notna()].copy()
+    s = pd.concat([d[d["source"].isin(lists)].assign(later=k) for k, (d, lists) in enumerate(((sample_new_money(v), PUBLIC), (sample_new_money(later), LATER)))])
+    s = s[(s["margin"].abs() <= CLOSE) & s["yes"].notna() & s["no"].notna()].reset_index(drop=True)
     cast = s["yes"] + s["no"]
     half = s["threshold"].sub(50).abs() < 0.01
     needed = s["threshold"].where((s["threshold"] - 200 / 3).abs() > 0.01, 200 / 3)               # two thirds is stored as 66.6667
@@ -88,7 +90,7 @@ def close_votes(v: pd.DataFrame) -> pd.DataFrame:
     g = load_govs().drop_duplicates("gov_id").set_index("gov_id")
     s["county"] = [county_name(a, b) for a, b in zip(s["gov_id"].map(g["county"]), s["gov_id"].map(g["counties"]))]
     out = s.sort_values(["by", "away", "date"], ascending=[True, True, False])
-    out = out[["state", "county", "gov_name", "gov_type", "date", "purpose", "mechanism", "title", "yes", "no", "threshold", "passed", "by"]].copy()
+    out = out[["state", "county", "gov_name", "gov_type", "date", "purpose", "mechanism", "title", "yes", "no", "threshold", "passed", "by", "later"]].copy()
     out["yes"], out["no"], out["passed"] = out["yes"].astype(int), out["no"].astype(int), out["passed"].astype(int)
     out["threshold"] = out["threshold"].round(2)
     return out
@@ -114,7 +116,8 @@ def main() -> None:
     (SITE / "results.json").write_text(json.dumps(data, separators=(",", ":")))
     print((SITE / "results.json").stat().st_size // 1024, "KB of results")
     if not a.blind:
-        close_votes(pd.read_parquet(ROOT / "data" / "interim" / "wide.parquet")).to_csv(SITE / "close_votes.csv", index=False)
+        votes = (pd.read_parquet(ROOT / "data" / "interim" / f) for f in ("wide.parquet", "extra/fresh_real.parquet"))
+        close_votes(*votes).to_csv(SITE / "close_votes.csv", index=False)
         print((SITE / "close_votes.csv").stat().st_size // 1024, "KB of votes")
 
 

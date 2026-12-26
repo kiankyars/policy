@@ -1,7 +1,8 @@
 """What is published: titles without names of private people, one copy of each question, counties a reader can search for."""
 import pandas as pd
+from conftest import needs_govs
 
-from closecalls.site_data import county_name, short_title
+from closecalls.site_data import close_votes, county_name, short_title
 from closecalls.votes.common import without_names
 
 
@@ -27,3 +28,17 @@ def test_a_county_has_one_spelling():
     assert county_name(None, "ST CLAIR|St. Clair County|MACOMB") == "St. Clair, Macomb"
     assert county_name(None, "BOSQUE|MCLENNAN COUNTY") == "Bosque, McLennan"
     assert county_name(None, None) == ""
+
+
+@needs_govs
+def test_the_finder_marks_votes_that_were_found_later_and_leaves_out_private_lists():
+    def votes(*rows):
+        d = pd.DataFrame(rows, columns=["source", "gov_name", "yes", "no", "threshold", "new_or_renewal"])
+        d["margin"] = 100 * d["yes"] / (d["yes"] + d["no"]) - d["threshold"]
+        return d.assign(state="MI", gov_id="C26001", gov_type="county", date=pd.Timestamp("2020-11-03"), purpose="roads", mechanism="bond", title="Roads", passed=d["margin"] >= 0, usable=True,
+                        set_aside=False, is_money=True, lowers=False)
+    study = votes(("mi_treasury", "A", 101, 100, 50.0, "new"), ("landvote", "B", 101, 100, 50.0, "new"), ("mi_treasury", "C", 200, 100, 50.0, "new"))
+    later = votes(("mi_counties", "D", 100, 100, 50.0, "new"), ("in_referendums", "E", 101, 100, 50.0, "new"), ("mi_counties", "F", 101, 100, 50.0, "renewal"),
+                  ("mi_counties", "G", 121, 80, 60.0, "unknown"))
+    got = close_votes(study, later)
+    assert list(zip(got["gov_name"], got["later"], got["by"])) == [("D", 1, 0), ("G", 1, 1), ("A", 0, 1)]        # closest first; C is too far off, F a renewal
