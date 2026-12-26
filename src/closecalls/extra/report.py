@@ -99,7 +99,7 @@ def fresh_part(read) -> list[str]:
     built = "building, year 1"
     return ["## 1. Votes the study has never seen", "", agree_words(row(every, "fresh"), row(every, "study"), row(every, GAP), judged(tests).query("verdict == 'fails'")["check"].tolist()), "",
             f"Old and fresh votes together: {say(every, 'together')}.", "",
-            f"Whether a question renews an old tax is not always printed, and some lists know it only from papers of later years. So the number is also shown with all renewals kept in, where no label matters. "
+            f"Whether a question renews an old tax is not always printed. In all lists narrow losses are called renewals a little more often than narrow wins, and we found no cause. So the number is also shown with all renewals kept in, where no label matters. "
             f"Fresh votes: {say(OLD_TOO, 'fresh')}. The study: {say(OLD_TOO, 'study')}.", "",
             f"School bonds alone. Fresh votes: {say(school, 'fresh')}. The study: {say(school, 'study')}. Both together: {say(school, 'together')}.", "",
             f"Spending on building in the first year after a narrowly passed school bond, in percent of a year's budget. Fresh votes: {say(school, 'fresh', built)}. The study: {say(school, 'study', built)}. "

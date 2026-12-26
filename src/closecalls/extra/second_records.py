@@ -53,7 +53,7 @@ def find_pairs(only: list[str] | None = None) -> None:
 
 def pairs() -> pd.DataFrame:
     files = [f for folder in (SECOND, PRIVATE / "second_source") for f in sorted(folder.glob("*.csv")) if not f.stem.endswith(("_traced", "_parts", "summary"))]
-    each = [pd.read_csv(f, low_memory=False).assign(pair=f.stem) for f in files]
+    each = [pd.read_csv(f, low_memory=False).drop(columns="finding", errors="ignore").assign(pair=f.stem) for f in files]         # who was right stands in *_traced.csv alone
     for d in each:
         if len(d) and not d.reindex(columns=["vote_id", "same_winner"]).notna().any().all():
             raise ValueError(f"no vote_id or same_winner in {d['pair'].iloc[0]}")

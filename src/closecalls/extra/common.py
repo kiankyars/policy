@@ -106,8 +106,8 @@ def save_extra(source: str, raw: pd.DataFrame, public: bool, percent_only: float
             d[["yes", "no", "votes_cast"]] = np.nan
     folder = PUBLIC if public else PRIVATE
     folder.mkdir(parents=True, exist_ok=True)
-    clean.to_csv(folder / f"{source}.csv.gz", index=False)
-    rejected.to_csv(folder / f"{source}.rejected.csv.gz", index=False)
+    for d, end in ((clean, ""), (rejected, ".rejected")):
+        d.to_csv(folder / f"{source}{end}.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})      # without the time, so that a second build gives the same bytes
     print(f"== {source}\n{report(clean, rejected)}")
     can = clean["gov_type"].ne("special_district")
     print(f"linked to a government id: {clean.loc[can, 'linked'].mean():.1%} of {can.sum():,} questions")
