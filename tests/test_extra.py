@@ -348,6 +348,18 @@ def test_the_report_says_what_the_gap_decides():
     assert "lower" in change_words("Scores", row(-0.05, -0.08, -0.02), "")
 
 
+@pytest.mark.skipif(not (common.PRIVATE / "fresh_real.parquet").exists(), reason="needs the linked votes, which are not in the repository")
+def test_a_second_program_finds_the_same_number_for_the_later_votes():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("later_votes", common.ROOT / "replication" / "later_votes.py")
+    other = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(other)
+    r = other.estimate(other.main_sample(pd.read_parquet(common.PRIVATE / "fresh_real.parquet")))
+    n = pd.read_csv(common.ROOT / "data" / "results" / "extra" / "real" / "fresh_numbers.csv")
+    ours = n[n["what"].eq("all new taxes and bonds") & n["sample"].eq("fresh") & n["spec"].eq("home values, 3 years")].iloc[0]
+    assert r["votes"] == ours["n"] and [r["est"], r["lo"], r["hi"], r["window"]] == pytest.approx([ours["est"], ours["lo"], ours["hi"], ours["h"]], abs=1e-6)
+
+
 def test_every_later_list_has_a_name_and_a_card():
     from closecalls.extra import sources
     lists = {folder: {f.name.split(".")[0] for f in folder.glob("*.csv.gz")} for folder in (common.PUBLIC, common.LAST)}

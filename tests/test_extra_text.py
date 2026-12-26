@@ -112,10 +112,10 @@ def test_second_records_police_and_rules(says):
 def test_the_count_of_all_sources(says):
     n = pd.read_csv(ROOT / "data" / "extra" / "all_sources.csv")["fate"].value_counts()
     says(f"found {n.sum()} sources of local votes and other public data, and used {n['S']} of them", README)
-    says(f"{n['X']} more are used below, and {n['H']} helped to check votes or labels. {n['N']} are open but hold nothing that this study needs. "
+    says(f"{n['X']} more are used below, and {n['H']} helped to check votes or labels. {n['N']} are open but not used, nearly all because they hold nothing that this study needs. "
          f"{n['C']} are closed to programs, {n['P']} need a person who signs up, pays or asks for permission, and {n['G']} are gone", README)
     says(f"found {n.sum()} sources of local votes and other public data. Afterwards we went through all of them. {n['S']} were already in the study, {n['X']} more are used in the later checks, and {n['H']} helped to check votes. "
-         f"{n['N']} are open but hold nothing that this study needs. The rest are closed to programs ({n['C']}), need a person who signs up, pays or asks ({n['P']}), or are gone ({n['G']})", PAGE)
+         f"{n['N']} are open but not used, nearly all because they hold nothing that this study needs. The rest are closed to programs ({n['C']}), need a person who signs up, pays or asks ({n['P']}), or are gone ({n['G']})", PAGE)
 
 
 def test_the_charts_of_the_later_votes_draw_the_tables():
