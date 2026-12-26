@@ -539,6 +539,27 @@ def test_home_values_for_rules_are_those_of_the_study():
 
 
 # ------------------------------------------------------------------ the table of every source
+def test_the_votes_on_a_page_of_missouris_register():
+    from closecalls.extra.mo_auditor_bonds import elections
+    page = lambda days, results: f"DATE OF ELECTION: {days}\nELECTION RESULTS: {results}\nMETHOD OF SALE OF BONDS: Negotiated sale\n"
+    said = lambda *a: [(str(x["election"])[:10], x["yes"], x["no"]) for x in elections(page(*a))]
+    assert said("August 5, 2003", "Yes...l.795 No. ..913") == [("2003-08-05", 1795, 913)]                                        # an old scan
+    assert said("April 04, 2017", "1,311 - YES 803 - NO") == [("2017-04-04", 1311, 803)]
+    assert said("I. & II. April 02, 2019", "I. Yes - 831 No - 406 II. Yes - 777 No - 463") == [("2019-04-02", 831, 406), ("2019-04-02", 777, 463)]
+    assert said("I. April 5, 2005 II. April 3, 2007", "I. Yes - 452 No - 140 II. Yes - 429 No - 118") == [("2005-04-05", 452, 140), ("2007-04-03", 429, 118)]
+    assert said("I. April 4, 2017 II. Not Applicable", "I. 8,385 - Yes 1,493 - No II. Not Applicable") == [("2017-04-04", 8385, 1493)]   # the second part replaces older bonds
+    assert said("Not applicable", "Not applicable") == []
+
+
+def test_missouris_register_has_our_winners_and_none_of_our_losers():
+    from closecalls.extra import mo_auditor_bonds as mo
+    t = mo.by_list(mo.ours(), mo.second())
+    assert (t["known"] / t["passed_"]).min() > 0.85 and t["lost"].min() >= 6 and (t["lost_but_registered"] == 0).all()
+    p = pd.read_csv(mo.ROOT / "data" / "extra" / "second_source" / "mo_lists_vs_auditor.csv")
+    assert len(p) == 90 and p["same_winner"].all() and p["points_apart"].max() < 0.2
+    assert set(mo.second()["gov_name"]) >= {"Hillsboro R-III", "De Soto 73"}                                                      # passed, though we had left them out
+
+
 def test_the_page_of_every_source_is_the_table():
     from closecalls.extra import all_sources
     if not (ROOT / "data" / "extra" / "all_sources.csv").exists():

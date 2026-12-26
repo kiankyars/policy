@@ -13,7 +13,7 @@ But we do not read this as an effect of the votes, for two reasons:
 - *The difference sits in the very closest votes.* Within one point of the line (289 votes) winners did 3.0% worse than losers (−4.7% to −1.4%). From one to five points (1,129 votes) the difference is +0.5% (−0.4% to +1.5%). A tax that lowers prices should lower them however close the vote was. [More](#where-does-the-gap-sit).
 - *Homes next door.* By Zillow's index, homes in the rest of the county are lower too: −1.4% (−3.2% to −0.1%), though the interval only just leaves out zero. So a part of the fall was not made by the votes. By FHFA's index there is no clear sign of that: −0.5% (−1.9% to +0.8%). Measured against the rest of its county, the place that voted shows no clear change in either index: by FHFA's −0.6% (−2.1% to +0.5%) and by Zillow's −1.2% (−3.0% to +0.3%). With the index and the window of the main number the place is at −2.6% (−4.8% to −1.0%), the rest of its county at −1.6% (−3.3% to −0.3%), and the place less the rest at −1.0% (−2.5% to +0.3%). [More](#did-homes-next-door-fall-too).
 
-What it is instead we cannot say. The errors that readers found in the votes do not explain it: without the 12 votes in which they found something wrong the number is −2.4% (−4.4% to −1.0%), and without 21 more that they could not settle −2.0% (−3.9% to −0.8%). The gap to the study leaves out zero each time ([more](#with-and-without-the-errors)). And plain chance seldom gives such a number: if the votes did nothing at all, one this far from zero would come up about once in 2,000 tries. (That is not the chance that the votes did nothing.) [What would settle it](#what-would-settle-it).
+What it is instead we cannot say. The errors found in the votes do not explain it: without the 13 votes in which something is wrong the number is −2.4% (−4.4% to −1.0%), and without 21 more that could not be settled −2.0% (−3.8% to −0.8%). The gap to the study leaves out zero each time ([more](#with-and-without-the-errors)). And plain chance seldom gives such a number: if the votes did nothing at all, one this far from zero would come up about once in 2,000 tries. (That is not the chance that the votes did nothing.) [What would settle it](#what-would-settle-it).
 
 **Renewals.** Whether a question renews an old tax is not always printed. Right at the line, lost questions are called renewals more often than won ones, in the fresh lists and in the study's. We found no cause, and it may be chance. So the number is also shown with the renewals kept in, where no label matters. (Left out are 566 from Michigan since 2020 that the fairness screen sets aside. A reader found that they change little.) Fresh votes: −1.8% (−3.7% to −0.5%). The study: 0.0% (−0.7% to +0.9%).
 
@@ -207,15 +207,15 @@ So the whole difference comes from the votes within one point of the line. A tax
 
 ### With and without the errors
 
-Two readers held the 60 fresh votes that move the number most against their originals. In all 60 the place and the needed share are right, and no winner is shown to be wrong. But in 5 something else is wrong: a tax that was not new, or home values that cannot be those of the place. In 19 more something could not be settled, mostly whether a tax was new or whether the home values fit. The vote that pulls most, Oak Park in Michigan in 2012, is one of those. Beside the 60 they found 7 more votes with something wrong and 2 open ones. All of them are in [`readers_votes.csv`](../data/extra/readers_votes.csv). No list was changed. This is the number with and without them:
+Two readers held the 60 fresh votes that move the number most against their originals. In all 60 the place and the needed share are right, and no winner is shown to be wrong. But in 5 something else is wrong: a tax that was not new, or home values that cannot be those of the place. In 19 more something could not be settled, mostly whether a tax was new or whether the home values fit. The vote that pulls most, Oak Park in Michigan in 2012, is one of those. Beside the 60, 8 more votes with something wrong and 2 open ones turned up, one of them in Missouri's register of bonds: a special law had lowered the share that the schools of Independence needed in November 2009. All of them are in [`readers_votes.csv`](../data/extra/readers_votes.csv). No list was changed. This is the number with and without them:
 
 | Fresh votes | Votes left out | Of these within 5 points, with home values | Home values, 3 years | Gap to the study |
 | --- | --- | --- | --- | --- |
 | All | 0 | 0 | −3.0% (−5.2% to −1.5%) | −3.2% (−5.7% to −1.7%) |
-| Without those in which something is wrong | 12 | 5 | −2.4% (−4.4% to −1.0%) | −2.6% (−4.9% to −1.1%) |
-| Also without those in which something is open | 33 | 26 | −2.0% (−3.9% to −0.8%) | −2.3% (−4.4% to −1.0%) |
+| Without those in which something is wrong | 13 | 6 | −2.4% (−4.4% to −1.0%) | −2.6% (−4.9% to −1.1%) |
+| Also without those in which something is open | 34 | 27 | −2.0% (−3.8% to −0.8%) | −2.3% (−4.4% to −1.0%) |
 | Without every sales tax in Iowa that carried on an older one | 77 | 8 | −3.0% (−5.2% to −1.5%) | −3.2% (−5.7% to −1.7%) |
-| Without all of these | 102 | 33 | −2.0% (−3.9% to −0.8%) | −2.3% (−4.4% to −1.0%) |
+| Without all of these | 103 | 34 | −2.0% (−3.9% to −0.8%) | −2.3% (−4.4% to −1.0%) |
 
 How to read it: the 60 were picked because they move the number most, and more of them pull it down (35) than up (25). So leaving some of them out brings it nearer to zero almost by itself. And nobody knows how many such flaws the votes hold that were not read. The row on Iowa treats all votes alike. There a town can have only one local sales tax, so a vote on one that it already had cannot bring a new one.
 
@@ -308,8 +308,11 @@ The extra lists, held against other records in the same way:
 | List | Votes with a second record | Other winner | Of these, our list is wrong | Not settled | Yes share in both records | Of these within 0.1 point | Within 1 point | Votes within 5 points of the line | Other winner there |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | New Jersey, counties | 52 | 1 | 0 | 0 | 0 |  |  | 8 | 1 |
+| Missouri, Jefferson and Cass counties | 50 | 0 | 0 | 0 | 50 | 100% | 100% | 14 | 0 |
+| Missouri, Jackson County | 29 | 0 | 0 | 0 | 29 | 97% | 100% | 1 | 0 |
 | Arizona, list of a bank | 20 | 0 | 0 | 0 | 20 | 55% | 100% | 4 | 0 |
 | California, state treasurer | 15 | 0 | 0 | 0 | 15 | 93% | 100% | 5 | 0 |
+| Missouri, St. Charles County | 11 | 0 | 0 | 0 | 11 | 100% | 100% | 0 | 0 |
 | Oregon, list of the cities' league | 9 | 0 | 0 | 0 | 9 | 89% | 100% | 3 | 0 |
 
 What this does to the study's main number, in percent:

@@ -8,7 +8,7 @@ City and publishes summaries and sample ballots. For the county and for school d
 mo_jackson_votes.csv has one line for each question, with both counts.
 
 **Threshold.** More than half for taxes, levies, revenue bonds and charters. General obligation bonds need four sevenths (57.14%) at the April
-election and at the August and November elections of even years, and two thirds on all other days (Missouri Constitution, Article VI, section 26,
+election and at the August and November elections of even years, and two thirds on all other days, with one exception below (Missouri Constitution, Article VI, section 26,
 https://www.sos.mo.gov/CMSImages/Publications/CurrentMissouriConstitution.pdf). The election of 2 June 2020 was the April election, put off because of
 the epidemic. School levies above $6 per $100 need two thirds; the highest one asked for here is $5.76. The boards print no "passed" or "failed", only
 a mark at the larger count, so the result is computed. Outside reports fit the bond rule: the Grain Valley schools lost with 65.1% yes in February
@@ -47,6 +47,17 @@ Two votes on the recall of an officer (September 2025 and September 2026) are no
   18, 16 of them from 2008, are left out for the reasons above.
 - For 15 of the 118 taxes and bonds the words of the ballot are not in the files (see "What to watch").
 - The study's list of park votes has no vote in common with this list.
+
+**Second record.** Missouri's State Auditor keeps a [register](https://auditor.mo.gov/Bonds/Index) of the general obligation bonds that local governments have issued since 1999. The page of each bond names the day of the election and the votes. It has no
+bonds that are paid from revenue, and no defeats. We read the pages of 271 bonds: those of every government in our three Missouri lists within three years after each of its bond votes, won or lost
+(`src/closecalls/extra/mo_auditor_bonds.py`; the pairs are in [mo_lists_vs_auditor.csv](../../data/extra/second_source/mo_lists_vs_auditor.csv)). In this list 37 bonds that needed more than half passed. The register has 33 of them, 29 with the very same
+counts. In two more it has the count of one of the two boards only, and ours has both (Independence schools 2009, Hickman Mills schools 2016). Grandview's of April 2013 differs by one and two votes, and that of the Grain Valley schools of February 2011 by twelve and six (610
+to 240 here). No result hangs on that. The four without a page are two of the city of Grain Valley of April 2011 and two of 2025 and 2026. 10 lost, and the register has none of them. The closest one of all, Raytown's $7,200,000 for storm sewers of November 2022 (4,965 to
+3,712, 0.08 points above the line), is there with the same counts. It was issued 40 months after the vote.
+
+**One needed share is wrong.** We take two thirds for bonds voted on 3 November 2009. But for 2009 a law made that day a general election day for school bonds, so four sevenths was enough ([section 115.121](<https://house.mo.gov/billtracking/bills111/biltxt/intro/HB0694I.htm>), as a bill of 2011
+quotes it). The schools of Independence had [told their voters](https://www.slideserve.com/judah/presented-august-6-2009-powerpoint-ppt-presentation) so (as quoted by a web search). Their bonds (7,773 to 3,559, 68.6%) passed by 11.4 points and not by 1.9, so they are no close vote.
+Those of the Center schools (77.1%) passed by 20 points and not by 10. The list was not changed after the results were known. The report shows the main number with and without the vote of Independence ([With and without the errors](../extra_sources.md)).
 
 **Defeats.** The summaries list every contest of the day, and 25 of the 118 taxes and bonds lost. Of the 109 questions without words, 21 had fewer yes
 than no votes (19%); of the 168 in the list, 39 had (23%), and one was a tie. So the missing words do not hide defeats.
