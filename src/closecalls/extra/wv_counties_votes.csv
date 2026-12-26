@@ -1,0 +1,429 @@
+date|county|title|gov_type|gov_name|kind|purpose|new_or_renewal|threshold|amount|joint|leave_out|note
+2012-11-06|Barbour|ADDITIONAL LEVIES ELECTION|||||||||the title does not say whether the county or the school board asked|
+2012-11-06|Barbour|SCHOOL BOND ELECTION|school_district|Barbour County Schools|bond|schools|new|50||||
+2012-11-06|Boone|EMERGENCY AMBULANCE SERVICE|county|Boone County|property_tax|public_safety|unknown|60||||
+2012-11-06|Boone|FIRE PROTECTION SERVICES AND EQUIPMENT|county|Boone County|property_tax|public_safety|unknown|60||||
+2012-11-06|Boone|PUBLIC LIBRARIES|county|Boone County|property_tax|parks_culture|unknown|60||||
+2012-11-06|Boone|SENIOR CITIZENS' NUTRITION PROGRAM|county|Boone County|property_tax|health|unknown|60||||
+2012-11-06|Cabell|ELIMINATE CENTRAL GARAGE & MOTOR POOL|municipality|Huntington|governance|unknown|unknown|50||Huntington garage||
+2012-11-06|Cabell|GENERAL RESIDENCY REQUIREMENT|||||||||Huntington reaches into Wayne County, whose votes on this question are not in the file|
+2012-11-06|Cabell|QUALIFICATIONS FOR DIR. OF PUBLIC WORKS|municipality|Huntington|governance|unknown|unknown|50||Huntington public works||
+2012-11-06|Doddridge|ADDITIONAL LEVIES ELECTION|||||||||the title does not say whether the county or the school board asked|
+2012-11-06|Gilmer|SCHOOL BOND ELECTION|school_district|Gilmer County Schools|bond|schools|new|50||||
+2012-11-06|Hancock|SHELTERED WORKSHOP LEVY|county|Hancock County|property_tax|other|unknown|60||||
+2012-11-06|Marion|SCHOOL BOND ELECTION|school_district|Marion County Schools|bond|schools|new|50||||
+2012-11-06|Marshall|BENWOOD BUS LEVY|municipality|Benwood|property_tax|roads|unknown|60||||
+2012-11-06|Marshall|MOUNDSVILLE BUS LEVY|municipality|Moundsville|property_tax|roads|unknown|60||||
+2012-11-06|Marshall|WHEELING SPECIAL MUNICIPAL ISSUE|||||||||the title does not say what the question was|
+2012-11-06|Mason|RENEWAL OF ADDITIONAL LEVIES|||||||||the title does not say whether the county or the school board asked|
+2012-11-06|Ohio|WHEELING MUNICIPAL ISSUE|||||||||the title does not say what the question was|
+2012-11-06|Preston|ADDITIONAL LEVIES ELECTION|||||||||the title does not say whether the county or the school board asked|
+2012-11-06|Randolph|SCHOOL BOND ELECTION|school_district|Randolph County Schools|bond|schools|new|50||||
+2012-11-06|Roane|EMERGENCY SERVICES LEVY|county|Roane County|property_tax|public_safety|unknown|60||||
+2012-11-06|Roane|PATCH 21 INC. LEVY|county|Roane County|property_tax|other|unknown|60||||
+2012-11-06|Roane|SENIOR NUTRITION LEVY|county|Roane County|property_tax|health|unknown|60||||
+2012-11-06|Roane|SOLID WASTE AUTHORITY LEVY|county|Roane County|property_tax|water_sewer|unknown|60||||
+2012-11-06|Taylor|EXTENSION SERVICE LEVY|county|Taylor County|property_tax|other|unknown|60||||
+2012-11-06|Wayne|ELIMINATE CENTRAL GARAGE & MOTOR POOL|municipality|Huntington|governance|unknown|unknown|50||Huntington garage||
+2012-11-06|Wayne|FIRE DEPARTMENT AND AMBULANCE SERVICES|county|Wayne County|property_tax|public_safety|unknown|60||||
+2012-11-06|Wayne|LIBRARIES|county|Wayne County|property_tax|parks_culture|unknown|60||||
+2012-11-06|Wayne|QUALIFICATIONS FOR DIR. OF PUBLIC WORKS|municipality|Huntington|governance|unknown|unknown|50||Huntington public works||
+2012-11-06|Wayne|WAYNE COUNTY HEALTH DEPARTMENT|county|Wayne County|property_tax|health|unknown|60||||
+2012-11-06|Wirt|CONTINUING LEVY|||||||||the title does not say whether the county or the school board asked|
+2012-11-06|Wood|LIBRARY LEVY|county|Wood County|property_tax|parks_culture|unknown|60||||county commission, as in May 2022 (sample ballot of the county clerk)
+2018-05-08|Berkeley|EXCESS LEVY ELECTION MARTINSBURG|municipality|Martinsburg|property_tax|unknown|unknown|60||||
+2018-05-08|Cabell|Renewal of Additional Levies|school_district|Cabell County Schools|property_tax|schools|renewal|50||||the school levy (Board of Education of Cabell v. Cabell County Public Library, 2024)
+2018-05-08|Calhoun|EMERGENCY SERVICES LEVY|county|Calhoun County|property_tax|public_safety|renewal|60|312296|||the county has had this levy for about 25 years (Hur Herald, 18 January 2018)
+2018-05-08|Calhoun|PROSECUTOR LEVY|county|Calhoun County|property_tax|other|new|60||||a separate new levy to pay a full-time prosecutor (Hur Herald, 18 January 2018)
+2018-05-08|Clay|LIBRARY LEVY|school_district|Clay County Schools|property_tax|parks_culture|unknown|50|75000|||"""an additional school levy"" for the library, order of the school board of 22 January 2018 (Clay Free Press)"
+2018-05-08|Gilmer|BOARD OF EDUCATION LEVY|school_district|Gilmer County Schools|property_tax|schools|unknown|50||||
+2018-05-08|Gilmer|GILMER COUNTY BOARD OF HEALTH|county|Gilmer County|property_tax|health|unknown|60||||
+2018-05-08|Gilmer|GILMER COUNTY EXTENSION SERVICE|county|Gilmer County|property_tax|other|unknown|60||||
+2018-05-08|Gilmer|GILMER COUNTY PARKS AND RECREATION|county|Gilmer County|property_tax|parks_culture|unknown|60||||
+2018-05-08|Gilmer|GILMER COUNTY PUBLIC LIBRARY|county|Gilmer County|property_tax|parks_culture|unknown|60||||
+2018-05-08|Gilmer|GILMER COUNTY SENIOR CENTER|county|Gilmer County|property_tax|health|unknown|60||||
+2018-05-08|Greenbrier|BOARD OF EDUCATION LEVY|school_district|Greenbrier County Schools|property_tax|schools|unknown|50||||
+2018-05-08|Hancock|OFFICIAL LEVY BALLOT|county|Hancock County|property_tax|unknown|unknown|60||||the school levy was voted on in November 2018 (Weirton Daily Times, August 2018), so this one is the county's
+2018-05-08|Hardy|Town of Wardensville|||||||||the title does not say what the question was|
+2018-05-08|Jackson|OFFICIAL LEVY BALLOT|school_district|Jackson County Schools|property_tax|schools|unknown|50||||taken for the school levy because of the voting cycle
+2018-05-08|Kanawha|AMBULANCE, BUS AND EMERGENCY SERVICES LEVY|county|Kanawha County|property_tax|public_safety|unknown|60||||
+2018-05-08|Kanawha|CITY LEVY Charleston|municipality|Charleston|property_tax|unknown|unknown|60||||
+2018-05-08|Marion|MASS TRANSIT (BUS) LEVY|county|Marion County|property_tax|roads|unknown|60||||
+2018-05-08|Marion|PARKS AND RECREATION LEVY|county|Marion County|property_tax|parks_culture|unknown|60||||
+2018-05-08|Marion|PUBLIC LIBRARY LEVY|county|Marion County|property_tax|parks_culture|unknown|60||||
+2018-05-08|Marshall|McMECHEN BUS LEVY|municipality|McMechen|property_tax|roads|unknown|60||||
+2018-05-08|Marshall|WHEELING CHARTER PROPOSAL|municipality|Wheeling|governance|unknown|unknown|50||Wheeling charter||
+2018-05-08|Mason|BOARD OF EDUCATION LEVY|school_district|Mason County Schools|property_tax|schools|unknown|50||||
+2018-05-08|Monroe|FIRE LEVY|county|Monroe County|property_tax|public_safety|unknown|60||||
+2018-05-08|Morgan|BOE|school_district|Morgan County Schools|property_tax|schools|unknown|50||||
+2018-05-08|Ohio|CITY OF WHEELING MUNICIPAL ELECTION ISSUE Wheeling|municipality|Wheeling|governance|unknown|unknown|50||Wheeling charter||
+2018-05-08|Ohio|OFFICIAL BALLOT OHIO COUNTY BOARD OF EDUCATION|school_district|Ohio County Schools|bond|schools|new|50||||"""for the proposition"" is the wording of a bond vote (as in Taylor County, November 2022)"
+2018-05-08|Preston|FIRE ASSOCIATION LEVY|county|Preston County|property_tax|public_safety|unknown|60||||
+2018-05-08|Preston|FIRE PROTECTION ORDINANCE FEE ROWLESBURG|municipality|Rowlesburg|other_tax|public_safety|unknown|50||||
+2018-05-08|Preston|OFFICIAL LEVY BALLOT|school_district|Preston County Schools|property_tax|schools|unknown|50||||"the school levy; later paper: ""just more than 49 percent"", one of a series of failed votes (WV MetroNews, 10 May 2018)"
+2018-05-08|Ritchie|RITCHIE COUNTY BOARD OF EDUCATION|school_district|Ritchie County Schools|bond|schools|new|50||||
+2018-05-08|Summers|OFFICIAL LEVY BALLOT|school_district|Summers County Schools|property_tax|schools|unknown|50||||the school levy (Gazette-Mail, 2018); later paper: none since 1979 (Mountain State Spotlight, 12 July 2026)
+2018-05-08|Taylor|EMERGENCY SQUAD & AMBULANCE LEVY|county|Taylor County|property_tax|public_safety|renewal|60||||
+2018-05-08|Taylor|FIRE DEPARTMENTS LEVY|county|Taylor County|property_tax|public_safety|renewal|60||||
+2018-05-08|Taylor|HEALTH DEPARTMENT BOND|county|Taylor County|bond|health|new|60||||
+2018-05-08|Taylor|HEALTH DEPARTMENT LEVY|county|Taylor County|property_tax|health|renewal|60||||
+2018-05-08|Taylor|LIBRARY LEVY|county|Taylor County|property_tax|parks_culture|renewal|60||||
+2018-05-08|Taylor|SENIOR CITIZENS LEVY|county|Taylor County|property_tax|health|unknown|60||||
+2018-05-08|Tyler|EMS Levy|county|Tyler County|property_tax|public_safety|unknown|60||||
+2018-05-08|Tyler|Fire Levy|county|Tyler County|property_tax|public_safety|unknown|60||||
+2018-05-08|Wood|PARKERSBURG BUS LEVY CITY OF PARKERSBURG|municipality|Parkersburg|property_tax|roads|renewal|60||||
+2018-05-08|Wood|VIENNA BUS LEVY CITY OF VIENNA|municipality|Vienna|property_tax|roads|renewal|60||||
+2018-11-06|Barbour|Barbour 2018 General Levy|||||||||the title does not say whether the county or the school board asked|
+2018-11-06|Boone|MUNICIPAL BALLOT TOWN OF MADISON|||||||||the title does not say what the question was|
+2018-11-06|Brooke|BROOKE AMBULANCE LEVY|county|Brooke County|property_tax|public_safety|unknown|60||||
+2018-11-06|Brooke|BROOKE ANIMAL SHELTER LEVY|county|Brooke County|property_tax|other|unknown|60||||
+2018-11-06|Brooke|BROOKE FIRE LEVY|county|Brooke County|property_tax|public_safety|unknown|60||||
+2018-11-06|Calhoun|OFFICIAL LEVY BALLOT|school_district|Calhoun County Schools|property_tax|schools|unknown|50||||later paper: a proposed two-year school levy (News and Sentinel, 8 November 2018)
+2018-11-06|Clay|COMMISSION LEVY|county|Clay County|property_tax|unknown|unknown|60||||
+2018-11-06|Clay|Fire and Ambulance Levy|county|Clay County|property_tax|public_safety|unknown|60|183745|||county commission, order of 8 August 2018 (printed notice)
+2018-11-06|Hancock|HANCCOCK ORDER OF NOTICE|school_district|Hancock County Schools|property_tax|schools|renewal|50||||the school levy (Weirton Daily Times, August 2018)
+2018-11-06|Hardy|Ambulance Levy|county|Hardy County|property_tax|public_safety|unknown|60||||later paper: the first of three defeats by 2020 that are known (Moorefield Examiner, 16 June 2020)
+2018-11-06|Kanawha|DUNBAR LEVY|municipality|Dunbar|property_tax|unknown|unknown|60||||
+2018-11-06|Kanawha|KCS LEVY|school_district|Kanawha County Schools|property_tax|schools|unknown|50||||
+2018-11-06|Kanawha|LIBRARY LEVY|school_district|Kanawha County Schools|property_tax|parks_culture|unknown|50||||a levy of the board of education for the public libraries, as in November 2026 (state sample ballot of November 2026)
+2018-11-06|Lincoln|BOE LEVY|school_district|Lincoln County Schools|property_tax|schools|unknown|50||||
+2018-11-06|Marion|BOARD OF EDUCATION LEVY|school_district|Marion County Schools|property_tax|schools|renewal|50||||"""renewal of additional levies"" (official ballot in the Times West Virginian, 12 October 2018)"
+2018-11-06|Marion|FAIRMONT REFERENDUM|municipality|Fairmont|other|unknown|unknown|50||||
+2018-11-06|Marion|FIRE LEVY|county|Marion County|property_tax|public_safety|unknown|60||||
+2018-11-06|Marshall|WHEELING LEVY|municipality|Wheeling|property_tax|public_safety|new|60||Wheeling building||levy for a public safety building (The Intelligencer, 5 November 2018)
+2018-11-06|Mineral|Brunch Bill|county|Mineral County|alcohol|unknown|unknown|50||||lets restaurants and shops sell alcohol from 10 on Sunday mornings
+2018-11-06|Mingo|School Levy|school_district|Mingo County Schools|property_tax|schools|unknown|50||||
+2018-11-06|Monroe|MONROE 2018 FIRE LEVY|county|Monroe County|property_tax|public_safety|unknown|60||||
+2018-11-06|Ohio|Wheeling Levy Wheeling|municipality|Wheeling|property_tax|public_safety|new|60||Wheeling building||levy for a public safety building (The Intelligencer, 5 November 2018)
+2018-11-06|Pleasants|OFFICIAL LEVY BALLOT|school_district|Pleasants County Schools|property_tax|schools|unknown|50||||the school levy; later paper: first approved in 1954 (News and Sentinel, 8 November 2018)
+2018-11-06|Putnam|CITY CHARTER Winfield|municipality|Winfield|governance|unknown|unknown|50||||
+2018-11-06|Roane|Bond election|school_district|Roane County Schools|bond|schools|new|50||||school buildings, $9.7 million (News and Sentinel, 8 November 2018)
+2018-11-06|Taylor|Grafton Levy Grafton|municipality|Grafton|property_tax|unknown|unknown|60||||
+2018-11-06|Wayne|LEVY|||||||||the title does not say whether the county or the school board asked|
+2018-11-06|Wetzel|WETZEL BRUNCH BILL|county|Wetzel County|alcohol|unknown|unknown|50||||lets restaurants and shops sell alcohol from 10 on Sunday mornings
+2018-11-06|Wood|Excess Levy|school_district|Wood County Schools|property_tax|schools|unknown|50||||the school levy; later paper: in place since 1945 (Marietta Times, 9 November 2022)
+2020-06-09|Berkeley|MEDICAL CANNABIS|||||||||only part of the county: asked in 54 of its 66 precincts|
+2020-06-09|Boone|EMERGENCY AMBULANCE SERVICE LEVY|county|Boone County|property_tax|public_safety|unknown|60||||
+2020-06-09|Boone|FIRE PROTECTION LEVY|county|Boone County|property_tax|public_safety|unknown|60||||
+2020-06-09|Boone|PUBLIC LIBRARIES LEVY|county|Boone County|property_tax|parks_culture|unknown|60||||
+2020-06-09|Boone|SENIOR CITIZENS' NUTRITION PROGRAM|county|Boone County|property_tax|health|unknown|60||||
+2020-06-09|Brooke|ADDITIONAL LEVY|county|Brooke County|property_tax|public_safety|unknown|60||||for the 911 center (Weirton Daily Times, June 2020)
+2020-06-09|Cabell|CABELL COUNTY EMERGENCY MEDICAL SERVICES|county|Cabell County|property_tax|public_safety|unknown|60||||
+2020-06-09|Cabell|CABELL COUNTY SENIOR CITIZEN PROJECTS AND PROGRAMS|county|Cabell County|property_tax|health|unknown|60||||
+2020-06-09|Cabell|CABELL-HUNTINGTON HEALTH DEPARTMENT|county|Cabell County|property_tax|health|unknown|60||||
+2020-06-09|Cabell|CITY LEVY HUNTINGTON|municipality|Huntington|property_tax|roads|unknown|60||Huntington levy||for the bus company, as in May 2026
+2020-06-09|Cabell|FIRE PROTECTION SERVICE, FIREFIGHTER TRAINING AND ECONOM|county|Cabell County|property_tax|public_safety|unknown|60||||
+2020-06-09|Cabell|TRI-STATE TRANSIT AUTHORITY|county|Cabell County|property_tax|roads|unknown|60||||
+2020-06-09|Clay|EXCESS LEVY|county|Clay County|property_tax|public_safety|unknown|60|149958|||county commission, for the sheriff's office, order of 12 February 2020 (Clay Free Press, 25 May 2020)
+2020-06-09|Grant|GRANT COUNTY SCHOOLS OFFICIAL LEVY|school_district|Grant County Schools|property_tax|schools|unknown|50||||
+2020-06-09|Hampshire|LIBRARY LEVY|county|Hampshire County|property_tax|parks_culture|unknown|60||||county commission, as in May 2026 (state sample ballot of May 2026)
+2020-06-09|Hampshire|SCHOOL BOND|school_district|Hampshire County Schools|bond|schools|new|50||||
+2020-06-09|Hancock|REGULAR PRIMARY ELECTION OFFICIAL LEVY BALLOT|county|Hancock County|property_tax|other|unknown|60||||for the animal shelter (Weirton Daily Times, June 2020)
+2020-06-09|Hardy|LEVY|county|Hardy County|property_tax|public_safety|unknown|60||||later paper: the ambulance levy, its third defeat (Moorefield Examiner, 16 June 2020)
+2020-06-09|Jackson|AMBULANCE LEVY|county|Jackson County|property_tax|public_safety|unknown|60||||
+2020-06-09|Jackson|COMMISSION ON AGING LEVY|county|Jackson County|property_tax|health|unknown|60||||
+2020-06-09|Jackson|LIBRARY BOARD LEVY|county|Jackson County|property_tax|parks_culture|unknown|60||||
+2020-06-09|Jackson|TO INCREASE LENGTH OF TERMS OF OFFICE FOR ELECTED OFFICI|||||||||the town is not named|
+2020-06-09|Lincoln|EMERGENCY AMBULANCE SERVICES LEVY|county|Lincoln County|property_tax|public_safety|unknown|60||||
+2020-06-09|Lincoln|FIRE PROTECTION LEVY|county|Lincoln County|property_tax|public_safety|unknown|60||||
+2020-06-09|Logan|FIRE AND AMBULANCE LEVY|county|Logan County|property_tax|public_safety|unknown|60||||
+2020-06-09|Monongalia|FIRE LEVY|county|Monongalia County|property_tax|public_safety|unknown|60||||
+2020-06-09|Monongalia|MASS TRANSPORTATION LEVY|county|Monongalia County|property_tax|roads|unknown|60||||
+2020-06-09|Monongalia|PARKS, TRAILS, AND RECREATION LEVY|county|Monongalia County|property_tax|parks_culture|unknown|60||||
+2020-06-09|Monongalia|PUBLIC LIBRARY LEVY|county|Monongalia County|property_tax|parks_culture|unknown|60||||
+2020-06-09|Nicholas|ELECTION TO AUTHORIZE ADDITIONAL LEVIES|school_district|Nicholas County Schools|property_tax|schools|unknown|50||||taken for the school levy: the board of education asked for the next five years under the same title in May 2024 (state sample ballot of May 2024)
+2020-06-09|Putnam|AS TO DISPENSARIES|county|Putnam County|cannabis|unknown|unknown|50||||
+2020-06-09|Putnam|AS TO GROW FACILITIES|county|Putnam County|cannabis|unknown|unknown|50||||
+2020-06-09|Putnam|AS TO LABORATORIES|county|Putnam County|cannabis|unknown|unknown|50||||
+2020-06-09|Putnam|AS TO PROCESSING FACILITIES|county|Putnam County|cannabis|unknown|unknown|50||||
+2020-06-09|Putnam|EXCESS LEVY ORDER|school_district|Putnam County Schools|property_tax|schools|unknown|50||||taken for the school levy because of the voting cycle
+2020-06-09|Raleigh|LEVY|county|Raleigh County|property_tax|public_safety|renewal|60|3069205|||"county commission, for fire protection, ""to continue such levy"" (printed order)"
+2020-06-09|Ritchie|EXCESS LEVY RITCHIE COUNTY LIBRARY SYSTEM|county|Ritchie County|property_tax|parks_culture|unknown|60||||county commission, as in May 2024 (state sample ballot of May 2024)
+2020-06-09|Ritchie|LEVY PENNSBORO|municipality|Pennsboro|property_tax|unknown|unknown|60||||
+2020-06-09|Ritchie|MUNICIPAL LEVY RENEWAL CAIRO|municipality|Cairo|property_tax|unknown|renewal|60||||
+2020-06-09|Upshur|PUBLIC LIBRARY LEVY Buckhannon|municipality|Buckhannon|property_tax|parks_culture|unknown|60||||
+2020-06-09|Wayne|CITY OF HUNTINGTON LEVY|municipality|Huntington|property_tax|roads|unknown|60||Huntington levy||for the bus company, as in May 2026
+2020-06-09|Wayne|KENOVA LEVY|municipality|Kenova|property_tax|unknown|unknown|60||||
+2020-06-09|Wirt|LEVY|county|Wirt County|property_tax|unknown|unknown|60||||the school levy passed five months later, so this one is the county's
+2020-06-09|Wood|LEVY ELECTION PARKERSBURG|municipality|Parkersburg|property_tax|roads|renewal|60||||bus levy, renewed every two years (sample ballot of May 2022)
+2020-06-09|Wood|LEVY ELECTION VIENNA|municipality|Vienna|property_tax|roads|renewal|60||||bus levy, renewed every two years (sample ballot of May 2022)
+2020-11-03|Calhoun|LIBRARY LEVY|school_district|Calhoun County Schools|property_tax|parks_culture|renewal|50||||a levy of the board of education for the library (Hur Herald, 11 April and 11 May 2016); a renewal at the old rate (Hur Herald, 21 October 2020)
+2020-11-03|Clay|FIRE AND AMBULANCE EMERGENCY LEVY|county|Clay County|property_tax|public_safety|unknown|60||||
+2020-11-03|Gilmer|EXCESS LEVY|county|Gilmer County|property_tax|unknown|unknown|60||||the school levy was voted on in May 2018 and May 2022, so this one is the county's
+2020-11-03|Hampshire|FIRE LEVY|county|Hampshire County|property_tax|public_safety|unknown|60||||
+2020-11-03|Hampshire|LIBRARY LEVY|county|Hampshire County|property_tax|parks_culture|unknown|60||||county commission, as in May 2026 (state sample ballot of May 2026)
+2020-11-03|Hancock|HANCOCK COUNTY LEVY|county|Hancock County|property_tax|unknown|unknown|60||||
+2020-11-03|Jefferson|BOARD OF EDUCATION BOND ISSUE|school_district|Jefferson County Schools|bond|schools|new|50||||
+2020-11-03|Jefferson|BOARD OF EDUCATION LEVY|school_district|Jefferson County Schools|property_tax|schools|unknown|50||||
+2020-11-03|Marion|ADDITIONAL LEVY|county|Marion County|property_tax|public_safety|unknown|60||||the fire levy that had failed in November 2018 (Times West Virginian, November 2020)
+2020-11-03|Marshall|BENWOOD LEVY|municipality|Benwood|property_tax|unknown|unknown|60||||
+2020-11-03|Marshall|MCMECHEN LEVY|municipality|McMechen|property_tax|unknown|unknown|60||||
+2020-11-03|Marshall|WHEELING LEVY|municipality|Wheeling|property_tax|roads|unknown|60||Wheeling bus||
+2020-11-03|Mason|FIRE LEVY|county|Mason County|property_tax|public_safety|unknown|60||||
+2020-11-03|Mineral|AMBULANCE LEVY|county|Mineral County|property_tax|public_safety|renewal|60||||
+2020-11-03|Mineral|BOE LEVY|school_district|Mineral County Schools|property_tax|schools|unknown|50||||
+2020-11-03|Mineral|FIRE LEVY|county|Mineral County|property_tax|public_safety|renewal|60||||
+2020-11-03|Monroe|AMBULANCE LEVY|county|Monroe County|property_tax|public_safety|unknown|60||||
+2020-11-03|Monroe|LIQUOR CURFEW|||||||||the title does not say what the question was|
+2020-11-03|Ohio|BUS LEVY BETHLEHEM|municipality|Bethlehem|property_tax|roads|unknown|60||||
+2020-11-03|Ohio|BUS LEVY WHEELING|municipality|Wheeling|property_tax|roads|unknown|60||Wheeling bus||
+2020-11-03|Pendleton|PENDLETON COUNTY EMERGENCY AMBULANCE SERVICE|county|Pendleton County|property_tax|public_safety|unknown|60||||
+2020-11-03|Ritchie|RCS BOND ELECTION|school_district|Ritchie County Schools|bond|schools|new|50||||
+2020-11-03|Ritchie|RENEWAL AMBULANCE LEVY|county|Ritchie County|property_tax|public_safety|renewal|60||||
+2020-11-03|Roane|LIBRARY EXCESS LEVY|county|Roane County|property_tax|parks_culture|unknown|60||||
+2020-11-03|Roane|PATCH PROGRAM LEVY|county|Roane County|property_tax|other|unknown|60||||
+2020-11-03|Roane|SENIOR NUTRITION PROGRAM LEVY|county|Roane County|property_tax|health|unknown|60||||
+2020-11-03|Taylor|EMERGENCY SQUAD AND FLEMINGTON AREA AMBULANCE SERVICE|county|Taylor County|property_tax|public_safety|renewal|60||||renewal by rule
+2020-11-03|Taylor|HEALTH DEPARTMENT LEVY|county|Taylor County|property_tax|health|renewal|60||||renewal by rule
+2020-11-03|Taylor|PUBLIC LIBRARY LEVY|county|Taylor County|property_tax|parks_culture|renewal|60||||renewal by rule
+2020-11-03|Taylor|SENIOR CITIZENS LEVY|county|Taylor County|property_tax|health|renewal|60||||renewal by rule
+2020-11-03|Wayne|FIRE LEVY|county|Wayne County|property_tax|public_safety|unknown|60||||
+2020-11-03|Wayne|LIBRARY LEVY|county|Wayne County|property_tax|parks_culture|unknown|60||||
+2020-11-03|Wayne|WAYNE COUNTY HEALTH DEPARTMENT|county|Wayne County|property_tax|health|unknown|60||||
+2020-11-03|Wirt|BOE LEVY|school_district|Wirt County Schools|property_tax|schools|unknown|50||||
+2022-05-10|Cabell|AUTISM CENTER LEVY|county|Cabell County|property_tax|health|unknown|60||||
+2022-05-10|Cabell|BOTTLED WATER PROGRAM LEVY|county|Cabell County|property_tax|other|unknown|60||||
+2022-05-10|Calhoun|EMERGENCY SERVICES LEVY BALLOT|county|Calhoun County|property_tax|public_safety|renewal|60||||renewal by rule
+2022-05-10|Clay|EMERGENCY SERVICES EXCESS LEVY|county|Clay County|property_tax|public_safety|unknown|60|290403|||county commission, order of 14 February 2022 (printed notice)
+2022-05-10|Gilmer|BOARD OF EDUCATION LEVY|school_district|Gilmer County Schools|property_tax|schools|renewal|50||||renewal by rule
+2022-05-10|Gilmer|EXCESS LEVY BOARD OF HEALTH|county|Gilmer County|property_tax|health|renewal|60||||renewal by rule
+2022-05-10|Gilmer|EXCESS LEVY EXTENSION SERVICE|county|Gilmer County|property_tax|other|renewal|60||||renewal by rule
+2022-05-10|Gilmer|EXCESS LEVY PARKS AND RECREATION|county|Gilmer County|property_tax|parks_culture|renewal|60||||renewal by rule
+2022-05-10|Gilmer|EXCESS LEVY PUBLIC LIBRARY|county|Gilmer County|property_tax|parks_culture|renewal|60||||renewal by rule
+2022-05-10|Gilmer|EXCESS LEVY SENIOR CENTER|county|Gilmer County|property_tax|health|renewal|60||||renewal by rule
+2022-05-10|Jackson|BOE LEVY|school_district|Jackson County Schools|property_tax|schools|renewal|50||||renewal by rule
+2022-05-10|Kanawha|ADDITIONAL LEVY CITY OF CHARLESTON|municipality|Charleston|property_tax|unknown|renewal|60||||renewal by rule
+2022-05-10|Kanawha|AMBULANCE, BUS AND EMERGENCY SERVICES LEVY|county|Kanawha County|property_tax|public_safety|renewal|60||||renewal by rule
+2022-05-10|Marion|MASS TRANSIT LEVY|county|Marion County|property_tax|roads|renewal|60||||renewal by rule
+2022-05-10|Marion|PARKS AND REC LEVY|county|Marion County|property_tax|parks_culture|renewal|60||||renewal by rule
+2022-05-10|Marion|PUBLIC LIBRARY LEVY|county|Marion County|property_tax|parks_culture|renewal|60||||renewal by rule
+2022-05-10|Morgan|BOARD OF EDUCATION LEVY|school_district|Morgan County Schools|property_tax|schools|renewal|50||||renewal by rule
+2022-05-10|Preston|FIRE LEVY|county|Preston County|property_tax|public_safety|renewal|60||||renewal by rule
+2022-05-10|Preston|SPECIAL LEVY KINGWOOD|municipality|Kingwood|property_tax|unknown|unknown|60||||
+2022-05-10|Taylor|4-H YOUTH DEVELOPMENT AND EXTENSION SERVICE LEVY|county|Taylor County|property_tax|other|unknown|60||||
+2022-05-10|Tucker|TUCKER COUNTY AMBULANCE EXCESS LEVY|county|Tucker County|property_tax|public_safety|unknown|60||||
+2022-05-10|Tyler|EMERGENCY MEDICAL SERVICES LEVY|county|Tyler County|property_tax|public_safety|renewal|60||||renewal by rule
+2022-05-10|Tyler|FIRE PROTECTION SERVICES LEVY|county|Tyler County|property_tax|public_safety|renewal|60||||renewal by rule
+2022-05-10|Wood|AUTHORIZATION OF ADDITIONAL LEVIES|county|Wood County|property_tax|parks_culture|unknown|60|580431|||the library levy of the county commission (sample ballot of the county clerk); later paper: a renewal (Marietta Times, 9 November 2022)
+2022-05-10|Wood|BOE LEVY|school_district|Wood County Schools|bond|schools|new|50|60850000|||
+2022-05-10|Wood|SPECIAL LEVY CITY OF PARKERSBURG|municipality|Parkersburg|property_tax|roads|renewal|60|2172200|||bus levy, renewed every two years (sample ballot of May 2022)
+2022-05-10|Wood|SPECIAL LEVY CITY OF VIENNA|municipality|Vienna|property_tax|roads|renewal|60||||bus levy, renewed every two years (sample ballot of May 2022)
+2022-11-08|Berkeley|SCHOOL BOND|school_district|Berkeley County Schools|bond|schools|new|50||||
+2022-11-08|Berkeley|SPECIAL LEVY CITY OF MARTINSBURG|municipality|Martinsburg|property_tax|unknown|renewal|60||||renewal by rule
+2022-11-08|Boone|EXCESS LEVY MADISON|municipality|Madison|property_tax|unknown|unknown|60||||
+2022-11-08|Brooke|AMBULANCE LEVY|county|Brooke County|property_tax|public_safety|renewal|60||||renewal by rule
+2022-11-08|Brooke|ANIMAL SHELTER AND SR. CENTER LEVY|county|Brooke County|property_tax|other|renewal|60||||renewal by rule
+2022-11-08|Brooke|FIRE LEVY|county|Brooke County|property_tax|public_safety|renewal|60||||renewal by rule
+2022-11-08|Calhoun|CALHOUN COUNTY BOARD OF EDUCATION LEVY|school_district|Calhoun County Schools|property_tax|schools|unknown|50||||
+2022-11-08|Calhoun|SPECIAL EXCESS LEVY|county|Calhoun County|property_tax|unknown|unknown|60||||the school levy is another question of the day
+2022-11-08|Clay|Additional School Levies|school_district|Clay County Schools|property_tax|schools|renewal|50||||the school levy was up for renewal in January 2022 (Clay County Schools) and is asked again here
+2022-11-08|Doddridge|Board of Education Levy|school_district|Doddridge County Schools|property_tax|schools|unknown|50||||
+2022-11-08|Fayette|BOARD OF EDUCATION SCHOOL LEVIES|school_district|Fayette County Schools|property_tax|schools|unknown|50||||
+2022-11-08|Fayette|MONTGOMERY CITY LEVY MONTGOMERY|municipality|Montgomery|property_tax|unknown|unknown|60||Montgomery levy||
+2022-11-08|Greenbrier|GREENBRIER CO. BOARD OF EDUCATION LEVY|school_district|Greenbrier County Schools|property_tax|schools|renewal|50||||renewal by rule
+2022-11-08|Hancock|BOE LEVY|school_district|Hancock County Schools|property_tax|schools|renewal|50||||
+2022-11-08|Hancock|LIBRARY LEVY|county|Hancock County|property_tax|parks_culture|unknown|60|200000|||county commission (printed notice)
+2022-11-08|Kanawha|KCBOE Levy|school_district|Kanawha County Schools|property_tax|schools|renewal|50||||renewal by rule
+2022-11-08|Kanawha|Library Levy|school_district|Kanawha County Schools|property_tax|parks_culture|renewal|50||||a levy of the board of education for the public libraries, as in November 2026 (state sample ballot of November 2026); renewal by rule
+2022-11-08|Kanawha|SPECIAL LEVY CITY OF MONTGOMERY|municipality|Montgomery|property_tax|unknown|unknown|60||Montgomery levy||
+2022-11-08|Lincoln|LINCOLN CO. BOE LEVY|school_district|Lincoln County Schools|property_tax|schools|renewal|50||||renewal by rule
+2022-11-08|Logan|Board of Education Levy|school_district|Logan County Schools|property_tax|schools|unknown|50||||
+2022-11-08|Marion|Board of Education Levies|school_district|Marion County Schools|property_tax|schools|renewal|50||||renewal by rule
+2022-11-08|Marshall|Board of Education Levy|school_district|Marshall County Schools|property_tax|schools|unknown|50||||
+2022-11-08|Mason|Board of Education Levies|school_district|Mason County Schools|property_tax|schools|renewal|50||||renewal by rule
+2022-11-08|McDowell|MCDOWELL BOE LEVY|school_district|McDowell County Schools|property_tax|schools|unknown|50||||
+2022-11-08|Mingo|MINGO BOE LEVY|school_district|Mingo County Schools|property_tax|schools|renewal|50||||renewal by rule
+2022-11-08|Monongalia|ADDITIONAL LEVY|county|Monongalia County|property_tax|public_safety|unknown|60|4450000|||county commission; later paper: a new levy for Mon EMS (Dominion Post, evening of 8 November 2022)
+2022-11-08|Monongalia|REFERENDUM STAR CITY|||||||||the title does not say what the question was|
+2022-11-08|Pendleton|PENDLETON COUNTY BOARD OF EDUCATION LEVY|school_district|Pendleton County Schools|property_tax|schools|unknown|50||||
+2022-11-08|Putnam|Fire and Ambulance Levy|county|Putnam County|property_tax|public_safety|unknown|60||||
+2022-11-08|Taylor|RENEWAL LEVY GRAFTON|municipality|Grafton|property_tax|unknown|renewal|60||||
+2022-11-08|Taylor|SCHOOL BOND ELECTION|school_district|Taylor County Schools|bond|schools|new|50||||
+2022-11-08|Taylor|TAYLOR CO. VOLUNTEER FIRE DEPT. LEVY|county|Taylor County|property_tax|public_safety|renewal|60||||renewal by rule
+2022-11-08|Tucker|TUCKER COUNTY AMBULANCE EXCESS LEVY|county|Tucker County|property_tax|public_safety|unknown|60||||
+2022-11-08|Tyler|BOARD OF EDUCATION LEVY|school_district|Tyler County Schools|property_tax|schools|unknown|50||||
+2022-11-08|Upshur|Board of Education Levy|school_district|Upshur County Schools|property_tax|schools|unknown|50||||later paper: the first defeat of a renewal in 22 years (My Buckhannon)
+2022-11-08|Wayne|Board of Education Levy|school_district|Wayne County Schools|property_tax|schools|unknown|50||||
+2022-11-08|Wetzel|WETZEL CO. BOE LEVY|school_district|Wetzel County Schools|property_tax|schools|unknown|50||||
+2022-11-08|Wood|EXCESS LEVY|school_district|Wood County Schools|property_tax|schools|renewal|50||||the school levy, in place since 1945 (Marietta Times, 9 November 2022)
+2022-11-08|Wood|LIBRARY LEVY|county|Wood County|property_tax|parks_culture|unknown|60|580431|||the levy of the county commission that had failed in May; later paper: a renewal (Marietta Times, 9 November 2022)
+2022-11-08|Wyoming|WYOMING CO. BOARD OF EDUCATION BOND|school_district|Wyoming County Schools|bond|schools|new|50||||
+2024-05-14|Berkeley|AMENDED FIRE FEE ORDINANCE FIRE ORDINANCE|||||||||only part of the county: asked in 68 of its 80 precincts|
+2024-05-14|Berkeley|SCHOOL EXCESS LEVY|school_district|Berkeley County Schools|property_tax|schools|renewal|50||||"""continuation of the additional school levy"" (order of the board)"
+2024-05-14|Boone|BOE LEVY|school_district|Boone County Schools|property_tax|schools|unknown|50||||
+2024-05-14|Boone|EMERGENCY AMBULANCE SERVICE LEVY|county|Boone County|property_tax|public_safety|renewal|60|927935|||renewal by rule
+2024-05-14|Boone|FIRE PROTECTION LEVY|county|Boone County|property_tax|public_safety|renewal|60||||renewal by rule
+2024-05-14|Boone|PUBLIC LIBRARY LEVIES|county|Boone County|property_tax|parks_culture|renewal|60||||renewal by rule
+2024-05-14|Boone|SENIOR CITIZENS' NUTRITION PROGRAM|county|Boone County|property_tax|health|renewal|60||||renewal by rule
+2024-05-14|Boone|SPECIAL ELECTION LEVY DANVILLE|municipality|Danville|property_tax|general|unknown|60|53576|||police, street lights and street repair (state sample ballot of May 2024)
+2024-05-14|Brooke|Board of Education Levy|school_district|Brooke County Schools|property_tax|schools|renewal|50|12140361|||"""those favoring the renewal of the levies"" (state sample ballot of May 2024)"
+2024-05-14|Cabell|Levy Question 1|county|Cabell County|property_tax|unknown|renewal|60||||a county levy, since the school levy is question 3; one of the two levies of May 2022 (autism center, bottled water); the ballot order is not known; renewal by rule
+2024-05-14|Cabell|Levy Question 2|county|Cabell County|property_tax|unknown|renewal|60||||a county levy, since the school levy is question 3; one of the two levies of May 2022 (autism center, bottled water); the ballot order is not known; renewal by rule
+2024-05-14|Cabell|Levy Question 3|school_district|Cabell County Schools|property_tax|schools|renewal|50||||the school levy (WV MetroNews, 15 May 2024)
+2024-05-14|Clay|BOE LEVY|school_district|Clay County Schools|property_tax|schools|unknown|50||||
+2024-05-14|Clay|LIBRARY LEVY|school_district|Clay County Schools|property_tax|parks_culture|renewal|50|80117|||"""additional school levy"" for the library, order of the school board of 23 January 2024 (Clay Free Press); renewal by rule"
+2024-05-14|Fayette|LEVY BALLOT QUESTION 1|county|Fayette County|property_tax|public_safety|renewal|60|1300124|||"law enforcement; ""to continue additional levies"" (state sample ballot of May 2024)"
+2024-05-14|Fayette|LEVY BALLOT QUESTION 2|county|Fayette County|property_tax|parks_culture|renewal|60|593884|||"public libraries, order of the county commission; ""to continue additional levies"" (state sample ballot of May 2024)"
+2024-05-14|Fayette|LEVY BALLOT QUESTION 3|county|Fayette County|property_tax|public_safety|renewal|60|1615792|||"fire departments; ""to continue additional levies"" (state sample ballot of May 2024)"
+2024-05-14|Fayette|SPECIAL LEVY MOUNT HOPE|municipality|Mount Hope|property_tax|general|renewal|60||||"street lights, street repair and recreation; ""continuation of present levies"" (state sample ballot of May 2024)"
+2024-05-14|Gilmer|EMERGENCY SERVICES LEVY BALLOT|county|Gilmer County|property_tax|public_safety|unknown|60||||
+2024-05-14|Grant|GRANT COUNTY ADDITIONAL SCHOOL LEVY|school_district|Grant County Schools|property_tax|schools|renewal|50|1987500|||renewal by rule
+2024-05-14|Jackson|Levy Question 1|county|Jackson County|property_tax|health|renewal|60|75225|||Commission on Aging (state sample ballot of May 2024); renewal by rule
+2024-05-14|Jackson|Levy Question 2|county|Jackson County|property_tax|parks_culture|renewal|60|311645|||library board (state sample ballot of May 2024); renewal by rule
+2024-05-14|Jackson|Levy Question 3|county|Jackson County|property_tax|public_safety|renewal|60|2520035|||ambulance (state sample ballot of May 2024); renewal by rule
+2024-05-14|Kanawha|SPECIAL LEVY ELECTION CITY OF DUNBAR|municipality|Dunbar|property_tax|unknown|renewal|60||||renewal by rule
+2024-05-14|Kanawha|SPECIAL LEVY ELECTION CITY OF NITRO|municipality|Nitro|property_tax|unknown|unknown|60||Nitro levy||
+2024-05-14|Kanawha|SPECIAL LEVY ELECTION CITY OF SOUTH CHARLESTON|municipality|South Charleston|property_tax|unknown|unknown|60||||
+2024-05-14|Kanawha|SPECIAL LEVY ELECTION CITY OF ST ALBANS|municipality|St Albans|property_tax|unknown|unknown|60||||
+2024-05-14|Lewis|BOE LEVY|school_district|Lewis County Schools|property_tax|schools|renewal|50|4118565|||"""continuation of additional levies"" (state sample ballot of May 2024)"
+2024-05-14|Lincoln|Emergency Ambulance Services Levy|county|Lincoln County|property_tax|public_safety|renewal|60||||renewal by rule
+2024-05-14|Lincoln|Fire Protection Levy|county|Lincoln County|property_tax|public_safety|renewal|60||||renewal by rule
+2024-05-14|Logan|AMBULANCE LEVY|county|Logan County|property_tax|public_safety|renewal|60|3261198|||renewal by rule
+2024-05-14|Marion|BOE LEVY|school_district|Marion County Schools|bond|schools|new|50|19950000|||school buildings, $19.6 million (Times West Virginian, May 2024)
+2024-05-14|Marion|FIRE LEVY|county|Marion County|property_tax|public_safety|renewal|60|815902|||county commission (printed notice); renewal by rule
+2024-05-14|Marion|MCHS LEVY|county|Marion County|property_tax|other|unknown|60|499616|||county commission, for the county humane society (printed notice; WBOY, May 2024)
+2024-05-14|Marshall|BUS RENEWAL LEVY WHEELING|municipality|Wheeling|property_tax|roads|renewal|60||Wheeling bus||
+2024-05-14|Marshall|TRANSIT LEVY BENWOOD|municipality|Benwood|property_tax|roads|unknown|60||||
+2024-05-14|Mason|Levy Question 1|county|Mason County|property_tax|public_safety|renewal|60|786032|||county commission, for the fire departments (state sample ballot of May 2024); renewal by rule
+2024-05-14|Mercer|BOE LEVY|school_district|Mercer County Schools|property_tax|schools|unknown|50||||
+2024-05-14|Mineral|AMBULANCE LEVY|county|Mineral County|property_tax|public_safety|renewal|60|267738|||renewal by rule
+2024-05-14|Mineral|FIRE LEVY|county|Mineral County|property_tax|public_safety|renewal|60|677817|||
+2024-05-14|Monongalia|BOE LEVY|school_district|Monongalia County Schools|bond|schools|new|50|142640000|||
+2024-05-14|Monongalia|FIRE LEVY|county|Monongalia County|property_tax|public_safety|renewal|60|869372|||county commission (state sample ballot of May 2024); renewal by rule
+2024-05-14|Monongalia|LIBRARY LEVY|county|Monongalia County|property_tax|parks_culture|renewal|60|551770|||county commission (state sample ballot of May 2024); renewal by rule
+2024-05-14|Monongalia|MAYOR TERM AMENDMENT WESTOVER|municipality|Westover|governance|unknown|unknown|50||||
+2024-05-14|Monongalia|RECREATION LEVY|county|Monongalia County|property_tax|parks_culture|renewal|60||||county commission (state sample ballot of May 2024); renewal by rule
+2024-05-14|Monongalia|TRANSPORTATION LEVY|county|Monongalia County|property_tax|roads|renewal|60|2223973|||county commission (state sample ballot of May 2024); renewal by rule
+2024-05-14|Monroe|Levy Question 1|county|Monroe County|property_tax|public_safety|renewal|60|207192|||"county commission, ""Volunteer Fire Department Renewal Levy"" (state sample ballot of May 2024)"
+2024-05-14|Monroe|Levy Question 2|school_district|Monroe County Schools|property_tax|schools|renewal|50|2641114|||"board of education, ""additional school levy renewal"" (state sample ballot of May 2024)"
+2024-05-14|Nicholas|SCHOOL LEVY|school_district|Nicholas County Schools|property_tax|schools|renewal|50|4525545|||renewal by rule
+2024-05-14|Ohio|BOE LEVY 1|school_district|Ohio County Schools|property_tax|schools|renewal|50||||"""continuation of the additional levies"" (state sample ballot of May 2024)"
+2024-05-14|Ohio|BOE LEVY 2|school_district|Ohio County Schools|property_tax|parks_culture|renewal|50|1006223|||"board of education, ""continuation of additional levies"" for the public library (state sample ballot of May 2024)"
+2024-05-14|Ohio|BUS LEVY BETHLEHEM|municipality|Bethlehem|property_tax|roads|renewal|60||||renewal by rule
+2024-05-14|Ohio|BUS LEVY WHEELING|municipality|Wheeling|property_tax|roads|renewal|60||Wheeling bus||
+2024-05-14|Pleasants|OFFICIAL LEVY BALLOT PLEASANTS COUNTY|school_district|Pleasants County Schools|property_tax|schools|renewal|50|4276216|||"board of education, ""continuation of additional levies"" (state sample ballot of May 2024)"
+2024-05-14|Preston|SCHOOL LEVY|school_district|Preston County Schools|property_tax|schools|renewal|50|4950000|||a school levy had passed in early 2019 (WV MetroNews, 7 February 2019)
+2024-05-14|Putnam|BOE LEVY|school_district|Putnam County Schools|property_tax|schools|renewal|50||||renewal by rule
+2024-05-14|Putnam|FIRE AND RESCUE LEVY|county|Putnam County|property_tax|public_safety|unknown|60||||a like levy had failed in November 2022
+2024-05-14|Putnam|MUNICIPAL LEVY NITRO|municipality|Nitro|property_tax|unknown|unknown|60||Nitro levy||
+2024-05-14|Raleigh|OFFICIAL LEVY BALLOT FIRE PROTECTION SERVICES AND EQUIPM|county|Raleigh County|property_tax|public_safety|renewal|60||||renewal by rule
+2024-05-14|Raleigh|THE BOARD OF EDUCATION OF THE COUNTY OF RALEIGH To Autho|school_district|Raleigh County Schools|property_tax|schools|unknown|50||||
+2024-05-14|Ritchie|COUNTY LIBRARY LEVY|county|Ritchie County|property_tax|parks_culture|renewal|60||||county commission (state sample ballot of May 2024); renewal by rule
+2024-05-14|Ritchie|COUNTY SCHOOL LEVY|school_district|Ritchie County Schools|property_tax|schools|renewal|50|7640590|||"""renewal of additional levies"" (state sample ballot of May 2024)"
+2024-05-14|Ritchie|STREET LIGHT LEVY CAIRO|municipality|Cairo|property_tax|roads|renewal|60|9323|||"""municipal levy renewal election"" (state sample ballot of May 2024)"
+2024-05-14|Roane|BOE LEVY|school_district|Roane County Schools|property_tax|schools|unknown|50||||
+2024-05-14|Summers|Levy Question 1|school_district|Summers County Schools|property_tax|schools|unknown|50||||the school levy (order of 23 January 2024 in the Hinton News); later paper: none since 1979 (Mountain State Spotlight, 12 July 2026)
+2024-05-14|Taylor|BOE Excess Levy|school_district|Taylor County Schools|property_tax|schools|renewal|50|3704820|||"""continuation of additional levies"" (state sample ballot of May 2024)"
+2024-05-14|Taylor|County Health Dept Levy|county|Taylor County|property_tax|health|renewal|60|202588|||
+2024-05-14|Taylor|EMS Levy|county|Taylor County|property_tax|public_safety|renewal|60|469487|||
+2024-05-14|Taylor|Public Library Levy|county|Taylor County|property_tax|parks_culture|renewal|60||||
+2024-05-14|Taylor|Senior Citizen Levy|county|Taylor County|property_tax|health|renewal|60||||
+2024-05-14|Upshur|BOE LEVY|school_district|Upshur County Schools|property_tax|schools|unknown|50|3380000|||
+2024-05-14|Wayne|PROPOSED CHARTER AMENDMENT KENOVA|municipality|Kenova|governance|unknown|unknown|50||||
+2024-05-14|Wayne|PUBLIC SERVICE EXCESS LEVY|county|Wayne County|property_tax|unknown|unknown|60||||
+2024-05-14|Wayne|RENEWAL OF EXISTING LEVY KENOVA|municipality|Kenova|property_tax|unknown|renewal|60||||
+2024-05-14|Wirt|EXCESS LEVY|county|Wirt County|property_tax|general|unknown|60||||"county commission (state sample ballot of May 2024); later title: asked again as ""renewal levy"" in November 2024"
+2024-05-14|Wood|LEVY PARKERSBURG|municipality|Parkersburg|property_tax|roads|renewal|60||||bus levy, renewed every two years (sample ballot of May 2022)
+2024-05-14|Wood|LEVY VIENNA|municipality|Vienna|property_tax|roads|renewal|60||||bus levy, renewed every two years (sample ballot of May 2022)
+2024-05-14|Wyoming|TOWN OF OCEANA SPECIAL LEVY ELECTION Oceana|municipality|Oceana|property_tax|parks_culture|unknown|60||||upkeep of Gilliland Park (state sample ballot of May 2024)
+2024-05-14|Wyoming|WYOMING COUNTY SPECIAL LEVY ELECTION|school_district|Wyoming County Schools|property_tax|schools|unknown|50|6946365|||a levy of the board of education, order of 5 February 2024 (state sample ballot of May 2024)
+2024-11-05|Cabell|BOARD OF EDUCATION LEVY|school_district|Cabell County Schools|property_tax|schools|renewal|50||||asked again after the renewal had failed in May
+2024-11-05|Doddridge|H.E.L.P. LEVY|county|Doddridge County|property_tax|general|unknown|60|2518340|||county commission, for the park and recreation commission and other bodies (state sample ballot)
+2024-11-05|Grant|LEVY|county|Grant County|property_tax|public_safety|unknown|60|509524|||county commission, for the fire departments (state sample ballot of November 2024)
+2024-11-05|Hancock|BOARD OF EDUCATION LEVY|school_district|Hancock County Schools|bond|schools|new|50||||
+2024-11-05|Hancock|RENEWAL LEVY|county|Hancock County|property_tax|unknown|renewal|60||||the school levy passed in November 2022, so this one is the county's
+2024-11-05|Hardy|AMBULANCE LEVY|county|Hardy County|property_tax|public_safety|new|60|1902057|||county commission, order of 6 August 2024 (state sample ballot of November 2024); three defeats by 2020 (Moorefield Examiner, 16 June 2020)
+2024-11-05|Harrison|EXCESS LEVY|school_district|Harrison County Schools|property_tax|schools|unknown|50||||the school levy, 73.90% (WBOY, November 2024)
+2024-11-05|Jefferson|LEVY RENEWAL|school_district|Jefferson County Schools|property_tax|schools|renewal|50|25427656|||"""Board of Education ... levy renewal election"" (state sample ballot of November 2024)"
+2024-11-05|Marion|AUTHORIZE ADDITIONAL LEVY|county|Marion County|property_tax|other|unknown|60|483744|||county commission, for the county humane society, order of 17 July 2024 (printed notice)
+2024-11-05|Marshall|MASS TRANSIT LEVY MCMECHEN|municipality|McMechen|property_tax|roads|unknown|60||||
+2024-11-05|Mineral|LEVY|school_district|Mineral County Schools|property_tax|schools|renewal|50||||taken for the school levy because of the voting cycle
+2024-11-05|Monongalia|SPECIAL ELECTION QUESTION GRANVILLE|||||||||the title does not say what the question was|
+2024-11-05|Preston|BOE Levy|school_district|Preston County Schools|property_tax|schools|renewal|50||||a school levy had passed in early 2019 (WV MetroNews, 7 February 2019); asked again after the defeat of May
+2024-11-05|Putnam|SCHOOL BOND ELECTION|school_district|Putnam County Schools|bond|schools|new|50||||
+2024-11-05|Ritchie|AMBULANCE LEVY|county|Ritchie County|property_tax|public_safety|renewal|60|3438692|||renewal by rule
+2024-11-05|Roane|BOARD OF EDUCATION LEVY|school_district|Roane County Schools|property_tax|schools|unknown|50||||
+2024-11-05|Roane|EMERGENCY SERVICES LEVY|county|Roane County|property_tax|public_safety|unknown|60||||
+2024-11-05|Roane|PATCH LEVY|county|Roane County|property_tax|other|renewal|60||||renewal by rule
+2024-11-05|Roane|SENIOR NUTRITION LEVY|county|Roane County|property_tax|health|renewal|60||||renewal by rule
+2024-11-05|Summers|BOARD OF EDUCATION LEVY|school_district|Summers County Schools|property_tax|schools|unknown|50||||later paper: no school levy since 1979 (Mountain State Spotlight, 12 July 2026)
+2024-11-05|Summers|CITY OF HINTON LEVY|municipality|Hinton|property_tax|unknown|unknown|60||||
+2024-11-05|Upshur|LIBRARY EXCESS LEVY BUCKHANNON|municipality|Buckhannon|property_tax|parks_culture|renewal|60||||
+2024-11-05|Wirt|RENEWAL LEVY|county|Wirt County|property_tax|general|renewal|60||||county commission, as in May 2024
+2024-11-05|Wyoming|ADDITIONAL LEVIES MULLENS|municipality|Mullens|property_tax|general|unknown|60||||streets, fire, recreation and police (printed notice)
+2026-05-12|Berkeley|BOE LEVY|school_district|Berkeley County Schools|bond|schools|new|50|115400000|||
+2026-05-12|Boone|LEVY CITY OF MADISON|municipality|Madison|property_tax|general|renewal|60|195460|||"police, streets, recreation and general costs; ""continuation of additional levies"" (state sample ballot of May 2026)"
+2026-05-12|Braxton|BOE LEVY|school_district|Braxton County Schools|bond|schools|new|50|32220000|||
+2026-05-12|Cabell|CABELL-HUNTINGTON HEALTH DEPT LEVY|county|Cabell County|property_tax|health|renewal|60|1605122|||renewal by rule
+2026-05-12|Cabell|EMERGENCY MEDICAL SERVICES LEVY|county|Cabell County|property_tax|public_safety|renewal|60|4012806|||renewal by rule
+2026-05-12|Cabell|FIRE PROTECTION LEVY|county|Cabell County|property_tax|public_safety|renewal|60|936323|||renewal by rule
+2026-05-12|Cabell|LEVY CITY OF HUNGTINGTON|municipality|Huntington|property_tax|roads|renewal|60||Huntington levy||"""continued funding of the Tri-State Transit Authority"" (state sample ballot of May 2026)"
+2026-05-12|Cabell|MASS TRANSIT LEVY|county|Cabell County|property_tax|roads|renewal|60|1605122|||renewal by rule
+2026-05-12|Cabell|SENIOR SERVICES LEVY|county|Cabell County|property_tax|health|renewal|60|535040|||renewal by rule
+2026-05-12|Calhoun|CALHOUN COUNTY LIBRARY LEVY|school_district|Calhoun County Schools|property_tax|parks_culture|renewal|50||||a levy of the board of education for the library, order of 14 October 2025 (state sample ballot of May 2026); renewal by rule
+2026-05-12|Gilmer|BOE LEVY|school_district|Gilmer County Schools|property_tax|schools|renewal|50|1017670|||renewal by rule
+2026-05-12|Gilmer|GILMER COUNTY BOARD OF HEALTH|county|Gilmer County|property_tax|health|renewal|60||||renewal by rule
+2026-05-12|Gilmer|GILMER COUNTY EXTENSION SERVICE|county|Gilmer County|property_tax|other|renewal|60||||renewal by rule
+2026-05-12|Gilmer|GILMER COUNTY PARKS AND RECREATION|county|Gilmer County|property_tax|parks_culture|renewal|60||||renewal by rule
+2026-05-12|Gilmer|GILMER COUNTY PUBLIC LIBRARY|county|Gilmer County|property_tax|parks_culture|renewal|60||||renewal by rule
+2026-05-12|Gilmer|GILMER COUNTY SENIOR CENTER|county|Gilmer County|property_tax|health|renewal|60||||renewal by rule
+2026-05-12|Grant|FIRE LEVY|county|Grant County|property_tax|public_safety|unknown|60||||for the volunteer fire companies, order of 18 November 2025 (state sample ballot of May 2026)
+2026-05-12|Hampshire|FIRE LEVY|county|Hampshire County|property_tax|public_safety|renewal|60|760255|||renewal by rule
+2026-05-12|Hampshire|LIBRARY LEVY|county|Hampshire County|property_tax|parks_culture|renewal|60|282359|||county commission, order of 27 January 2026 (state sample ballot of May 2026); renewal by rule
+2026-05-12|Hancock|ANIMAL SHELTER LEVY|county|Hancock County|property_tax|other|unknown|60|300000|||a levy for the shelter was won in June 2020; later paper: that one ended in 2023, this one is new (Weirton Daily Times, 13 May 2026)
+2026-05-12|Hancock|LIBRARY LEVY|county|Hancock County|property_tax|parks_culture|renewal|60|200000|||renewal by rule
+2026-05-12|Hardy|SCHOOL EXCESS LEVY|school_district|Hardy County Schools|property_tax|schools|unknown|50|2560500|||
+2026-05-12|Harrison|CO. LEVY MASS TRANS|county|Harrison County|property_tax|roads|unknown|60|2822278|||county commission, order of 21 January 2026 (state sample ballot of May 2026)
+2026-05-12|Harrison|CO. LEVY VITAL SERVICES|county|Harrison County|property_tax|general|unknown|60|5116000|||county commission, order of 21 January 2026; emergency services, animal control and parks (state sample ballot of May 2026)
+2026-05-12|Harrison|SPECIAL LEVY CITY OF CLARKSBURG|municipality|Clarksburg|property_tax|general|renewal|60||||"parks, streets, police and fire; ""continuation of levy"" (state sample ballot of May 2026)"
+2026-05-12|Harrison|SPECIAL LEVY CITY OF SHINNSTON|municipality|Shinnston|property_tax|roads|unknown|60||||80% for streets, 20% for recreation (state sample ballot of May 2026)
+2026-05-12|Harrison|SPECIAL LEVY CITY OF STONEWOOD|municipality|Stonewood|property_tax|roads|unknown|60|133783|||85% for streets, 15% for parks (state sample ballot of May 2026)
+2026-05-12|Kanawha|KANAWHA CO. LEVY|county|Kanawha County|property_tax|public_safety|renewal|60||||renewal by rule
+2026-05-12|Kanawha|LEVY CITY OF CHARLESTON|municipality|Charleston|property_tax|general|renewal|60||||"""continuation of the additional levies"" (state sample ballot of May 2026)"
+2026-05-12|Marion|MASS TRANSIT LEVY|county|Marion County|property_tax|roads|renewal|60||||renewal by rule
+2026-05-12|Marion|PARKS AND REC LEVY|county|Marion County|property_tax|parks_culture|renewal|60||||renewal by rule
+2026-05-12|Marion|PUBLIC LIBRARY LEVY|county|Marion County|property_tax|parks_culture|renewal|60||||renewal by rule
+2026-05-12|Marshall|BUS LEVY CITY OF BENWOOD|municipality|Benwood|property_tax|roads|renewal|60||||renewal by rule
+2026-05-12|Mason|NEW HAVEN BALLOT QUESTION|||||||||the title does not say what the question was|
+2026-05-12|Mingo|SPECIAL LEVY ELECTION TO AUTHORIZE ADDITIONAL LEVIES Wil|municipality|Williamson|property_tax|unknown|unknown|60||||
+2026-05-12|Monongalia|BOE LEVY|school_district|Monongalia County Schools|property_tax|schools|renewal|50|35644465|||the school levy was renewed in September 2021 (WV MetroNews)
+2026-05-12|Morgan|BOE LEVY|school_district|Morgan County Schools|property_tax|schools|renewal|50|5560984|||renewal by rule
+2026-05-12|Nicholas|Special Election to Authorize Additional Levies RICHWOOD|municipality|Richwood|property_tax|unknown|unknown|60||||
+2026-05-12|Pleasants|LEVY CITY OF ST. MARYS|municipality|St. Marys|property_tax|unknown|unknown|60||||
+2026-05-12|Preston|FIRE LEVY|county|Preston County|property_tax|public_safety|renewal|60||||renewal by rule
+2026-05-12|Preston|FIRE PROTECTION ORDINANCE FEE CITY OF ROWLESBURG|municipality|Rowlesburg|other_tax|public_safety|unknown|50||||
+2026-05-12|Preston|SPECIAL LEVY CITY OF KINGWOOD|municipality|Kingwood|property_tax|unknown|renewal|60||||renewal by rule
+2026-05-12|Putnam|CITY LEVY HURRICANE|municipality|Hurricane|property_tax|unknown|unknown|60||||
+2026-05-12|Summers|SPECIAL LEVY|school_district|Summers County Schools|property_tax|schools|unknown|50|990235|||the school levy; later paper: lost by about 80 votes, no school levy since 1979 (Mountain State Spotlight, 12 July 2026)
+2026-05-12|Taylor|4-H LEVY|county|Taylor County|property_tax|other|renewal|60||||renewal by rule
+2026-05-12|Taylor|FIRE DEPT LEVY|county|Taylor County|property_tax|public_safety|renewal|60|401043|||renewal by rule
+2026-05-12|Taylor|RENEWAL EXCESS LEVY|county|Taylor County|property_tax|public_safety|renewal|60|494116|||county commission, for the emergency squad and the Flemington ambulance, order of 16 December 2025 (printed notice)
+2026-05-12|Tyler|BOE LEVY|school_district|Tyler County Schools|property_tax|schools|renewal|50|24539710|||renewal by rule
+2026-05-12|Tyler|EMS LEVY|county|Tyler County|property_tax|public_safety|renewal|60|377750|||county commission (state sample ballot of May 2026); renewal by rule
+2026-05-12|Tyler|FIRE LEVY|county|Tyler County|property_tax|public_safety|renewal|60|755504|||county commission, order of 13 January 2026 (state sample ballot of May 2026); renewal by rule
+2026-05-12|Wayne|LEVY CITY OF HUNTINGTON|municipality|Huntington|property_tax|roads|renewal|60||Huntington levy||"""continued funding of the Tri-State Transit Authority"" (state sample ballot of May 2026)"
+2026-05-12|Wetzel|BOE LEVY|school_district|Wetzel County Schools|property_tax|schools|renewal|50|25841000|||renewal by rule
+2026-05-12|Wirt|LEVY|school_district|Wirt County Schools|property_tax|schools|renewal|50|1791117|||"board of education, ""renewal"", order of 6 January 2026 (state sample ballot of May 2026)"
+2026-05-12|Wood|LIBRARY LEVY|county|Wood County|property_tax|parks_culture|renewal|60||||
+2026-05-12|Wood|SPECIAL LEVY CITY OF PARKERBURG|municipality|Parkersburg|property_tax|roads|renewal|60||||bus levy, renewed every two years (sample ballot of May 2022)
+2026-05-12|Wood|SPECIAL LEVY CITY OF VIENNA|municipality|Vienna|property_tax|roads|renewal|60||||bus levy, renewed every two years (sample ballot of May 2022)
+2026-05-12|Wyoming|LEVY PINEVILLE|municipality|Pineville|property_tax|parks_culture|unknown|60||||for Palisades Park and its pool (state sample ballot of May 2026)
+2026-11-03|Fayette|MONTGOMERY LEVY MONTGOMERY CITY|municipality|Montgomery|property_tax|general|renewal|60||Montgomery levy||"buildings, streets, equipment and parks; ""continuation of additional levies"" (state sample ballot of November 2026)"
+2026-11-03|Hampshire|ADDITIONAL LEVY|county|Hampshire County|property_tax|public_safety|unknown|60|2173478|||county commission, for emergency medical services (state sample ballot of November 2026)
+2026-11-03|Hardy|BOE LEVY|school_district|Hardy County Schools|property_tax|schools|unknown|50|1300459|||
+2026-11-03|Harrison|COMMUNITY SERVICES LEVY|county|Harrison County|property_tax|general|unknown|60|1360000|||county commission, order of 31 August 2026; health, small libraries and other projects (state sample ballot of November 2026)
+2026-11-03|Harrison|HISTORICAL PRESERVATION LEVY|county|Harrison County|property_tax|parks_culture|unknown|60|100000|||county commission, order of 31 August 2026 (state sample ballot of November 2026)
+2026-11-03|Jackson|BOE LEVY|school_district|Jackson County Schools|property_tax|schools|renewal|50|13767604|||renewal by rule
+2026-11-03|Kanawha|BOE LEVY|school_district|Kanawha County Schools|property_tax|schools|renewal|50||||renewal by rule
+2026-11-03|Kanawha|LIBRARY LEVY|school_district|Kanawha County Schools|property_tax|parks_culture|renewal|50|3183675|||"a levy of the board of education: ""Renewal of Additional Levies ... Support for Public Libraries"" (state sample ballot of November 2026)"
+2026-11-03|Kanawha|SPECIAL LEVY CITY OF MONTGOMERY|municipality|Montgomery|property_tax|general|renewal|60||Montgomery levy||"buildings, streets, equipment and parks; ""renewal of additional levies"" (state sample ballot of November 2026)"
+2026-11-03|Marshall|SPECIAL LEVY|school_district|Marshall County Schools|property_tax|schools|renewal|50|52018500|||board of education (state sample ballot of November 2026); renewal by rule
+2026-11-03|Mason|BOE LEVY|school_district|Mason County Schools|property_tax|schools|renewal|50|9923215|||renewal by rule
+2026-11-03|Mineral|AMBULANCE LEVY|county|Mineral County|property_tax|public_safety|unknown|60|427302|||runs from July 2027, beside the ambulance levy won in May 2024 for July 2026 to 2031 (state sample ballot of November 2026 and May 2024); whether it takes its place or comes on top is not said
+2026-11-03|Monongalia|EMS LEVY|county|Monongalia County|property_tax|public_safety|renewal|60|5345131|||renewal by rule
+2026-11-03|Nicholas|CITY QUESTION Richwood|municipality|Richwood|property_tax|general|unknown|60|75000|||streets, fire and police (state sample ballot of November 2026)
+2026-11-03|Pleasants|PLEASANTS COUNTY COMMISSION SPECIAL ELECTION TO AUTHORIZ|county|Pleasants County|property_tax|public_safety|unknown|60|621489|||for the county ambulance authority (state sample ballot of November 2026)
+2026-11-03|Summers|BOE SPECIAL LEVY|school_district|Summers County Schools|property_tax|schools|new|50|1141835|||no school levy since 1979 (Mountain State Spotlight, 12 July 2026)
+2026-11-03|Taylor|STREET PAVING LEVY CITY OF GRAFTON|municipality|Grafton|property_tax|roads|renewal|60||||"""renewal levy"" (state sample ballot of November 2026)"
+2026-11-03|Upshur|FIRE SERVICE FEE PROPOSAL|county|Upshur County|other_tax|public_safety|unknown|50||||amends the county fire fee
+2026-11-03|Wirt|BOE LEVY|school_district|Wirt County Schools|bond|schools|new|50|9300000|||
