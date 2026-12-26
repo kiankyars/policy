@@ -428,3 +428,17 @@ in either window leaves out −3%. With as many close votes as now it would see 
 
 **Two facts on the rules** (05:54 UTC). The reader of section 5 got the same numbers and found two sentences that are not quite true. Only California opened zoning in all its cities; the laws of Oregon and Washington reach their larger ones. And Michigan's list of cannabis shops names the places that told the state they refuse.
 All others count as open to shops, though some refused without saying so, and at least 40 of the 401 opened only later. Both make a difference look smaller, if there is one. No number changes.
+
+**Texas's own test scores** (26 December 2026, 06:02 UTC, before any of these files was opened for this). The last reader judged our reasons for leaving sources out, and found some wrong ones. One matters here. We had written that the federal files hold the same results as those of Texas's education agency. That is
+true for 2009-10 to 2018-19 only. The agency has published, by district, the share of pupils who passed since the 1990s, and it still does. Texas has more close school bonds than any other state. For years 1 to 4 the federal files serve 195 of its votes within five points of the line. The state's own files could serve up to
+about 400 more, and nobody here has seen what followed these votes. So this is the one fresh test of the lower scores that can be made today.
+
+- *Table:* the share of all pupils who passed reading (or language arts) and math, all grades together, by the lowest passing mark of the year. The measure is that of section 3: the share becomes a normal score, the average of the state's districts is taken off, the rest is divided by their spread, and reading and math are averaged.
+  Average and spread count each district by its pupils tested or, where the files do not give these, by the pupils in the tested grades. There were no tests in spring 2020. Whoever builds the table does not look at any vote.
+- *Votes:* school bonds of Texas districts, the study's and the fresh ones, picked as in section 3.
+- *The number that decides:* years 1 to 4 less the base, only for votes for which the federal files have no such number. It confirms the lower scores if its 95% interval lies below zero. It speaks against them if the interval leaves out −0.11, the number found with the federal files. If neither, it is too small to say, and we write that.
+- *Beside it:* years 5 to 8; the years before the vote; counted by pupils; all votes of Texas with the state's own scores; the votes that both sources serve, with each, as a check of the table; and the number for all states, with Texas's own scores put in where the federal files have none.
+- The code is tried with winners drawn by lot first. The smallest effect that it could find is written here before the real run.
+
+**Second records for lists that had none** (06:02 UTC). Missouri's auditor keeps a register of local bonds with a scanned page for each, many with the count of votes. Texas and Arkansas list the places in which alcohol may be sold. The first is set beside our Missouri lists, the others beside the votes on alcohol of both states.
+The rules are those of section 2. No list is changed.
