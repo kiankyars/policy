@@ -1,0 +1,354 @@
+county,pattern,gov_name,gov_type,district_kind,crosses
+Wyandot,WYANDOT EAST,Wyandot East Fire District,special_district,fire,
+Hocking,FAIRFIELD UNION SCHOOLS,Fairfield Union Local,school_district,,
+Defiance,^DEF(IANCE)? CITY|^CITY CHARTER,Defiance,municipality,,
+Defiance,\bAYERS,Ayersville Local,school_district,,
+Defiance,^HICKS\w* SCHOOL,Hicksville Exempted Village,school_district,,
+Defiance,^NEL\b,Northeastern Local,school_district,,
+Defiance,^CLSD\b,Central Local,school_district,,
+Gallia,^HEALTH DISTRICT,Gallia County Health District,special_district,other,
+Gallia,^CITY CHARTER,Gallipolis,municipality,,
+Gallia,LAWRENCE COUNTY JVS,Lawrence County Joint Vocational School District,school_district,,yes
+Gallia,GUIDING HAND,Gallia County,county,,
+Gallia,RIO GRANDE COMMUNITY COLLEGE,Rio Grande Community College District,special_district,other,yes
+Champaign,MCBURG LIBRARY,Mechanicsburg Public Library,special_district,library,yes
+Champaign,^V-MCBURG,Mechanicsburg,municipality,,
+Champaign,^SD-MCBURG,Mechanicsburg Exempted Village,school_district,,
+Champaign,MAPLE GROVE,Maple Grove Cemetery District,special_district,other,
+Champaign,MAD RVR,Mad River Township,township,,
+Champaign,^SD-MIAMI E,Miami East Local,school_district,,
+Champaign,^SD-WLS,West Liberty-Salem Local,school_district,,
+Champaign,N E CHAMPAIGN,Northeast Champaign County Fire District,special_district,fire,
+Champaign,CHAMPAIGN \w+.*HEALTH DISTRICT,Champaign County Health District,special_district,other,
+Champaign,CHAMPAIGN \w+ (ELECTRIC|GAS),Champaign County,county,,
+Putnam,"COLUMBUS GROVE.{0,12}PLEASANT.*FIRE",Columbus Grove/Pleasant Township Joint Fire District,special_district,fire,
+Putnam,JACKSON TOWNSHIP KALIDA,Jackson Township,township,,
+Putnam,JACKSON TOWNSHIP OTTOVILLE,Jackson Township,township,,
+*,CARDINGTON.*LIBRARY,Cardington-Lincoln Public Library,special_district,library,yes
+*,UPPER SANDUSKY.*LIBRARY,Upper Sandusky Community Library,special_district,library,yes
+*,ARCH(BOLD)?\b.*LIBRARY,Archbold Community Library,special_district,library,yes
+*,MECHANICSBURG.*LIBRARY,Mechanicsburg Public Library,special_district,library,yes
+*,PLEASANT VALLEY (JOINT )?FIRE,Pleasant Valley Joint Fire District,special_district,fire,yes
+Madison,MADISON COUNTY ?- ?HEALTH,Madison County-London City Health District,special_district,other,
+Medina,MEDINA CO\w*\.? (COMBINED |GENERAL )*HEALTH,Medina County Combined General Health District,special_district,other,
+Medina,MEDINA CO\w*\.? PARK,Medina County Park District,special_district,park,
+Erie,ERIE CO\w*\.? (GENERAL )?HEALTH,Erie County General Health District,special_district,other,
+Wayne,WAYNE CO\w*\.? PARK,Wayne County Park District,special_district,park,
+Jefferson,WARREN .*PARKS? DIST,Warren Township Park District,special_district,park,
+Clinton,LYNCHBURG (?!AREA),Lynchburg-Clay Local,school_district,,yes
+Licking,JOHNSTOWN[- ]*(MONROE|LSD|LOCAL|SCHOOL),Johnstown-Monroe Local,school_district,,
+Seneca,BETTSVILLE (LSD|LOCAL|SCHOOL),Bettsville Local,school_district,,
+Pickaway,PICKAWAY SENIOR,Pickaway County,county,,
+*,TRI-DIVISION AMB,Tri-Division Ambulance District,special_district,fire,yes
+Pickaway,SOUTHWEST PICKAWAY,Southwest Pickaway Fire District,special_district,fire,
+Madison,CENTRAL TOWNSHIPS? JOINT FIRE,Central Townships Joint Fire District,special_district,fire,
+Madison,TRI[ -]COUNTY (JOINT )?FIRE,Tri-County Joint Fire District,special_district,fire,yes
+Madison,MADISON COUNTY EMERGENCY MEDICAL,Madison County Emergency Medical District,special_district,fire,
+Marion,BATTLE RUN,Battle Run Fire District,special_district,fire,yes
+Belmont,ST CLAIRSVILLE SCHOOL,St. Clairsville-Richland City,school_district,,
+Ottawa,^(?!.*SCHOOL).*(MID(DLE|\.)? ?BASS|PUT-IN-BAY 3\b|\bP(RECIN)?CT\.? ?3\b),Middle Bass Island (Put-in-Bay Township),special_district,other,
+Ottawa,^(?!.*SCHOOL).*(\bNO(RTH|\.)? ?BASS|PUT-IN-BAY 2\b|\bP(RECIN)?CT\.? ?2\b),North Bass Island (Put-in-Bay Township),special_district,other,
+Ottawa,^(?!.*SCHOOL).*(SOUTH BASS|\bP(RECIN)?CTS?\.? ?1 ?(&|AND) ?4),South Bass Island (Put-in-Bay Township),special_district,other,
+Ottawa,PUT-IN-BAY TOWNSHIP PARK DISTRICT,Put-in-Bay Township Park District,special_district,park,
+*,HARRISON HILLS,Harrison Hills City,school_district,,yes
+Ashtabula,LEDG(EMONT)?\b,Ledgemont Local,school_district,,yes
+Ashtabula,ASHTABULA CO\w* VO,Ashtabula County JVSD,school_district,,
+Ashtabula,JEFFERSON.*\bCEM\w* DIST,Jefferson Union Cemetery District,special_district,other,
+Ashland,(ASH\w*( CO\w*)?[- /]*|ACW)(WEST|W)?\.? ?HOLMES (JVS|CAREER|JOINT|VOC)|ACWHJVS,Ashland County-West Holmes JVSD,school_district,,yes
+Wayne,ASHLAND CO\w*[-/ ]+WEST HOLMES|ACWHJVS,Ashland County-West Holmes JVSD,school_district,,yes
+Ashland,JEROMESVILLE COMM\w* FIRE,Jeromesville Community Fire District,special_district,fire,
+Belmont,BARNESVILLE HUTTON|HUTTON MEMORIAL,Barnesville Hutton Memorial Library,special_district,library,
+Belmont,ST CLAIRSVILLE.*LIBRARY,St. Clairsville Public Library,special_district,library,
+Jefferson,JEFFERSON CO\w* PUBLIC LIBRARY|JEFFERSON COUNTY.*LIBRARY,Public Library of Steubenville and Jefferson County,special_district,library,
+Licking,PATASKALA.*LIBRARY,Pataskala Public Library,special_district,library,
+Licking,NEW ALBANY[- ]PLAIN,New Albany-Plain Local,school_district,,yes
+Madison,PLEASANT-DARBY,Pleasant-Darby Union Cemetery District,special_district,other,
+Medina,HARRISVILLE-LODI,Harrisville-Lodi Union Cemetery District,special_district,other,
+Erie,VERMILION RIVER AMB,Vermilion River Ambulance District,special_district,fire,yes
+Erie,CITY OF BELLEVUE,Bellevue,municipality,,
+Ross,PAINT CREEK JOINT,Paint Creek Joint EMS/Fire District,special_district,fire,yes
+Wayne,NORTHERN SUGAR ?CREEK,Northern Sugar Creek Township Fire District,special_district,fire,
+Wayne,SOUTHERN SUGAR ?CREEK,Southern Sugar Creek Township Fire District,special_district,fire,
+Clark,GREEN TOWNSHIP.*FIRE DISTRICT.? ?1,Green Township Fire District 1,special_district,fire,
+Clark,GREEN TOWNSHIP.*FIRE DISTRICT.? ?2,Green Township Fire District 2,special_district,fire,
+Clark,GREEN TOWNSHIP FIRE DISTRICT - 1 MILL,Green Township Fire District,special_district,fire,
+Defiance,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Four County Board of Alcohol, Drug Addiction and Mental Health Services",special_district,other,yes
+Fulton,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Four County Board of Alcohol, Drug Addiction and Mental Health Services",special_district,other,yes
+Henry,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Four County Board of Alcohol, Drug Addiction and Mental Health Services",special_district,other,yes
+Williams,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Four County Board of Alcohol, Drug Addiction and Mental Health Services",special_district,other,yes
+Erie,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Mental Health and Recovery Board of Erie and Ottawa Counties,special_district,other,yes
+Ottawa,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Mental Health and Recovery Board of Erie and Ottawa Counties,special_district,other,yes
+Wayne,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Mental Health and Recovery Board of Wayne and Holmes Counties,special_district,other,yes
+Holmes,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Mental Health and Recovery Board of Wayne and Holmes Counties,special_district,other,yes
+Seneca,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Mental Health and Recovery Services Board of Seneca, Sandusky and Wyandot Counties",special_district,other,yes
+Sandusky,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Mental Health and Recovery Services Board of Seneca, Sandusky and Wyandot Counties",special_district,other,yes
+Wyandot,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Mental Health and Recovery Services Board of Seneca, Sandusky and Wyandot Counties",special_district,other,yes
+Belmont,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Belmont, Harrison and Monroe Mental Health and Recovery Board",special_district,other,yes
+Harrison,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Belmont, Harrison and Monroe Mental Health and Recovery Board",special_district,other,yes
+Monroe,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Belmont, Harrison and Monroe Mental Health and Recovery Board",special_district,other,yes
+Logan,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Mental Health, Drug and Alcohol Services Board of Logan and Champaign Counties",special_district,other,yes
+Champaign,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Mental Health, Drug and Alcohol Services Board of Logan and Champaign Counties",special_district,other,yes
+Clark,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Mental Health and Recovery Board of Clark, Greene and Madison Counties",special_district,other,yes
+Greene,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Mental Health and Recovery Board of Clark, Greene and Madison Counties",special_district,other,yes
+Madison,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Mental Health and Recovery Board of Clark, Greene and Madison Counties",special_district,other,yes
+Clinton,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Mental Health Recovery Services of Warren and Clinton Counties,special_district,other,yes
+Licking,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Mental Health and Recovery Board of Licking and Knox Counties,special_district,other,yes
+Knox,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Mental Health and Recovery Board of Licking and Knox Counties,special_district,other,yes
+Ross,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Paint Valley ADAMH Board,special_district,other,yes
+Pickaway,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Paint Valley ADAMH Board,special_district,other,yes
+Fayette,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Paint Valley ADAMH Board,special_district,other,yes
+Highland,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Paint Valley ADAMH Board,special_district,other,yes
+Pike,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Paint Valley ADAMH Board,special_district,other,yes
+Athens,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Athens-Hocking-Vinton 317 Board,special_district,other,yes
+Hocking,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Athens-Hocking-Vinton 317 Board,special_district,other,yes
+Vinton,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Athens-Hocking-Vinton 317 Board,special_district,other,yes
+Adams,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Adams-Lawrence-Scioto ADAMHS Board,special_district,other,yes
+Lawrence,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Adams-Lawrence-Scioto ADAMHS Board,special_district,other,yes
+Scioto,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Adams-Lawrence-Scioto ADAMHS Board,special_district,other,yes
+Allen,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Mental Health and Recovery Services Board of Allen, Auglaize and Hardin Counties",special_district,other,yes
+Auglaize,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Mental Health and Recovery Services Board of Allen, Auglaize and Hardin Counties",special_district,other,yes
+Hardin,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Mental Health and Recovery Services Board of Allen, Auglaize and Hardin Counties",special_district,other,yes
+Crawford,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Crawford-Marion ADAMH Board,special_district,other,yes
+Marion,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Crawford-Marion ADAMH Board,special_district,other,yes
+Darke,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Tri-County Board of Recovery and Mental Health Services (Darke, Miami, Shelby)",special_district,other,yes
+Miami,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Tri-County Board of Recovery and Mental Health Services (Darke, Miami, Shelby)",special_district,other,yes
+Shelby,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Tri-County Board of Recovery and Mental Health Services (Darke, Miami, Shelby)",special_district,other,yes
+Gallia,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Gallia-Jackson-Meigs ADAMHS Board,special_district,other,yes
+Jackson,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Gallia-Jackson-Meigs ADAMHS Board,special_district,other,yes
+Meigs,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Gallia-Jackson-Meigs ADAMHS Board,special_district,other,yes
+Mercer,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Tri County ADAMHS Board (Mercer, Paulding, Van Wert)",special_district,other,yes
+Paulding,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Tri County ADAMHS Board (Mercer, Paulding, Van Wert)",special_district,other,yes
+Van Wert,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD","Tri County ADAMHS Board (Mercer, Paulding, Van Wert)",special_district,other,yes
+Muskingum,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Muskingum Area Mental Health and Recovery Services Board,special_district,other,yes
+Coshocton,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Muskingum Area Mental Health and Recovery Services Board,special_district,other,yes
+Guernsey,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Muskingum Area Mental Health and Recovery Services Board,special_district,other,yes
+Morgan,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Muskingum Area Mental Health and Recovery Services Board,special_district,other,yes
+Noble,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Muskingum Area Mental Health and Recovery Services Board,special_district,other,yes
+Perry,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",Muskingum Area Mental Health and Recovery Services Board,special_district,other,yes
+Tuscarawas,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",ADAMHS Board of Tuscarawas and Carroll Counties,special_district,other,yes
+Carroll,"\bMENTAL|ADAMH|\bMHRB|\bMHRS|ALCOHOL.{0,12}DRUG|RECOVERY (BOARD|SERV)|\b317 BOARD",ADAMHS Board of Tuscarawas and Carroll Counties,special_district,other,yes
+Ottawa,ERIE ?(&|AND) ?OTTAWA|OTTAWA/ERIE,Mental Health and Recovery Board of Erie and Ottawa Counties,special_district,other,yes
+Ottawa,PORTAGE FIRE,Portage Fire District,special_district,fire,
+*,^(?!.*(PERRYSBURG|ROSSFORD) CITY).*TARTA\b,Toledo Area Regional Transit Authority,special_district,transit,yes
+*,E(AST(ERN)?|\.?) ?O(HIO|H)? REGIONAL TRANSIT|\bEORTA\b,Eastern Ohio Regional Transit Authority,special_district,transit,yes
+*,FOUR.?COUNTY.*(VOC|CAREER|JVSD)|\b4 CO.* JVSD,Four County JVSD,school_district,,yes
+*,PENTA,Penta Career Center JVSD,school_district,,yes
+*,EHOVE,EHOVE JVSD,school_district,,yes
+*,APOLLO,Apollo JVSD,school_district,,yes
+*,VANGUARD,Vanguard-Sentinel JVSD,school_district,,yes
+*,BUCKEYE (JVS|JOINT VOC|CAREER),Buckeye JVSD,school_district,,yes
+*,(ACWH|ASH\w*[ -]*W\w*[ -]*HOLMES|ASHLAND( COUNTY)?[ -]*W\w*( HOLMES)?) ?(COUNTIES )?(JVS|JOINT VOC|CAREER)|ASHLAND JVS,Ashland County-West Holmes JVSD,school_district,,yes
+*,WAYNE (CO\w*\.? )?(JVS|JOINT VOC|(CO\w*\.? )?SCHOOLS CAREER),Wayne County JVSD,school_district,,yes
+*,MEDINA (CO\w*\.? )?(JVS|JOINT VOC|CAREER),Medina County JVSD,school_district,,yes
+*,JEFFERSON (CO\w*\.? )?(JVS|JOINT VOC),Jefferson County JVSD,school_district,,yes
+*,BELMONT[ -]*HARRISON (JVS|JOINT VOC|VOC)|BELMONT CAREER|BELMONT[ -]*HARRISON,Belmont-Harrison JVSD,school_district,,yes
+*,MIAMI VALLEY (CAREER|CTC)|\bMVCTC\b,Miami Valley Career Technology Center JVSD,school_district,,yes
+*,GREENE (CO\w*\.? )?(VSD|VOC|JVS|CAREER),Greene County Vocational School District,school_district,,yes
+*,GREAT OAKS,Great Oaks JVSD,school_district,,yes
+*,SPRINGFIELD[ -]CLARK|CLARK CO\w*[ -]*(JVS|JOINT VOC|CTC|CAREER),Springfield-Clark County JVSD,school_district,,yes
+*,OHIO HI[ -]?POINT|\bOHP\b,Ohio Hi-Point JVSD,school_district,,yes
+*,TOLLES|CENTRAL OHIO JOINT VOC|CENTRAL OHIO JVS,Central Ohio JVSD,school_district,,yes
+*,COSHOCTON CO\w*\.? (JVS|JOINT VOC|CAREER),Coshocton County JVSD,school_district,,yes
+*,TRI[ -]?RIVERS,Tri-Rivers JVSD,school_district,,yes
+*,LICKING (CO\w*\.? )?(JVS|JOINT VOC|CAREER)|\bC[ -]?TEC\b,Licking County JVSD,school_district,,yes
+*,EASTLAND,Eastland-Fairfield JVSD,school_district,,yes
+*,PICKAWAY[ -]*ROSS,Pickaway-Ross County JVSD,school_district,,yes
+*,TRI[ -]COUNTY (JVS|JOINT VOC|CAREER|VOC),Tri-County JVSD,school_district,,yes
+*,ASHTABULA (CO\w*\.? )?(JVS|JOINT VOC|TECHNICAL)|\bA[ -]?TECH\b,Ashtabula County JVSD,school_district,,yes
+*,WASHINGTON CO\w*\.? (JVS|JOINT VOC|CAREER),Washington County JVSD,school_district,,yes
+*,SENECA CO\w*[ -]*(GENERAL )?HEALTH,Seneca County General Health District,special_district,other,yes
+*,DORCAS CAREY,Dorcas Carey Public Library,special_district,library,yes
+*,APPLESEED,Appleseed Joint Ambulance District,special_district,fire,yes
+*,STERLING JOINT AMB,Sterling Joint Ambulance District,special_district,fire,yes
+*,SCHOOL FINANCING,Brown County School Financing District,special_district,other,yes
+*,MUSKINGUM WATERSHED,Muskingum Watershed Conservancy District,special_district,other,yes
+Wood,MID ?-? ?COUNTY (AMB|EMS),Mid-County Ambulance District,special_district,fire,
+Wood,(NORTHWEST WOOD|NW|N\.W\.) (WOOD )?(AMB|EMS),Northwest Wood Ambulance District,special_district,fire,
+Wood,SOUTH ?EAST AMB,South East Ambulance District,special_district,fire,
+Wood,SOUTHERN WOOD,Southern Wood County Ambulance District,special_district,fire,
+Wood,\bWAY( PUB\w*)? LIBRARY,Way Public Library,special_district,library,
+Wood,\b(RO|ROSSFORD)\b.*LIBRARY,Rossford Public Library,special_district,library,
+Wood,PEMBERVILLE.*LIBRARY,Pemberville Public Library,special_district,library,
+Wood,WAYNE.*LIBRARY,Wayne Public Library,special_district,library,yes
+Wood,WESTON.*LIBRARY,Weston Public Library,special_district,library,yes
+Wood,NORTH BALTIMORE.*LIBRARY,North Baltimore Public Library,special_district,library,yes
+Wood,KAUBISCH,Kaubisch Memorial Public Library,special_district,library,yes
+Wood,WOOD CO\w*.*LIBRARY,Wood County District Public Library,special_district,library,
+Wood,WOOD CO\w* PARK,Wood County Park District,special_district,park,
+Wood,WOOD CO\w* HEALTH,Wood County General Health District,special_district,other,
+Wood,EAGLEVILLE JOINT,Eagleville Joint Fire District,special_district,fire,
+Wood,CENTRAL JOINT FIRE,Central Joint Fire District,special_district,fire,
+Wood,SENECA CO\w* (GHD|GEN\w* HEALTH|HEALTH),Seneca County General Health District,special_district,other,yes
+Wood,^BGSD\b,Bowling Green City School District,school_district,,
+Wood,^PRSD\b,Perrysburg Exempted Village,school_district,,
+Wood,MC COMB LOCAL,McComb Local,school_district,,
+Wood,ANTHONY WAYNE JOINT REC,Anthony Wayne Joint Recreation District,special_district,park,yes
+Wood,PERRYSBURG JOINT REC,Perrysburg Joint Recreation District,special_district,park,
+Wood,^WOOD - TAX LEVY,Wood County,county,,
+Wood,FORT MEIGS,Fort Meigs Union Cemetery,special_district,other,
+Hancock,50 NORTH|^NORTH LEVY|HANCOCK JFS,Hancock County,county,,
+Hancock,P\.?M\.?P\.?|PLEASANT.*MCCOMB.*AMB,PMP Joint Ambulance District,special_district,fire,yes
+Hancock,(NW|NORTHWEST(ERN)?) HANCOCK,Northwestern Hancock Joint Fire District,special_district,fire,yes
+Hancock,(SW|SOUTHWEST(ERN)?) HANCOCK,Southwestern Hancock Joint Fire District,special_district,fire,
+Hancock,ADA PUBLIC LIB,Ada Public Library,special_district,library,yes
+Hancock,FOREST[ -]JACKSON,Forest-Jackson Public Library,special_district,library,yes
+Hancock,FINDLAY.*LIBRARY,Findlay-Hancock County District Public Library,special_district,library,
+Hancock,HARDIN NORTHERN.*LIBRARY,Hardin Northern Public Library,special_district,library,yes
+Hancock,MCCOMB.*LIBRARY,McComb Public Library,special_district,library,yes
+Hancock,BLUFFTON.*LIBRARY,Bluffton Public Library,special_district,library,yes
+Hancock,HANCOCK PARK,Hancock Park District,special_district,park,
+Henry,NAPOLEON.*LIBRARY,Napoleon Public Library,special_district,library,
+Henry,DESHLER.*LIBRARY,Deshler Public Library,special_district,library,
+Henry,HOLGATE.*LIBRARY,Holgate Community Library,special_district,library,
+Henry,LIBERTY CENTER.*LIBRARY|LIBRARY CENTER,Liberty Center Public Library,special_district,library,yes
+Henry,SOUTH JOINT AMB,Henry County South Joint Ambulance District,special_district,fire,
+Henry,WESTON.*LIBRARY,Weston Public Library,special_district,library,yes
+Henry,CORN CITY,Corn City Regional Fire District,special_district,fire,
+Henry,HENRY CO\w*\.? (GENERAL )?HEALTH,Henry County General Health District,special_district,other,
+Henry,SENIOR CENTER,Henry County,county,,
+Ottawa,OAK HARBOR.*LIBRARY,Oak Harbor Public Library,special_district,library,
+Ottawa,HARRIS.*ELMORE.*LIBRARY,Harris-Elmore Public Library,special_district,library,
+Ottawa,HARRIS (&|AND) ELMORE,Harris Township,township,,
+Ottawa,GENOA.*LIBRARY,Genoa Branch Library,special_district,library,
+Ottawa,IDA RUPP|PORT CLINTON.*LIBRARY,Ida Rupp Public Library,special_district,library,
+Ottawa,MID ?-? ?COUNTY.*(AMB|EMS|MEDICAL),Mid-County Joint Ambulance District,special_district,fire,
+Ottawa,ALLEN.?CLAY.*FIRE,Allen-Clay Joint Fire District,special_district,fire,
+Ottawa,PORT AUTH,Put-in-Bay Township Port Authority,special_district,port,
+Ottawa,PUT IN BAY.*PARK DIST,Put-in-Bay Township Park District,special_district,park,
+Ottawa,PARK DISTRICT OF OTTAWA|OTTAWA.*PARK DIST,Park District of Ottawa County,special_district,park,
+Ottawa,RIVERVIEW,Ottawa County,county,,
+Ottawa,OTTAWA CO\w*\.? (GENERAL )?HEALTH,Ottawa County General Health District,special_district,other,
+Williams,MAPLE GROVE,Maple Grove Union Cemetery District,special_district,other,
+Williams,SPRINGFIELD TOWNSHIP PARK,Springfield Township Park District,special_district,park,
+Williams,WILLIAMS CO\w*( PUB\w*)? LIBRARY,Williams County Public Library,special_district,library,
+Williams,BRYAN.*LIBRARY,Bryan Public Library,special_district,library,
+Williams,WILLIAMS CO\w*\.? (COMBINED |GENERAL )?HEALTH,Williams County Combined Health District,special_district,other,
+Williams,SOIL AND WATER,Williams County Soil and Water Conservation District,special_district,other,
+Wayne,EAST WAYNE,East Wayne Joint Fire District,special_district,fire,
+Wayne,SOUTH CENTRAL,South Central Fire District,special_district,fire,
+Wayne,STERLING (FIRE|FD),Sterling Fire District,special_district,fire,
+Wayne,TOWN (&|AND) COUNTRY,Town and Country Fire District,special_district,fire,yes
+Wayne,CENTRAL FIRE,Central Fire District,special_district,fire,
+Wayne,CANAAN.*(JOINT )FIRE,Canaan Joint Fire District,special_district,fire,
+Wayne,ORRVILLE.*LIBRARY,Orrville Public Library,special_district,library,
+Wayne,WAYNE CO\w*\.?( PUB\w*)? LIBRARY|^PUBLIC LIBRARY,Wayne County Public Library,special_district,library,
+Wayne,MEDWAY,Wayne County,county,,
+Wayne,\bCARE C(TR|ENTER),Wayne County,county,,
+*,CLEVELAND METRO ?PARKS,Cleveland Metroparks,special_district,park,yes
+Cuyahoga,CUYAHOGA.*LIBRARY,Cuyahoga County Public Library,special_district,library,
+Cuyahoga,CUYAHOGA (CO\w*|CHARTER)|COUNTY OF CUYAHOGA,Cuyahoga County,county,,
+Cuyahoga,\bTRI-?C\b|CUYAHOGA COMMUNITY COLLEGE,Cuyahoga Community College,special_district,community_college,
+Montgomery,DAYTON METRO.*LIBRARY,Dayton Metro Library,special_district,library,
+Montgomery,FIVE RIVERS,Five Rivers MetroParks,special_district,park,
+Montgomery,SINCLAIR,Sinclair Community College,special_district,community_college,
+Greene,GREENE CO\w*\.? (PUB\w* )?LIBRARY,Greene County Public Library,special_district,library,
+Hocking,SCENIC HILLS,Hocking County,county,,
+Pickaway,TRI[ -]COUNTY JOINT FIRE,Tri-County Joint Fire District,special_district,fire,yes
+Pickaway,PICKAWAY CO\w* PARK,Pickaway County Park District,special_district,park,
+Pickaway,FAYETTE CO\w* EMERGENCY,Fayette County Emergency Medical Service District,special_district,fire,yes
+Summit,AKRON[ -]SUMMIT.*LIBRARY,Akron-Summit County Public Library,special_district,library,
+Summit,BARBERTON.*LIBRARY,Barberton Public Library,special_district,library,
+Summit,CUYAHOGA FALLS.*LIBRARY,Cuyahoga Falls Library,special_district,library,
+Summit,STOW.*LIBRARY,Stow-Munroe Falls Public Library,special_district,library,
+Summit,STARK CO\w*.*LIBRARY,Stark County District Library,special_district,library,yes
+Summit,VALLEY FIRE,Valley Fire District,special_district,fire,yes
+Summit,JACKSON LSD,Jackson Local,school_district,,
+Ashland,(CL|CLEAR) CREEK FIRE,Clear Creek Fire District,special_district,fire,
+Ashland,DALE.?ROY,Ashland County,county,,
+Ashland,GREEN.*PERRYSVILLE,Green-Perrysville Joint Fire District,special_district,fire,
+Ashland,POLK.*JACK\w*.*PERRY,Polk-Jackson-Perry Joint Fire District,special_district,fire,
+Ashland,ASHLAND CO\w*\.? PARK,Ashland County Park District,special_district,park,
+Ashland,LOUDONVILLE.*LIBRARY,Loudonville Public Library,special_district,library,yes
+Ashland,ASHLAND.*LIBRARY,Ashland Public Library,special_district,library,
+Ashland,ASHLAND CO\w*\.? (GENERAL )?HEALTH,Ashland County General Health District,special_district,other,
+Ashland,MIFFLIN.*FIRE DIST|MIFFLIN JFD,Mifflin Joint Fire District,special_district,fire,
+Ashtabula,"\bN\.?W\.?A\.?D\b|(NW|NORTHWEST).{0,30}AMB",Northwest Ambulance District,special_district,fire,
+Ashtabula,\bSCAD\b|SOUTH CENTRAL AMB,South Central Ambulance District,special_district,fire,
+Ashtabula,\bACSFD\b,Ashtabula County School Financing District,special_district,other,
+Ashtabula,JEFFERSON EM\w* RES,Jefferson Emergency Rescue District,special_district,fire,
+Ashtabula,GENEVA.*\bCEM|GENEVA UNION,Geneva Union Cemetery District,special_district,other,
+Ashtabula,JEFFERSON.*UNION \bCEM,Jefferson Union Cemetery District,special_district,other,
+Ashtabula,HARB\w*.TOP|HARBOR LIB,Harbor-Topky Memorial Library,special_district,library,
+Ashtabula,CONNEAUT.*LIBRARY,Conneaut Public Library,special_district,library,
+Ashtabula,(GRAND VALLEY|GV).*LIBRARY,Grand Valley Public Library,special_district,library,
+Ashtabula,KINGSVILLE.*LIBRARY,Kingsville Public Library,special_district,library,
+Ashtabula,ROCK CREEK.*LIBRARY,Rock Creek Public Library,special_district,library,
+Ashtabula,ANDOVER.*LIBRARY,Andover Public Library,special_district,library,
+Ashtabula,HENDERSON.*LIBRARY|JEFFERSON.*LIBRARY,Henderson Memorial Public Library,special_district,library,
+Ashtabula,ASHTABULA.*LIBRARY,Ashtabula County District Library,special_district,library,
+Ashtabula,ASHTABULA CO\w* METRO ?PARK,Ashtabula County Metroparks,special_district,park,
+Ashtabula,CONNEAUT TOWNSHIP PARK,Conneaut Township Park District,special_district,park,
+Ashtabula,SAYBROOK TOWNSHIP PARK,Saybrook Township Park District,special_district,park,
+Ashtabula,ASHTABULA TOWNSHIP PARK,Ashtabula Township Park District,special_district,park,
+Ashtabula,GENEVA TOWNSHIP PARK,Geneva Township Park District,special_district,park,
+Ashtabula,ORWELL REC,Orwell Recreation District,special_district,park,
+Belmont,BELMONT CO\w*\.? (DISTRICT )?LIBRARY,Belmont County District Library,special_district,library,
+Belmont,MARTINS FERRY.*LIBRARY,Martins Ferry Public Library,special_district,library,
+Belmont,MEMORIAL PARK,Memorial Park District,special_district,park,
+Champaign,JOHNSON.*PARIS,Johnson-St Paris Joint Fire District,special_district,fire,
+Champaign,NE (CC|CHAMPAIGN)|NORTHEAST CHAMPAIGN,Northeast Champaign County Fire District,special_district,fire,
+Champaign,CHAMPAIGN CO\w* HEALTH,Champaign County Health District,special_district,other,
+Champaign,PARIS.*LIBRARY,St. Paris Public Library,special_district,library,
+Champaign,CHAMPAIGN CO\w* LIBRARY,Champaign County Library,special_district,library,
+Champaign,HISTORICAL SOC,Champaign County,county,,
+Clark,CLARK CO\w*\.? PARK,Clark County Park District,special_district,park,
+Clark,CLARK CO\w*\.? (GENERAL |COMBINED )?HEALTH,Clark County General Health District,special_district,other,
+Clark,HISTORICAL SOC,Clark County,county,,
+Clark,CLARK CO\w*.*LIBRARY,Clark County Public Library,special_district,library,
+Clark,NEW CARLISLE.*LIBRARY,New Carlisle Public Library,special_district,library,
+Clinton,WILLIAM.*LIBERTY.*(FIRE|EMS),Port William-Liberty Joint Fire District,special_district,fire,
+Clinton,\bSRWW\b,SRWW Joint Fire District,special_district,fire,
+Clinton,ADAMS EAST,Adams East Fire District,special_district,fire,
+Clinton,LYNCHBURG.*JOINT FIRE,Lynchburg Area Joint Fire and Ambulance District,special_district,fire,yes
+Clinton,BLANCHESTER.*LIBRARY,Blanchester Public Library,special_district,library,
+Clinton,WILMINGTON.*LIBRARY,Wilmington Public Library,special_district,library,
+Licking,NEWARK.*LIBRARY|LICKING CO\w* LIBRARY,Licking County Library,special_district,library,
+Licking,GRANVILLE REC,Granville Recreation District,special_district,park,
+Licking,GRANVILLE.*LIBRARY,Granville Public Library,special_district,library,
+Madison,LONDON.*LIBRARY,London Public Library,special_district,library,
+Madison,PLAIN CITY.*LIBRARY,Plain City Public Library,special_district,library,yes
+Madison,HURT.?BATTELLE,Hurt-Battelle Memorial Library,special_district,library,yes
+Madison,HEALTH DIST,Madison County-London City Health District,special_district,other,
+Medina,MCBDD,Medina County,county,,
+Medina,MEDINA.*LIBRARY,Medina County District Library,special_district,library,
+Medina,WAYNE CO\w*.*LIBRARY,Wayne County Public Library,special_district,library,yes
+Medina,WADSWORTH.*LIBRARY,Ella M. Everhard Public Library,special_district,library,
+Ross,PAXTON TOWNSHIP FIRE,Rural Paxton Township Fire District,special_district,fire,
+Ross,LIBRARY,Chillicothe and Ross County Public Library,special_district,library,
+Ross,ROSS CO\w* PARK,Ross County Park District,special_district,park,
+Ross,ROSS CO\w*\.? (GENERAL )?HEALTH,Ross County Health District,special_district,other,
+Seneca,BLOOM.?SCIPIO,Bloom-Scipio Joint Ambulance District,special_district,fire,
+Seneca,BASCOM,Bascom Joint Fire District,special_district,fire,
+Seneca,ATTICA.?VENICE,Attica-Venice Joint Cemetery District,special_district,other,
+Seneca,CLYDE.*LIBRARY,Clyde Public Library,special_district,library,yes
+Seneca,BETTSVILLE.*LIBRARY,Bettsville Public Library,special_district,library,
+Seneca,TIFFIN.*LIBRARY,Tiffin-Seneca Public Library,special_district,library,
+Seneca,SENECA CO\w* PARK,Seneca County Park District,special_district,park,
+Jefferson,EGCC|EASTERN GATEWAY,Eastern Gateway Community College,special_district,community_college,
+Licking,WEST LICK\w* (JOINT )?FIRE,West Licking Joint Fire District,special_district,fire,
+Licking,LC LIBRARY,Licking County Library,special_district,library,
+*,MID[- ]?EAST (OHIO )?(CAREER|VOC|JOINT),Mid-East Ohio JVSD,school_district,,yes
+Marion,FIRST CONSOLIDATED,First Consolidated Fire District,special_district,fire,
+Marion,SCIOTO VALLEY JOINT,Scioto Valley Joint Fire District,special_district,fire,
+Erie,RITTER,Ritter Public Library,special_district,library,yes
+Belmont,OR ?& ?W|O\.R\.,OR&W Fire District,special_district,fire,
+Tuscarawas,ARROWHEAD,Arrowhead Joint Fire District,special_district,fire,
+Harrison,SHORT ?CREEK,Short Creek Township,township,,
+Harrison,BUCKEYE LOCAL,Buckeye Local,school_district,,yes
+Harrison,EDISON LOCAL,Edison Local,school_district,,yes
+Wyandot,EDEN NORTH FIRE,Eden North Fire District,special_district,fire,
+Wood,PEMBERVILLE\W*FREEDOM.*REC,Pemberville-Freedom Township Joint Recreation District,special_district,park,
+Putnam,JACKSON TOWNSHIP KALIDA FIRE,Jackson Township Kalida Fire District,special_district,fire,
+Putnam,JACKSON TOWNSHIP OTTOVILLE FIRE,Jackson Township Ottoville Fire District,special_district,fire,
+Clinton,VILLAGE OF LYNCHBURG,Lynchburg,municipality,,yes
+Clinton,HARVEYSBURG,Harveysburg,municipality,,yes
+Brown,BOARD OF DEVELOPMENTAL,Brown County,county,,
+Brown,ABERDEEN,Aberdeen,municipality,,
+Brown,HAMERSVILLE,Hamersville,municipality,,
+Brown,HIGGINSPORT,Higginsport,municipality,,
+Brown,SARDINIA,Sardinia,municipality,,
+Brown,BYRD CEM,Byrd Township,township,,
+Brown,PERRY (EMS|FIRE),Perry Township,township,,
+Brown,BETHEL.TATE,Bethel-Tate Local,school_district,,yes
+Brown,BROWN COUNTY LIBRARY,Brown County Public Library,special_district,library,
+Montgomery,WEST CARROLLTON(?! (CSD|CITY SCH|SCH|SD)),West Carrollton,municipality,,

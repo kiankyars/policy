@@ -1,0 +1,50 @@
+# Ohio local questions from more county boards of elections (`oh_more_counties` and `oh_web_archive`)
+
+**What.** Every local yes/no question in the result reports of 38 Ohio counties that the study did not have: taxes and bonds of cities, villages, townships, counties, school districts and special districts, alcohol sales by precinct, charters, zoning, electricity buying groups. 4,940 questions are kept, 3,629 of them taxes and bonds.
+
+**Two lists.** 3,199 questions come from pages that the counties or their vendor publish. They are the list `oh_more_counties`, which is shared here. The other 1,741 come from copies in a public web archive. They are the list `oh_web_archive`, which is not shared: the archive's own terms apply, and the site of the state on which the counties had posted these reports turns programs away today. The numbers below are for both together.
+
+**Where.** `src/closecalls/extra/oh_more_counties.py`, with the readers in `oh_more_counties_readers.py`. Four tables stand beside them. `oh_more_counties_files.csv` lists all 677 reports with their addresses. `oh_more_counties_names.csv` says which government is meant where a short title does not. `oh_more_counties_typed.csv` holds 944 questions that were read by eye or added up over precincts (206 more, from copies in the web archive, are not here). `oh_more_counties_fixes.csv` holds 118 corrections of single questions, each with its reason (63 more, of copies in the web archive, are not here). The list is `data/extra/votes/oh_more_counties.csv.gz`.
+
+The reports come from three kinds of places:
+- The sites of six counties: Wayne (436), Wood (1,170), Ottawa (651), Williams (263), Henry (110) and Hancock (87). They hold 2,717 of the questions.
+- The open results site of the vendor Enhanced Voting, November 2024 to November 2026: Cuyahoga, Summit, Montgomery, Greene, Hocking and Pickaway. 482 questions.
+- The public web archive Common Crawl. It kept copies of reports that 30 counties had posted on a site of the state, which is closed to programs. 1,741 questions, mostly from single elections between November 2003 and November 2023.
+
+**Threshold.** More than half of the votes on the question, for every kind of question and the whole period. A tie fails. The laws are cited in the module. As a test: Wayne County's ballots of 2012 to 2015 print "A majority affirmative vote is necessary for passage" above 113 questions of all these kinds.
+
+**Result.** Worked out from the counts, as nearly all reports print no outcome. Madison County's report of November 2009 marks the winning side of 18 questions: all 18 as worked out here. 16.6% of the taxes and bonds lost, 16.8% of all questions. Defeats are not missing: each report lists every question on the ballot of that day, with both counts. Wood County also posts its own lists of the questions of 1998 and 1999. They name 73 questions, and 71 of them stand in the reports used here. The other two (Troy Township zoning and Otsego schools, both November 1998) are not in the county's report of results.
+
+**Taxes and bonds.** 3,261 of the 3,629 are linked to a government, 718 governments in all. Of the linked ones 547 are within five points of the line and 242 within two. The other 368 belong to fire, library, park, health and other special districts, which our list of governments does not have, and to one village that was given up.
+
+**Checks.**
+- Three samples of 40 questions each, 22 of them within five points, were compared with the page itself. In the first, date, counts, kind and new or renewal were right 40 times, the place 37 times: three votes of the village of Smithfield, Jefferson County, had been given to the township of the same name. After the repair the second sample had 40 of 40 right in everything. The third was drawn only from the reports added last (Wood before 2007, Henry by precinct, Harrison, Wyandot 2013). It had 40 of 40 right in everything too.
+- 3,964 of the 5,034 questions that the program read have a printed percentage beside them. It agrees with the counts, except for 31 questions of Hancock County, whose percentages of 2020 to 2023 also count blank votes. Two misread counts of Ottawa County showed up this way and were corrected.
+- The percentages and totals printed beside the questions that were read by eye all agree with the counts.
+- Wayne County also posts reports by precinct. About 530 questions of 33 elections were added up from them: all are the same as in the reports used here. Only the web page of November 2020 is faulty, and that election was taken from the report by precinct.
+- 490 questions are also in the state's own reports (`oh_sos`). No winner differs, and 96.3% have the same share within a tenth of a point.
+- 337 school questions are also in the list of the school boards' association (`oh_osba`). Two winners differ. In both cases the county's official report is right and the list is wrong (Cloverleaf 2013, Genoa 2014). 96.4% agree within one point. The association mostly wrote down the count of election night.
+- In a second check, apart from the collecting, all 545 linked taxes and bonds within five points of the line were read again in the original reports, with other code or by eye. Votes, sides and days were right in all of them. One stood under the wrong school district ("LKSD" is Lakota, not Lake) and has left the list, as only a part of its votes is known.
+- The same check drew 100 taxes and bonds at random, from any distance. The place was right in all 100, the kind and the label (new or renewal) in 99. A search for errors of the same sort found a few questions of West Carrollton, Northfield Center Township, Cadiz Township, Northwood, Port Clinton and its schools, and Westlake with a wrong government, kind or label. All are repaired.
+- Twelve votes that had been left out were added. The votes from the other counties were known, but the counties had spelled the rate in different ways or printed none, or the whole vote stood in a table at the end of the report.
+
+**What is missing.**
+- Elections. Wayne has everything from November 2008 and Hancock everything from November 2019. Wood has everything from November 1994 but May 2006, for which the county posts a page of zeros. Ottawa's site lacks some spring elections, among them 1989, 1993, 1997, 2008, 2009 and 2011, and November 1992. Williams has nothing for November 2021 to 2023 and May 2025. Henry has everything from May 2013, but for one county levy of May 2013, for which one precinct's report is missing. Its reports of 2011 and 2012 were left out, as the state's list has those days. The other counties have single elections only.
+- 325 more reports of whole counties lie in the web archive (most of them of Licking, Fulton, Jefferson, Ross, Madison, Seneca, Athens, Hocking). It let us have a handful of files every twelve minutes, so they were not taken.
+- Some archive copies are cut off after one megabyte. What stands before the cut is in the list (Pickaway November 2013). Copies that are cut before the first question are of no use, among them Adams November 2021, Seneca, Auglaize and Putnam November 2019, Holmes November 2021, Defiance November 2017.
+- 789 questions of governments that reach into another county, whose other votes are not known. They are in the list of rejected rows with the votes of the one county.
+- 78 questions with fewer than 20 votes.
+
+**What to watch.**
+- 1,439 of the taxes and bonds do not say whether they are new or a renewal, because many reports name a question in three or four words. Where the same vote is also in one of the study's lists, that list may say it.
+- A replacement levy counts as a renewal, as in the study, also where the report says "replacement and increase".
+- 59 questions rest on counts of election night, without the late ballots, because no official count was found: Henry County in May and November 2013 and 2014, November 2016 and May 2017, Gallia in November 2019, Wayne in November 2009 and Montgomery in May 2025. 18 more, of Montgomery in November 2025, are not headed official either, but the page was last changed two weeks after the election and has up to one percent more votes than the count of election night. Their `source_ref` says so.
+- 11 questions of Ottawa County in November 2008 stand on a page that is not headed official and is dated the day after the vote. The date may be left over from an older page.
+- Ohio law orders a recount where the two sides are less than half a percent of the votes apart. 30 linked taxes and bonds are that close. For 14 of them the recount, or a report made after it, was found. For the other 16 only an earlier or undated report was found. In the ten cases with both counts, nothing had changed.
+- One winner was wrong on the county's page: Huber Heights schools, 6 May 2025. The page still has the count of election night, 2,714 to 2,705. In the official count the levy lost by three votes, 2,726 to 2,729, and [a recount confirmed it](https://www.wdtn.com/news/your-local-election-hq/recount-confirms-huber-heights-school-levy-fails-by-3-votes/). This list has the official count. The list of the school boards' association still has the early one.
+- Alcohol questions belong to a precinct, not to its town. Levies for a township's roads, fire or police leave out the villages in it and are put to the township.
+- The village of Smithfield was given up after a vote in 2019. Its five questions are not linked to any government.
+- North Central schools, 17 March 2020: the county prints a tax levy, the association an income tax. It is kept as the county prints it.
+- Garfield Heights schools, 4 November 2025: the county prints an additional tax, the association a renewal of the same yearly sum as in three failed votes before. It is kept as the county prints it.
+
+**Terms.** Public election records. The sites of the six counties allow programs in their robots files and state no restriction on election results. The vendor's site has neither a robots file nor terms. The web archive allows research use.
