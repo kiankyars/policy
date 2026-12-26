@@ -19,7 +19,8 @@
 - `nc_sbe_lists_of_winners.csv`: North Carolina's tax and bond votes beside the lists of the Association of County Commissioners and the state's Department of Public Instruction. They name winners, not counts. `nc_sbe_town_pages_and_news.csv` holds ten votes more, from town pages and news.
 - `sc_elect_county_reports.csv`: South Carolina's votes beside the reports of the counties on the state's results site.
 - `la_sos_parish_records.csv`: Louisiana's votes beside the pages of parish clerks, minutes of parish governments and news. Most come from Acadia Parish.
-- `ia_doe_county_records.csv`: nine Iowa votes on a sales tax for school buildings beside the papers of the counties that held them.
+- `wi_dpi_vs_wi_county_reports.csv`: Wisconsin's school votes beside the reports of six counties that let programs read them (Burnett, Columbia, Door, Manitowoc, Portage and Walworth), 2008 to 2026. An agent took every vote that it found there, so they were not drawn by lot. Days on which one district asked two questions are left out, because the reports do not name them clearly. More than half of the votes come from Walworth County, whose reports are counts of election night.
+- `mn_sos_vs_mn_board_minutes.csv`: eight school votes of Minnesota beside the minutes in which four school boards wrote down the count. Nearly all counties only point to the state's election site, which programs may not read.
 - `nj_counties_school_boards_association.csv`: the new list of New Jersey's counties beside the results that the state's School Boards Association lists. The association's own site turns programs away, so these results come from what a search engine shows of it.
 
 **Votes looked up one by one.** The votes closest to the line matter most, and three lists are kept by private bodies: the school boards associations of Ohio and Oregon, and LandVote. So an agent looked for the

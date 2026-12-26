@@ -31,7 +31,8 @@ TERMS = ("ecode360.com", "codepublishing.com", "municipal.codes", "scribd.com", 
          "theintelligencer.net", "morningjournalnews.com", "heraldstaronline.com", "reviewonline.com", "salemnews.net", "sanduskyregister.com", "norwalkreflector.com", "advertiser-tribune.com",
          "weirtondailytimes.com", "mariettatimes.com", "newsandsentinel.com", "signalcleveland.org", "signalakron.org", "communityimpact.com", "abc6onyourside.com", "local12.com", "wtov9.com",
          "13abc.com", "cleveland19.com", "fox19.com", "wlwt.com", "lansingcitypulse.com", "nuggetnews.com", "iheart.com",
-         "nbc4i.com", "fox8.com", "wdtn.com", "wtrf.com", "wktn.com", "wjer.com", "mankatofreepress.com", "ksl.com", "dayton247now.com", "boardbook.org")      # the last eight refuse to show theirs
+         "nbc4i.com", "fox8.com", "wdtn.com", "wtrf.com", "wktn.com", "wjer.com", "mankatofreepress.com", "ksl.com", "dayton247now.com", "boardbook.org",
+         "midcountymemo.com")      # nbc4i.com to dayton247now.com refuse to show theirs
 # Public bodies, whose records are open by law, and hosts of files that have no terms page of their own. For all others terms() looks for the terms first.
 FILES = re.compile(r"(^|\.)(archive\.org|clarityelections\.com|commoncrawl\.org|wikipedia\.org|googleapis\.com|amazonaws\.com|windows\.net|quartexcollections\.com|finalsite\.net|cloudfront\.net|arcgis\.com|electionsfl\.org)$")
 PUBLIC = re.compile(r"\.(gov|edu|mil|us)(:443)?$")
@@ -45,6 +46,8 @@ REST = 60.0                                       # and after "too many requests
 
 
 CHECK = re.compile(r"cf-challenge|Just a moment\.\.\.|awsWafCookie|_Incapsula_Resource|Radware Bot Manager|request is being verified|Enable JavaScript and cookies to continue|Pardon Our Interruption|altcha|Validating your request", re.I)
+
+NO_PAGE = re.compile(r"\bblocked\b|request (was )?rejected|access (is )?denied|\bforbidden\b", re.I)      # a refusal that calls itself "200, all is well"
 
 
 class Refused(Exception):
@@ -99,6 +102,8 @@ def rules(host: str) -> tuple[list, str]:
     text = f.read_text(encoding="utf8", errors="replace") if f.exists() else ""
     if code == "200" and not re.search(r"<html|<!doctype", text[:2000], re.I):
         return _parse(text), "read"
+    if code == "200" and len(words := _words(text)) < 3000 and NO_PAGE.search(words):
+        return [], "no answer (a page that turns us away)"
     # 200 with a web page, or "bad request" from a file store: the site has no such file. RFC 9309 (2.3.1.3) reads every answer from 400 to 499
     # that way. We are stricter: 401, 403 and 429 count as a no.
     if code in ("400", "404", "410") or code == "200":

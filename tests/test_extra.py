@@ -40,7 +40,8 @@ def test_rules_that_cannot_be_read_mean_no(monkeypatch):
 
 
 @pytest.mark.parametrize("code, page, state", [("404", "gone", "none"), ("400", "<Error/>", "none"), ("200", "<!doctype html><p>Home", "none"), ("403", "no", "no answer"),
-                                              ("429", "slow down", "no answer"), ("503", "", "no answer"), ("200", TRAINING, "read")])
+                                              ("429", "slow down", "no answer"), ("503", "", "no answer"), ("200", TRAINING, "read"),
+                                              ("200", "<html><title>Laws</title><p>Blocked 192.0.2.7", "no answer"), ("200", "<html>Request Rejected: please consult your administrator", "no answer")])
 def test_what_an_answer_to_robots_txt_means(monkeypatch, tmp_path, code, page, state):
     monkeypatch.setattr(web, "DIR", tmp_path)
     monkeypatch.setattr(web.time, "sleep", lambda s: None)
