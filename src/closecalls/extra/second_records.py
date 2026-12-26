@@ -208,7 +208,7 @@ def main(argv=None):
     folder = RESULTS / "extra" / "real"
     folder.mkdir(parents=True, exist_ok=True)
     p, t = pairs(), traced()
-    p["margin"] = p["margin"].fillna(p["vote_id"].map(pd.concat([load_votes(), load_extra()]).drop_duplicates("vote_id").set_index("vote_id")["margin"]))      # a few files say only who won
+    p["margin"] = p["margin"].fillna(p["vote_id"].map(pd.concat([load_votes(), load_extra((PUBLIC, PRIVATE, LAST))]).drop_duplicates("vote_id").set_index("vote_id")["margin"]))      # a few files say only who won
     picked = lambda d: d["pair"].str.endswith(LOOKED_UP)
     out = by_list(p[~picked(p)], t)
     out.to_csv(folder / "second_records.csv", index=False)

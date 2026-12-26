@@ -113,7 +113,7 @@ analysis was frozen. [`deviations.md`](deviations.md) says how, what followed, a
 
 - The Ohio Secretary of State's older reports and the Texas lists of alcohol votes are no longer online at their old addresses, or the site
   turns programs away. They were read from Common Crawl, a public web archive. Its terms allow research and count any use as agreement to them.
-  28 more files of Ohio's Secretary of State lie in another archive, the Internet Archive, which gave our program no connection. They are left to a person:
+  28 more files of Ohio's Secretary of State lie in another archive, the Internet Archive, which gave our program no connection. They are left to a person ([their addresses](../data/extra/ohio_archived_files.csv)):
   after the files of Ohio's counties named above we take no more files from an archive when their owner's own site is closed to programs.
 - The election board of Clermont County, Ohio, let our program download 27 reports and then answered eight more pages with a check for
   browsers. The agent stopped there. A new download therefore asks a person to save these 27 reports.

@@ -348,6 +348,43 @@ def test_the_report_says_what_the_gap_decides():
     assert "lower" in change_words("Scores", row(-0.05, -0.08, -0.02), "")
 
 
+def test_every_later_list_has_a_name_and_a_card():
+    from closecalls.extra import sources
+    lists = {folder: {f.name.split(".")[0] for f in folder.glob("*.csv.gz")} for folder in (common.PUBLIC, common.LAST)}
+    assert lists[common.PUBLIC] <= set(sources.LISTS) and lists[common.LAST] <= set(sources.LAST) and not set(sources.LISTS) & set(sources.LAST)
+    assert not [s for found in lists.values() for s in found if not (common.ROOT / "docs" / "data" / f"extra_{s}.md").exists()]
+
+
+def test_the_last_votes_are_a_set_of_their_own(monkeypatch):
+    from closecalls.extra import last
+    monkeypatch.setattr(last, "sample_new_money", lambda d: d)
+    monkeypatch.setattr(last, "run_jobs", lambda jobs: pd.DataFrame([{**tag, "n": str(len(d))} for d, tag, _ in jobs]))
+    monkeypatch.setattr(last, "gap", lambda a, b, y, covs: {"n": f"{len(a)} beside {len(b)}"})
+    t = last.numbers(*(pd.DataFrame({"x": range(n)}) for n in (100, 10, 1)))
+    assert dict(zip(t["sample"], t["n"])) == {"last": "1", "fresh": "10", "fresh and last": "11", "study": "100", "all three": "111",
+                                              "gap: last less study": "1 beside 100", "gap: fresh and last less study": "11 beside 100"}
+
+
+@pytest.mark.parametrize("gap, alone, at_the_top, words", [
+    ((-0.05, -0.01), (-0.04, 0.05), False, ("still disagree", "too few to say")),
+    ((-0.05, 0.01), (-0.04, 0.05), True, ("no longer clearly disagree", "too few to say")),
+    ((-0.05, -0.01), (0.01, 0.09), False, ("still disagree", "above zero"))])
+def test_what_the_last_votes_may_change(monkeypatch, gap, alone, at_the_top, words):
+    """The plan: the sentence at the top changes only if the gap of the fresh and the last votes together holds zero."""
+    from closecalls.extra import report
+    limits = {"last": alone, "gap: fresh and last less study": gap}
+    rows = [dict(sample=s, spec=spec, y="hv_3", est=sum(limits.get(s, (-0.02, 0.02))) / 2, lo=limits.get(s, (-0.02, 0.02))[0], hi=limits.get(s, (-0.02, 0.02))[1], smallest_detectable=0.1)
+            for s in ("last", "fresh", "fresh and last", "study", "all three", "gap: last less study", "gap: fresh and last less study")
+            for spec in ("home values, 3 years", "home values, 3 years before (should be zero)")]
+    tables = {"last_numbers": pd.DataFrame(rows), "last_count": pd.DataFrame({"source": ["last_iowa"], "in the list": [9], "new": [5], "close": [2]}), "last_tests": pd.DataFrame({"headline": []}),
+              "last_records": pd.DataFrame({"verdict": ["shows its defeats"]}),
+              "fresh_numbers": pd.DataFrame([dict(what="all new taxes and bonds", sample=report.GAP, spec="home values, 3 years", y="hv_3", est=-0.03, lo=-0.05, hi=-0.01)])}
+    monkeypatch.setattr(report, "judged", lambda t: t)
+    top, part = report.last_words(tables.__getitem__)
+    assert ("no longer clearly disagree" in top) == at_the_top and (top == "") != at_the_top
+    assert all(w in "\n".join(part) for w in words)
+
+
 def test_the_bar_for_a_firm_number():
     """The bar was fixed before the checks were run: every run on the same side of zero, and less than once in 100 draws by lot."""
     say = lambda r: f"{r['est']:.1f}"

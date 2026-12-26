@@ -40,6 +40,12 @@ python replication/compare.py --ours out
 `data/interim/wide.parquet` has one row per vote. The scripts read only what is known on election day from it: the date, the place, the
 kind of question and the margin.
 
+## The votes found later
+
+`python replication/later_votes.py` computes the main number for the votes that were collected after the study was finished ([`docs/extra_sources.md`](../docs/extra_sources.md)),
+and its gap to the study's own number, a second time. It takes a minute and gives the same numbers as our code. It starts from the linked votes in `data/interim`, which
+`python -m closecalls.extra.fresh --unblind` and `python -m closecalls.extra.last --unblind` write.
+
 ## An attempt to overturn the main result
 
 [`versions/`](versions/) holds the work of another agent, written after the results were visible. It estimates the main comparison in 382

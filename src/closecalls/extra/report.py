@@ -113,6 +113,32 @@ def drawn(lot) -> int:
     return round(lot["as_far_from_zero"] * (lot["draws"] + 1)) - 1                      # the real number itself was counted as one more draw
 
 
+def last_words(read) -> tuple[str, list[str]]:
+    """(what the last votes add to the sentence at the top, their own part). The words were fixed in the plan ("The last votes") before any of them was read."""
+    n, count, tests = (read(f"last_{x}") for x in ("numbers", "count", "tests"))
+    row = lambda sample, spec="home values, 3 years": next(n[n["sample"].eq(sample) & n["spec"].eq(spec)].itertuples())
+    alone, gap, both, both_gap, every = (row(x) for x in ("last", "gap: last less study", "fresh and last", "gap: fresh and last less study", "all three"))
+    c = count.set_index("source")
+    c = c.sort_values([c.columns[-1], c.columns[-2]], ascending=False)
+    lines = [[NAMES[s], *[f"{x:,}" for x in r]] for s, r in zip(c.index, c.to_numpy())] + [["**All**", *[f"**{x:,}**" for x in c.sum()]]]
+    ours = c.sum()
+    lone = (f"Alone these votes are too few to say: {percent(alone)}. They could only have seen a change of about {num(alone.smallest_detectable, 'hv').lstrip('+')}." if not clear(alone) else
+            f"Alone these votes say {percent(alone)}, {'below' if alone.est < 0 else 'above'} zero. They are few, so this decides nothing.")
+    top = "" if clear(both_gap) else f" With [the last votes](#the-last-votes), which were read after this result was known, the two sets no longer clearly disagree: the gap is then {percent(both_gap)}."
+    text = ["### The last votes", "",
+            f"After these results were known, we found open archives of counties that nobody had read ([plan](extra_sources_plan.md), \"The last votes\"). They gave {ours.iloc[0]:,} questions. {ours.iloc[-2]:,} are new taxes and bonds that no other list has, and {ours.iloc[-1]:,} of these came within five points. "
+            "They are kept apart from the fresh votes, and the numbers above stay as they are.", "",
+            table([["The last votes alone", percent(alone), percent(row("last", "home values, 3 years before (should be zero)")), percent(gap)],
+                   ["The fresh votes alone, as above", percent(row("fresh")), percent(row("fresh", "home values, 3 years before (should be zero)")), percent(next(read("fresh_numbers").query("what == 'all new taxes and bonds' and sample == @GAP and spec == 'home values, 3 years'").itertuples()))],
+                   ["The fresh and the last votes together", percent(both), percent(row("fresh and last", "home values, 3 years before (should be zero)")), percent(both_gap)],
+                   ["The study, the fresh and the last votes together", percent(every), percent(row("all three", "home values, 3 years before (should be zero)")), ""]],
+                  ["Votes", "Home values, 3 years", "3 years before (should be zero)", "Less the study"]), "",
+            f"{lone} " + ("With them the fresh votes still disagree with the study." if clear(both_gap) else "With them the gap between the fresh votes and the study's holds zero, so the two sets no longer clearly disagree.")
+            + f" The five tests of the study, on the last votes: {'; '.join(said(g) for _, g in judged(tests).groupby('headline', sort=False))}.", "",
+            table(lines, ["List", *[x[0].upper() + x[1:] for x in c.columns]]), "", *left_out(read("last_records"))]
+    return top, text
+
+
 def left_out(records) -> list[str]:
     """Lists and counties that the first rule of the plan set aside."""
     r = records[records["verdict"].str.startswith("set aside")]
@@ -169,7 +195,8 @@ def fresh_part(read) -> list[str]:
     built = "building, year 1"
     differ, built_gap = clear(row(every, GAP)), row(school, GAP, built)
     facts = [int(d.loc[d["check"].eq(TRAITS), "df"].iloc[0]) for d in (tests, bonds)]
-    return ["## 1. Votes the study has never seen", "", agree_words(row(every, "fresh"), row(every, "study"), row(every, GAP), judged(tests).query("verdict == 'fails'")["check"].tolist()), "",
+    top, last_part = last_words(read)
+    return ["## 1. Votes the study has never seen", "", agree_words(row(every, "fresh"), row(every, "study"), row(every, GAP), judged(tests).query("verdict == 'fails'")["check"].tolist()) + top, "",
             f"Old and fresh votes together: {say(every, 'together')}.", "",
             *(what_we_make_of_it(read) if differ else []),
             f"**Renewals.** Whether a question renews an old tax is not always printed. Right at the line, lost questions are called renewals more often than won ones, in the fresh lists and in the study's. We found no cause, and it may be chance. So the number is also shown with the renewals kept in, where no label matters. (Left out are 566 from Michigan since 2020 that the fairness screen sets aside. A reader found that they change little.) "
@@ -189,7 +216,7 @@ def fresh_part(read) -> list[str]:
             "**By list, state, kind and label.** Questions that do not say whether they are new count as new, as in the study. In the first column of numbers each row chose its own window around the line. Small groups get wide windows"
             + (", and wide windows give smaller numbers here, so that column does not add up to the main number" if differ else "") + ". In the second all rows have the window of the main number. These are small samples that decide nothing; one in twenty leaves out zero by chance alone.", "",
             cuts(parts, read("closer_parts")), "",
-            *(homes_part(read) if differ else [])]
+            *(homes_part(read) if differ else []), *last_part]
 
 
 WINDOWS = {"0.5 x chosen": "half the window", "0.75 x chosen": "three quarters of the window", "1 x chosen": "the window that the program chooses", "1.5 x chosen": "one and a half times the window", "2 x chosen": "twice the window"}
@@ -461,7 +488,7 @@ def alcohol_lists() -> str:
         assert set(notes[-1]["vote_id"]) == set(d.loc[d["fits"].eq("no"), "vote_id"])
     found = pd.concat(notes)["finding"].value_counts()
     assert "second right" not in found
-    (all_, told, fit, near, near_fit), (all2, told2, fit2, near2, near_fit2) = n["tx_tabc"], n["ar_sos"]
+    (_, told, fit, near, near_fit), (_, told2, fit2, near2, near_fit2) = n["tx_tabc"], n["ar_sos"]
     return (f"*Votes on alcohol.* Texas and Arkansas keep lists of the places in which alcohol may be sold. They name no vote, but they show whether a place has what the winner of a vote would have brought. Where no later vote is in the way, a vote can be judged by them. "
             f"In Texas {fit} of {told} such votes fit the study's winner, {near_fit} of {near} within five points of the line. In Arkansas it is {fit2} of {told2}, and {near_fit2} of {near2}. (With the same winners dealt out at random about {dealt['tx_tabc']:.0f} and {dealt['ar_sos']:.0f} would fit.) For the {told - fit + told2 - fit2} that do not fit, the state's own report has the study's winner too. "
             f"In {found['study right']} of them the list is behind or shows more than the vote could have brought, in {found['both right']} something later explains it, and {found['cannot tell']} stay open. These votes are not in the counts above. [The card](data/extra_second_records.md) has the rules and the limits.")
