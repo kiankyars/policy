@@ -25,7 +25,7 @@
 
 **What to watch.**
 - Lake County has 451 of the rows and 99 of the 233 close ones.
-- 339 rows (198 of the 758) come from files that call themselves unofficial: Lake to 2008, Sangamon to 2017, some of Clinton, Henry and Montgomery. `source_ref` says so. No official file was found.
+- 339 rows (198 of the 758) come from files that call themselves unofficial: Lake to 2008, Sangamon to 2017, some of Clinton, Henry and Montgomery. `source_ref` says so. No official file was found. Four of these taxes and bonds, all of Lake County, were decided by less than half a point, so a late count could have turned them. Lake Bluff's school bonds of 2007 passed in the state board's list too. For the other three we only looked at what the districts asked next, and it fits: Fremont's school tax lost by 23 votes in 2002 and was asked again five months later; Grayslake's two school districts won bonds by 71 votes in 1998 and by 24 in 2004, and neither asked for building bonds again within two years.
 - 34 rows are the sum of two counties' counts. In 23 rows up to half a percent of the residents live in a county whose votes are missing; no result could turn on them. This was checked by census area for towns, townships and school districts, not for fire, park and library districts.
 - Amounts are known for 256 of 386 bonds, 96 of 401 tax rates, 78 of 185 votes on the cap and 72 of 107 sales taxes. A tax rate is given as the added rate in mills. For a debt service extension base (a yearly sum for bonds under the cap) the amount is the whole new sum, not what it adds.
 - A township's road district has the same borders and voters as the township. Its taxes count as the township's.

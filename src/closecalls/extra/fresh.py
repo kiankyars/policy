@@ -35,6 +35,7 @@ ONE_VOTE = 1000, 100                             # ballots and days: the same tw
 CLOSE, UNLIKELY = 5.0, 0.01                      # the test for missing defeats: points from the line; how rarely chance may do it
 SMALL, PER_PUPIL = 10.0, 6.5                     # dollars per resident; residents per pupil, for school districts
 GAP = "gap: fresh less study"
+OLD_TOO = "all taxes and bonds, renewals too"
 
 
 # ------------------------------------------------------------------ which votes are fresh
@@ -186,6 +187,11 @@ def gap(a: pd.DataFrame, b: pd.DataFrame, y: str, covs) -> dict:
                 eff_left=ra["eff_left"], eff_right=ra["eff_right"], smallest_detectable=POWER * se)
 
 
+def with_renewals(v: pd.DataFrame) -> pd.DataFrame:
+    """New and old taxes and bonds alike. That a question renews an old tax is sometimes learned only after the vote. Here no such label matters."""
+    return v[v["usable"] & v["is_money"] & v["mechanism"].ne("budget") & ~v["lowers"]]
+
+
 def numbers(study: pd.DataFrame, fresh: pd.DataFrame) -> pd.DataFrame:
     old, new = sample_new_money(study), sample_new_money(fresh)
     both = pd.concat([old, new], ignore_index=True)
@@ -205,6 +211,9 @@ def numbers(study: pd.DataFrame, fresh: pd.DataFrame) -> pd.DataFrame:
         for spec, y, covs in (("home values, 3 years", "hv_3", ADJ), ("building, year 1", "sch_capital_y1", []), ("building, year 2", "sch_capital_y2", [])):
             if spec.startswith("home") or what == "school bonds":
                 rows.append(dict(what=what, sample=GAP, spec=spec, **gap(samples["fresh"], samples["study"], y, covs)))
+    samples = {"fresh": with_renewals(fresh), "study": with_renewals(study), "together": with_renewals(pd.concat([study, fresh], ignore_index=True))}
+    jobs += [(s, dict(what=OLD_TOO, sample=name, spec="home values, 3 years"), dict(y="hv_3", covs=ADJ)) for name, s in samples.items()]
+    rows.append(dict(what=OLD_TOO, sample=GAP, spec="home values, 3 years", **gap(samples["fresh"], samples["study"], "hv_3", ADJ)))
     return pd.concat([run_jobs(jobs), pd.DataFrame(rows)], ignore_index=True)
 
 

@@ -21,8 +21,8 @@ Threshold. More than half for every kind of question. All printed results agree 
   The 60 percent that voters set in 2022 for new taxes holds for statewide questions only.
 
 Kinds. A school budget override lets the district spend, and tax, above the state's limit for seven years: levy_limit_override. The reports do
-not say whether it follows an earlier one. az_stifel_labels.csv says so for 47 of them, from ballot texts, voters' pamphlets, the districts and the
-press. All overrides within five points of the line were looked up, whoever won. Same rule as in az_pima: one that continues or replaces an earlier
+not say whether it follows an earlier one. az_stifel_labels.csv says so for 45 of them, from ballot texts, voters' pamphlets, the districts and the
+press. For two more only papers from after the vote say it, and these do not count. All overrides within five points of the line were looked up, whoever won. Same rule as in az_pima: one that continues or replaces an earlier
 one, at any rate, is a renewal. The rest is "unknown". The state also limits what cities and counties may spend. A vote to lift that limit changes
 no tax: governance, as in the study's list for California.
 """

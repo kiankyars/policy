@@ -14,7 +14,7 @@ from ..analysis import RESULTS
 from ..geo import ROOT, load_govs
 from ..power_note import table
 from ..report import clear, credible, interval, num
-from .fresh import GAP
+from .fresh import GAP, OLD_TOO
 from .later import ALCOHOL, PUBLISHED
 from .side import BEFORE
 from .sources import NAMES
@@ -93,12 +93,14 @@ def fresh_part(read) -> list[str]:
     lines.append(["**All**", *[f"**{x:,}**" for x in c.sum()]])
     specs = n.loc[n["sample"].ne(GAP), "spec"].unique()
     cell = lambda what, sample, spec: next((percent(r, r.y) for r in n[n["what"].eq(what) & n["sample"].eq(sample) & n["spec"].eq(spec)].itertuples()), "")
-    kinds = [(w, s) for w in (every, school) for s in specs if cell(w, "study", s)]
+    kinds = [(w, s) for w in (every, school, OLD_TOO) for s in specs if cell(w, "study", s)]
     t = loss.set_index("places")
     say = lambda what, sample, spec="home values, 3 years": "too few votes to say" if missing(r := row(what, sample, spec)) else percent(r, r.y)
     built = "building, year 1"
     return ["## 1. Votes the study has never seen", "", agree_words(row(every, "fresh"), row(every, "study"), row(every, GAP), judged(tests).query("verdict == 'fails'")["check"].tolist()), "",
             f"Old and fresh votes together: {say(every, 'together')}.", "",
+            f"Whether a question renews an old tax is not always printed, and some lists know it only from papers of later years. So the number is also shown with all renewals kept in, where no label matters. "
+            f"Fresh votes: {say(OLD_TOO, 'fresh')}. The study: {say(OLD_TOO, 'study')}.", "",
             f"School bonds alone. Fresh votes: {say(school, 'fresh')}. The study: {say(school, 'study')}. Both together: {say(school, 'together')}.", "",
             f"Spending on building in the first year after a narrowly passed school bond, in percent of a year's budget. Fresh votes: {say(school, 'fresh', built)}. The study: {say(school, 'study', built)}. "
             f"Both together: {say(school, 'together', built)}.", "",
