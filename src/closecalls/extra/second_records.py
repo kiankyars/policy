@@ -46,10 +46,15 @@ def find_pairs(only: list[str] | None = None) -> None:
 
 def pairs() -> pd.DataFrame:
     files = [f for folder in (SECOND, PRIVATE / "second_source") for f in sorted(folder.glob("*.csv")) if not f.stem.endswith(("_traced", "_parts", "summary"))]
-    p = pd.concat([pd.read_csv(f, low_memory=False).assign(pair=f.stem) for f in files], ignore_index=True)
-    lacks = {"vote_id", "same_winner"} - {*p.columns} or p[["vote_id", "same_winner"]].isna().all().loc[lambda x: x].index.tolist()
-    if lacks:
-        raise ValueError(f"no {lacks} in the second records")
+    each = [pd.read_csv(f, low_memory=False).assign(pair=f.stem) for f in files]
+    for d in each:
+        if len(d) and not d.reindex(columns=["vote_id", "same_winner"]).notna().any().all():
+            raise ValueError(f"no vote_id or same_winner in {d['pair'].iloc[0]}")
+    p = pd.concat(each, ignore_index=True)
+    share = lambda yes, no: 100 * p[yes] / (p[yes] + p[no]) if {yes, no} <= {*p.columns} else np.nan                  # a few files have the counts only
+    for col, value in (("yes_share", lambda: share("yes", "no")), ("yes_share_2", lambda: share("yes_2", "no_2")), ("margin", lambda: p["yes_share"] - p["threshold"])):
+        if {"yes", "yes_2", "threshold"} <= {*p.columns}:
+            p[col] = p[col].fillna(value()) if col in p else value()
     return p.assign(source=p["vote_id"].str.rsplit("-", n=1).str[0], differ=~p["same_winner"].astype("boolean").fillna(True).astype(bool))
 
 
@@ -82,10 +87,13 @@ def of_the_study(p: pd.DataFrame, t: pd.DataFrame, used: pd.Series) -> pd.DataFr
 
 
 def in_all(p: pd.DataFrame) -> pd.DataFrame:
-    """How many different votes have a second record, on how many of them it names another winner, and on how many of these the study is known to be wrong."""
+    """How many different votes have a second record, on how many of them it names another winner, and what a look at the originals showed for these:
+    the study is wrong, the study is right, or it could not be settled."""
     p = p[~p["finding"].str.startswith(("both right", "both partial"))]
-    of = lambda x: p.loc[x, "one"].nunique()
-    return pd.DataFrame([dict(votes=p["one"].nunique(), other_winner=of(p["differ"]), wrong_winner=of(p["differ"] & p["finding"].eq("second right")))])
+    other = p[p["differ"]].groupby("one")["finding"].agg(set)
+    wrong = other.map(lambda f: "second right" in f)
+    right = ~wrong & other.map(lambda f: bool(f & {"study right", "ours right"}))
+    return pd.DataFrame([dict(votes=p["one"].nunique(), other_winner=len(other), wrong_winner=int(wrong.sum()), right_winner=int(right.sum()), not_settled=int((~wrong & ~right).sum()))])
 
 
 def by_list(p: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:

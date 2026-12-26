@@ -124,13 +124,14 @@ def records_part(read) -> list[str]:
     a, m = read("second_records"), read("second_records_main").set_index("votes_used")
     a = a.sort_values("votes", ascending=False)
     extra, a = a[~a["in_study"].astype(bool)], a[a["in_study"].astype(bool)]
-    total, wrong = (int(x) for x in read("second_records_total")[["votes", "other_winner"]].iloc[0])
+    total, other, wrong, right, unsettled = (int(x) for x in read("second_records_total")[["votes", "other_winner", "wrong_winner", "right_winner", "not_settled"]].iloc[0])
     enough = a[a["votes"] >= 30]
     bad = enough[enough["of_them_wrong_winner"] > 0.01 * enough["votes"]]
     open_ = enough[(enough["of_them_wrong_winner"] + enough["other_winner_not_traced"] > 0.01 * enough["votes"]) & ~enough.index.isin(bad.index)]
     moved = m[m["worth_saying"].astype(bool)]
     out = ["## 2. Are the study's vote lists right?", "",
-           f"**{total:,} votes of the study were found in a second record.** The winner is the same in {'every one' if not wrong else f'all but {wrong:,}'} of them. "
+           f"**{total:,} votes of the study were found in a second record.** The winner is the same in {'every one' if not other else f'all but {other:,}'} of them. "
+           + (f"For these we looked at the originals: the study is wrong in {wrong:,} and right in {right:,}" + (f", and {unsettled:,} could not be settled" if unsettled else "") + ". " if other else "")
            + (f"Lists with more than one wrong winner in a hundred: {', '.join(NAMES.get(s, s) for s in bad['source'])}." if len(bad) else "" if len(open_) else "No list has more than one wrong winner in a hundred.")
            + (f" Not settled, because the differences could not all be traced: {', '.join(NAMES.get(s, s) for s in open_['source'])}." if len(open_) else "")
            + " (Lists with fewer than 30 such votes are not judged.) Some votes stand in two or three lists of the study, so the rows below add up to more.", "",

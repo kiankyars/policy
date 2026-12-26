@@ -442,7 +442,8 @@ def test_a_pair_starts_from_the_copy_that_the_study_kept():
     got = second_records.of_the_study(p, t, pd.Series(["oh_sos-1", "oh_sos-2", "oh_sos-3", "ct_local-4"]))
     assert got["vote_id"].tolist() == ["oh_sos-1", "oh_osba-1", "oh_sos-2", "oh_sos-3", "ct_local-4"] and got["yes_share_2"].tolist() == [60.0, 59.5, 41.0, 71.0, 45.0]
     assert got["finding"].tolist() == ["study right", "", "", "", "second right"]                    # the study kept the better copy
-    assert second_records.in_all(got).iloc[0].tolist() == [4, 2, 1]                                   # one vote in three lists counts once
+    assert second_records.in_all(got).iloc[0].tolist() == [4, 2, 1, 1, 0]                             # one vote in three lists counts once
+    assert second_records.in_all(got.assign(finding="")).iloc[0].tolist() == [4, 2, 0, 0, 2]          # nobody looked at the originals
 
 
 def test_the_second_records_that_are_put_into_the_main_number():
