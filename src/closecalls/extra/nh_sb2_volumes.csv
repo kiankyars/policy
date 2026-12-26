@@ -1,0 +1,715 @@
+item,town,listed
+annualreportalex00alex,Alexandria,2010
+annualreportalex00alex_18,Alexandria,2005
+annualreportalex00alex_19,Alexandria,2006
+annualreportalex00alex_20,Alexandria,2007
+annualreportalex00alex_21,Alexandria,2008
+annualreportalex00alex_22,Alexandria,2009
+annualreportalex00alex_23,Alexandria,2013
+annualreportalex00alex_24,Alexandria,2014
+annualreportalex00alex_25,Alexandria,2022
+annualreportalle00all_7bt,Allenstown,2009
+annualreportalle00all_9tn,Allenstown,2022
+annualreportalle00alle_30,Allenstown,2009
+annualreportalle00alle_99,Allenstown,2008
+annualreportamhe00amhe_59,Amherst,2000
+annualreportamhe00amhe_60,Amherst,2001
+annualreportamhe00amhe_61,Amherst,2003
+annualreportamhe00amhe_62,Amherst,2004
+annualreportamhe00amhe_63,Amherst,2005
+annualreportamhe00amhe_64,Amherst,2006
+annualreportamhe00amhe_65,Amherst,2007
+annualreportamhe00amhe_66,Amherst,2008
+annualreportamhe00amhe_67,Amherst,2009
+annualreportamhe00amhe_68,Amherst,2010
+annualreportashl00ashl_1,Ashland,2012
+annualreportashl00ashl_41,Ashland,2006
+annualreportatki00atki_44,Atkinson,2005
+annualreportaubu00aubu_65,Auburn,2007
+annualreportbarr00barr_2,Barrington,2012
+annualreportbenn00benn_57,Bennington,2005
+annualreportbenn00benn_58,Bennington,2006
+annualreportbenn00benn_59,Bennington,2007
+annualreportbenn00benn_60,Bennington,2008
+annualreportbenn00benn_61,Bennington,2009
+annualreportbenn00benn_63,Bennington,2011
+annualreportbenn00benn_65,Bennington,2013
+annualreportbenn00benn_67,Bennington,2017
+annualreportbenn00benn_68,Bennington,2019
+annualreportbenn00benn_69,Bennington,2020
+annualreportbenn00benn_70,Bennington,2021
+annualreportbenn00benn_71,Bennington,2022
+annualreportbeth00beth_46,Bethlehem,2005
+annualreportbeth00beth_47,Bethlehem,2006
+annualreportbeth00beth_48,Bethlehem,2007
+annualreportbeth00beth_49,Bethlehem,2008
+annualreportbeth00beth_50,Bethlehem,2009
+annualreportbeth00beth_51,Bethlehem,2010
+annualreportbeth00beth_52,Bethlehem,2011
+annualreportbeth00beth_53,Bethlehem,2012
+annualreportbeth00beth_54,Bethlehem,2013
+annualreportbeth00beth_55,Bethlehem,2014
+annualreportcana00cana,Canaan,2010
+annualreportcarr00car_02m,Carroll,2012
+annualreportcarr00car_2md,Carroll,2010
+annualreportcarr00car_3bp,Carroll,2005
+annualreportcarr00car_5lk,Carroll,2003
+annualreportcarr00car_9ex,Carroll,2001
+annualreportcarr00car_c59,Carroll,2006
+annualreportcarr00car_gru,Carroll,2013
+annualreportcarr00car_hun,Carroll,2004
+annualreportcarr00car_jvi,Carroll,2009
+annualreportcarr00car_khm,Carroll,2014
+annualreportcarr00car_lvj,Carroll,2002
+annualreportcarr00car_nij,Carroll,2008
+annualreportcarr00car_t41,Carroll,2007
+annualreportcarr00carr_99,Carroll,2000
+annualreportconw00con_00o,Conway,2000
+annualreportconw00con_1vz,Conway,2016
+annualreportconw00con_5g5,Conway,2019
+annualreportconw00con_9t6,Conway,2018
+annualreportconw00con_b6v,Conway,2010
+annualreportconw00con_f8o,Conway,2009
+annualreportconw00con_f9h,Conway,2006
+annualreportconw00con_kol,Conway,2014
+annualreportconw00con_mi5,Conway,2011
+annualreportconw00con_msu,Conway,2013
+annualreportconw00con_oxs,Conway,2020
+annualreportconw00con_q4o,Conway,2005
+annualreportconw00con_wao,Conway,2015
+annualreportconw00con_y9i,Conway,2007
+annualreportconw00con_ym4,Conway,2017
+annualreportconw00con_ynu,Conway,2008
+annualreportdanb00danb,Danbury,2010
+annualreportdanb00danb_0,Danbury,2011
+annualreportdanb00danb_3,Danbury,2014
+annualreportdanb00danb_67,Danbury,2008
+annualreportdanb00danb_68,Danbury,2015
+annualreportdanb00danb_69,Danbury,2016
+annualreportdeer00deer_52,Deerfield,2007
+annualreportdeer00deer_54,Deerfield,2009
+annualreporteast00east_0,East Kingston,2010
+annualreporteast00east_1,East Kingston,2012
+annualreporteast00east_2,East Kingston,2013
+annualreporteast00east_3,East Kingston,2014
+annualreporteast00east_4,East Kingston,2015
+annualreporteppi00eppi,Epping,2010
+annualreporteppi00eppi_0,Epping,2011
+annualreporteppi00eppi_1,Epping,2012
+annualreporteppi00eppi_2,Epping,2013
+annualreporteppi00eppi_3,Epping,2014
+annualreporteppi00eppi_4,Epping,2015
+annualreporteppi00eppi_5,Epping,2016
+annualreporteppi00eppi_59,Epping,2020
+annualreporteppi00eppi_6,Epping,2017
+annualreporteppi00eppi_7,Epping,2018
+annualreporteppi00eppi_8,Epping,2019
+annualreportepso00epso,Epsom,2010
+annualreportepso00epso_0,Epsom,2013
+annualreportepso00epso_1,Epsom,2014
+annualreportepso00epso_2,Epsom,2015
+annualreportepso00epso_3,Epsom,2016
+annualreportepso00epso_4,Epsom,2017
+annualreportepso00epso_5,Epsom,2018
+annualreportepso00epso_69,Epsom,2011
+annualreportepso00epso_70,Epsom,2012
+annualreportexet00exet,Exeter,2010
+annualreportfort1998bedf,Bedford,1999
+annualreportfort1999bedf,Bedford,2000
+annualreportfort1999danb,Danbury,2000
+annualreportfort2002bedf,Bedford,2003
+annualreportfort2004danb,Danbury,2005
+annualreportfort2008bedf,Bedford,2009
+annualreportfort2008danb,Danbury,2009
+annualreportfrem00frem_1,Fremont,2013
+annualreportfrem00frem_3,Fremont,2016
+annualreportfrem00frem_4,Fremont,2017
+annualreportfrem00frem_5,Fremont,2018
+annualreportfrem00frem_58,Fremont,2015
+annualreportgilf00gilf,Gilford,2007
+annualreportgilm00gilm_0,Gilmanton,2010
+annualreportgilm00gilm_2,Gilmanton,2012
+annualreportgraf00gra_114,Grafton,2010
+annualreportgraf00gra_6fp,Grafton,2012
+annualreportgraf00gra_oyh,Grafton,2011
+annualreportgraf00graf_1,Grafton,2017
+annualreportgree00gre_6om,Greenland,2006
+annualreportgree00gree_0,Greenland,2011
+annualreporthamp00ham_kha,Hampton Falls,2012
+annualreporthamp00hamp_0,Hampton Falls,2012
+annualreporthamp00hamp_86,Hampstead,2010
+annualreportkens00kens_72,Kensington,2005
+annualreportkens00kens_75,Kensington,2008
+annualreportkens00kens_78,Kensington,2011
+annualreportking00king_56,Kingston,2005
+annualreportleen00leen,Lee,2008
+annualreportlitc00litc_48,Litchfield,2011
+annualreportlitc00litc_49,Litchfield,2012
+annualreportlitc00litc_50,Litchfield,2013
+annualreportlitc00litc_51,Litchfield,2014
+annualreportlitc00litc_52,Litchfield,2015
+annualreportlitc00litc_53,Litchfield,2016
+annualreportlitc00litc_97,Litchfield,2017
+annualreportlitt00litt_21,Littleton,2019
+annualreportlitt00litt_22,Littleton,2020
+annualreportlitt00litt_70,Littleton,2000
+annualreportmerr00mer_5q7,Merrimack,2002
+annualreportmerr00mer_g9s,Merrimack,1998
+annualreportmerr00mer_ka7,Merrimack,2001
+annualreportmerr00mer_sgq,Merrimack,1999
+annualreportmerr00mer_u32,Merrimack,2000
+annualreportmilf00milf_4,Milford,2013
+annualreportmilf00milf_5,Milford,2014
+annualreportmilf00milf_69,Milford,2015
+annualreportmilf00milf_7,Milford,2016
+annualreportmilf00milf_70,Milford,2019
+annualreportmilt00milt_51,Milton,2005
+annualreportmilt00milt_52,Milton,2007
+annualreportmilt00milt_53,Milton,2008
+annualreportmilt00milt_54,Milton,2009
+annualreportmilt00milt_55,Milton,2010
+annualreportmilt00milt_56,Milton,2011
+annualreportmilt00milt_57,Milton,2013
+annualreportmilt00milt_58,Milton,2014
+annualreportmilt00milt_59,Milton,2016
+annualreportmilt00milt_8,Milton,2015
+annualreportmilt00milt_9,Milton,2019
+annualreportnewb00new_j4f,New Boston,2017
+annualreportnewf00newf_46,Newfields,2012
+annualreportnewf00newf_47,Newfields,2013
+annualreportnewf00newf_48,Newfields,2014
+annualreportnewf00newf_49,Newfields,2015
+annualreportnewf00newf_50,Newfields,2016
+annualreportnewh00new_6pt,New Hampton,2011
+annualreportnewh00new_fpq,New Hampton,2006
+annualreportnewh00new_na9,New Hampton,2007
+annualreportnewh00new_smx,New Hampton,2008
+annualreportnewh00new_wzo,New Hampton,2005
+annualreportnewh00newh_93,New Hampton,1998
+annualreportnewh00newh_96,New Hampton,2001
+annualreportnewh00newh_98,New Hampton,2003
+annualreportnewh00newh_99,New Hampton,2004
+annualreportnewi00new_34j,New Ipswich,2005
+annualreportnewi00newi_71,New Ipswich,1997
+annualreportnewi00newi_72,New Ipswich,1998
+annualreportnewi00newi_73,New Ipswich,1999
+annualreportnewi00newi_74,New Ipswich,2000
+annualreportnewi00newi_75,New Ipswich,2001
+annualreportnewi00newi_76,New Ipswich,2002
+annualreportnewi00newi_77,New Ipswich,2003
+annualreportnewi00newi_78,New Ipswich,2004
+annualreportnewi00newi_79,New Ipswich,2008
+annualreportnewi00newi_80,New Ipswich,2013
+annualreportnewi00newi_81,New Ipswich,2014
+annualreportnewi00newi_82,New Ipswich,2015
+annualreportnewi00newi_83,New Ipswich,2016
+annualreportnewi00newi_84,New Ipswich,2017
+annualreportnewp00newp_20,Newport,2017
+annualreportnewt00new_0br,Newton,2013
+annualreportnewt00new_mep,Newton,2008
+annualreportnewt00new_mox,Newton,2017
+annualreportnewt00new_of2,Newton,2019
+annualreportnewt00new_rbj,Newton,2012
+annualreportnewt00new_vob,Newton,2018
+annualreportnewt00new_wcz,Newton,2016
+annualreportnewt00new_wu5,Newton,2015
+annualreportnewt00new_zp3,Newton,2014
+annualreportnewt00newt_47,Newton,2012
+annualreportnewt00newt_48,Newton,2014
+annualreportnewt00newt_49,Newton,2015
+annualreportnewt00newt_50,Newton,2019
+annualreportnort00nor_1nb,Northwood,2015
+annualreportnort00nor_23c,North Hampton,2019
+annualreportnort00nor_g6v,North Hampton,2017
+annualreportnort00nor_ggg,North Hampton,2020
+annualreportnort00nor_jux,North Hampton,2016
+annualreportnort00nor_jyg,North Hampton,2017
+annualreportnort00nor_nx4,Northwood,2016
+annualreportnort00nor_rc1,North Hampton,2016
+annualreportnort00nor_rvp,Northwood,2012
+annualreportnort00nor_xrh,North Hampton,2013
+annualreportofof1999ashl,Ashland,2000
+annualreportofof2000ashl,Ashland,2001
+annualreportofof2001ashl,Ashland,2002
+annualreportofof2007ashl,Ashland,2008
+annualreportofto1996cana,Canaan,1997
+annualreportofto1996cand,Candia,1997
+annualreportofto1996carr,Carroll,1997
+annualreportofto1996char,Charlestown,1997
+annualreportofto1996hamp2,Hampton,1997
+annualreportofto1996kens,Kensington,1997
+annualreportofto1996king,Kingston,1997
+annualreportofto1996litc,Litchfield,1997
+annualreportofto1996litt,Littleton,1997
+annualreportofto1996milf,Milford,1997
+annualreportofto1996milt,Milton,1997
+annualreportofto1996newb,New Boston,1997
+annualreportofto1996newf,Newfields,1997
+annualreportofto1996newt,Newton,1997
+annualreportofto1996pete,Peterborough,1997
+annualreportofto1996raym,Raymond,1997
+annualreportofto1996wear,Weare,1997
+annualreportofto1997barr,Barrington,1997
+annualreportofto1997cand,Candia,1998
+annualreportofto1997char,Charlestown,1998
+annualreportofto1997hamp2,Hampton,1998
+annualreportofto1997kens,Kensington,1998
+annualreportofto1997king,Kingston,1998
+annualreportofto1997litc,Litchfield,1998
+annualreportofto1997litt,Littleton,1998
+annualreportofto1997merr,Merrimack,1998
+annualreportofto1997milt,Milton,1998
+annualreportofto1997nortw,Northwood,1998
+annualreportofto1997nott,Nottingham,1998
+annualreportofto1997raym,Raymond,1998
+annualreportofto1997suna,Sunapee,1998
+annualreportofto1997wear,Weare,1998
+annualreportofto1998carr,Carroll,1999
+annualreportofto1998char,Charlestown,1999
+annualreportofto1998eppi,Epping,1999
+annualreportofto1998hamp,Hampstead,1999
+annualreportofto1998hamp2,Hampton,1999
+annualreportofto1998kens,Kensington,1999
+annualreportofto1998king,Kingston,1999
+annualreportofto1998litc,Litchfield,1999
+annualreportofto1998merr,Merrimack,1999
+annualreportofto1998milt,Milton,1999
+annualreportofto1998newf,Newfields,1999
+annualreportofto1998sale,Salem,1999
+annualreportofto1998wear,Weare,1999
+annualreportofto1999cana,Canaan,2000
+annualreportofto1999carr,Carroll,2000
+annualreportofto1999char,Charlestown,2000
+annualreportofto1999goff,Goffstown,2000
+annualreportofto1999graf,Grafton,2000
+annualreportofto1999gree2,Greenland,2000
+annualreportofto1999hamp,Hampstead,2000
+annualreportofto1999hamp2,Hampton,2000
+annualreportofto1999hamp3,Hampton Falls,2000
+annualreportofto1999kens,Kensington,2000
+annualreportofto1999king,Kingston,2000
+annualreportofto1999litc,Litchfield,2000
+annualreportofto1999lond,Londonderry,2000
+annualreportofto1999merr,Merrimack,2000
+annualreportofto1999milf,Milford,2000
+annualreportofto1999milt,Milton,2000
+annualreportofto1999newb,New Boston,2000
+annualreportofto1999newf,Newfields,2000
+annualreportofto1999newt,Newton,2000
+annualreportofto1999raym,Raymond,2000
+annualreportofto1999roll,Rollinsford,2000
+annualreportofto1999sale,Salem,2000
+annualreportofto1999wear,Weare,2000
+annualreportofto2000cand,Candia,2001
+annualreportofto2000carr,Carroll,2001
+annualreportofto2000char,Charlestown,2001
+annualreportofto2000goff,Goffstown,2001
+annualreportofto2000gree2,Greenland,2001
+annualreportofto2000hamp,Hampstead,2001
+annualreportofto2000hamp2,Hampton,2001
+annualreportofto2000kens,Kensington,2001
+annualreportofto2000king,Kingston,2001
+annualreportofto2000litc,Litchfield,2001
+annualreportofto2000lond,Londonderry,2001
+annualreportofto2000merr,Merrimack,2001
+annualreportofto2000milf,Milford,2001
+annualreportofto2000milt,Milton,2001
+annualreportofto2000newb,New Boston,2001
+annualreportofto2000newt,Newton,2001
+annualreportofto2000nort,North Hampton,2001
+annualreportofto2000raym,Raymond,2001
+annualreportofto2000roll,Rollinsford,2001
+annualreportofto2000wear,Weare,2001
+annualreportofto2001atki,Atkinson,2002
+annualreportofto2001barr,Barrington,2001
+annualreportofto2001cand,Candia,2002
+annualreportofto2001carr,Carroll,2002
+annualreportofto2001char,Charlestown,2002
+annualreportofto2001eppi,Epping,2002
+annualreportofto2001goff,Goffstown,2002
+annualreportofto2001hamp2,Hampton,2002
+annualreportofto2001hamp3,Hampton Falls,2002
+annualreportofto2001kens,Kensington,2002
+annualreportofto2001litc,Litchfield,2002
+annualreportofto2001lond,Londonderry,2002
+annualreportofto2001merr,Merrimack,2002
+annualreportofto2001milf,Milford,2002
+annualreportofto2001milt,Milton,2002
+annualreportofto2001newb,New Boston,2002
+annualreportofto2001newd,New Durham,2002
+annualreportofto2001newt,Newton,2002
+annualreportofto2001pitt,Pittsfield,2002
+annualreportofto2001raym,Raymond,2002
+annualreportofto2001rind,Rindge,2002
+annualreportofto2001ryen,Rye,2002
+annualreportofto2001sale,Salem,2002
+annualreportofto2001wear,Weare,2002
+annualreportofto2002cana,Canaan,2003
+annualreportofto2002carr,Carroll,2003
+annualreportofto2002char,Charlestown,2003
+annualreportofto2002eppi,Epping,2003
+annualreportofto2002goff,Goffstown,2003
+annualreportofto2002hamp2,Hampton,2003
+annualreportofto2002kens,Kensington,2003
+annualreportofto2002litc,Litchfield,2003
+annualreportofto2002milf,Milford,2003
+annualreportofto2002milt,Milton,2003
+annualreportofto2002newb,New Boston,2003
+annualreportofto2002newp,Newport,2003
+annualreportofto2002newt,Newton,2003
+annualreportofto2002pete,Peterborough,2003
+annualreportofto2002raym,Raymond,2003
+annualreportofto2002sale,Salem,2003
+annualreportofto2002suna,Sunapee,2003
+annualreportofto2002wear,Weare,2003
+annualreportofto2003atki,Atkinson,2004
+annualreportofto2003cana,Canaan,2004
+annualreportofto2003char,Charlestown,2004
+annualreportofto2003eppi,Epping,2004
+annualreportofto2003goff,Goffstown,2004
+annualreportofto2003hamp2,Hampton,2004
+annualreportofto2003kens,Kensington,2004
+annualreportofto2003king,Kingston,2004
+annualreportofto2003litc,Litchfield,2004
+annualreportofto2003milf,Milford,2004
+annualreportofto2003newb,New Boston,2004
+annualreportofto2003newt,Newton,2004
+annualreportofto2003nortw,Northwood,2004
+annualreportofto2003nott,Nottingham,2004
+annualreportofto2003pete,Peterborough,2004
+annualreportofto2003raym,Raymond,2004
+annualreportofto2003roll,Rollinsford,2004
+annualreportofto2003sale,Salem,2004
+annualreportofto2003suna,Sunapee,2004
+annualreportofto2003wakf,Wakefield,2004
+annualreportofto2003wear,Weare,2004
+annualreportofto2004char,Charlestown,2005
+annualreportofto2004eppi,Epping,2005
+annualreportofto2004goff,Goffstown,2005
+annualreportofto2004gree2,Greenland,2005
+annualreportofto2004hamp,Hampton,2005
+annualreportofto2004litc,Litchfield,2005
+annualreportofto2004lond,Londonderry,2005
+annualreportofto2004milf,Milford,2005
+annualreportofto2004newb,New Boston,2005
+annualreportofto2004newp,Newport,2005
+annualreportofto2004newt,Newton,2005
+annualreportofto2004raym,Raymond,2005
+annualreportofto2004rind,Rindge,2005
+annualreportofto2004ryen,Rye,2005
+annualreportofto2004wear,Weare,2005
+annualreportofto2005atki,Atkinson,2006
+annualreportofto2005barr,Barrington,2005
+annualreportofto2005char,Charlestown,2006
+annualreportofto2005eppi,Epping,2006
+annualreportofto2005goff,Goffstown,2006
+annualreportofto2005hamp,Hampstead,2006
+annualreportofto2005hamp2,Hampton,2006
+annualreportofto2005king,Kingston,2005
+annualreportofto2005litc,Litchfield,2006
+annualreportofto2005milf,Milford,2006
+annualreportofto2005milt,Milton,2006
+annualreportofto2005newb,New Boston,2006
+annualreportofto2005newt,Newton,2006
+annualreportofto2005raym,Raymond,2006
+annualreportofto2005roll,Rollinsford,2006
+annualreportofto2005ryen,Rye,2006
+annualreportofto2005sale,Salem,2006
+annualreportofto2005suna,Sunapee,2006
+annualreportofto2005swan,Swanzey,2006
+annualreportofto2005wear,Weare,2006
+annualreportofto2006cana,Canaan,2007
+annualreportofto2006char,Charlestown,2007
+annualreportofto2006eppi,Epping,2007
+annualreportofto2006goff,Goffstown,2007
+annualreportofto2006hamp2,Hampton,2007
+annualreportofto2006king,Kingston,2006
+annualreportofto2006litc,Litchfield,2007
+annualreportofto2006newb,New Boston,2007
+annualreportofto2006newp,Newport,2007
+annualreportofto2006newt,Newton,2007
+annualreportofto2006nott,Nottingham,2007
+annualreportofto2006pitt,Pittsfield,2007
+annualreportofto2006raym,Raymond,2007
+annualreportofto2006rind,Rindge,2007
+annualreportofto2006roll,Rollinsford,2007
+annualreportofto2006ryen,Rye,2007
+annualreportofto2006suna,Sunapee,2007
+annualreportofto2007barr,Barrington,2007
+annualreportofto2007cana,Canaan,2008
+annualreportofto2007cand,Candia,2008
+annualreportofto2007eppi,Epping,2008
+annualreportofto2007goff,Goffstown,2008
+annualreportofto2007hamp2,Hampton,2008
+annualreportofto2007hamp3,Hampton Falls,2008
+annualreportofto2007king,Kingston,2007
+annualreportofto2007litc,Litchfield,2008
+annualreportofto2007milf,Milford,2008
+annualreportofto2007newb,New Boston,2008
+annualreportofto2007newd,New Durham,2008
+annualreportofto2007raym,Raymond,2008
+annualreportofto2007ryen,Rye,2008
+annualreportofto2007wakf,Wakefield,2008
+annualreportofto2008cana,Canaan,2009
+annualreportofto2008cand,Candia,2009
+annualreportofto2008eppi,Epping,2009
+annualreportofto2008goff,Goffstown,2009
+annualreportofto2008hamp2,Hampton,2009
+annualreportofto2008hamp3,Hampton Falls,2009
+annualreportofto2008king,Kingston,2008
+annualreportofto2008litc,Litchfield,2009
+annualreportofto2008lond,Londonderry,2009
+annualreportofto2008merr,Merrimack,2009
+annualreportofto2008milf,Milford,2009
+annualreportofto2008newb,New Boston,2009
+annualreportofto2008newd,New Durham,2009
+annualreportofto2008newt,Newton,2009
+annualreportofto2008nott,Nottingham,2009
+annualreportofto2008raym,Raymond,2009
+annualreportofto2008wear,Weare,2009
+annualreportofto2009goff,Goffstown,2010
+annualreportofto2009hamp3,Hampton Falls,2010
+annualreportofto2009king,Kingston,2009
+annualreportofto2009litc,Litchfield,2010
+annualreportofto2009merr,Merrimack,2010
+annualreportofto2009milf,Milford,2010
+annualreportofto2009newb,New Boston,2010
+annualreportofto2009newt,Newton,2010
+annualreportofto2009raym,Raymond,2010
+annualreportofto2009wear,Weare,2010
+annualreportofto2010litc,Litchfield,2011
+annualreportofto2010litt,Littleton,2011
+annualreportofto2010milf,Milford,2011
+annualreportofto2010newb,New Boston,2011
+annualreportofto2010newd,New Durham,2011
+annualreportofto2010newf,Newfields,2011
+annualreportofto2010newt,Newton,2011
+annualreportofto2010nortw,Northwood,2011
+annualreportofto2010pitt,Pittsfield,2011
+annualreportofto2010raym,Raymond,2011
+annualreportofto2010wakf,Wakefield,2011
+annualreportofto2010wear,Weare,2011
+annualreportofto2011litc,Litchfield,2012
+annualreportofto2011merr,Merrimack,2012
+annualreportofto2011milf,Milford,2012
+annualreportofto2011newb,New Boston,2012
+annualreportofto2011newd,New Durham,2012
+annualreportofto2011newp,Newport,2012
+annualreportofto2011nott,Nottingham,2012
+annualreportofto2011raym,Raymond,2012
+annualreportoftow1998plai,Plaistow,1999
+annualreportoftow1999plai,Plaistow,2000
+annualreportoftow2000plai,Plaistow,2001
+annualreportoftow2003plai,Plaistow,2004
+annualreportoftow2004plai,Plaistow,2005
+annualreportpelh00pelh_59,Pelham,1997
+annualreportpelh00pelh_60,Pelham,1998
+annualreportpelh00pelh_63,Pelham,2001
+annualreportpelh00pelh_64,Pelham,2002
+annualreportpelh00pelh_66,Pelham,2004
+annualreportpete00pet_5gu,Peterborough,2009
+annualreportpete00pete_25,Peterborough,2020
+annualreportpitt00pit_an9,Pittsfield,1997
+annualreportpitt00pitt_98,Pittsfield,1997
+annualreportrind00rin_km2,Rindge,2009
+annualreportrind00rin_pue,Rindge,2003
+annualreportseab00seab_71,Seabrook,2006
+annualreportseab00seab_72,Seabrook,2008
+annualreportseab00seab_73,Seabrook,2009
+annualreportseab00seab_74,Seabrook,2010
+annualreportseab00seab_75,Seabrook,2012
+annualreportseab00seab_76,Seabrook,2015
+annualreportsfor1996sand,Sandown,1997
+annualreportsfor1997sand,Sandown,1998
+annualreportsfor2002sand,Sandown,2003
+annualreportsfor2003sand,Sandown,2004
+annualreportsfor2006sand,Sandown,2007
+annualreportsofs1996alex,Alexandria,1997
+annualreportsofs1996alle,Allenstown,1997
+annualreportsofs1996atki,Atkinson,1997
+annualreportsofs1997alex,Alexandria,1998
+annualreportsofs1997alle,Allenstown,1998
+annualreportsofs1998alex,Alexandria,1999
+annualreportsofs1998alle,Allenstown,1999
+annualreportsofs1998atki,Atkinson,1999
+annualreportsofs1999alex,Alexandria,2000
+annualreportsofs1999alle,Allenstown,2000
+annualreportsofs2000alex,Alexandria,2001
+annualreportsofs2000alle,Allenstown,2001
+annualreportsofs2001alex,Alexandria,2002
+annualreportsofs2001alle,Allenstown,2002
+annualreportsofs2002alex,Alexandria,2003
+annualreportsofs2002alle,Allenstown,2003
+annualreportsofs2003alex,Alexandria,2004
+annualreportsofs2003alle,Allenstown,2004
+annualreportsofs2004alle,Allenstown,2005
+annualreportsofs2005alle,Allenstown,2006
+annualreportsofs2006alle,Allenstown,2007
+annualreportsoft1995seab,Seabrook,1996
+annualreportsoft1996aubu,Auburn,1997
+annualreportsoft1996benn,Bennington,1997
+annualreportsoft1996deer,Deerfield,1997
+annualreportsoft1996east,East Kingston,1997
+annualreportsoft1996seab,Seabrook,1997
+annualreportsoft1997aubu,Auburn,1998
+annualreportsoft1997danv,Danville,1998
+annualreportsoft1997east,East Kingston,1998
+annualreportsoft1997seab,Seabrook,1998
+annualreportsoft1998alst,Alstead,1999
+annualreportsoft1998east,East Kingston,1999
+annualreportsoft1998seab,Seabrook,1999
+annualreportsoft1999benn,Bennington,2000
+annualreportsoft1999danv,Danville,2000
+annualreportsoft1999deer,Deerfield,2000
+annualreportsoft1999east,East Kingston,2000
+annualreportsoft1999seab,Seabrook,2000
+annualreportsoft2000alst,Alstead,2001
+annualreportsoft2000aubu,Auburn,2001
+annualreportsoft2000benn,Bennington,2001
+annualreportsoft2000danv,Danville,2001
+annualreportsoft2000deer,Deerfield,2001
+annualreportsoft2000east,East Kingston,2001
+annualreportsoft2000seab,Seabrook,2001
+annualreportsoft2001benn,Bennington,2002
+annualreportsoft2001danv,Danville,2002
+annualreportsoft2001east,East Kingston,2002
+annualreportsoft2001seab,Seabrook,2002
+annualreportsoft2002benn,Bennington,2003
+annualreportsoft2002east,East Kingston,2003
+annualreportsoft2002seab,Seabrook,2003
+annualreportsoft2003alst,Alstead,2004
+annualreportsoft2003aubu,Auburn,2004
+annualreportsoft2003benn,Bennington,2004
+annualreportsoft2003danv,Danville,2004
+annualreportsoft2003east,East Kingston,2004
+annualreportsoft2003seab,Seabrook,2004
+annualreportsoft2004east,East Kingston,2005
+annualreportsoft2004seab,Seabrook,2005
+annualreportsoft2005alst,Alstead,2006
+annualreportsoft2006east,East Kingston,2007
+annualreportsoft2006seab,Seabrook,2007
+annualreportsoft2007alst,Alstead,2008
+annualreportsoft2007east,East Kingston,2008
+annualreportsoft2008east,East Kingston,2009
+annualreportswan00swan_10,Swanzey,2004
+annualreportswan00swan_14,Swanzey,2009
+annualreportswan00swan_16,Swanzey,2011
+annualreportswan00swan_9,Swanzey,2003
+annualreporttown1996beth,Bethlehem,1997
+annualreporttown1997huds,Hudson,1998
+annualreporttown1998beth,Bethlehem,1999
+annualreporttown1998hook,Hooksett,1998
+annualreporttown1999hook,Hooksett,1999
+annualreporttown1999huds,Hudson,2000
+annualreporttown2000gilf,Gilford,2001
+annualreporttown2000hook,Hooksett,2000
+annualreporttown2000huds,Hudson,2001
+annualreporttown2001beth,Bethlehem,2002
+annualreporttown2001hook,Hooksett,2001
+annualreporttown2001huds,Hudson,2002
+annualreporttown2002hook,Hooksett,2002
+annualreporttown2002huds,Hudson,2003
+annualreporttown2003frem,Fremont,2004
+annualreporttown2003hook,Hooksett,2003
+annualreporttown2003huds,Hudson,2004
+annualreporttown2004frem,Fremont,2005
+annualreporttown2004gilf,Gilford,2005
+annualreporttown2004hook,Hooksett,2004
+annualreporttown2004huds,Hudson,2005
+annualreporttown2005hook,Hooksett,2005
+annualreporttown2005huds,Hudson,2006
+annualreporttown2006hook,Hooksett,2006
+annualreporttown2006huds,Hudson,2007
+annualreporttown2007hook,Hooksett,2007
+annualreporttown2008hook,Hooksett,2008
+annualreporttown2009gilf,Gilford,2010
+annualreporttown2009hook,Hooksett,2009
+annualreporttown2010hook,Hooksett,2010
+annualreportwake00wake_53,Wakefield,1998
+annualreportwake00wake_54,Wakefield,1999
+annualreportwear00wea_5oc,Weare,2007
+annualreportwear00wea_9uz,Weare,2017
+annualreportwear00wea_dbn,Weare,2016
+annualreportwear00wea_dd2,Weare,2012
+annualreportwear00wea_e1x,Weare,2015
+annualreportwear00wea_gox,Weare,2014
+annualreportwear00wea_uii,Weare,2008
+annualreportwear00wea_wzn,Weare,2013
+annualreportwinc00win_1o5,Winchester,2005
+annualreportwinc00win_9yu,Winchester,2004
+annualreportwinc00win_h13,Winchester,1998
+annualreportwinc00win_l92,Winchester,2021
+annualreportwinc00winc_59,Winchester,2009
+annualreportwind00wind_58,Windham,1997
+annualreportwind00wind_59,Windham,1998
+annualreportwind00wind_60,Windham,1999
+annualreportwind00wind_61,Windham,2000
+annualreportwind00wind_62,Windham,2001
+annualreportwind00wind_63,Windham,2002
+annualreportwolf00wol_5vv,Wolfeboro,2022
+annualreportwolf00wol_che,Wolfeboro,2021
+annualreportwolf00wol_ntq,Wolfeboro,2011
+annualreportwolf00wol_or8,Wolfeboro,2009
+annualreportwolf00wol_t77,Wolfeboro,2020
+annualreportwolf00wol_tdf,Wolfeboro,2010
+annualreportwolf00wolf_58,Wolfeboro,1997
+annualreportwolf00wolf_61,Wolfeboro,2000
+annualreportwolf00wolf_62,Wolfeboro,2001
+annualreportwolf00wolf_63,Wolfeboro,2002
+annualreportwolf00wolf_64,Wolfeboro,2003
+annualreportwolf00wolf_65,Wolfeboro,2004
+annualreportwolf00wolf_66,Wolfeboro,2005
+annualreportwolf00wolf_67,Wolfeboro,2006
+annualreportwolf00wolf_68,Wolfeboro,2007
+annualreportwolf00wolf_69,Wolfeboro,2008
+annualtownreport1997epso,Epsom,1998
+annualtownreport2000epso,Epsom,2001
+annualtownreport2001epso,Epsom,2002
+annualtownreport2002epso,Epsom,2003
+annualtownreport2003epso,Epsom,2004
+annualtownreport2004epso,Epsom,2005
+annualtownreport2005epso,Epsom,2006
+annualtownreport2006epso,Epsom,2007
+annualtownreport2007epso,Epsom,2008
+annualtownreport2008epso,Epsom,2009
+bedfordnewhampsh1997bedf,Bedford,1997
+conwaynewhampshi1995conw,Conway,1996
+conwaynewhampshi1996conw,Conway,1997
+conwaynewhampshi1997conw,Conway,1998
+conwaynewhampshi1998conw,Conway,1999
+conwaynewhampshi2000conw,Conway,2001
+conwaynewhampshi2001conw,Conway,2002
+conwaynewhampshi2002conw,Conway,2003
+conwaynewhampshi2003conw,Conway,2004
+narrativereporto1996amhe,Amherst,1997
+narrativereporto2001amhe,Amherst,2002
+receiptsexpendit1996exet,Exeter,1996
+receiptsexpendit1997exet,Exeter,1997
+receiptsexpendit1998exet,Exeter,1998
+receiptsexpendit1999exet,Exeter,1999
+receiptsexpendit2000exet,Exeter,2000
+receiptsexpendit2001exet,Exeter,2001
+receiptsexpendit2002exet,Exeter,2002
+receiptsexpendit2003exet,Exeter,2003
+receiptsexpendit2004exet,Exeter,2004
+receiptsexpendit2005exet,Exeter,2005
+receiptsexpendit2006exet,Exeter,2006
+receiptsexpendit2007exet,Exeter,2007
+reportofdoingsof1998gilm,Gilmanton,1998
+reportofdoingsof2005gilm,Gilmanton,2005
+reportofdoingsof2007gilm,Gilmanton,2007
+reportoffinancia1998alto,Alton,1999
+reportoffinancia1999alto,Alton,2000
+reportoffinancia2001alto,Alton,2002
+reportoffinancia2004alto,Alton,2005
+reportoffinancia2005alto,Alton,2006
+reportsofselectm06newm,Newmarket,2006
+reportsofselectm1997newm,Newmarket,1998
+reportsofselectm2001newm,Newmarket,2002
+reportsofselectm2004newm,Newmarket,2004
+reportsofselectm2007newm,Newmarket,2007
+townofbelmontnew1998belm,Belmont,1999
+townofbelmontnew2000belm,Belmont,2001
+townofbelmontnew2002belm,Belmont,2003
+townofbelmontnew2006belm,Belmont,2007
+townofbelmontnew2008belm,Belmont,2009

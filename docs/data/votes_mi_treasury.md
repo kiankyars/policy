@@ -19,4 +19,4 @@
 - One election day in eight had two or more questions in the same district; these are not independent votes.
 - All are marked "new". Some promise an unchanged tax rate because older debt is ending; where the ballot says so, `title` does too.
 
-**Terms.** Public state records, no restrictions stated.
+**Terms.** Public state records. The search page states no restrictions, and its site has no robots file. The state's main website, www.michigan.gov, [forbids programs and passing on](https://www.michigan.gov/policies). We learned that on 26 December 2026. Whether it means this page too is not clear.

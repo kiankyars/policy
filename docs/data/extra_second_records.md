@@ -23,9 +23,18 @@
 - `mn_sos_vs_mn_board_minutes.csv`: eight school votes of Minnesota beside the minutes in which four school boards wrote down the count. Nearly all counties only point to the state's election site, which programs may not read.
 - `nj_counties_school_boards_association.csv`: the new list of New Jersey's counties beside the results that the state's School Boards Association lists. The association's own site turns programs away, so these results come from what a search engine shows of it.
 
-**Votes looked up one by one.** The votes closest to the line matter most, and three lists are kept by private bodies: the school boards associations of Ohio and Oregon, and LandVote. So an agent looked for the
-official count of every vote in them that lies within half a point of the line and that no other list holds, whoever won. A second agent tried to prove each changed winner wrong. These files are not in this repository, because
-the lists may not be passed on. The report counts these votes apart, since they were not chosen by chance.
+**Votes looked up one by one.** The votes closest to the line matter most, and three lists are kept by private bodies: the school boards associations of Ohio
+and Oregon, and LandVote. So agents looked for the official count of every vote in them that lies within half a point of the line and that no other list
+holds, whoever won: 129 votes. Lists that others fill in can also lack the votes of one county where a place lies in two. So agents looked for the whole
+count of 140 more votes: those within three points of the line, without a second record, in places with more than 5% of their residents in a second county.
+They come from the two associations, the Texas Bond Review Board, Michigan's treasury, LandVote, North Dakota's legislature and California's archive. For each round a
+second agent tried to prove every changed winner wrong. These files are not in this repository, because some of the lists may not be passed on. The report
+counts these votes apart, since they were not chosen by chance.
+
+**A tax that came or did not come.** Ohio's tax department publishes every income tax of a school district with its first day and its rate. A tax that voters
+allow starts on 1 January after the vote. So for a district that had no such tax, the table says who won, without any count.
+`src/closecalls/extra/oh_income_taxes.py` states the rule and holds the study's two statewide lists of Ohio against the table, 2003 to 2025. The files are not
+in this repository, because the association's list may not be passed on.
 
 **Files made by a program of their own.** Some second records are published as lists, but not in our format. `src/closecalls/extra/west_records.py` reads them. It pairs the votes by place, day and the letter of the question.
 

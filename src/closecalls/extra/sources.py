@@ -23,7 +23,6 @@ LISTS = {                                           # source: (rank, name for th
     "nh_sb2": (1, "New Hampshire, town reports"),
     "ne_counties": (1, "Nebraska, counties"),
     "ia_measures": (0, "Iowa, state results site"),
-    "mi_library": (2, "Michigan, state library's list of library votes"),
     "fl_taxwatch": (2, "Florida, list of a taxpayers' institute"),
     "ny_dissolutions": (2, "New York, votes on ending a village"),
     "az_pima": (1, "Arizona, Pima County"),

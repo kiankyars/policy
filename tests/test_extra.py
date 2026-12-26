@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from closecalls.extra import common, fair, fresh, later, report, rules, second_records, side, web, west_records
+from closecalls.extra import common, fair, fresh, later, oh_income_taxes, report, rules, second_records, side, web, west_records
 from closecalls.geo import ROOT
 
 from conftest import needs_govs
@@ -592,6 +592,22 @@ def test_the_reports_of_washingtons_school_office(monkeypatch, tmp_path):
     d = west_records.school_votes()
     assert d[["code", "passed_2"]].values.tolist() == [["14097", True], ["01122", False], ["06122", True]] and set(d["kind"]) == {"gf"}
     np.testing.assert_allclose(d["yes_share_2"], [79.75, 49, np.nan])                          # more than all voters cannot have said yes
+
+
+def test_a_tax_that_came_says_who_won(monkeypatch, tmp_path):
+    ask = [("again", "2010-05-04", False), ("again", "2010-11-02", True), ("never", "2010-11-02", True), ("had one", "2010-11-02", True), ("two that day", "2010-11-02", True), ("two that day", "2010-11-02", False),
+           ("day missing", "2012-05-08", True), ("too new", "2013-11-05", True)]
+    v = pd.DataFrame([dict(vote_id=f"oh_sos-{i}", source="oh_sos", source_ref=str(i), gov_id="S" + d, gov_name=d, date=day, title="income tax", yes=10, no=9, yes_share=52.6, threshold=50.0, margin=2.6, amount=1.0,
+                           passed=won, mechanism="income_tax", new_or_renewal="new", lowers=False) for i, (d, day, won) in enumerate(ask)])
+    other = v.iloc[[0]].assign(vote_id="oh_counties-1", source="oh_counties", date="2012-11-06", mechanism="bond")                              # an election day that the list lacks
+    monkeypatch.setattr(oh_income_taxes, "load_votes", lambda: pd.concat([v, other], ignore_index=True))
+    monkeypatch.setattr(oh_income_taxes, "numbers", lambda: pd.Series({"S" + d: d for d, *_ in ask}))
+    monkeypatch.setattr(oh_income_taxes, "rates", lambda: ({("again", 2011): 1.0, ("had one", 2010): 1.0, ("had one", 2011): 1.0, ("two that day", 2011): 0.5, ("day missing", 2013): 1.0}, 2013))
+    monkeypatch.setattr(oh_income_taxes, "PRIVATE", tmp_path)
+    (tmp_path / "second_source").mkdir()
+    oh_income_taxes.build()
+    d = pd.read_csv(tmp_path / "second_source" / "oh_sos_vs_oh_income_taxes.csv")
+    assert d[["gov_name", "date", "passed_2", "same_winner"]].values.tolist() == [["again", "2010-05-04", False, True], ["again", "2010-11-02", True, True], ["never", "2010-11-02", False, False]]
 
 
 def test_the_draws_stop_early_only_when_the_answer_is_clear(monkeypatch):
