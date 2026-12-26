@@ -338,3 +338,22 @@ goes with them is in the same commit.
 - **The smallest effects that the other tests could show,** from the same trial. Test scores after school bonds (3): 0.12 of the spread between districts in years 1 to 4, and 0.30 in years 5 to 8. After taxes for police (4): 11% more or fewer officers, 27% in violent crimes, 21% in property crimes.
   In Texas, 0.4 crashes with a drinking driver per 1,000 residents, where 0.8 are usual. Incomes 0.9%, tax returns 0.6%, jobs 1.8%, businesses 0.9%, asking rents 5%. Home values after cannabis shops or a refused casino (4d) 0.9%, after smoke-free laws 1.4%, after public networks 1.8%.
   New homes after zoning reforms 2.9 per 1,000 residents and year, and test scores after a school week of four days 0.25 of the spread. For violent crimes after votes on alcohol, and for parking reforms, there are too few places to say anything.
+
+**After the new votes had disagreed** (26 December 2026, 05:00 UTC). The first real number was opened at 04:50 UTC. In the fresh votes home values are 3.0% lower three years after a narrow yes (−5.2 to −1.5, 5,893 votes). The gap to the study is −3.2 points (−5.7 to −1.7). All five tests pass. So section 1 decides: the
+fresh votes *disagree*, and this goes to the top of the README and of the page, whatever we find below.
+
+The checks below ask how firm this number is and where it comes from. They are the first thing here that was chosen after a result was seen, so the list was written down before any of it was computed. Seen by then: the numbers by list, state, kind of place, kind of measure and label, which
+belong to the plan. Most of them lie closer to zero than the whole. And the window around the line, which the program chooses, is 5.0 points wide here and 9.0 in the study. The results of sections 3 to 5 had not been opened.
+
+1. **The study's own checks** (`analysis.checks`), all of them, on the fresh votes: half the window to twice the window, error bars by county, without the votes within 0.25 points, false lines, without each large state, periods, places that had not voted in the three years before, all lists with those
+   that the screen sets aside.
+2. **The same window for both.** The fresh votes with the study's 9.0 points, and the study's with 5.0.
+3. **Without one list at a time,** and without the ten places that move the number most.
+4. **Other yardsticks.** The study's three other measures of home values, and the same comparison with the change in the county's other places taken into account.
+5. **Winners drawn by lot,** 2,000 times: how often is a number this far from zero, and how often is an interval this far from it?
+6. **Year by year,** from five years before the vote to eight years after it: when does the gap open?
+7. **Is it the kind of vote?** The study's votes weighted so that they have the same mix of states, kinds of places, bonds and taxes, years and sizes as the fresh ones. If the study's number falls as well, the two sets differ because they hold other votes. If it does not, the mix is not the reason.
+8. **Is it an error in the lists?** The votes that move the number most, on both sides of the line, are held against their originals once more, by readers who are not told what they are looking for.
+
+**What we call it.** *Firm*, if in every run of 1 to 4 that uses the fresh votes (false lines, single states, single kinds and single periods aside) the number is below zero and its interval leaves out zero, and if the lot gives such a number less than once in 100 times. If not, we say on what it hangs. Either way it
+stays at the top. Nothing found here changes a list, a label or a rule. If an error turns up, it is reported, and the number is shown with and without it.
