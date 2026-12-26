@@ -501,6 +501,11 @@ Butler, Grundy and seven more counties in Iowa, and what was left over in six ot
   without it, and the table of sources says so.
 - *Second records.* Wisconsin's county reports are set beside the study's close votes there, and tables of taxes in force in Iowa, Missouri and Minnesota beside votes on such taxes, by the rules of section 2.
 
+**An error that the last votes show** (09:33 UTC, after the results, before the number is computed again). The schools of South Hampton, New Hampshire, are among the last votes. Their yearly reports say that a pay agreement there holds only if all school districts around Hampton say yes. Hampton Falls
+is one of these districts, and its pay agreements are in our list `nh_sb2`. Three of them stand there as won, and yet the money was never raised. In March 2001 Seabrook said no to both agreements of that year. Hampton Falls' own report says: "the contracts were defeated". In March 2008 South Hampton said
+no to the third. Two of the three raise too little to count. The other is among the fresh votes (`nh_sb2-e11a2a51da`, 446 to 340, 6.7 points from the line). No list is changed. It joins [`readers_votes.csv`](../data/extra/readers_votes.csv) as a wrong winner, and the table "With and without the errors" is computed again, by the
+same rules, whatever it says. We searched the 937 report texts of New Hampshire that we have for the same rule elsewhere and found it nowhere else.
+
 ### After readers had held the report against this plan
 
 *Written down on 26 December, 08:26 UTC, before our own code had computed any of it. The readers' numbers are named here, so all of this decides nothing.*

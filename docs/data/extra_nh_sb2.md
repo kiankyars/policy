@@ -45,6 +45,7 @@
 - Most tax articles are small. Half are for $20,000 or less. 567 are for at least $100,000, and 101 of those are within five points.
 - A lost operating budget does not mean less than last year. Last year's budget with fixed changes comes into force, or the town holds one more meeting.
 - 27 loans are within one point of the line. 20 of them lost and 7 won. 26 of the 27 raise $10 or more per resident, and these were read again. The left-out counts and 1,199 loan articles in the warrants were searched for missing loans. 16 loans came in, 8 of them won. The gap stays, and chance can explain it. Of all taxes and bonds within one point, 97 lost and 112 won.
+- Three pay agreements of Hampton Falls stand here as won, though the money was never raised (`nh_sb2-e11a2a51da` and `nh_sb2-671dae2af5` of March 2001, `nh_sb2-ed052749f4` of March 2008). They needed a yes in every school district around Hampton. In 2001 Seabrook said no, in 2008 South Hampton. This was found on 26 December, after the results were known, so the list stays as it is. One of the three is large enough to count, and the report shows its number with and without it. No other report that we have speaks of such a rule.
 - Votes of one town and day hang together. Conway has 808 votes here, Weare 700 and Seabrook 677.
 - Where votes were counted again, the last count is used (33 votes).
 - The report prints the winner for 5,454 votes. For the others it follows from the counts and the law.
