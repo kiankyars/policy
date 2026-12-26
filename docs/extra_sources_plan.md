@@ -514,3 +514,14 @@ same rules, whatever it says. We searched the 937 report texts of New Hampshire 
   ourselves. If the interval leaves out zero in more than 8 of 100 draws, the report says that it is too narrow and gives both shares. If more than 5 of 100 draws give a number as far from zero as the real one, it says that votes of the same state and year show no clear difference.
 - *Violent crimes after money for police.* The number is high (+20.5 percent) and was never meant to decide anything. The report gave weak reasons for not reading it as an effect. Four rows are computed again that readers had found: only places with at least 30 violent crimes a year before the vote (+9.3, −8.0 to +23.2);
   crimes per 1,000 residents in cities and townships (+0.46, −0.39 to +1.33); without the five places that push the number up most (+7.9) and without the five that pull it down most (+30.8); and the same jump at 13 made-up lines. The report shows them whatever they say.
+
+**Four checks that nobody had planned** (10:17 UTC, after the numbers of the last votes were known). Readers of the final texts computed them before anybody had written them down here. So they are no test, and they decide nothing. But they show how much the numbers hang on a few votes,
+so they join the tables, and the report says what they show:
+
+- *The last votes less the fresh ones.* The plan compares the last votes with the study only. The last votes lie 9.1 points above the fresh ones (2.3 to 18.2), so the two sets of later votes do not agree with each other.
+- *The fresh and the last votes together, without the votes in which a reader had found a mistake.* This was done for the fresh votes alone. Together they then say −1.1% (−3.1% to +0.4%), and the gap to the study holds zero.
+- *The same two sets with the window of the study.* Within nine points of the line, as in the study, they say −0.7% (−2.6% to +0.5%).
+- *The last votes without the one that moves their number most.* It is the police tax of Pontiac, Michigan, of January 2008.
+
+**Two corrections** (10:17 UTC, found by a reader). *Second records.* The study's bonds in Texas were also held against the state's table of debts. That was done at about 09:00 UTC today, by the rules of section 2, and no block above names it. *All lists together* (04:45 UTC) says that 1,283 votes stand both in a new list and in the study with the same winner.
+Three of them had another winner: Genoa and Cloverleaf schools in Ohio and Amity schools in Oregon. In all three the new list is right.

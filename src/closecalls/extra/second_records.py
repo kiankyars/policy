@@ -154,6 +154,10 @@ def looked_up(p: pd.DataFrame, asked: pd.DataFrame) -> pd.DataFrame:
     return asked.groupby(["picked", "source"]).size().rename("asked").to_frame().join(found).fillna(0).astype(int).reset_index()
 
 
+# Final counts of votes whose winner another source had settled (docs/deviations.md). They came to light too late for the pair files. Yes, no.
+FOUND_LATER = {"tx_brb-6f2a110f49": (1764, 1819), "oh_osba-38e44fb380": (1742, 1992), "oh_osba-cdd4fc9e26": (538, 536)}
+
+
 def differing(p: pd.DataFrame) -> pd.Series:
     """The share of yes votes in the second record, by vote, wherever the two records differ. It is empty where both have the same share, or the second
     has none, and yet name another winner: then something else decided, such as a turnout rule. Left aside are pairs of which a look at the originals
@@ -161,7 +165,8 @@ def differing(p: pd.DataFrame) -> pd.Series:
     settled = p["finding"].str.startswith(("study right", "ours right", "both right", "both partial"))
     p = p.assign(sure=p["finding"].eq("second right"))[~settled & ((p["points_apart"] > APART) | p["differ"])]
     p = p.sort_values(["sure", "points_apart"], ascending=[False, True]).drop_duplicates("vote_id").set_index("vote_id")
-    return p["yes_share_2"].where(p["points_apart"] > APART)
+    later = pd.Series({k: 100 * yes / (yes + no) for k, (yes, no) in FOUND_LATER.items() if k in p.index}, dtype=float)
+    return p["yes_share_2"].where(p["points_apart"] > APART).fillna(later)
 
 
 def other_line(p: pd.DataFrame) -> pd.Series:
@@ -201,6 +206,11 @@ def main_number(p: pd.DataFrame, v: pd.DataFrame) -> pd.DataFrame:
                   (mended[mended["margin"].notna()], dict(votes_used="only the wrong winners put right, or left out where no count is known"), kw),
                   (lines, dict(votes_used="the share that was needed as the second record has it"), kw)])
     t[["est", "se", "lo", "hi"]] *= 100
+    known = s[bad & s[["hv_3", *ADJ]].notna().all(axis=1)]["vote_id"]                       # what became of the wrong winners in the row on them
+    same_share = known[known.map(wrong).isna()].isin(p.loc[p["points_apart"].le(APART), "vote_id"])
+    fate = dict(put_right=int(known.map(wrong).notna().sum()), failed_by_a_rule=int(same_share.sum()), no_count=int((~same_share).sum()), no_home_values=int(bad.sum() - len(known)))
+    row = t["votes_used"].str.startswith("only the wrong winners")
+    t = t.assign(**{k: pd.Series(n, index=t.index[row]) for k, n in fate.items()})
     return t.assign(votes_changed=[int(x.sum()) for x in (hit & False, put, hit, alone, lacking, bad, line)], moves_by=t["est"] - t["est"].iloc[0], worth_saying=(t["est"] - t["est"].iloc[0]).abs() > WORTH_SAYING)
 
 

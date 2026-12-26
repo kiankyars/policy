@@ -135,7 +135,7 @@ def drawn(lot) -> int:
 
 def last_words(read) -> tuple[str, list[str]]:
     """(what the last votes add to the sentence at the top, their own part). The words were fixed in the plan ("The last votes") before any of them was read."""
-    n, count, tests, lot = (read(f"last_{x}") for x in ("numbers", "count", "tests", "lot"))
+    n, count, tests, lot, few = (read(f"last_{x}") for x in ("numbers", "count", "tests", "lot", "few_votes"))
     by_chance = lot["as_far_from_zero"].iloc[0]
     row = lambda sample, spec="home values, 3 years": next(n[n["sample"].eq(sample) & n["spec"].eq(spec)].itertuples())
     alone, gap, both, both_gap, every = (row(x) for x in ("last", "gap: last less study", "fresh and last", "gap: fresh and last less study", "all three"))
@@ -147,12 +147,14 @@ def last_words(read) -> tuple[str, list[str]]:
     say = lambda r: "too few votes to say" if missing(r) else percent(r)
     lone = (f"Alone these votes say {percent(alone)}, {'below' if alone.hi < 0 else 'above'} zero. They are few, so this decides nothing." if clear(alone) and rare else
             f"Alone these votes are too few to say: {percent(alone)}. They could only have seen a change of about {num(alone.smallest_detectable, 'hv').lstrip('+')}.")
-    lone += f" When a coin picks the winners, {100 * by_chance:.1f} of 100 draws give a number this far from zero" + (", so the interval says too much here." if clear(alone) and not rare else ".")
+    lone += (f" When a coin picks the winners, {100 * by_chance:.1f} of 100 draws give a number this far from zero" + (", so the interval says too much here." if clear(alone) and not rare else
+             f", and {100 * lot['interval_as_far_from_zero'].iloc[0]:.1f} of 100 one this far when its interval counts too."))
     if missing(alone):
         lone = "Alone these votes are too few to say: on one side of the line too few of them lie close to it, so our program gives no number."
     top = "" if clear(both_gap) else f" With [the last votes](#the-last-votes), which were read after this result was known, the two sets no longer clearly disagree: the gap is then {percent(both_gap)}."
     text = ["### The last votes", "",
-            f"After these results were known, we found open archives of counties that nobody had read ([plan](extra_sources_plan.md), \"The last votes\"). They gave {ours.iloc[0]:,} questions. {ours.iloc[-2]:,} are new taxes and bonds that no other list has, and {ours.iloc[-1]:,} of these came within five points. "
+            f"After these results were known, we found open archives, most of them of counties, that nobody had read ([plan](extra_sources_plan.md), \"The last votes\"). They gave {ours.iloc[0]:,} questions. {ours.iloc[-2]:,} are new taxes and bonds that no other list has, and {ours.iloc[-1]:,} of these came within five points. "
+            "As in the study, a question that does not say whether the tax is new counts as new. "
             "They are kept apart from the fresh votes, and the numbers above stay as they are.", "",
             table([["The last votes alone", say(alone), say(row("last", "home values, 3 years before (should be zero)")), say(gap)],
                    ["The fresh votes alone, as above", percent(row("fresh")), percent(row("fresh", "home values, 3 years before (should be zero)")), percent(next(read("fresh_numbers").query("what == 'all new taxes and bonds' and sample == @GAP and spec == 'home values, 3 years'").itertuples()))],
@@ -161,15 +163,38 @@ def last_words(read) -> tuple[str, list[str]]:
                   ["Votes", "Home values, 3 years", "3 years before (should be zero)", "Less the study"]), "",
             f"{lone} " + ("With them the fresh votes still disagree with the study." if clear(both_gap) else "With them the gap between the fresh votes and the study's holds zero, so the two sets no longer clearly disagree.")
             + f" The five tests of the study, on the last votes: {'; '.join(said(g) for _, g in judged(tests).groupby('headline', sort=False))}. With so few votes such a test can fail by chance, so they decide nothing here.", "",
+            *on_few_votes(row("gap: last less fresh"), few), "",
             table(lines, ["List", *[HEADS.get(x, x[0].upper() + x[1:]) for x in c.columns]]), "", *left_out(read("last_records"))]
     return top, text
+
+
+def on_few_votes(gap, few) -> list[str]:
+    """What readers computed when the numbers of the last votes were known: how much these hang on a few votes."""
+    r = {(x.sample, x.detail): x for x in few.itertuples()}
+    flawed, open_too = (r["fresh and last", k] for k in ("without the votes in which something is wrong", "also without those in which something is open"))
+    one, wide = r["last", "without the vote that moves the number most"], r["fresh and last", "with the window of the study"]
+    to_study = lambda x: f"{num(x.gap_est, 'hv')} ({num(x.gap_lo, 'hv')} to {num(x.gap_hi, 'hv')})"
+    holds = lambda x: x.gap_lo < 0 < x.gap_hi
+    points = lambda x: num(x, "hv").rstrip("%")
+    return ["**How much hangs on a few votes.** Nobody had planned these checks. Readers computed them when the numbers were known ([plan](extra_sources_plan.md), \"Four checks that nobody had planned\").", "",
+            f"- *The later votes among themselves.* The last votes lie {points(abs(gap.est)).lstrip('+')} points {'above' if gap.est > 0 else 'below'} the fresh ones ({points(gap.lo)} to {points(gap.hi)}). "
+            + ("So the two sets of later votes do not agree with each other." if clear(gap) else "The interval holds zero, so the two may agree."),
+            f"- *Without the known mistakes.* Without the {flawed.left_out:.0f} votes in which a reader found something wrong, the fresh and the last votes together say {percent(flawed)}, and their gap to the study is {to_study(flawed)}. "
+            f"Also without the {open_too.left_out - flawed.left_out:.0f} open ones it is {percent(open_too)}, with a gap of {to_study(open_too)}. "
+            + ("Both gaps hold zero. So that the later votes still disagree with the study hangs on a few votes." if holds(flawed) and holds(open_too) else "" if not holds(flawed) and not holds(open_too) else
+               "One of the two gaps holds zero. So that the later votes still disagree with the study hangs on a few votes.")
+            + " The mistakes were looked for among the votes that pull most, so leaving them out brings the number nearer to zero almost by itself.",
+            f"- *The study's window.* With the votes within {wide.h:.1f} points of the line, as in the study, the fresh and the last votes together say {percent(wide)}.",
+            f"- *One vote.* Without {one.place}, {STATE[one.state]}, {pd.Timestamp(one.date):%B %Y}, the last votes alone say {percent(one)}. No other vote moves their number as much. Nobody has checked for these votes whether the home values fit the place, as was done for 60 of the fresh ones."]
 
 
 def left_out(records) -> list[str]:
     """Lists and counties that the first rule of the plan set aside."""
     r = records[records["verdict"].str.startswith("set aside")]
     if r.empty:
-        return ["Every list and every county in them shows its defeats.", ""]
+        none = records[records["lost"].eq(0) & records["record"].ne("whole list")]
+        return [f"By our rule no list and no county had to be left out for lack of defeats. {len(none)} of the {records['record'].ne('whole list').sum()} counties in them show no defeat, but with {none['measures'].min():.0f} to {none['measures'].max():.0f} questions each "
+                "that is too few to tell. The short list from Minnesota is known to lack some ([card](data/extra_last_minnesota.md)).", ""]
     name = lambda x: f"{NAMES.get(x.source, x.source)}{'' if x.record == 'whole list' else f', {county(x.record)}'}"
     few, uneven = (list(r[r["verdict"].str.contains(w)].itertuples()) for w in ("hardly any defeats", "too unevenly"))
     out = "Left out because the record seems to lack defeats: " + "; ".join(f"{name(x)} ({x.lost:.0f} defeat{'' if x.lost == 1 else 's'} in {x.measures:,.0f} questions)" for x in few) + ". " if few else ""
@@ -265,7 +290,7 @@ def fresh_part(read) -> list[str]:
             f"{t.loc['all', 'won_within_3_years']:.0%} of these were followed by a win for the same purpose within three years ({t.loc['school districts', 'won_within_3_years']:.0%} in school districts, {t.loc['cities, towns and counties', 'won_within_3_years']:.0%} elsewhere). "
             "Some lists have gaps, so a few wins may have been missed.", "",
             "**By list, state, kind and label.** Questions that do not say whether they are new count as new, as in the study. In the first column of numbers each row chose its own window around the line. Small groups get wide windows"
-            + (", and wide windows give smaller numbers here, so that column does not add up to the main number" if differ else "") + ". In the second, added after the results were known, all rows have the window of the main number. These are small samples that decide nothing; one in twenty leaves out zero by chance alone.", "",
+            + (", and wide windows give smaller numbers here, so that column does not add up to the main number" if differ else "") + ". In the second, added after the results were known, all rows have the window of the main number. An empty cell means fewer than 30 votes on one side of the line, too few for a number. These are small samples that decide nothing; one in twenty leaves out zero by chance alone.", "",
             cuts(parts, read("closer_parts")), "",
             *(homes_part(read) if differ else []), *last_part]
 
@@ -433,9 +458,9 @@ def errors_part(t) -> list[str]:
              "without every Iowan sales tax that was there before": "Without every sales tax in Iowa that carried on an older one", "without all of these": "Without all of these"}
     rows = [[names[r["detail"]], f"{r['left_out']:,.0f}", f"{r['left_out_near_the_line']:,.0f}", f"{num(r['est'], 'hv')} ({num(r['lo'], 'hv')} to {num(r['hi'], 'hv')})", f"{num(r['gap_est'], 'hv')} ({num(r['gap_lo'], 'hv')} to {num(r['gap_hi'], 'hv')})"] for r in t.to_dict("records")]
     return ["### With and without the errors", "",
-            f"Two readers held the 60 fresh votes that move the number most against their originals. In all 60 the place and the needed share are right. No winner is shown to be wrong, though for {of_winner('open')} of them it stayed open who won. "
+            f"When the number was known, two readers held the 60 fresh votes that move it most against their originals. In all 60 the place and the needed share are right. No winner is shown to be wrong, though for {of_winner('open')} of them it stayed open who won. "
             f"In {of('wrong', True)} something else is wrong: a tax that was not new, or home values that cannot be those of the place. In {of('open', True)} more something could not be settled, mostly whether a tax was new or whether the home values fit. The vote that pulls most, Oak Park in Michigan in 2012, is one of those. "
-            f"Beside the 60, {of('wrong', False)} more votes with something wrong and {of('open', False)} open ones turned up, one of them in Missouri's register of bonds: a special law had lowered the share that the schools of Independence needed in November 2009. Another is the only winner known to be wrong. It is a pay agreement of the schools of Hampton Falls, New Hampshire. The town voted yes in March 2001, 446 to 340, but every school district around had to agree, and Seabrook said no. All of them are in [`readers_votes.csv`](../data/extra/readers_votes.csv). No list was changed. This is the number with and without them:", "",
+            f"Beside the 60, {of('wrong', False)} more votes with something wrong and {of('open', False)} open ones turned up, one of them in Missouri's register of bonds: a special law had lowered the share that the schools of Independence needed in November 2009. Another is the only one of these votes whose winner is known to be wrong. It is a pay agreement of the schools of Hampton Falls, New Hampshire. The town voted yes in March 2001, 446 to 340, but every school district around had to agree, and Seabrook said no. All of them are in [`readers_votes.csv`](../data/extra/readers_votes.csv). No list was changed. This is the number with and without them:", "",
             table(rows, ["Fresh votes", "Votes left out", "Of these within 5 points, with home values", "Home values, 3 years", "Gap to the study"]), "",
             "How to read it: the 60 were picked because they move the number most, and more of them pull it down (35) than up (25). So leaving some of them out brings it nearer to zero almost by itself. And nobody knows how many such flaws the votes hold that were not read. "
             "The row on Iowa treats all votes alike. There a town can have only one local sales tax, so a vote on one that it already had cannot bring a new one.", "",
@@ -454,6 +479,7 @@ def by_distance(fresh, study, line, near: int = 5) -> list[str]:
     return ["### Where does the gap sit?", "", "This part was added after the result was known, because readers had noticed that the gap sits close to the line ([plan](extra_sources_plan.md), \"The rest of the county\"). The average change in home values by distance from the line, once the trend before the vote is taken into account:", "",
             table([[name(k), band(fresh.loc[k]), f"{fresh.loc[k, 'n']:,.0f}", band(study.loc[k]), f"{study.loc[k, 'n']:,.0f}"] for k in range(-near, near)],
                   ["Distance from the line", "Fresh votes", "Votes", "The study's votes", "Votes"]), "",
+            "(One fresh vote was lost by exactly one point. This table counts it among the closest, the next one does not.)", "",
             "The same in single numbers:", "", table(plain + holes, ["", "Fresh votes", "The study's votes"]), "",
             "So the whole difference comes from the votes within one point of the line. A tax that lowers prices should lower them however close the vote was, so this does not look like an effect. Plain chance rarely gives such a number either. We have no sure explanation.", ""]
 
@@ -484,7 +510,7 @@ def next_door(t) -> tuple[str, list[str]]:
     points = at(main, "fresh votes", HERE, ONE_WINDOW)["h"]
     top = f"{verdict}{shows}. With the index and the window of the main number it is {one[LESS]}."
     rows = lambda h: [[i if w == HERE else "", w, *[say(i, s, w, h) for s in ("fresh votes", OLD, "all votes together")]] for i in every for w in (HERE, REST, LESS)]
-    heads = ["Index", "Homes", "Fresh votes", "The study's votes", "All votes together"]
+    heads = ["Index", "Homes", "Fresh votes", "The study's votes", "Both together"]
     also = [i for i in every if below(i, ONE_WINDOW)]
     still = [i for i in every if clear(at(i, "fresh votes", LESS, ONE_WINDOW))]
     return top, ["### Did homes next door fall too?", "",
@@ -574,7 +600,7 @@ def looked_up_words(t, also: int) -> list[str]:
         return asked, (f"We found out who won for {found} of them, for {counted} from the final count and for the others from later signs, such as a tax that was charged or not. The study has the wrong winner in {wrong} of these ({each})."
                        + (f" In {other - wrong} more the winner differs too, and it could not be settled who is right." if other > wrong else ""))
     near, several = (found(t[t["picked"].eq(x)]) for x in ("nearest", "several"))
-    return [f"**The nearest votes.** Right at the line a small slip can name the wrong winner. {near[0]} votes of the study within half a point of the line were counted by an association or by LandVote, and by no official source that we had. We looked up each of them. {near[1]}", "",
+    return [f"**The nearest votes.** Right at the line a small slip can name the wrong winner. {near[0]} votes of the study within half a point of the line were counted by an association or by LandVote (the list of the Trust for Public Land), and by no official source that we had. We looked up each of them. {near[1]}", "",
             f"**Places in several counties.** A list can lack the votes of one county. That can turn a winner farther from the line, too. So we also looked up {several[0]} votes up to three points from the line, in places that reach into a second county. {several[1]}", "",
             f"All of these were picked because they are close, so they do not say how often a list is wrong. {also} of them also stand in the table above, because a book on taxes or debts or a county's own report says who won.", ""]
 
@@ -628,8 +654,10 @@ def records_part(read) -> list[str]:
             "What this does to the study's main number, in percent:", "",
             table([[name[0].upper() + name[1:], percent(r, "raw"), "" if i == 0 else f"{r['votes_changed']:,.0f}", "" if i == 0 else num(r.moves_by, "raw", 2)] for i, (name, r) in enumerate(m.iterrows())], ["Votes used", "Home values, 3 years", "Votes changed or left out", "Moves by"]), "",
             ("**One of these rows moves the main number by more than half of its error bar, the mark set in the plan.**" if m["worth_saying"].astype(bool).any() else "No row moves the main number by more than half of its error bar (0.4 points), the mark set in the plan.")
-            + f" Of the wrong winners {int(winners.votes_changed)} are new taxes or bonds. {int(study.n - winners.n)} of these are left out because no final count is known. "
-            "The last two rows, and the rule for two votes whose second record contradicts itself, were added after the results had been seen.", "",
+            + f" Of the wrong winners {int(winners.votes_changed)} are new taxes or bonds. {int(winners.put_right)} are put right with their count. {int(winners.failed_by_a_rule)} in Connecticut are left out because they failed by a rule and not by the count, and {int(winners.no_count)} more because no final count is known. "
+            f"The other {int(winners.no_home_values)} have no home values three years later. "
+            "The last two rows, and the rule for two votes whose second record contradicts itself, were added after the results had been seen. So were the lists of places with alcohol sales and the second records that were read last: Texas's table of debts, Minnesota's sales taxes and the last lists. "
+            "Before them it was 15,625 votes, 87 with another winner, 19 of them wrong in the study. In the table a vote is counted whether or not its home values are known. Without them it plays no part in the number.", "",
             *looked_up_words(read("second_records_looked_up"), int(t.looked_up_also_above)), alcohol_lists(), "",
             f"The school boards associations of Ohio and Oregon often print the count of election night. {int(alone.votes_changed):,} of their votes came within half a point of the line, and nobody else confirms them. Without them the main number {moves(alone)}. "
             f"{int(lacking.votes_changed):,} close votes lie in places of several counties, come from lists that can lack a county, and have no second record either. Without them it {moves(lacking)}.", ""]
@@ -796,7 +824,7 @@ def rules_part(read) -> list[str]:
             f"- *Casinos.* {casino_words(casino, say(casino), plain(casino))}",
             "- *Cannabis shops.* This compares places that did not refuse shops with places that did. It does not show what an open shop does. The day is the deadline that the state's law set. At least 40 of Michigan's places and perhaps 50 of New Jersey's opened up only later, which makes any difference look smaller. "
             "In New York 15 shops were open in the whole state in June 2023, a year and a half after the deadline ([State Comptroller](https://www.osc.ny.gov/files/local-government/publications/pdf/cannabis-report-2023.pdf)).",
-            "- *Zoning.* Only a large change would have been found: places like these usually build 4.7 new homes per 1,000 residents a year. Most of the largest cities (Minneapolis, Portland, Seattle, Austin, Chicago) have no look-alike and are not in the row.",
+            "- *Zoning.* Only a large change would have been found: places like these usually build 4.7 new homes per 1,000 residents a year. Many of the largest cities (such as Minneapolis, Portland, Seattle, Austin, Chicago) have no look-alike and are not in the row.",
             "- *School week.* Too little to say much. All these districts changed by 2018, because most of those that changed later have no scores yet. A change as large as the one after school bonds would have been missed seven times in ten.", "",
             "How much the look-alikes matter: the same number when all places of the state and kind are compared.", "",
             table(next_to_all, ["Rule", "Next to look-alikes", "Next to all others"]), "",
@@ -817,7 +845,7 @@ def main(argv=None) -> str:
     out = ["# The extra sources: what they show", "",
            "*Written by `python -m closecalls.extra.report` from the tables in `data/results/extra/" + folder.name + "`. What is computed, and what decides, was written down in [`extra_sources_plan.md`](extra_sources_plan.md) before "
            "any of these votes was set beside what followed it. What was added after the first look at the results is named as such there and here. All of it came after the study's own results were known, and the study's votes and numbers are unchanged.*", "",
-           "*How to read the numbers.* The line is the share of yes votes that a question needed to pass. A close vote is one near enough to the line to be used, for the main number of the fresh votes within five points. The range in brackets is the 95% interval: the true values that fit the data. If it holds zero, we cannot tell the number from none.", "",
+           "*How to read the numbers.* The line is the share of yes votes that a question needed to pass. A close vote is one near enough to the line to be used, for the main number of the fresh votes within five points. This reach is called the window. The range in brackets is the 95% interval: the true values that fit the data. If it holds zero, we cannot tell the number from none. FHFA is the Federal Housing Finance Agency, whose index of home values we use beside Zillow's.", "",
            *fresh_part(read), *records_part(read), *later_part(read), *side_part(read), *rules_part(read),
            "## 8. The data of the published study", "",
            "Not yet. The archive that holds them is closed for its winter break and expects to be back [in the week of 4 January 2027](https://support.dataverse.harvard.edu/status). "

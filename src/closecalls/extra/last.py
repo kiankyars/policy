@@ -19,6 +19,7 @@ from ..panel import load_votes
 from ..rd import government_day_weights, rd, scramble
 from ..screen import screen
 from .common import LAST, PRIVATE
+from .closer import FAR, without_errors
 from .fair import five_tests
 from .fresh import CLOSE, OUT, gap, load_extra, may_be_known, one_copy, shows_defeats, too_small, with_outcomes
 from .why import by_lot
@@ -58,7 +59,29 @@ def numbers(study: pd.DataFrame, fresh: pd.DataFrame, last: pd.DataFrame) -> pd.
     jobs = [(s, dict(what=WHAT, sample=name, spec=spec), kw) for name, s in samples.items()
             for spec, kw in (("home values, 3 years", dict(y="hv_3", covs=ADJ)), ("home values, 3 years before (should be zero)", dict(y="hv_-3")))]
     gaps = [dict(what=WHAT, sample=f"gap: {name} less study", spec="home values, 3 years", **gap(samples[name], old, "hv_3", ADJ)) for name in ("last", "fresh and last")]
+    gaps.append(dict(what=WHAT, sample="gap: last less fresh", spec="home values, 3 years", **gap(end, new, "hv_3", ADJ)))                 # not planned, like few_votes
     return pd.concat([run_jobs(jobs), pd.DataFrame(gaps)], ignore_index=True)
+
+
+def few_votes(study: pd.DataFrame, fresh: pd.DataFrame, last: pd.DataFrame) -> pd.DataFrame:
+    """How much the numbers hang on a few votes: the fresh and the last ones together without the known mistakes, and the last ones without the vote that moves them most.
+
+    Also the two sets with the window of the study. Readers computed all this when the numbers were known (see the end of the plan). It decides nothing.
+    """
+    old, new, end = (sample_new_money(d).reset_index(drop=True) for d in (study, fresh, last))
+    later = pd.concat([new, end], ignore_index=True)
+    both = without_errors(later, old).iloc[:3].assign(sample="fresh and last")
+    main_number = lambda d, **window: rd(ready(d, "hv_3", ADJ), "hv_3", covs=ADJ, **window)
+    window = {k: main_number(old)[k] for k in ("h", "b")}
+    whole, near = main_number(end), end[["hv_3", *ADJ]].notna().all(axis=1)
+    pull = pd.Series({i: main_number(end.drop(index=i))["est"] - whole["est"] for i in end.index[near & end["margin"].abs().lt(whole["b"])]})
+    most = pull.abs().idxmax()
+    r = end.loc[most]
+    alone = [dict(sample="fresh and last", detail="with the window of the study", left_out=0, left_out_near_the_line=0, **main_number(later, **window)),
+             dict(sample="last", detail="as planned", left_out=0, left_out_near_the_line=0, **whole),
+             dict(sample="last", detail="without the vote that moves the number most", vote_id=r["vote_id"], place=r["gov_name"], state=r["state"], date=r["date"].date(), left_out=1,
+                  left_out_near_the_line=int(abs(r["margin"]) < FAR), **main_number(end.drop(index=most)))]
+    return pd.concat([both, pd.DataFrame(alone)], ignore_index=True)
 
 
 def main(argv=None):
@@ -82,6 +105,7 @@ def main(argv=None):
         last["passed"] = last["margin"] >= 0
     last.to_parquet(PRIVATE / f"last_{folder.name}.parquet", index=False)
     out("last_numbers", numbers(study, fresh, last))
+    out("last_few_votes", few_votes(study, fresh, last))
     s = sample_new_money(last)
     out("last_lot", by_lot(s, rd(ready(s, "hv_3", ADJ), "hv_3", covs=ADJ)))                  # with so few votes the interval alone says too much
     out("last_tests", five_tests(last, HEADLINES[:1]))
