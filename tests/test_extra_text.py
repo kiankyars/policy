@@ -15,7 +15,6 @@ ALL, SCHOOL, HV = "all new taxes and bonds", "school bonds", "home values, 3 yea
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
 row = lambda t: next(t.itertuples())
 both_sides = lambda r: r.lo < 0 < r.hi
-not_yet = pytest.mark.skipif(not (FOLDER / "last_numbers.csv").exists(), reason="the last votes are still being read")
 
 
 def number(what, sample, spec=HV):
@@ -115,7 +114,6 @@ def test_what_would_settle_it(says):
          f"It is a small test: a true fall of 3% would be confirmed the second time in {tries(last, 0.03, 'confirmed')} of 100 tries", PAGE)
 
 
-@not_yet
 def test_the_last_votes(says):
     """The plan fixed what may be said in each case before any of these votes had been read."""
     n, c = X("last_numbers").query("spec == @HV").set_index("sample"), X("last_count").set_index("source")
@@ -130,7 +128,6 @@ def test_the_last_votes(says):
     says(f"All votes of the three sets together say {signed(100 * every.est)}% ({rng(every, 100)})", README)
 
 
-@not_yet
 def test_the_last_votes_stand_apart():
     """They change nothing in the numbers that were known before them, and none of them is in the study or in a fresh list."""
     old, new = X("fresh_numbers").query("what == @ALL and spec == @HV").set_index("sample"), X("last_numbers").query("spec == @HV").set_index("sample")

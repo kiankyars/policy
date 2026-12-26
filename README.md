@@ -99,9 +99,9 @@ pupils per teacher, where 12.5 is usual.
 
 ## What the extra sources say
 
-So far we have found 536 sources of local votes and other public data. The study used 94 of them. Afterwards we went through all the others. [This
-table](docs/all_sources.md) says for each one what became of it: 73 more are used below, and 49 helped to check votes or labels. 156 are open but not
-used, nearly all because they hold nothing that this study needs. 105 are closed to programs, 39 need a person who signs up, pays or asks for
+So far we have found 539 sources of local votes and other public data. The study used 94 of them. Afterwards we went through all the others. [This
+table](docs/all_sources.md) says for each one what became of it: 92 more are used below, and 54 helped to check votes or labels. 134 are open but not
+used, nearly all because they hold nothing that this study needs. 104 are closed to programs, 41 need a person who signs up, pays or asks for
 permission, and 20 are gone.
 
 What to compute, and what decides, was [written down first](docs/extra_sources_plan.md). The study's own results were known by then, and they are
@@ -141,6 +141,10 @@ Only new votes can settle it. The plan fixes a test on votes whose three years a
 the end of 2024, to be tried at the end of 2027, and 1,610 up to November 2026, at the end of 2029. It is a small test. A true fall of 3% would be
 confirmed in 21 of 100 tries the first time and in 42 the second. If home values do not fall at all, the test will speak against such a fall in 79 and
 98 of 100.
+
+**A last set of votes.** After this result was known, we found open archives of counties that nobody had read. They gave 877 more such votes, 223 of
+them within five points of the line. Alone they are too few to say anything (+6.1%, −0.9% to +14.7%). With them the later votes together say −1.6%
+(−3.7% to −0.1%), and they still disagree with the study. All votes of the three sets together say +0.1% (−0.6% to +0.9%).
 
 **Did children learn more?** Not that we can see. In the four years after a narrowly passed school bond test scores are lower, by 0.11 of the usual
 spread between the districts of a state (−0.22 to −0.04). [Biasi, Lafortune and Schönholzer](https://docs.iza.org/dp16713.pdf) find them 0.04 higher.

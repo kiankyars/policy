@@ -8,6 +8,7 @@ NE,Franklin,Antelope,township,2024-05-14,unknown,levy_limit_override,Antelope To
 NE,Franklin,Marion,township,2024-05-14,unknown,levy_limit_override,Marion Township Levy Election,40,40,50.0,0,0,1
 NE,Dodge,Ridgeley,township,2024-05-14,unknown,levy_limit_override,Ridgeley Restricted Fund Prop: growth of the budget above the limit,18,18,50.0,0,0,1
 MI,Van Buren,Keeler,township,2023-05-02,general,property_tax,Keeler Township Proposal Operating,137,137,50.0,0,0,1
+WI,Portage,Nelsonville,municipality,2023-04-04,parks_culture,levy_limit_override,"levy above the state limit, $15,000 a year: a village employee for parks and maintenance, each year",43,43,50.0,0,0,1
 OH,Ottawa,Put in Bay Township,township,2022-11-08,public_safety,property_tax,Put-in-Bay Township Tax Levy Police,192,192,50.0,0,0,1
 TX,Fannin,Bonham ISD,school_district,2022-05-07,schools,bond,"School Building, proposition 1",593,593,50.0,0,0,0
 TX,Williamson,Coupland ISD,school_district,2022-05-07,schools,bond,"School Building Athletic Improvements, proposition 1",68,68,50.0,0,0,0
@@ -36,6 +37,8 @@ TX,Milam,Cameron ISD,school_district,2001-05-05,schools,bond,"Building, proposit
 CA,San Mateo,Brisbane Elementary School District,school_district,1999-03-02,schools,property_tax,"Shall the Brisbane Elementary School District be authorized to levy a special tax of not more than $72 annually per parcel to provide (1) music, art and reading …",666,333,66.67,1,0,0
 TX,Fayette,Flatonia ISD,school_district,1998-09-22,schools,bond,"School Building, proposition 1",376,376,50.0,0,0,0
 CA,Santa Barbara,Los Alamos Elementary School District,school_district,1997-11-04,schools,bond,"To repair existing classrooms, acquire additional classrooms for class-size reduction, replace portable classrooms with permanent classrooms, replace outdated heating …",202,101,66.67,1,0,0
+KS,Riley,Sherman Township,township,1992-08-04,roads,property_tax,"Shall Sherman Township, in Riley County, Kansas, levy a tax of 2 mills for 4 years to raise funds for the purpose of improving township roads, such levy to be exempt …",49,49,50.0,0,0,1
+KS,Riley,Ashland Township,township,1970-02-24,roads,property_tax,"Shall Ashland Township in Riley County, Kansas, levy a tax of four (4) mills for two (2) years to raise funds for the purpose of improving the Ashland Township roads?",32,32,50.0,0,0,1
 CA,Fresno,Kingsburg Joint Union High School District,school_district,2024-11-05,schools,bond,"To improve the quality of schools; replace outdated HVAC systems: construcV renovate/ modernize classrooms, restrooms and school facilities; and make health and safety …",4350,3559,55.0,1,1,0
 WA,Grays Harbor,Aberdeen School District,school_district,2020-02-11,schools,bond,Bonds to Construct a New Stevens Elementary School,2002,1335,60.0,0,1,0
 MI,Roscommon,Roscommon,county,2020-08-04,roads,property_tax,Road Improvement Millage Proposal,3754,3753,50.0,1,1,1
@@ -107,12 +110,16 @@ TX,Howard,Coahoma ISD,school_district,2025-05-03,schools,bond,"Housing Facility,
 WA,Okanogan,Tonasket,municipality,2014-11-04,public_safety,sales_tax,Proposition 1 Sales and Use Tax levy within the City of Tonasket,137,136,50.0,1,1,0
 TX,Navarro,Dawson ISD,school_district,2018-05-05,schools,bond,"School Building Athletic Improvements, proposition 1",131,130,50.0,1,1,0
 AR,White,Pangburn,municipality,2012-11-06,unknown,sales_tax,Pangburn Sales Tax - Ordinance No. 2012-10,120,119,50.0,1,1,0
+WI,Chippewa,Boyd,municipality,2022-11-08,unknown,levy_limit_override,levy above the state limit: Increasing Tax Levy,114,113,50.0,1,1,1
 MI,Newaygo,Bridgeton,township,2025-05-06,public_safety,property_tax,Bridgeton Township Fire Protection Services Millage Proposal 0.9800 Mills for 4 Years,101,102,50.0,0,1,1
+NH,Rockingham,South Hampton School District,school_district,2009-03-10,schools,property_tax,"Shall school district vote to raise and appropriate $7,000 to be added to the expendable trust fund known as the Computer Technology Fund, for the purpose of purchasing …",96,95,50.0,1,1,1
 LA,Rapides,Cheneyville,municipality,1995-10-21,unknown,sales_tax,Town of Cheneyville -- 1% S/U -- Mayor & Bd. of Ald.,92,93,50.0,0,1,0
 CA,Contra Costa,Knightsen School District,school_district,1997-11-04,schools,property_tax,Shall the Knightsen School District be authorized to levy a special tax limited to $40.00 per year per Assessor's parcel within the District for a period of five years …,211,104,66.67,1,1,0
 MI,Saginaw,Marion,township,2002-08-06,public_safety,property_tax,Marion township fire department operations increase,75,76,50.0,0,1,1
 CA,Santa Clara,Luther Burbank School District,school_district,1997-11-04,schools,bond,"To reduce classroom overcrowding, repair deteriorating toilets and bathrooms, build renovate and modernize classrooms and acquire land for expansion, shall the Luther …",130,64,66.67,1,1,0
+NH,Rockingham,South Hampton School District,school_district,2011-03-08,schools,property_tax,"To see if the School District will vote to raise and appropriate $7,000 to be added to the existing Computer Technology Expendable Trust Fund, for the purpose of …",73,72,50.0,1,1,1
 IL,St. Clair,Village of Summerfield,municipality,2026-11-03,public_safety,property_tax,Village: village of summerfield summerfield police protection tax,69,70,50.0,0,1,1
+MO,Callaway,New Bloomfield,municipality,2026-04-07,public_safety,sales_tax,"Question: sales tax of 1/2 percent for public safety, only for police purposes",68,69,50.0,0,1,1
 AR,Columbia,McNeil,municipality,2024-11-05,unknown,sales_tax,"Tax levy ordinances 2024-5-9a-mcneil, arkansas mc",63,62,50.0,1,1,0
 IA,Marshall,Albion,municipality,2011-11-08,parks_culture,property_tax,"library levy: levy of up to 27 cents per $1,000 for the public library (measure B)",61,60,50.0,1,1,1
 WA,Douglas,Mansfield,municipality,2025-11-04,public_safety,levy_limit_override,Levy for Retention of Basic Public Safety and Other Services,60,59,50.0,1,1,0
@@ -127,6 +134,7 @@ WA,Pend Oreille,Cusick,municipality,2016-11-08,public_safety,levy_limit_override
 LA,Evangeline,Pine Prairie,municipality,2002-07-20,unknown,sales_tax,Village of Pine Prairie -- 2% S & U - Mayor & BOA,37,36,50.0,1,1,0
 IA,Mahaska,Fremont,municipality,2016-05-03,unknown,sales_tax,local option sales and services tax: local sales tax (measure E),33,34,50.0,0,1,1
 WA,Spokane,Spangle,municipality,2007-11-06,roads,property_tax,TOWN OF SPANGLE Street Maintenance Levy,58,40,60.0,0,1,0
+IA,Webster,Badger,municipality,2003-09-16,unknown,sales_tax,local option sales and services tax: half a percent,26,27,50.0,0,1,1
 NE,Cuming,Blaine,township,2014-11-04,unknown,levy_limit_override,Blaine Township Levy Override,22,21,50.0,1,1,1
 WA,Whitman,Farmington,municipality,2021-11-02,general,property_tax,Proposition No. 2 Current Expense Levy,34,24,60.0,0,1,0
 WA,Whitman,Farmington,municipality,2019-08-06,unknown,property_tax,Special Election Proposition No. 1,32,20,60.0,1,1,0
@@ -159,6 +167,7 @@ CA,San Diego,Julian Union High School District,school_district,1995-11-07,school
 MI,Oakland,Royal Oak,township,2010-11-02,general,property_tax,Proposal g - general operating millage charter township of royal oak,374,376,50.0,0,2,1
 CA,Mendocino,Point Arena Joint Union High School District,school_district,2000-05-09,schools,bond,"Shall the Point Arena Joint High School District form a Citizen's Oversight Committee and be authorized to issue $4,235,000 in bonds (at interest rates within the legal …",763,379,66.67,1,2,0
 MI,Van Buren,Bangor,township,2022-11-08,health,property_tax,Bangor Township Senior Services Millage Proposal,332,330,50.0,1,2,1
+MO,Christian,Chadwick R-I,school_district,2008-11-04,schools,bond,school bond,420,317,57.14,0,2,1
 IA,Jones,Midland Community School District,school_district,2015-04-07,schools,levy_limit_override,"school debt levy above $2.70 and up to $4.05 per $1,000: levy for the bond above $2.70, up to $4.05 (measure B)",672,445,60.0,1,2,1
 WI,Jefferson,Johnson Creek,school_district,2000-04-04,schools,levy_limit_override,Recurring revenue limit increase: operating expenses,303,301,50.0,1,2,0
 CA,Fresno,Fowler,municipality,1996-11-05,general,other_tax,"An ordinance amending Chapter 6, of Title 3 of the Fowler Municipal Code pertaining to transient occupancy taxes and calling for an election pursuant to government code …",301,299,50.0,1,2,0
@@ -184,6 +193,7 @@ TX,Polk,Onalaska ISD,school_district,2014-05-10,schools,bond,"School Building/St
 WI,Dodge,Herman #22,school_district,1994-11-08,schools,bond,Issue debt,177,175,50.0,1,2,0
 TX,San Saba,Richland Springs ISD,school_district,2014-11-04,schools,bond,"School Building, proposition 1",173,171,50.0,1,2,0
 LA,Ascension,Donaldsonville,municipality,2002-01-19,unknown,property_tax,City of Donaldsonville -- 5 Mills -- City Council,166,168,50.0,0,2,0
+MI,Macomb,Memphis,municipality,2020-03-10,general,property_tax,Capital Improvement/Capital Project Millage. fifteen years,139,141,50.0,0,2,1
 NE,Richardson,Humboldt,municipality,2020-05-12,unknown,sales_tax,Humboldt Sales Tax,138,140,50.0,0,2,1
 MI,Osceola,Hartwick,township,2026-11-03,roads,property_tax,Hartwick Township Road Millage Ballot Language,136,138,50.0,0,2,1
 WI,Barron,Prairie Farm Public,school_district,2000-10-14,schools,levy_limit_override,"Non-recurring revenue limit increase, 2000-01 to 2002-03",133,135,50.0,0,2,0
@@ -194,6 +204,7 @@ IA,Marshall,State Center,municipality,2023-11-07,public_safety,bond,"City of Sta
 ID,Bingham,Aberdeen School District 58,school_district,2016-05-17,schools,bond,Aberdeen School Obligation Bond,298,146,66.67,1,2,1
 OH,Butler,Lemon Township,township,2014-11-04,public_safety,property_tax,Issue 6 Lemon Twp Police,108,110,50.0,0,2,0
 TX,Bee,Skidmore-Tynan ISD,school_district,2021-11-02,schools,bond,"School Building, proposition 1",105,103,50.0,1,2,0
+KS,Riley,Ogden,municipality,1981-04-07,parks_culture,bond,"Shall the city of Ogden, Kansas, issue general obligation bonds in an amount not exceeding $70,000.00 for the purpose of constructing and equipping a swimming pool …",99,97,50.0,1,2,1
 MI,Cass,Jefferson,township,2019-05-07,roads,property_tax,Jefferson Township Road Millage,94,92,50.0,1,2,1
 TX,Tom Green,Veribest ISD,school_district,2022-05-07,schools,bond,"School Building, proposition 1",90,88,50.0,1,2,0
 TX,Parker,Garner ISD,school_district,2011-11-08,schools,bond,"Renovations, proposition 1",85,87,50.0,0,2,0
@@ -237,6 +248,7 @@ OH,Franklin,New Albany-Plain Local,school_district,1994-11-08,schools,property_t
 WI,Polk,Saint Croix Falls,school_district,2002-11-05,schools,bond,"Issue debt: construct, furnish, equip new elementary school building, construction period interest costs, architect/engineering/bond issuance costs",1254,1257,50.0,0,3,0
 MI,Ottawa,Coopersville Area Public Schools,school_district,2006-05-02,schools,bond,"School bond proposal 1, $41,550,000: Erecting, furnishing and equipping a new middle school and additions to and remodeling, refurnishing and re-equipping school …",1145,1142,50.0,1,3,0
 WA,Grays Harbor,Ocean Shores,municipality,2010-08-17,parks_culture,levy_limit_override,Levy to Support Ocean Shores Public Library,1069,1066,50.0,1,3,0
+MI,St. Clair,Ira,township,2016-11-08,public_safety,property_tax,Additional Police Protection Millage,1048,1045,50.0,1,3,1
 LA,Jackson,Jackson Parish,county,1993-10-16,unknown,property_tax,P/W Police Jury -- Tax -- P.J.,1015,1018,50.0,0,3,0
 WI,Rock,Beloit Turner,school_district,2018-04-03,schools,bond,Issue debt: New Construction (2-5 Elementary School) Addition/Renovation (FJ Turner High School),920,923,50.0,0,3,0
 TX,Fannin,Bonham ISD,school_district,2023-05-06,schools,bond,"School Building, proposition 1",879,876,50.0,1,3,0
@@ -277,6 +289,7 @@ MA,Worcester,Royalston,municipality,1996-11-05,schools,debt_exclusion,"Shall the
 IA,"Cerro Gordo, Franklin",West Fork Community School District,school_district,2023-11-07,schools,bond,"West Fork School - Public Measure DU: general obligation bonds, $16,865,000. Shall the Board of Directors of the West Fork Community School District in the Counties of …",564,381,60.0,0,3,1
 WI,Waukesha,Swallow,school_district,2000-04-04,schools,levy_limit_override,Recurring revenue limit increase: expansion and operation of foreign language program,225,222,50.0,1,3,0
 MI,Clinton,Essex,township,2010-11-02,roads,property_tax,Essex Township - Chloride of Roads Millage Proposal (Township Only),220,223,50.0,0,3,1
+MI,Montcalm,Pine,township,2022-08-02,roads,property_tax,Pine Township Road Millage Proposal,209,212,50.0,0,3,1
 CA,Imperial,Calipatria Unified School District,school_district,1995-03-07,schools,bond,"Shall Calipatria Unified School District of Imperial County be authorized to issue bonds in the maximum amount not to exceed $23,700,000 with an interest rate not to …",431,219,66.67,0,3,0
 WA,Kittitas,Roslyn,municipality,2022-08-02,public_safety,levy_limit_override,Safety Levy Public Safety Levy Proposition No. 1,189,192,50.0,0,3,0
 TX,Upshur,Big Sandy ISD,school_district,2009-05-09,schools,bond,"Building & Renovations, proposition 1",190,187,50.0,1,3,0
@@ -286,9 +299,11 @@ MI,Oceana,Walkerville Public Schools,school_district,1997-06-09,schools,bond,"Sc
 TX,"Coryell, Hamilton",Evant ISD,school_district,2026-05-02,schools,bond,"School Building, proposition A",130,127,50.0,1,3,0
 NE,Custer,Sargent,municipality,2024-11-05,parks_culture,bond,City of Sargent swimming pool bond,125,128,50.0,0,3,1
 TX,Bexar,South San Antonio ISD,school_district,2004-06-12,schools,bond,"Sidewalks, proposition 2",120,123,50.0,0,3,0
+IL,Adams,Lima Township,township,2012-11-06,other,property_tax,Lima Township cemetery tax,119,116,50.0,1,3,1
 CA,Sonoma,Fort Ross Elementary School District,school_district,2020-11-03,schools,property_tax,"To provide funds offsetting state revenue cuts for support of quality academic programs (including reading, writing, math, science, technology, enrichment activities …",276,134,66.67,1,3,0
 TX,Lipscomb,Darrouzett ISD,school_district,2008-11-04,schools,bond,"School Building, proposition 1",110,107,50.0,1,3,0
 WI,Outagamie,Shiocton,school_district,1998-05-05,schools,levy_limit_override,"Recurring revenue limit increase: exceed rev limits,98-99 for recurring purposes",108,105,50.0,1,3,0
+KS,Riley,Leonardville,municipality,1981-04-07,general,bond,"Shall the city of Leonardville, Kansas, issue general obligation bonds in an amount not exceeding $80,000.00 for the purpose of constructing a municipal building and …",96,99,50.0,0,3,1
 TX,Dallam,Texline ISD,school_district,2014-05-10,schools,bond,"School Building & Buses, proposition 1",81,84,50.0,0,3,0
 TX,Erath,Lingleville ISD,school_district,2019-05-04,schools,bond,"School Building & Security, proposition 1",78,75,50.0,1,3,0
 CA,Imperial,Westmorland Union Elementary School District,school_district,2022-06-07,schools,bond,"To build a gymnasium at Westmorland Elementary School for school and community use; upgrade outdated heating, ventilation, and electrical systems; repair, construct …",152,119,55.0,1,3,0
@@ -306,6 +321,7 @@ OH,Mahoning,Boardman Local,school_district,2013-05-07,schools,property_tax,Board
 NH,Rockingham,Hampton,municipality,1998-03-10,roads,property_tax,To see if the Town will vote to establish a Capital Reserve Fund under the provisions of RSA 35:1 for the maintenance and/or re-construction of streets and raise and …,1525,1521,50.0,1,4,1
 OH,Franklin,Whitehall City,school_district,1990-05-08,schools,property_tax,Whitehall CSD Proposed Tax Levy,1456,1460,50.0,0,4,0
 WA,Mason,Pioneer School District,school_district,2019-02-12,schools,property_tax,Capital Levy to Share Costs of Expanding and Renovating Shelton High School,1431,1435,50.0,0,4,0
+WI,Milwaukee,Hales Corners,municipality,2023-04-04,unknown,levy_limit_override,levy above the state limit: Tax Levy Referendum,1351,1355,50.0,0,4,1
 MN,Swift,Benson,school_district,2026-11-03,schools,levy_limit_override,"Operating levy, replaces existing authority: Revoking Existing Referendum Revenue Authorization; Approving New Authorization - The school board of Independent School …",1317,1313,50.0,1,4,0
 MI,Saginaw,Bridgeport-Spaulding Community School District,school_district,2002-03-04,schools,bond,"School bond proposal 1, $12,575,000: Remodeling, furnishing, re-furnishing, equipping and re-equipping existing buildings, including athletic fields and facilities …",1307,1303,50.0,1,4,0
 ND,Lamoure,LaMoure,county,2018-11-06,public_safety,other_tax,Emergency Services Communications(9-1-1)Fee Increase,1011,1015,50.0,0,4,0
@@ -370,6 +386,7 @@ AR,Prairie,DeValls Bluff,municipality,2024-11-05,unknown,sales_tax,"City of DeVa
 TX,Oldham,Wildorado ISD,school_district,2014-11-04,schools,bond,"School Building & Buses, proposition 1",70,66,50.0,1,4,0
 AR,Independence,Pleasant Plains,municipality,2016-11-08,unknown,sales_tax,2% sales and use tax of pleasant plains,63,59,50.0,1,4,0
 WA,Whitman,Rosalia,municipality,2021-11-02,roads,property_tax,Proposition No. 1 Street Levy,119,74,60.0,1,4,0
+MO,Callaway,New Bloomfield,municipality,2024-04-02,roads,sales_tax,Question 1: sales tax of 1/2 percent for street repairs and public safety (words: KOMU television's guide before the vote),58,62,50.0,0,4,1
 IL,Macoupin,South Otter Township,township,1983-11-08,roads,property_tax,Road Tax Question,57,53,50.0,1,4,1
 WA,Whitman,Uniontown,municipality,2024-11-05,parks_culture,property_tax,Maintenance of Public Library Levy Operation and,120,74,60.0,1,4,0
 IL,Hancock,Rock Creek Township,township,2015-04-07,roads,property_tax,Proposition to increase the maximum annual tax rate for equipment and building purposes Shall the maximum annual tax rate for Equipment and Building purposes of Rock …,52,48,50.0,1,4,1
@@ -447,6 +464,7 @@ CA,Tulare,Kings River Union Elementary School District,school_district,2006-06-0
 OH,Franklin,Mifflin Township,township,2019-11-05,public_safety,property_tax,#3 Mifflin Township Police Levy Mifflin Township Police District - Mifflin Township (unincorporated) – Proposed Tax Levy (Additional),86,91,50.0,0,5,0
 NE,Saline,Dorchester,municipality,2020-05-12,unknown,sales_tax,Village of Dorchester sales tax,73,68,50.0,1,5,1
 TX,Polk,Goodrich ISD,school_district,2016-05-07,schools,bond,"Renovations & Buses, proposition 1",66,61,50.0,1,5,0
+MI,Oakland,West Bloomfield,township,2004-11-02,roads,property_tax,Safety Path Millage Proposal,16704,16698,50.0,1,6,1
 WI,St. Croix,Hudson,school_district,2025-04-01,schools,levy_limit_override,"Non-recurring revenue limit increase, 2025-26 to 2030-31: BE IT RESOLVED by the School Board of the School District of Hudson, St. Croix County, Wisconsin, that the …",7412,7406,50.0,1,6,0
 TX,Collin,McKinney,municipality,2024-05-04,roads,bond,"Public Works, proposition C",3071,3065,50.0,1,6,0
 TX,Bell,Belton ISD,school_district,2022-05-07,schools,bond,"Technology, proposition 2",2809,2803,50.0,1,6,0
@@ -473,6 +491,7 @@ MI,Montcalm,Montabella Community Schools,school_district,1998-09-22,schools,bond
 MI,Lenawee,Raisin,township,2021-11-02,roads,property_tax,Raisin Charter Township Road Millage Proposal,595,601,50.0,0,6,1
 IA,Poweshiek,Grinnell-Newburg Community School District,school_district,2023-03-07,schools,property_tax,physical plant and equipment levy: higher physical plant and equipment levy (measure A),567,573,50.0,0,6,1
 WI,Lafayette,Darlington Community,school_district,2016-08-09,schools,levy_limit_override,"Non-recurring revenue limit increase, 2016-17 to 2020-21: RESOLUTION AUTHORIZING THE SCHOOL DISTRICT BUDGET TO EXCEED REVENUE LIMIT FOR FIVE YEARS FOR NON-RECURRING …",559,553,50.0,1,6,0
+NH,Hillsborough,Brookline School District,school_district,2020-03-10,schools,property_tax,To see if the Brookline School District will vote to implement a Full-Day Kindergarten Program at Richard Maghakian Memorial School starting with the 2020-2021 school …,491,485,50.0,1,6,1
 IL,Lake,Highwood,municipality,2014-11-04,public_safety,other_tax,City Of Highwood - Proposition To Increase The Monthly 911 Emergency Telephone System Surcharge,452,458,50.0,0,6,1
 TX,San Patricio,Ingleside ISD,school_district,2021-05-01,schools,bond,"School Building, proposition 1",414,408,50.0,1,6,0
 NH,Merrimack,Epsom School District,school_district,2003-03-11,schools,property_tax,Will the district approve the cost items as set forth in the collective bargaining agreement reached between the epsom school board and the epsom teachers association …,407,401,50.0,1,6,1
@@ -496,6 +515,7 @@ IA,Tama,North Tama County Community School District,school_district,2023-03-07,s
 TX,Polk,Big Sandy ISD,school_district,2023-11-07,schools,bond,"School Building Athletic Improvements, proposition A",171,165,50.0,1,6,0
 IL,Tazewell,Rankin CSD 98,school_district,1988-03-15,schools,property_tax,Rankin Community School District 98: educational tax rate,170,164,50.0,1,6,1
 OH,Franklin,Mifflin Township,township,2005-11-08,roads,property_tax,Mifflin Township Road District Proposed Tax Levy (ISS#70),160,166,50.0,0,6,0
+OR,Polk,Falls City,municipality,2000-11-07,public_safety,property_tax,Five-year local option levy for law enforcement services,159,165,50.0,0,6,1
 OH,Hancock,Union Township,township,2025-11-04,unknown,bond,Union Township Bond Issue,155,161,50.0,0,6,1
 NH,Rockingham,Kensington,municipality,2007-03-13,parks_culture,bond,"To see if the Town will vote to raise and appropriate the sum of $1,663,000 (one million six hundred sixty three thousand dollars) for the purpose of purchasing a …",347,222,60.0,1,6,1
 WA,Yakima,Mount Adams School District,school_district,2022-02-08,schools,property_tax,MOUNT ADAMS SCHOOL DISTRICT NO. 209 Proposition No. 1,153,147,50.0,1,6,0
@@ -638,6 +658,7 @@ OH,Wayne,Paint Township,township,2015-11-03,public_safety,property_tax,Paint Twp
 IA,Boone,Madrid Community School District,school_district,2020-03-03,schools,levy_limit_override,"school debt levy above $2.70 and up to $4.05 per $1,000",314,222,60.0,0,8,1
 IL,Kane,Elburn,municipality,2019-04-02,general,sales_tax,(vill of elburn) impose municipal retailers' & service occupation tax,136,128,50.0,1,8,1
 WI,Door,Washington Island,school_district,1998-05-19,schools,levy_limit_override,"Non-recurring revenue limit increase: exceed revenue limit, operating expenses, 98-99 & 99-00",130,122,50.0,1,8,0
+MI,St. Clair,Yale,municipality,2013-11-05,general,property_tax,Millage Increase for General Operating Purposes,129,121,50.0,1,8,1
 CA,Fresno,Laton Joint Unified School District,school_district,2018-06-05,schools,bond,"To improve the quality of education; make health and safety improvements; modernize/construct classrooms, restrooms and school facilities; and improve P.E. fields and …",247,189,55.0,1,8,0
 TX,Ellis,Ferris,municipality,2021-05-01,general,bond,"Technology, proposition 2",112,120,50.0,0,8,0
 NE,Custer,Sargent,municipality,2018-11-06,unknown,sales_tax,City of Sargent - Sales Tax,110,102,50.0,1,8,1
@@ -690,7 +711,9 @@ TX,Hopkins,Cumby ISD,school_district,2019-11-05,schools,bond,"School Building At
 TX,Erath,Bluff Dale ISD,school_district,2025-05-03,schools,bond,"Wastewater Treatment, proposition A",191,182,50.0,1,9,0
 CA,Butte,Palermo Union Elementary School District,school_district,1999-09-28,schools,bond,"Shall the Palermo Union School District be authorized to incur bonded indebtedness in the principal amount of $3,000,000.00 for the purpose of raising funds for …",437,232,66.67,0,9,0
 NH,Merrimack,Allenstown School District,school_district,2003-03-11,schools,bond,"Shall the school district vote to raise and appropriate the sum of $2,870,000 for the construction and equipping of additions and renovations to the allenstown …",369,261,60.0,0,9,1
+NH,Carroll,Madison School District,school_district,2023-03-14,schools,property_tax,"To see if the School District will vote to raise and appropriate the sum of $50,000 to be placed in the previously established Building Capital Reserve Fund.",145,154,50.0,0,9,1
 CA,San Diego,Vallecitos Elementary School District,school_district,2014-11-04,schools,bond,To improve educational facilities with funding that cannot be taken by the State; repair or replace leaky roofs; increase student access to computers and modern …,299,260,55.0,0,9,0
+IL,Adams,Keene Township,township,1992-11-03,other,property_tax,Increase cemetery fund,139,148,50.0,0,9,1
 WI,Dodge,Rubicon J6,school_district,2000-04-04,schools,bond,Issue debt: expand/remodel/renovate/improve facilities including add library/media/tech center and classrooms and add gymnasium/locker room facility and equipment,141,132,50.0,1,9,0
 ND,Traill,Mayville,municipality,2018-06-12,unknown,sales_tax,Sales and Use Tax Ordinance,131,140,50.0,0,9,0
 TX,Bastrop,McDade ISD,school_district,2023-05-06,schools,bond,"School Building & Buses, proposition 1",128,119,50.0,1,9,0
@@ -724,6 +747,7 @@ CA,Shasta,Cottonwood Union School District,school_district,1996-06-04,schools,bo
 LA,Allen,Oakdale,municipality,2017-10-14,roads,bond,City of Oakdale -- 2M Bond - M&CC - 20 Yrs.,365,355,50.0,1,10,0
 CA,Marin,Lagunitas Elementary School District,school_district,2009-11-03,schools,property_tax,Shall the Lagunitas Elementary School District maintain vital educational programs currently threatened by cuts in state funding including basic educational programs …,816,394,66.67,1,10,0
 MI,Cass,Marcellus Community Schools,school_district,1996-09-23,schools,bond,"School bond proposal 1, $2,845,000",312,322,50.0,0,10,0
+MI,St. Clair,Casco,township,2012-02-28,roads,property_tax,Road Improvement and Maintenance Proposal (Road Improvement Millage),315,305,50.0,1,10,1
 CA,Fresno,Orange Cove,municipality,2014-11-04,public_safety,property_tax,Shall City of Orange Cove establish a Special Tax for Police and Fire with an annual $95 parcel tax for single-family homes and specified amounts for multifamily …,780,376,66.67,1,10,0
 OH,Ottawa,Elmore,municipality,1993-11-02,general,property_tax,ELMORE VILLAGE CURR. EXP. tax levy 3M ADDL.,291,281,50.0,1,10,1
 OH,Hamilton,Lockland Local,school_district,2015-05-05,schools,property_tax,4 proposed tax levy (additional) lockland local school district,269,279,50.0,0,10,0
@@ -778,6 +802,7 @@ OH,Clermont,Tate Township,township,2019-11-05,unknown,property_tax,Tate Township
 WI,Vilas,North Lakeland,school_district,2006-02-21,schools,levy_limit_override,Recurring revenue limit increase: Maintaining programs,526,537,50.0,0,11,0
 NH,Carroll,Wolfeboro,municipality,2006-03-14,water_sewer,bond,"To see whether the Town will vote to raise and appropriate the sum of three hundred forty three thousand eight hundred seven dollars ($343,807) to reimburse the State of …",1233,840,60.0,0,11,1
 NE,Jefferson,Fairbury,municipality,2014-11-04,unknown,sales_tax,"Proposed Increase of local Sales & Use Tax Rate, City of Fairbury",527,516,50.0,1,11,1
+MI,Barry,Rutland,township,2020-08-04,roads,property_tax,Rutland Township Road Millage,489,478,50.0,1,11,1
 MO,Jefferson,Jefferson County R-VII,school_district,2008-08-05,schools,bond,"proposition R-7 High School: bonds $11,000,000 for a new high school",1036,759,57.14,1,11,1
 TX,Denton,Ponder ISD,school_district,2026-05-02,schools,bond,"School Building, proposition A",479,468,50.0,1,11,0
 WI,Juneau,Necedah Area,school_district,2022-04-05,schools,bond,Issue debt: School facility improvement project at the school building and facilities,451,462,50.0,0,11,0
@@ -788,6 +813,7 @@ WI,Monroe,Cashton,school_district,2013-04-02,schools,levy_limit_override,Recurri
 TX,Fayette,Schulenburg ISD,school_district,2016-05-07,schools,bond,"Athletics, proposition 2",378,389,50.0,0,11,0
 TX,Mills,Goldthwaite ISD,school_district,2012-05-12,schools,bond,"School Building, proposition 1",363,374,50.0,0,11,0
 MN,Marshall,Marshall County Central,school_district,2022-08-09,schools,bond,Bonds: APPROVAL OF GENERAL OBLIGATION SCHOOL BUILDING BONDS - Shall the School Board of Independent School District No. 441 (Marshall County Central Public Schools) …,353,342,50.0,1,11,0
+OR,Union,Union,municipality,2017-11-07,parks_culture,property_tax,"Local option levy of $1.21 per $1,000 for five years from 2018-19 for continued library operations",343,332,50.0,1,11,1
 MI,Mackinac,St. Ignace Area Schools,school_district,2010-05-04,schools,bond,"School bond proposal 1, $2,675,000: Constructing a new biomass heating plant and developing and improving the site; acquiring and installing educational technology …",318,329,50.0,0,11,0
 ND,Foster,Foster,county,2022-11-08,parks_culture,property_tax,Foster County Historical Society Mill Levy,759,488,60.0,1,11,0
 LA,Ouachita,West Monroe,municipality,2024-04-27,public_safety,property_tax,City of West Monroe -- 4.75 Mills - M&BOA - 10 Yrs.,283,294,50.0,0,11,0
@@ -831,6 +857,7 @@ MN,Winona,Lewiston-Altura,school_district,2023-11-07,schools,levy_limit_override
 TX,Brazoria,Columbia-Brazoria ISD,school_district,2013-05-11,schools,bond,"Rennovations, proposition 1",506,494,50.0,1,12,0
 CA,Los Angeles,Artesia,municipality,2009-11-03,general,other_tax,"Shall Ordinance No. 09-749, which increases the transient occupancy tax from 6% to 12.5%, be adopted?",489,477,50.0,1,12,0
 CA,Siskiyou,Weed,municipality,2020-11-03,general,sales_tax,Shall the City of Weed impose a Transactions and Use Tax of 0.25% (1/4th of Once Percent) of gross receipts from any sale or use pursuant to Revenue & Taxation Code sec. …,474,486,50.0,0,12,0
+IA,Butler,Aplington-Parkersburg Community School District,school_district,2005-09-13,schools,property_tax,physical plant and equipment levy,442,454,50.0,0,12,1
 OH,Hamilton,Harrison,municipality,2015-05-05,unknown,property_tax,8 proposed tax levy (additional) city of harrison,434,422,50.0,1,12,0
 WI,Milwaukee,Fox Point J2,school_district,2010-04-06,schools,bond,Issue debt: purpose of funding the cost of providing post-employment benefits to the District's employees and former employees,417,405,50.0,1,12,0
 CA,San Mateo,Brisbane Elementary School District,school_district,2012-04-10,schools,property_tax,"To maintain local control of our K-8 schools, provide funds needed to lower class sizes, protect classroom and library programs, maintain classroom computers and …",938,452,66.67,1,12,0
@@ -904,6 +931,7 @@ TX,Nueces,Bishop CISD,school_district,2024-05-04,schools,bond,"School Building &
 TX,Hardin,Silsbee ISD,school_district,2013-05-11,schools,bond,"School Building, proposition 1",301,314,50.0,0,13,0
 NH,Grafton,Bethlehem,municipality,2006-03-14,unknown,property_tax,"To see if the Town will vote to raise and appropriate the sum of $26,000.00 to be to be added to the Capital Reserve Fund-Tn-Town Industrial Project, previously …",300,313,50.0,0,13,1
 CA,Monterey,Carmel-by-the-Sea,municipality,1997-11-04,public_safety,property_tax,"Shall Ordinance No. 97-08 amending the Municipal Code of the City of Carmel-by-the-Sea, imposing a Special Parcel Tax, not to exceed a maximum of $75 per single-family …",759,398,66.67,0,13,0
+WI,Walworth,Walworth,municipality,2024-08-13,public_safety,levy_limit_override,"levy above the state limit, $585,000 a year: fire and emergency medical service at all hours, and pay in other departments, each year",298,311,50.0,0,13,1
 WI,Washburn,Birchwood,school_district,1999-06-15,schools,bond,"Issue debt: improvements to existing building including addition, remodeling, acquire equipment and real estate",310,297,50.0,1,13,0
 MI,Kent,Godwin Heights Public Schools,school_district,1999-06-14,schools,bond,"School bond proposal 1, $15,085,000: Erecting an addition or additions to and/or partially remodeling the North, South, and West Elementary School; partially remodeling …",290,303,50.0,0,13,0
 TX,Leon,Oakwood ISD,school_district,2009-11-03,schools,bond,"School Building, proposition 1",278,291,50.0,0,13,0
@@ -1015,6 +1043,7 @@ WI,Grant,Cuba City,school_district,2002-06-11,schools,bond,Issue debt: remodelin
 NH,Hillsborough,Amherst,municipality,2004-03-09,parks_culture,bond,"Shall the Town vote to raise and appropriate, the sum of five million five hundred thousand dollars ($5,500,000) for the purchase of open space lands or other property …",1737,1184,60.0,0,16,1
 MI,Genesee,Montrose Community Schools,school_district,1997-02-04,schools,bond,"School bond proposal 1, $12,480,000",696,680,50.0,1,16,0
 WA,Snohomish,Granite Falls School District,school_district,2017-02-14,schools,bond,"Proposition No. 1 -- Bonds to Improve, Renovate and Construct School Facilities",1594,1037,60.0,1,16,0
+MI,Calhoun,Leroy,township,2019-05-07,roads,bond,"Leroy Township Road Bond Proposal. Shall the Township of Leroy, County of Calhoun, Michigan, borrow the principal sum of not- to-exceed Eight Million One Hundred Eighty …",572,588,50.0,0,16,1
 NH,Hillsborough,Milford,municipality,2007-03-13,other,bond,"Riverside Cemetery Building - $231,000 - By Petition: Shall the Town vote to raise and appropriate the sum of Two Hundred, Twenty-five Thousand Dollars ($225,000) for …",1240,853,60.0,0,16,1
 TX,Denton,Pilot Point ISD,school_district,2003-08-30,schools,bond,"Land, proposition 2",496,512,50.0,0,16,0
 MN,Lincoln,RTR,school_district,2023-11-07,schools,bond,Bonds: Approval of School District Bond Issue - Shall the school board of Independent School District No. 2902 (Russell Tyler Ruthton Public Schools) be authorized to …,492,508,50.0,0,16,0
@@ -1030,6 +1059,7 @@ MO,Jefferson,Crystal City,municipality,2022-04-05,general,sales_tax,proposition 
 MN,Rice,Dundas,municipality,2018-11-06,parks_culture,sales_tax,Imposition of Sales and Use Tax - Shall the City of Dundas be authorized to impose a sales and use tax of one-half of one percent (0.50%) and a motor vehicle excise tax …,372,388,50.0,0,16,0
 MI,Chippewa,Rudyard Area Schools,school_district,2014-05-06,schools,bond,"School bond proposal 1, $3,750,000: Partially remodeling, furnishing and refurnishing, and equipping and re-equipping the school building; purchasing school buses …",366,382,50.0,0,16,0
 TX,Lubbock,Slaton ISD,school_district,2026-05-02,schools,bond,"Stadium Improvements, proposition B",349,365,50.0,0,16,0
+IA,Davis,Davis County Community School District,school_district,2016-04-05,schools,bond,"general obligation bonds, $6,000,000: school stadium, sports fields, art and music rooms",793,554,60.0,0,16,1
 CA,Mono,Eastern Sierra Unified School District,school_district,2004-03-02,schools,bond,"To improve the quality of education, shall the Eastern Sierra Unified School District be authorized to finance classroom modernization; upgrade electrical systems to …",680,584,55.0,0,16,0
 CA,Shasta,Columbia Elementary School District,school_district,1995-06-06,schools,bond,GO Bond (Education: Bonds),857,405,66.67,1,16,0
 WA,Grant,Wahluke School District,school_district,2025-02-11,schools,property_tax,"Proposition No. 1 CAPITAL LEVY FOR HEALTH, SAFETY AND FACILITY IMPROVEMENTS",323,307,50.0,1,16,0
@@ -1159,10 +1189,12 @@ WI,Dodge,Hustisford,school_district,2025-04-01,schools,levy_limit_override,"Non-
 MN,Goodhue,Goodhue,school_district,2018-11-06,schools,bond,"Bonds: Approval of School District Bond Issue - If School District Question 1 is approved, shall the school board of Independent School District No. 253 (Goodhue Public …",737,717,50.0,1,20,0
 TX,Taylor,Jim Ned CISD,school_district,2023-11-07,schools,bond,"School Building, proposition A",722,702,50.0,1,20,0
 CA,Amador,Jackson,municipality,2002-11-05,general,other_tax,"Shall the City Council of the City of Jackson Be Authorized to Impose, by Ordinance, a Tax of Ten Percent (10%) Upon the Occupancy of Transient Lodging Establishments …",704,684,50.0,1,20,0
+MO,Christian,Nixa,municipality,2018-04-03,general,sales_tax,"use tax at the rate of the sales tax, 1.5 percent",686,666,50.0,1,20,1
 CA,El Dorado,Placerville Union Elementary School District,school_district,2015-11-03,schools,bond,"To keep classroom computers, technology and software up-todate, strengthen the computer network connecting classrooms to each other and the Internet, and provide …",1414,1121,55.0,1,20,0
 WA,Grays Harbor,Ocosta School District,school_district,2017-02-14,schools,property_tax,"Proposition No. 2 CAPITAL LEVY FOR HEALTH, SAFETY AND ENERGY EFFICIENCY IMPROVEMENTS",632,612,50.0,1,20,0
 CA,Butte,Oroville City Elementary School District,school_district,1999-09-28,schools,bond,To provide funds for improvements to classrooms for student health and safety; to make money-saving energy efficient improvements and replace rented temporary portable …,1580,819,66.67,0,20,0
 NH,Rockingham,Exeter,municipality,2005-03-08,water_sewer,bond,"New Water Treatment Plant (bonds) $17,100,000 (requires 3/5 vote - not met)",1331,920,60.0,0,20,1
+MI,"Kent, Montcalm",Tri County Area Schools,school_district,2015-02-24,schools,property_tax,"TRI COUNTY BOND TRI COUNTY AREA SCHOOLS. Shall the limitation on the amount of taxes which may be assessed against all property in Tri County Area Schools, Montcalm …",555,535,50.0,1,20,1
 TX,Van Zandt,Canton ISD,school_district,2003-05-03,schools,bond,"Auditorium, proposition 2",549,529,50.0,1,20,0
 CA,Ventura,Fillmore,municipality,2002-03-05,schools,property_tax,"The City Council of the City of Fillmore (""City"") proposes to purchase the existing swimming pool property, located on the Fillmore High School campus, 555 Central …",1305,682,66.67,0,20,0
 TX,"Bosque, McLennan",Valley Mills ISD,school_district,2007-05-12,schools,bond,"School Building, proposition 1",446,426,50.0,1,20,0
@@ -1215,6 +1247,7 @@ WI,Iowa,Highland,school_district,2011-04-05,schools,levy_limit_override,Recurrin
 OH,Mahoning,New Middletown,municipality,2023-11-07,public_safety,property_tax,New Middletown additional of 3.5 mlls for fire dept New Middletown Village,317,296,50.0,1,21,0
 WA,Grant,Soap Lake School District,school_district,2016-02-09,schools,property_tax,Proposition no. 1 two-year special levy for the transportation fund,314,293,50.0,1,21,0
 MI,Berrien,Three Oaks,township,2026-08-04,roads,property_tax,Three Oaks Township Road Millage Increase Proposition,284,305,50.0,0,21,1
+MI,Macomb,Memphis,municipality,2020-11-03,public_safety,property_tax,"Memphis Police Protection Millage. be increased by up to 2.9871 mills, 2021 to 2026",301,280,50.0,1,21,1
 IA,Jones,Midland Community School District,school_district,2015-04-07,schools,bond,"general obligation bonds, $12,900,000: addition to the middle and high school in Wyoming, Iowa (measure A)",693,427,60.0,1,21,1
 TX,Grayson,Whitewright ISD,school_district,2022-05-07,schools,bond,"School Building, proposition 1",288,267,50.0,1,21,0
 WI,Crawford,Seneca Area,school_district,2001-09-11,schools,levy_limit_override,Recurring revenue limit increase: non-recurring purposes,260,281,50.0,0,21,0
@@ -1245,6 +1278,7 @@ WI,Price,Prentice,school_district,2002-07-23,schools,levy_limit_override,Recurri
 WI,Chippewa,Lake Holcombe,school_district,2006-11-07,schools,levy_limit_override,"Non-recurring revenue limit increase, 2007-08 to 2008-09: Rebuild Wood Boiler, Replace Domestic Hot Water Coil to Wood Boiler, Science Lab Update/Upgrade, Flooring …",532,554,50.0,0,22,0
 TX,Waller,Royal ISD,school_district,2023-05-06,schools,bond,"School Building & Security, proposition 1",531,509,50.0,1,22,0
 NH,Rockingham,Seabrook,municipality,2004-03-09,unknown,bond,"To see if the Town will vote to raise and appropriate the sum of Two Million Six Hundred Thousand Dollars ($2,600,000.00) for the purpose of preparing plans and …",1225,780,60.0,1,22,1
+MI,Montcalm,Richland,township,2018-11-06,roads,property_tax,"Richland Township Road Millage Proposal. Shall Richland Township levy a 1.0 mill ($1.00 per $1,000.00 of taxable value) on the general ad valorem taxes imposed under …",489,511,50.0,0,22,1
 LA,West Baton Rouge,West Baton Rouge Parish,county,2005-01-15,unknown,property_tax,Parishwide -- 5 Mills - Parish Council - 10 Yrs.,501,479,50.0,1,22,0
 IA,Delaware,Delaware,county,2015-05-05,public_safety,bond,general obligation bonds: county jail,983,692,60.0,0,22,1
 MN,"Hennepin, Pine",East Central,school_district,2022-08-09,schools,bond,Bonds: Approval of School District Bond Issue - Shall the school board of Independent School District No. 2580 (East Central Schools) be authorized to issue its general …,424,402,50.0,1,22,0
@@ -1307,6 +1341,7 @@ CA,Kern,Wasco Union Elementary School District,school_district,2020-03-03,school
 MI,Oakland,Keego Harbor,municipality,2022-11-08,public_safety,property_tax,Keego Harbor Charter Amendment Addinig Section 11.5(b) Dedicated Police Millage - Keego Harbor,557,581,50.0,0,24,1
 NE,Howard,St. Paul,municipality,2020-11-03,unknown,sales_tax,St. Paul sales tax,526,550,50.0,0,24,1
 MI,Macomb,Ray,township,2024-08-06,public_safety,bond,"Fire Station Bond Proposal. Shall the Township of Ray, County of Macomb, Michigan, borrow the principal sum of not to exceed Five Million Five Hundred Thousand Dollars …",548,524,50.0,1,24,1
+IL,Adams,Liberty CUSD 2,school_district,1992-03-17,schools,bond,Liberty CUSD 2: issue school building bonds,510,534,50.0,0,24,1
 TX,Leon,Buffalo ISD,school_district,2006-11-07,schools,bond,"Building, proposition 1",519,495,50.0,1,24,0
 MN,Lyon,Minneota,school_district,2026-08-11,schools,bond,"Bonds: SCHOOL DISTRICT QUESTION 2 APPROVAL OF SCHOOL BUILDING BONDS - If School District Question 1 is approved, shall the school board of Independent School District …",483,459,50.0,1,24,0
 MN,"Dodge, Hennepin",Triton,school_district,2017-11-07,schools,levy_limit_override,Operating levy: Approval of School District Referendum Revenue Authorization - The board of Independent School District No. 2125 (Triton Public Schools) has proposed to …,455,479,50.0,0,24,0
@@ -1354,6 +1389,7 @@ AR,White,Bald Knob,municipality,2016-11-08,unknown,sales_tax,CITY OF BALD KNOB S
 MO,Jefferson,Jefferson County R-VII,school_district,2008-04-08,schools,bond,"proposition R-7 High School: bonds $11,000,000 for a new high school",906,722,57.14,0,25,1
 MI,Saginaw,Richland,township,2014-08-05,roads,property_tax,Richland Township Roads,401,426,50.0,0,25,1
 NH,"Rockingham, Strafford",Nottingham School District,school_district,2011-03-08,schools,property_tax,"In accordance with RSA 189-6 shall the district raise and appropriate funds not to exceed $77,847 in order to provide bus transportation for the students of the district …",398,373,50.0,1,25,1
+MI,Barry,Johnstown,township,2015-05-05,public_safety,property_tax,Johnstown Twp Proposal,380,355,50.0,1,25,1
 MI,Lenawee,Sand Creek Community Schools,school_district,2000-02-25,schools,bond,"School bond proposal 1, $3,900,000: Erecting, furnishing and equipping additions to and partially remodeling, refurnishing and re-equipping the Sand Creek High School …",345,370,50.0,0,25,0
 MN,Freeborn,Alden-Conger,school_district,2022-11-08,schools,levy_limit_override,"Operating levy: Approval of New School District Referendum Revenue Authorization - The board of Independent School District No. 242 (Alden-Conger), Minnesota has …",340,365,50.0,0,25,0
 TX,Grayson,Collinsville ISD,school_district,2023-11-07,schools,bond,"School Building & Security, proposition A",349,324,50.0,1,25,0
@@ -1374,6 +1410,7 @@ CA,Contra Costa,Byron Union Elementary School District,school_district,2004-11-0
 OH,Butler,Madison Township,township,2009-11-03,unknown,property_tax,Madison township issue 15,1246,1272,50.0,0,26,0
 WI,Green,Brodhead,school_district,2025-04-01,schools,levy_limit_override,"Non-recurring revenue limit increase, 2024-25 to 2026-27: To exceed the revenue limit for non-recurring purposes by $1,750,000 in each of three (3) consecutive years …",1223,1197,50.0,1,26,0
 NH,"Hillsborough, Merrimack",John Stark Regional School District,school_district,1999-03-09,schools,property_tax,Shall the John Stark School District vote to approve the cost items included in the collective bargaining agreement reached between the John Stark Regional School Board …,1146,1120,50.0,1,26,1
+MO,Callaway,Callaway County,county,2015-04-07,general,sales_tax,Callaway County local use tax (unofficial count),1114,1140,50.0,0,26,1
 WA,Clark,La Center School District,school_district,2013-02-12,schools,property_tax,Proposition No. 2 Capital Fund Levy,1107,1133,50.0,0,26,0
 MI,Lenawee,Onsted Community Schools,school_district,1996-09-23,schools,bond,"School bond proposal 1, $16,260,000",1080,1106,50.0,0,26,0
 IL,Lake,Green Oaks,municipality,2018-11-06,general,property_tax,Village Of Green Oaks - Public Question On Property Tax For General Corporate Fund,985,959,50.0,1,26,1
@@ -1386,6 +1423,7 @@ WI,"Adams, Columbia, Sauk",Wisconsin Dells,school_district,1995-12-12,schools,bo
 MI,Roscommon,Denton,township,2024-08-06,roads,property_tax,Denton Twp Streetlight Millage Denton Township,723,749,50.0,0,26,1
 MI,Ottawa,Allendale Public School District,school_district,2000-09-11,schools,bond,"School bond proposal 1, $20,750,000: Erecting, furnishing and equipping a new upper elementary school and additions to and partially remodeling, refurnishing and …",656,682,50.0,0,26,0
 NH,Hillsborough,Goffstown,municipality,2007-03-13,water_sewer,bond,"Shall the Town raise and appropriate an amount not to exceed the sum of Two Million Five Hundred Thirty Seven Thousand Dollars ($2,537,000) for the purpose of designing …",1490,1036,60.0,0,26,1
+MI,St. Clair,Kenockee,township,2020-11-03,roads,property_tax,Kenockee Township Road Improvement Millage,648,622,50.0,1,26,1
 NH,Hillsborough,Hudson,municipality,1999-03-09,roads,bond,"Lowell Road Widening: Shall the Town of Hudson raise and appropriate the sum of One Million Dollars ($1,000,000) gross budget for the construction and widening of Lowell …",1630,854,66.67,0,26,1
 CA,Los Angeles,Avalon,municipality,1996-11-05,general,other_tax,Shall the business license tax ordinance be amended to increase the base rate business license tax from $93.75 to $120 and apply the base rate to businesses engaged in …,537,563,50.0,0,26,0
 MI,Oakland,Addison,township,2014-08-05,roads,property_tax,14-3 north oakland transportation authority millage proposal - township of addison,531,557,50.0,0,26,1
@@ -1410,6 +1448,7 @@ WA,Grant,Soap Lake School District,school_district,2020-04-28,schools,property_t
 WI,Lafayette,Pecatonica Area,school_district,2008-04-01,schools,levy_limit_override,"Recurring revenue limit increase: maintain educational programs, update technology, and maintain facilities",370,344,50.0,1,26,0
 NH,Hillsborough,Weare,municipality,2013-03-12,roads,bond,"Shall the Town raise and appropriate a sum not to exceed Six Hundred Seventy-Five Thousand Dollars ($675,000.00) for the purpose of constructing a new Public Works …",784,566,60.0,0,26,1
 NH,Merrimack,Allenstown School District,school_district,2002-03-12,schools,property_tax,To see if the district will vote to raise and appropriate the cost items set forth in the collective bargaining agreement reached 104 between the allenstown school board …,343,317,50.0,1,26,1
+MI,Oakland,Oxford,township,2005-05-03,public_safety,bond,Oxford Bond Fire Vehicle,1625,1652,50.0,0,27,1
 WA,Mason,Shelton School District,school_district,2017-02-14,schools,bond,"Bonds to Reconfigure, Construct and Renovate Schools - Proposition 2",2883,1878,60.0,1,27,0
 NH,"Hillsborough, Merrimack",John Stark Regional School District,school_district,2004-03-09,schools,property_tax,Shall the District vote to ratify and be bound by the financial costs of a threeyear Collective Bargaining Agreement entered into between the School Board and the John …,1197,1170,50.0,1,27,1
 TX,Pecos,Fort Stockton ISD,school_district,1999-04-10,schools,bond,"School Building, proposition 1",908,881,50.0,1,27,0
@@ -1432,6 +1471,7 @@ MA,Berkshire,Clarksburg,municipality,2024-11-05,parks_culture,property_tax,"Shal
 MI,Gratiot,St. Louis Public Schools,school_district,2008-05-06,schools,bond,"School bond proposal 1, $5,815,000: Erecting, furnishing and equipping additions to and remodeling, refurnishing and re-equipping school district buildings; erecting …",436,463,50.0,0,27,0
 TX,Burnet,Burnet CISD,school_district,1997-12-13,schools,bond,"School Building Imprs, proposition 1",456,429,50.0,1,27,0
 MO,Jefferson,Festus R-VI,school_district,1998-04-07,schools,bond,"question 1: bonds $5,000,000 for additions and improvements of school buildings",944,755,57.14,0,27,1
+NH,"Cheshire, Hillsborough",Jaffrey-Rindge Cooperative School District,school_district,2019-03-12,schools,bond,"Shall the School District vote to raise and appropriate the sum of $2,100,000 for parking lot renovations at Jaffrey Grade School and Rindge Memorial School and to …",969,691,60.0,0,27,1
 LA,Tensas,Tensas Parish,county,1998-01-17,unknown,sales_tax,P/W Police Jury -- Prop. #3 -- 1/4% Sales Tax,428,401,50.0,1,27,0
 CA,Butte,Biggs Unified School District,school_district,2024-11-05,schools,bond,"To improve the quality of Biggs school facilities; replace leaky roofs; construct/modernize classrooms, restrooms and school facilities; and make health, safety and …",875,667,55.0,1,27,0
 CA,Mono,Mammoth Unified School District,school_district,2007-11-06,schools,property_tax,"To ensure reliable funding for our schools in order to maintain current classroom programs, provide books and classroom materials for students, update computers, provide …",1036,478,66.67,1,27,0
@@ -1468,6 +1508,7 @@ NH,Carroll,Wolfeboro,municipality,2010-03-09,parks_culture,bond,Reconstruct and 
 WI,Iron,Mercer,school_district,2023-04-04,schools,levy_limit_override,"Non-recurring revenue limit increase, 2023-24 to 2025-26: A nonrecurring levy to support operations, programs and facilities of the Mercer School District.",365,393,50.0,0,28,0
 MN,Marshall,Marshall County Central,school_district,2021-08-10,schools,bond,Bonds: Approving the Issuance of General Obligation School Building Bonds - Shall the School Board of Independent School District No. 441 (Marshall County Central Public …,353,381,50.0,0,28,0
 RI,Providence,Glocester,municipality,2024-08-06,public_safety,bond,"Police station renovation/expansion, not more than $10,700,000",342,370,50.0,0,28,0
+MI,Macomb,Chesterfield,township,1994-11-08,parks_culture,property_tax,Proposal L Library. establish a free public library with an annual tax of not more than 0.7 mill,3682,3653,50.0,1,29,1
 IL,"Du Page, Dupage",Center Cass SD 66,school_district,2022-11-08,schools,levy_limit_override,School District 66 Prop Tax Limiting Rate,2951,2922,50.0,1,29,1
 MN,Blue Earth,Mankato,school_district,2017-11-07,schools,levy_limit_override,Operating levy: Approval of School District Referendum Revenue Authorization - The board of Independent School District No. 77 (Mankato Area Public Schools) has proposed …,2878,2849,50.0,1,29,0
 AR,Sharp,Sharp County,county,2018-11-06,public_safety,sales_tax,Bonds and sales and 0.50% use tax,2835,2806,50.0,1,29,0
@@ -1500,6 +1541,7 @@ CA,San Luis Obispo,Paso Robles Joint Unified School District,school_district,200
 WI,Walworth,Elkhorn Area,school_district,2002-04-02,schools,bond,Issue debt: New Elementary school,1818,1788,50.0,1,30,0
 CT,Lower Connecticut River Valley,East Hampton,municipality,2017-11-07,general,bond,"Shall The Town of East Hampton Appropriate $18,981,000 For The Acquisition Of A Parcel Of Land Off Of East High Street Near Its Intersection With Lake Vista Drive In …",1766,1736,50.0,1,30,0
 CA,"Nevada, Placer",Tahoe-Truckee Unified School District,school_district,2014-11-04,schools,bond,"To improve Truckee area schools with funding that the State cannot take away, repair/replace roofs, plumbing and electrical systems, help local schools qualify for State …",3018,2415,55.0,1,30,0
+MI,St. Clair,Algonac Community Schools,school_district,2017-05-02,schools,property_tax,"Sinking Fund Millage Proposal. to create a sinking fund, ten years",1317,1347,50.0,0,30,1
 OH,Ottawa,Genoa Area Local,school_district,1990-11-06,schools,property_tax,GENOA SCHOOL CURRENT EXPENSES tax levy 5 M,1327,1297,50.0,1,30,1
 MI,Muskegon,Orchard View Schools,school_district,2003-09-23,schools,bond,"School bond proposal 1, $47,200,000: Erecting, furnishing and equipping a new high school; erecting, furnishing and equipping an addition to Gustafson Elementary School …",1201,1171,50.0,1,30,0
 WI,Outagamie,Hortonville Area,school_district,1998-02-17,schools,bond,Issue debt: technology equipment & training,1096,1126,50.0,0,30,0
@@ -1517,6 +1559,7 @@ WI,Columbia,Pardeeville Area,school_district,2007-02-20,schools,levy_limit_overr
 MI,Muskegon,Ravenna Public Schools,school_district,2021-05-04,schools,bond,"School bond proposal 2, $5,300,000: Erecting, furnishing and equipping a stage/band room addition to the high school building; remodeling, furnishing and refurnishing …",530,560,50.0,0,30,0
 CA,San Bernardino,Barstow,municipality,2017-11-07,public_safety,sales_tax,"To provide long-term sustainability, adequate resources for emergency response, and more equitably spread the cost of Barstow Fire Protection District’s services across …",1342,715,66.67,0,30,0
 NH,"Merrimack, Rockingham",Raymond School District,school_district,2002-03-12,schools,bond,"Shall the School District raise and appropriate the sum of $ 12,090,741 .00 (twelve million, ninety thousand, seven hundred forty-one dollars) for the construction …",1215,860,60.0,0,30,1
+MI,St. Clair,China,township,2024-08-06,roads,property_tax,China Township New Millage for Road and Ditch Improvement and Maintenance,499,529,50.0,0,30,1
 WA,Benton,Finley School District,school_district,2025-02-11,schools,property_tax,"Proposition no. 2 capital levy for safety, security and educational technology improvements",464,494,50.0,0,30,0
 WI,Trempealeau,Whitehall,school_district,2019-04-02,schools,levy_limit_override,"Non-recurring revenue limit increase, 2019-20 to 2022-23: Exceed revenue limit for four years for operating expenses.",475,445,50.0,1,30,0
 OH,Butler,Fairfield City,school_district,2013-11-05,schools,bond,Fairfield city schools issue 8,6560,6591,50.0,0,31,0
@@ -1532,6 +1575,7 @@ TX,El Paso,Canutillo ISD,school_district,2024-05-04,schools,bond,"School Buildin
 WI,Jefferson,Johnson Creek,school_district,2014-04-01,schools,bond,Issue debt: To construct and equip a new grade 5-12 school building and make related site improvements,930,899,50.0,1,31,0
 NH,Hillsborough,New Ipswich,municipality,2015-03-10,schools,property_tax,To see if the Town will vote to accept a New Hampshire Department of Transportation grant from the Transportation Alternative Program and raise and appropriate the …,749,718,50.0,1,31,1
 ID,Minidoka,Minidoka County Joint School District 331,school_district,2025-11-04,schools,property_tax,"Minidoka School District Levy: Shall the Board of Trustees of Joint School District No. 331, Minidoka, Cassia, Jerome and Lincoln Counties, State of Idaho, be authorized …",702,733,50.0,0,31,1
+MI,Montcalm,Reynolds,township,2018-11-06,roads,other_tax,"Reynolds Township Proposal 2 Road Funding Special Assessment. Shall Reynolds Township levy special assessments pursuant to Article IX, Sec. 6 of the Michigan …",671,640,50.0,1,31,1
 OH,Williams,Springfield Township,township,2016-11-08,unknown,property_tax,Proposed tax levy (additional) springfield township,604,573,50.0,1,31,1
 CA,Monterey,Soledad Unified School District,school_district,2020-03-03,schools,bond,To allow Soledad’s teachers and staff to live in the community in which they work and improve the school district’s ability to attract and retain highly qualified …,1192,1031,55.0,0,31,0
 WI,Grant,Boscobel Area,school_district,2015-11-03,schools,bond,Issue debt: To pay the cost of energy efficiency projects and upgrades to school buildings.,536,567,50.0,0,31,0
@@ -1600,15 +1644,18 @@ IA,Marion,Knoxville Community School District,school_district,2020-03-03,schools
 MI,Shiawassee,Hazelton,township,2022-11-08,roads,property_tax,Hazelton Township Road Millage Proposal,554,521,50.0,1,33,1
 MI,Newaygo,Hesperia Community Schools,school_district,2025-11-04,schools,bond,"School bond proposal 1, $11,700,000: Erecting, equipping, and furnishing a secure entry addition to the high school; remodeling, equipping and re-equipping, and …",527,494,50.0,1,33,0
 MI,Shiawassee,Vernon,township,2026-08-04,public_safety,property_tax,Vernon Township Fire Protection Services Millage Increase,514,481,50.0,1,33,1
+KS,Riley,Riley County USD 378,school_district,1993-01-26,schools,bond,"Shall Unified School District No. 378, Riley County Kansas (Riley), issue general obligation bonds in an amount not to exceed $3,500,00. To pay the cost to remodel and …",466,499,50.0,0,33,1
 TX,Angelina,Central ISD,school_district,2024-05-04,schools,bond,"School Building & Security, proposition A",462,495,50.0,0,33,0
 MA,Worcester,Hardwick,municipality,2010-11-02,schools,debt_exclusion,Pay For Towns Share Of Quabbin Regional School District Eduational Support Center Const. Projbec,451,484,50.0,0,33,0
 NH,"Merrimack, Rockingham",Raymond School District,school_district,2003-03-11,schools,bond,"Shall the School District raise and appropriate the sum of $985,000.00 (nine hundred eightyfive thousand dollars) for the construction of five classrooms with the …",1127,697,60.0,1,33,1
+MI,"Macomb, St. Clair",Memphis Community Schools,school_district,2017-08-08,schools,property_tax,Building & Site Sinking Fund Millage,445,412,50.0,1,33,1
 IA,Pottawattamie,Riverside Community School District,school_district,2019-06-25,schools,property_tax,physical plant and equipment levy: physical plant and equipment levy,405,438,50.0,0,33,1
 IA,Story,Story,county,2000-02-15,schools,sales_tax,"Local option sales tax for school infrastructure, 1%",4990,5024,50.0,0,34,0
 TX,Smith,Whitehouse ISD,school_district,2006-11-07,schools,bond,"School Building, proposition 1",2514,2480,50.0,1,34,0
 MI,Benzie,Benzie County Central Schools,school_district,2020-08-04,schools,bond,"School bond proposal 1, $38,685,000: Erecting, furnishing, and equipping a new elementary school; erecting, furnishing, and equipping additions to Lake Ann Elementary …",2413,2447,50.0,0,34,0
 WA,Douglas,Eastmont School District,school_district,2024-02-13,schools,bond,Bonds To Expand And Renovate Schools And Improve Safety,4607,3128,60.0,0,34,0
 WI,Dane,Monona Grove,school_district,1997-06-03,schools,bond,Issue debt: pool facility,1852,1886,50.0,0,34,0
+MI,Kalamazoo,Gull Lake Community Schools,school_district,2023-08-08,schools,levy_limit_override,Gull Lake Community Schools Operating Millage Proposal. This proposal will allow the school district to levy the statutory rate of not to exceed 18 mills on all …,1814,1780,50.0,1,34,1
 TX,Hays,San Marcos CISD,school_district,2023-05-06,schools,bond,"Natatorium, proposition 3",1307,1273,50.0,1,34,0
 CA,Santa Barbara,Solvang,municipality,2008-11-04,general,other_tax,Shall an ordinance amending the general transient occupancy tax increasing from 10% to 11% be adopted?,1159,1193,50.0,0,34,0
 MN,Stearns,Waite Park,municipality,2022-11-08,parks_culture,sales_tax,SHALL THE CITY IMPOSE A SALES AND USE TAX FOR REGIONAL TRAIL CONNECTIONS? - Shall the City of Waite Park impose a sales and use tax of one-half of one percent (0.50%) …,1094,1128,50.0,0,34,0
@@ -1646,6 +1693,7 @@ WI,Forest,Wabeno Area,school_district,2013-04-02,schools,levy_limit_override,"No
 MI,Gratiot,St. Louis Public Schools,school_district,2008-01-15,schools,bond,"School bond proposal 1, $9,285,000: Erecting, furnishing and equipping additions to and remodeling, refurnishing and re-equipping school district buildings; erecting …",521,556,50.0,0,35,0
 WA,Lewis,Adna School District,school_district,2008-11-04,schools,bond,"Capital Improvements General Obligation Bonds $5,240,000",1163,833,60.0,0,35,0
 TX,Denton,Sanger ISD,school_district,2017-05-06,schools,bond,"School Building, Atheltics, Renovations, proposition 1",464,499,50.0,0,35,0
+NH,Hillsborough,Brookline School District,school_district,2020-03-10,schools,property_tax,To see if the Brookline School District will vote to approve the cost of items included in the three-year collective bargaining agreement reached between the Brookline …,466,431,50.0,1,35,1
 TX,Bowie,Pleasant Grove ISD,school_district,2014-05-10,schools,bond,"School Building & Technology, proposition 1",424,459,50.0,0,35,0
 GA,Pickens,Pickens County,county,2024-11-05,roads,sales_tax,Tsplost,9998,10034,50.0,0,36,0
 MN,Scott,New Prague Area,school_district,2023-11-07,schools,levy_limit_override,"Operating levy: Approval of New School District Referendum Revenue Authorization - The board of independent School District No. 721 (New Prague Area Schools), Minnesota …",2435,2471,50.0,0,36,0
@@ -1673,14 +1721,17 @@ TX,"Fort Bend, Harris",Katy ISD,school_district,1999-10-09,schools,bond,"School 
 MI,Allegan,Plainwell Community Schools,school_district,1998-09-29,schools,bond,"School bond proposal 2, $9,740,000: Erecting, furnishing and equipping additions to and partially remodeling, refurnishing and re-equipping the elementary schools …",1646,1683,50.0,0,37,0
 CA,Los Angeles,Newhall Elementary School District,school_district,1999-06-08,schools,bond,"To relieve classroom overcrowding, to improve health and safety conditions of Newhall elementary schools, to acquire land, build additional permanent classrooms, replace …",3790,1840,66.67,1,37,0
 OH,Franklin,Westerville,municipality,2002-08-06,public_safety,property_tax,Westerville Proposed Tax Levy additional 3.4 mills fire (Issue 3),1388,1425,50.0,0,37,0
+MI,"Kent, Montcalm",Tri County Area Schools,school_district,2019-08-06,schools,bond,Tri County Area Schools Bonding Proposal,1388,1351,50.0,1,37,1
 WA,Whatcom,Blaine School District,school_district,2011-04-26,schools,bond,"Proposition No.1 Capital Improvements General Obligation Bonds - $32,000,000",2691,1855,60.0,0,37,0
 TX,Harris,Jersey Village,municipality,2023-11-07,roads,bond,"Road & Bridge, proposition C",878,841,50.0,1,37,0
 WI,Juneau,Mauston,school_district,2000-04-04,schools,levy_limit_override,Recurring revenue limit increase: operating costs of new H.S.,843,806,50.0,1,37,0
+NH,"Cheshire, Hillsborough",Jaffrey-Rindge Cooperative School District,school_district,2022-03-08,schools,property_tax,Shall the school district vote to authorize the school board to enter into a fifteen (15) year lease/purchase agreement for four million four hundred seventy-one …,826,789,50.0,1,37,1
 IL,Lake,Millburn CCSD 24,school_district,2004-03-16,schools,property_tax,Millburn School District 24: increase the maximum annual educational fund tax rate,818,781,50.0,1,37,1
 IA,Woodbury,Sergeant Bluff-Luton Community School District,school_district,2026-11-03,schools,bond,"Sergeant Bluff-Luton School - Public Measure WD: general obligation bonds, $38,000,000. Shall the Board of Directors of the Sergeant Bluff-Luton Community School …",1927,1223,60.0,1,37,1
 MI,Montcalm,Lakeview Community Schools (Montcalm),school_district,2001-06-11,schools,bond,"School bond proposal 1, $5,010,000: Erecting, furnishing and equipping additions to and partially remodeling, refurnishing and re-equipping school district buildings …",591,554,50.0,1,37,0
 CA,Fresno,Coalinga,municipality,2017-11-07,general,sales_tax,"To help prevent the loss of vital public safety services, and to protect other general services, shall the City of Coalinga enact a general-purpose, one-percent sales …",545,582,50.0,0,37,0
 CA,Kern,California City,municipality,2012-03-06,public_safety,property_tax,"Shall a city-wide special tax of up to $150.00 per lot or parcel be approved for each of ten (10) fiscal years beginning July 1, 2012, for (1) police operations …",1517,703,66.67,1,37,0
+MI,Calhoun,Clarence,township,2024-11-05,roads,property_tax,Clarence Township New Millage for Roads. Shall Clarence township initiate a new levy of.5 mills ($0.50 per$1000.00) on taxable value of property located in Clarence …,567,530,50.0,1,37,1
 MO,Jefferson,Jefferson County R-VII,school_district,1998-08-04,schools,levy_limit_override,proposition C: no more reduction of the operating levy because of the state sales tax (164.013 RSMo),531,494,50.0,1,37,1
 TX,Hays,Woodcreek,municipality,2022-11-08,roads,bond,"Road, proposition 1",528,491,50.0,1,37,0
 OH,Trumbull,Bristol Township,township,2014-11-04,public_safety,property_tax,Bristol Twp Add Fire 1 mill,510,473,50.0,1,37,0
@@ -1787,6 +1838,7 @@ CA,Yuba,Yuba County,county,2004-11-02,roads,other_tax,Shall a 15 cent per ton re
 MO,Jackson,Raytown,municipality,2022-11-08,roads,bond,"question 1: bonds of up to $30,000,000 for streets",4913,3757,57.14,0,42,1
 WI,Dane,Oregon,school_district,1995-04-04,schools,bond,Issue debt: Q:2 expand and renov 2 elem blds,2045,2087,50.0,0,42,0
 LA,Madison,Madison Parish,county,2012-11-06,roads,property_tax,PW Police Jury (Mills) -- 1 Mill - PJ - 10 Yrs.,2058,2016,50.0,1,42,0
+OR,Umatilla,Hermiston,municipality,2000-11-07,parks_culture,bond,City of Hermiston: shall issue bonds for swimming pool,1664,1706,50.0,0,42,1
 TX,Brewster,Alpine ISD,school_district,2018-11-06,schools,bond,"School Building, proposition 1",1644,1602,50.0,1,42,0
 MI,Wayne,Grosse Ile Township Schools,school_district,2015-05-05,schools,bond,"School bond proposal 1, $7,435,000: Equipping, furnishing, reequipping and refurnishing School District buildings and acquiring buses;acquiring and installing technology …",1562,1604,50.0,0,42,0
 TX,Smith,Chapel Hill ISD,school_district,2022-05-07,schools,bond,"School Building, proposition 1",858,900,50.0,0,42,0
@@ -1800,6 +1852,7 @@ MI,Kent,Godwin Heights Public Schools,school_district,2015-05-05,schools,bond,"B
 IA,Polk,Polk,county,1999-03-16,schools,sales_tax,"Local option sales tax for school infrastructure, 1%",33190,33233,50.0,0,43,0
 OH,Stark,Perry Township,township,2024-11-05,public_safety,property_tax,Issue 32 - Perry Township Fire,7191,7148,50.0,1,43,0
 NJ,Somerset,Montgomery Township School District,school_district,2022-11-08,schools,levy_limit_override,"Additional school taxes, a lasting increase of the tax levy: $1,620,152 for full-day kindergarten",3892,3849,50.0,1,43,1
+MI,Oakland,Pontiac,municipality,2008-01-15,public_safety,property_tax,Charter Amendment 08-4 Police Tax,3739,3782,50.0,0,43,1
 WI,Washington,Hartford J1,school_district,2010-11-02,schools,bond,"Issue debt: paying the cost fo renovating, improving, and maintaining existing school facilities and acquiring equipment",3198,3155,50.0,1,43,0
 WI,Oneida,Rhinelander,school_district,2008-09-09,schools,bond,"Issue debt: remodeling, renovating improving and/or adding to Central, Crescent and Pelican Elementary schools, James Williams Middle School, and Rhinelander High …",3135,3178,50.0,0,43,0
 CA,Riverside,Coachella,municipality,2014-11-04,general,sales_tax,"Shall the City of Coachella establish a retail transactions and use tax at the rate of one percent (1%) to maintain funding for general City services, including public …",1605,1562,50.0,1,43,0
@@ -1830,6 +1883,7 @@ OH,Franklin,Plain Township,township,2000-11-07,unknown,property_tax,Plain Townsh
 OR,Marion,Cascade UHS 5,school_district,1991-05-21,schools,property_tax,U-hi 5 cascade - tax base,1539,1495,50.0,1,44,1
 IL,Peoria,City of Chillicothe,municipality,2012-11-06,public_safety,property_tax,Levy a Tax for Ambulance Services Proposition for the City of Chillicothe to Levy a Tax for Ambulance Services,1229,1273,50.0,0,44,1
 ND,Morton,Morton,county,2014-06-10,unknown,sales_tax,.5% Sales and Use Tax,1164,1120,50.0,1,44,0
+WI,Jefferson,Jefferson,municipality,2023-04-04,public_safety,levy_limit_override,"levy above the state limit, $500,000 a year: staff for fire and emergency medical service, and their pay, each year",1088,1044,50.0,1,44,1
 MI,Monroe,Summerfield Schools,school_district,2026-11-03,schools,property_tax,Summerfield Schools Sinking Fund Millage Proposal,1022,1066,50.0,0,44,1
 WI,Dodge,Dodgeland,school_district,2000-05-09,schools,bond,Issue debt: acquire 50-60 acres of land and construct and equip new PK-12 school,1056,1012,50.0,1,44,0
 WI,Wood,Auburndale,school_district,2025-04-01,schools,bond,"Issue debt: Issue debt not to exceed $9,000,000 for the public purpose of paying the cost of a school building and facility improvement project at the Middle/High School …",967,1011,50.0,0,44,0
@@ -1931,6 +1985,7 @@ WI,Marquette,Montello,school_district,2008-09-09,schools,levy_limit_override,"No
 TX,Nueces,Banquete ISD,school_district,2020-11-03,schools,bond,"School Building, proposition 1",838,789,50.0,1,49,0
 TX,Cherokee,Jacksonville ISD,school_district,2013-11-05,schools,bond,"School Building, proposition 1",831,782,50.0,1,49,0
 MI,Muskegon,Montague Area Public Schools,school_district,1997-06-09,schools,bond,"School bond proposal 1, $9,180,000",780,731,50.0,1,49,0
+MI,Lapeer,Dryden,township,2026-08-04,parks_culture,property_tax,Dryden Township Library Millage Proposal,729,680,50.0,1,49,1
 WA,Wahkiakum,Wahkiakum School District,school_district,2014-11-04,schools,property_tax,Wahkiakum School District #200 Proposition No. 1 TECHNOLOGY AND SECURITY LEVY,724,675,50.0,1,49,0
 OH,Ottawa,Salem Township,township,1992-06-02,other,property_tax,"Salem Township (and Oak Harbor Village) - tax levy, additional .5 mill for the maintenance of Union and Roose Cemeteries, 5 years",663,712,50.0,0,49,1
 WI,Marathon,Edgar,school_district,2001-04-03,schools,levy_limit_override,Recurring revenue limit increase: recurring purposes,691,642,50.0,1,49,0
@@ -1949,6 +2004,7 @@ MI,Allegan,Otsego Public Schools,school_district,2017-11-07,schools,bond,"School
 MI,Genesee,Lake Fenton Community Schools,school_district,2023-05-02,schools,bond,"School bond proposal 1, $57,500,000: Erecting, furnishing, and equipping a new early childhood center; erecting, furnishing, and equipping additions to the high school …",965,1015,50.0,0,50,0
 MI,Montcalm,Greenville Public Schools,school_district,1999-09-27,schools,bond,"School bond proposal 1, $13,925,000: Partially remodeling, refurnishing and re-equipping existing school buildings and erecting, furnishing and equipping a broadcast …",967,917,50.0,1,50,0
 MN,"Hennepin, Martin",Martin County West,school_district,2023-11-07,schools,bond,Bonds: School District Question 1 School Building Bonds New PreK-12 School Facility - Shall the board of Independent School District No. 2448 (Martin County West) …,861,911,50.0,0,50,0
+NH,"Belknap, Grafton",Newfound Area School District,school_district,2026-03-10,schools,property_tax,"Propane Boilers, HVAC Controls, and HVAC Units at Newfound Regional High School: To see if the Newfound Area School District will vote to authorize the school board to …",880,830,50.0,1,50,1
 CA,Tuolumne,Summerville Union High School District,school_district,1998-06-02,schools,bond,"To continue providing quality education programs shall the Summerville Union High School District issue $9,991,000 in General Obligation Bonds, at an interest rate …",2305,1078,66.67,1,50,0
 MO,St. Charles,Lake St. Louis,municipality,2012-04-03,unknown,sales_tax,Proposition 5: sales tax on retail sales,821,871,50.0,0,50,1
 TX,Kendall,Comfort ISD,school_district,2006-11-07,schools,bond,"Building, proposition 1",790,740,50.0,1,50,0
@@ -1974,6 +2030,7 @@ TX,Galveston,Friendswood ISD,school_district,2026-05-02,schools,bond,"Technology
 LA,Winn,Winn Parish,county,1991-10-19,unknown,property_tax,"P/W Police Jury -- Proposition No. 2, Tax",2043,1991,50.0,1,52,0
 MI,St. Clair,Marysville Public Schools,school_district,2007-05-08,schools,bond,"School bond proposal 1, $74,600,000: constructing, furnishing and equipping a new high school building in the School District, including central administration offices …",1863,1811,50.0,1,52,0
 MI,Lenawee,Adrian City School District,school_district,2016-05-03,schools,bond,"School bond proposal 2, $1,375,000: Constructing, equipping and improving athletic facilities at Maple Stadium, including a new concession stand, ticket and public …",1845,1793,50.0,1,52,0
+OR,Coos,North Bend,municipality,2026-05-19,public_safety,other_tax,Public safety fee increase of $5 a month to maintain police services,1589,1537,50.0,1,52,1
 LA,Pointe Coupee,Pointe Coupee Parish,county,1997-05-03,unknown,sales_tax,P/W Police Jury -- Prop. #2 -- 1/4% S/U,1561,1509,50.0,1,52,0
 CA,Santa Cruz,Scotts Valley Unified School District,school_district,2002-03-05,schools,bond,"To construct a new Scotts Valley Middle School on the current site, multipurpose rooms at Vine Hill and Brook Knoll Schools, and a library at Scotts Valley high School …",3716,1936,66.67,0,52,0
 MN,"Goodhue, Hennepin, Wabasha",Zumbrota-Mazeppa,school_district,2019-11-05,schools,bond,"Bonds: Bonds in an amount of $3,350,000 to turn the old Mazeppa gym into a cafeteria. If School District Question 1 is approved. (KRFO)",1097,1149,50.0,0,52,0
@@ -2151,11 +2208,13 @@ LA,Iberville,Iberville Parish,county,2001-07-21,unknown,property_tax,P/W Council
 CA,Ventura,Moorpark Unified School District,school_district,1997-11-04,schools,bond,"To provide access to computer technology to all students; to construct libraries, learning centers and science labs; and to provide classrooms for class size reduction …",2548,1368,66.67,0,63,0
 MI,Clare,Clare Public Schools,school_district,2024-08-06,schools,bond,Clare Public Schools Bond Proposal,977,914,50.0,1,63,1
 TX,Harris,Spring Valley,municipality,2010-11-02,water_sewer,bond,"Water System Improvements, proposition 3",867,930,50.0,0,63,0
+KS,Douglas,Baldwin City,municipality,2022-11-08,roads,sales_tax,question 1: sales tax of 1/2 percent for brick streets,902,839,50.0,1,63,1
 WI,Marinette,Peshtigo,school_district,2015-11-03,schools,bond,Issue debt: Construct a new middle-high school,797,860,50.0,0,63,0
 TX,Hardin,Silsbee ISD,school_district,2013-11-05,schools,bond,"School Building, proposition 1",845,782,50.0,1,63,0
 CA,Stanislaus,Turlock Joint Union High School District,school_district,2006-11-07,schools,bond,"To modernize the Girls’ Gymnasium, the Performing Arts Building, the Agriculture Building and the Boys’ Gymnasium at Turlock High School, and for other specified …",8942,7201,55.0,1,64,0
 MI,Kent,Caledonia Community Schools,school_district,2023-05-02,schools,bond,"School bond proposal 1, $61,000,000: Erecting, furnishing and equipping an elementary school building; erecting and equipping an addition to the high school building …",3019,2955,50.0,1,64,0
 TX,Dallas,Coppell ISD,school_district,2016-05-07,schools,bond,"Student Growth, Safety and Security, Technology, Renovations, District Wide Improvements, proposition 1",2714,2650,50.0,1,64,0
+MI,St. Clair,Yale Public Schools,school_district,2012-11-06,schools,bond,Bonding Proposal. technology and school buses,2462,2526,50.0,0,64,1
 LA,Washington,Washington Parish,county,2002-04-06,unknown,property_tax,Parishwide Council -- Prop #2 10 Mills -- Parish Council -- 10 Yrs,2415,2351,50.0,1,64,0
 WI,Washburn,Spooner Area,school_district,2023-04-04,schools,levy_limit_override,"Non-recurring revenue limit increase, 2023-24 to 2025-26: non recurring purposes",1937,1873,50.0,1,64,0
 OH,Lorain,Keystone Local,school_district,2003-11-04,schools,bond,"Issue #12 keystone local school district bond issue/$17,500,000./5.16 m/27 yrs constructing new high school",1738,1674,50.0,1,64,0
@@ -2167,6 +2226,7 @@ TX,Jim Wells,Alice ISD,school_district,2024-05-04,schools,bond,"Stadium, proposi
 ID,"Benewah, Gooding, Kootenai",Plummer-Worley Joint School District 44,school_district,2026-11-03,schools,property_tax,"Plummer-Worley Joint School District Supplemental Levy: Shall the Board of Trustees of Plummer-Worley Joint School District No. 44, Benewah and Kootenai Counties, Idaho …",920,984,50.0,0,64,1
 IA,Union,Union,county,1999-05-04,schools,sales_tax,"Local option sales tax for school infrastructure, 1%",895,959,50.0,0,64,0
 NH,Hillsborough,Weare,municipality,2005-03-08,parks_culture,property_tax,"Shall the Town raise and appropriate the sum of Two Hundred Fifty Thousand Dollars ($250,000.00) to be deposited in the Conservation Fund for the purpose of Conservation …",892,956,50.0,0,64,1
+NH,"Cheshire, Hillsborough",Jaffrey-Rindge Cooperative School District,school_district,2022-03-08,schools,property_tax,Shall the School District vote to approve the cost items included in the collective bargaining agreement reached between the Jaffrey-Rindge Cooperative School District …,859,795,50.0,1,64,1
 LA,Catahoula,Catahoula Parish,county,1999-01-16,unknown,sales_tax,P/W Police Jury -- 1/2% S/U,770,834,50.0,0,64,0
 WI,Rock,Janesville,school_district,2003-04-01,schools,bond,"Issue debt: addition/remodel/renovations to Craig & Parker HS; Jackson, Kennedy, Roosevelt and Van Buren Elementary Schools",5560,5625,50.0,0,65,0
 MI,Oakland,Lake Orion Community Schools,school_district,2025-11-04,schools,bond,"School bond proposal 1, $272,000,000: Remodeling, equipping, re-equipping, furnishing, re-furnishing school buildings, athletic fields, playgrounds and other facilities …",4982,5047,50.0,0,65,0
@@ -2348,6 +2408,7 @@ MN,Chipewa,Montevideo,school_district,2023-11-07,schools,bond,Bonds: Approval of
 OH,Lorain,Elyria,municipality,2017-11-07,parks_culture,property_tax,39 Elyria Public Library / Add'l / Current Expenses Total - Elyria Public Library,4679,4602,50.0,1,77,0
 TX,Montgomery,Willis ISD,school_district,2022-05-07,schools,bond,"Stadium, proposition 2",1892,1969,50.0,0,77,0
 CA,Santa Clara,Los Gatos Union Elementary School District,school_district,2017-05-02,schools,property_tax,"To maintain outstanding academic programs including: science, engineering, math, reading, writing, music and arts with local funding that cannot be taken by the State …",4877,2553,66.67,0,77,0
+MI,Calhoun,Marshall Public Schools,school_district,2023-05-02,schools,property_tax,Marshall Public Schools Sinking Fund Millage Proposal. Shall the limitation on the amount of taxes which may be assessed against all property in Marshall Public Schools …,1798,1721,50.0,1,77,1
 NH,Carroll,Wolfeboro,municipality,2009-03-10,roads,property_tax,"Public Works Vehicle and Equipment Capital Reserve Fund: To see if the Town will vote to raise and appropriate the sum of ninety-five thousand dollars ($95,000) to be …",1108,1031,50.0,1,77,1
 MI,Ottawa,Coopersville Area Public Schools,school_district,2022-05-03,schools,bond,"School bond proposal 1, $42,900,000: Erecting, furnishing, and equipping additions to West Elementary School and Coopersville High School; remodeling, furnishing and …",1053,976,50.0,1,77,0
 ID,Canyon,Caldwell School District 132,school_district,2026-11-03,schools,property_tax,"Caldwell School District No. 132 Supplemental Levy: The Board of Trustees of School District No. 132, Canyon County, State of Idaho, is seeking authorization to levy a …",4190,4112,50.0,1,78,1
@@ -2366,6 +2427,7 @@ MI,Kalamazoo,Parchment School District,school_district,2025-11-04,schools,bond,"
 MI,Lenawee,Sand Creek Community Schools,school_district,2024-11-05,schools,property_tax,Sand Creek Community Schools Sinking Fund Millage Proposal,961,1039,50.0,0,78,1
 MI,Livingston,Hartland Consolidated Schools,school_district,2006-11-07,schools,bond,"School bond proposal 1, $26,390,000: partially remodeling, refurnishing and re-equipping school district buildings, erecting storage bujildings and kitchen additions …",5424,5345,50.0,1,79,0
 LA,Union,Union Parish,county,2012-11-06,other,property_tax,PW Police Jury -- 2.50 mills - PJ - 10 yrs.,4780,4859,50.0,0,79,0
+MI,Barry,Hastings Area School System,school_district,2026-11-03,schools,bond,Hastings Area School System Bond Proposal,4649,4570,50.0,1,79,1
 CA,Sonoma,West Sonoma County Union School District,school_district,2005-06-07,schools,property_tax,"To provide funds to reduce class sizes, restore electives, and increase funding for technology, crisis counseling, libraries and school safety, shall West Sonoma County …",9929,4847,66.67,1,79,0
 OH,Butler,Fairfield Township,township,2015-11-03,public_safety,property_tax,Issue 6 Fairfield Twp Safety Levy,3450,3371,50.0,1,79,0
 MA,Nantucket,Nantucket,municipality,2018-11-06,roads,debt_exclusion,Transportation Related Improvements In Old South Road Area,2434,2513,50.0,0,79,0
@@ -2377,6 +2439,7 @@ RI,Washington,Chariho,school_district,2008-11-04,schools,bond,"One of three scho
 RI,Washington,Chariho,school_district,2008-11-04,schools,bond,"One of three school bond questions ($2,706,000 middle school; $4,447,000 R.Y.S.E. school; $17,847,000 high school), the third on the ballot (every town must approve …",1831,1752,50.0,1,79,0
 TX,Parker,Aledo ISD,school_district,2015-05-09,schools,bond,"School Building, proposition 1",1756,1677,50.0,1,79,0
 TX,Cameron,Brownsville ISD,school_district,2004-06-05,schools,bond,"Building, proposition 1",1631,1710,50.0,0,79,0
+IA,Webster,Fort Dodge,municipality,2008-08-26,parks_culture,bond,"general obligation bonds, $8,950,000: aquatic center, parks and demolition",3972,2517,60.0,1,79,1
 MA,Middlesex,Shirley,municipality,2008-11-04,public_safety,levy_limit_override,Funding The Town Of Shirley Police Department,1569,1490,50.0,1,79,0
 MI,Oakland,Auburn Hills,municipality,2021-11-02,parks_culture,property_tax,Library Millage Proposal - Auburn Hills,1319,1240,50.0,1,79,1
 WI,Racine,Racine Unified,school_district,2004-04-06,schools,levy_limit_override,"Non-recurring revenue limit increase, 2004-05 to 2005-06: limiting further program reductions and to pay for increasing costs of basic operations",10943,11023,50.0,0,80,0
@@ -2437,6 +2500,7 @@ MI,Jackson,Jackson Public Schools,school_district,2024-08-06,schools,property_ta
 CT,Capitol,Mansfield,municipality,2014-11-04,water_sewer,bond,"Shall the town of Mansfield appropriate $9,000,000 for the Four Corners Sanitary Sewer Project, and authorize the issue of bonds, notes and other obligations to finance …",2746,2662,50.0,1,84,0
 WI,Jefferson,Lake Mills Area,school_district,2012-11-06,schools,bond,Issue debt: Demolition of old elementary school and construction of new elementary school.,2634,2550,50.0,1,84,0
 WA,Douglas,Eastmont School District,school_district,2024-04-23,schools,bond,"BONDS TO EXPAND AND RENOVATE SCHOOLS AND IMPROVE SAFETY The Board of Directors of Eastmont School District No. 206 adopted Resolution No. 2024-01, concerning a …",5130,3559,60.0,0,84,0
+FL,Franklin,Franklin,county,2014-11-04,other,other_tax,Increase tourist development tax,2063,2147,50.0,0,84,1
 MI,Barry,Hastings Area School District,school_district,2021-08-03,schools,bond,"School bond proposal 1, $21,900,000: Remodeling, equipping and re-equipping and furnishing and refurnishing school buildings; acquiring, installing, equipping and …",1609,1693,50.0,0,84,0
 TX,Bexar,Terrell Hills,municipality,2010-11-02,general,bond,"City Hall, proposition 2",1211,1127,50.0,1,84,0
 IL,Macoupin,Macoupin County,county,2014-11-04,schools,sales_tax,"Macoupin County Retailers Occupation Tax and a Service Occupation Tax Shall a retailers' occupation tax and a service occupation tax (commonly referred to as a ""sales …",7737,7822,50.0,0,85,1
@@ -2474,6 +2538,7 @@ MI,Wayne,Crestwood School District,school_district,2016-05-03,schools,bond,"Scho
 WI,Crawford,Prairie du Chien Area,school_district,2025-04-01,schools,levy_limit_override,"Non-recurring revenue limit increase, 2025-26 to 2028-29: EXCEED REVENUE LIMIT BY $1,750,000 PER YEAR FOR FOUR YEARS FOR NON-RECURRING PURPOSES",1467,1554,50.0,0,87,0
 CA,Fresno,Selma Unified School District,school_district,2022-11-08,schools,bond,"To upgrade school safety, security, fire systems, science, engineering, math, vocational classrooms; provide safe drinking water; fix deteriorating gas lines …",2802,2136,55.0,1,87,0
 LA,West Feliciana,West Feliciana Parish,county,2012-03-24,parks_culture,bond,"PW Police Jury (Bonds) -- $3,500,000 - PJ - 20 Yrs.",1143,1056,50.0,1,87,0
+FL,St. Lucie,Port St. Lucie,municipality,1990-04-10,general,bond,"Bonds up to $9,900,000 to renovate and expand the city hall complex",1046,1133,50.0,0,87,1
 MI,Berrien,Lakeshore School District (Berrien),school_district,2023-05-02,schools,bond,"School bond proposal 1, $19,900,000: Remodeling, furnishing and refurnishing, and equipping and re-equipping school buildings; acquiring and installing instructional …",2261,2173,50.0,1,88,0
 CA,San Diego,Fallbrook Union Elementary School District,school_district,2002-03-05,schools,bond,"To improve, repair, renovate, furnish and expand schools, classrooms, and instructional facilities; Improve safety and security for children and meet health, safety …",4299,3676,55.0,0,88,0
 CA,Los Angeles,Azusa Unified School District,school_district,2014-11-04,schools,bond,To improve the quality of local school facilities; make health and safety improvements; replace leaky roofs; upgrade electrical systems; improve student access to …,3983,3099,55.0,1,88,0
@@ -2517,6 +2582,7 @@ LA,Red River,Red River Parish School District,school_district,1992-04-11,schools
 TX,Collin,Wylie,municipality,2021-11-02,unknown,bond,"District-wide Capital Improvements Program, proposition 3",1368,1276,50.0,1,92,0
 CA,Alameda,Berkeley,municipality,1996-11-05,parks_culture,bond,"To ensure the safety of its public and employees and revitalize downtown, shall the City of Berkeley issue $49 million of General Obligation Bonds at an interest rate …",29514,14618,66.67,1,93,0
 WI,Fond Du Lac,North Fond du Lac,school_district,2024-11-05,schools,levy_limit_override,"Non-recurring revenue limit increase, 2024-25 to 2028-29: Shall the School District of North Fond du Lac, Fond du Lac County, Wisconsin be authorized to exceed the …",2320,2413,50.0,0,93,0
+MI,Montcalm,Central Montcalm Public Schools,school_district,2026-11-03,schools,levy_limit_override,Central Montcalm Public School Operating Millage Proposal. This proposal will allow the school district to levy the statutory rate of not to exceed 18 mills on all …,2375,2282,50.0,1,93,1
 WI,Vernon,Westby Area,school_district,2001-11-06,schools,levy_limit_override,"Recurring revenue limit increase: utilities, technology support, and custodial costs",1267,1174,50.0,1,93,0
 WA,Jefferson,Chimacum School District,school_district,2016-02-09,schools,bond,"Proposition No. 1 General Obligation Bonds - $29,100,000",2749,1987,60.0,0,93,0
 OH,Franklin,Hilliard City,school_district,2002-11-05,schools,bond,Hilliard CSD Proposed Bond Issue (Issue 7),10395,10489,50.0,0,94,0
@@ -2554,6 +2620,7 @@ WI,Richland,Richland,school_district,2020-11-03,schools,bond,"Issue debt: INITIA
 CA,San Mateo,San Bruno,municipality,2007-11-06,general,sales_tax,"To enhance public services and city facilities—such as maintaining police, fire, paramedic, and disaster preparedness; building a new public library with disabled access …",2570,2667,50.0,0,97,0
 AR,Marion,Marion County,county,2016-03-01,public_safety,sales_tax,0.25 percent sales and use tax,2290,2193,50.0,1,97,0
 NJ,Ocean,Ocean Township School District,school_district,2022-11-08,schools,levy_limit_override,"Additional school taxes, a lasting increase of the tax levy: $840,000 to make up for lost state aid",2123,2026,50.0,1,97,1
+MI,Montcalm,Greenville Public Schools,school_district,2025-05-06,schools,property_tax,Greenville Public Schools Sinking Fund Millage Proposal. Shall the limitation on the amount of taxes which may be assessed against all property in Greenville Public …,1974,1877,50.0,1,97,1
 MI,Muskegon,Reeths-Puffer Schools,school_district,1996-09-24,schools,bond,"School bond proposal 1, $4,900,000",1551,1454,50.0,1,97,0
 IA,Jasper,Newton Community School District,school_district,2023-11-07,schools,property_tax,"Newton School - Public Measure LM: physical plant and equipment levy. Shall the Board of Directors of the Newton Community School District, in the County of Jasper …",1547,1450,50.0,1,97,1
 TX,Denton,Argyle ISD,school_district,2024-05-04,schools,bond,"School Building, proposition A",1433,1530,50.0,0,97,0
@@ -2671,6 +2738,7 @@ OH,Ottawa,Benton Carroll Salem Local,school_district,2005-11-08,schools,property
 TX,Rockwall,Rockwall,municipality,2012-05-12,roads,bond,"Streets & Sidewalks, proposition 2",1822,1711,50.0,1,111,0
 MI,Washtenaw,Dexter,township,2012-11-06,public_safety,property_tax,"DEXTER TOWNSHIP ESTABLISH AND CONSTRUCT A PERMANENT FIRE SUBSTATION MILLAGE PROPOSAL. Shall Dexter Township impose an increase of up to 1.00 mills ($1.00 per $1,000 of …",1788,1677,50.0,1,111,1
 MA,Hampden,Southwick,municipality,2002-11-05,parks_culture,property_tax,"Shall this Town of Southwick accept sections 3 to 7, inclusive of Chapter 44B of the General Laws, as approved by its legislative body, a summary of which appears below?",1503,1392,50.0,1,111,0
+MI,Grand Traverse,Grand Traverse,county,2013-11-05,roads,property_tax,GT County Road Prop,8809,8697,50.0,1,112,1
 MN,Hubbard,Park Rapids,school_district,2020-11-03,schools,bond,Bonds: Approval of School District Bond Issue - Shall the school board of Independent School District No. 309 (Park Rapids Area Schools) be authorized to issue its …,3353,3465,50.0,0,112,0
 WI,Rock,Beloit,school_district,2023-04-04,schools,bond,"Issue debt: Construction and district-wide capital maintenance improvements including roofing and building infrastructure updates to heating, ventilation, and cooling …",3003,3115,50.0,0,112,0
 TX,Tarrant,Hurst-Euless-Bedford ISD,school_district,1997-11-22,schools,bond,"School Building, proposition 3",2899,3011,50.0,0,112,0
@@ -2695,12 +2763,14 @@ TX,Hays,San Marcos CISD,school_district,2013-05-11,schools,bond,"Athletic Stadiu
 WA,Clallam,Port Angeles School District,school_district,2018-02-13,schools,property_tax,Proposition 1 Capital Levy to Expand and Renovate Stevens Middle School,4548,4663,50.0,0,115,0
 MN,Ramsey,North St Paul-Maplewood,school_district,2021-11-02,schools,property_tax,Capital levy: Approval of Capital Project Levy For Technology and Curriculum - The board of Independent School District No. 622 (North St. Paul-Maplewood-Oakdale) has …,3901,4016,50.0,0,115,0
 TX,Tarrant,Mansfield,municipality,2022-05-07,parks_culture,bond,"Parks & Recreation, proposition 4",3044,2929,50.0,1,115,0
+KS,Riley,Manhattan-Ogden,school_district,1977-11-08,schools,bond,"Proposition to issue General Obligation School Building Bonds of Unified School District No. 383, Riley County, State of Kansas under authority of K.S.A. 72-6761 and …",2572,2457,50.0,1,115,1
 CA,Riverside,Wildomar,municipality,2012-11-06,parks_culture,property_tax,"To reopen closed community parks, prevent closure of Marna O'Brien Park (the last open City park), restore funding for recreational services/community events, maintain …",6615,3135,66.67,1,115,0
 MI,Wayne,Southgate Community School District,school_district,1997-06-09,schools,bond,"School bond proposal 1, $68,610,000",1703,1818,50.0,0,115,0
 LA,Franklin,Franklin Parish School District,school_district,2005-04-23,schools,property_tax,Parishwide -- Prop. #1 - 12 Mill - SB - 5 Yrs.,1676,1791,50.0,0,115,0
 TX,Collin,Lovejoy ISD,school_district,2025-05-03,schools,bond,"Athletic Facilities Renovations, proposition C",1674,1789,50.0,0,115,0
 LA,Evangeline,Evangeline Parish School District,school_district,2001-05-05,schools,sales_tax,EVNG Parish School Board -- P/W 1% S & U Tax -- SB -- Salary Increase,2891,2775,50.0,1,116,0
 MI,Oakland,School District of the City of Pontiac,school_district,2015-08-04,schools,property_tax,"Millage proposal, building and site sinking fund tax levy - school district of the city of pontiac",2634,2750,50.0,0,116,1
+FL,Franklin,Franklin,county,2026-11-03,other,other_tax,Tourist Dev. Tax Ref. (additional two percent),2382,2498,50.0,0,116,1
 LA,Lafourche,Lafourche Parish,county,2008-07-19,unknown,property_tax,PW PC - 2 Mills -- 2 Mills - PC - 10 Yr.,1908,1792,50.0,1,116,0
 WI,Dunn,Menomonie Area,school_district,1993-12-14,schools,bond,Issue debt,1761,1877,50.0,0,116,0
 TX,Waller,Royal ISD,school_district,2020-11-03,schools,bond,"School Building & Buses, proposition 1",1602,1718,50.0,0,116,0
@@ -2746,6 +2816,7 @@ NH,Rockingham,Hampton,municipality,2006-03-14,roads,property_tax,"Shall the Town
 CA,San Mateo,Burlingame Elementary School District,school_district,2011-11-08,schools,property_tax,"To maintain quality education in Burlingame schools, restore and protect critical math, science, reading and writing classes, including: hands-on science labs …",4337,1983,66.67,1,124,0
 CA,San Mateo,Jefferson Union High School District,school_district,2012-06-05,schools,property_tax,"To protect quality education for all students, with funds that cannot be taken by the State, by: enhancing math, science, reading and writing skills; providing career …",12544,6085,66.67,1,125,0
 IL,Lake,Lake Forest CHSD 115,school_district,2023-04-04,schools,bond,"Lake Forest Community High School District #115 - Proposition To Issue $105,700,000 School Building Bonds",3902,3777,50.0,1,125,1
+MI,St. Clair,Marysville Public Schools,school_district,2016-11-08,schools,property_tax,Sinking Fund Millage Proposal,3442,3317,50.0,1,125,1
 TX,Ellis,Midlothian ISD,school_district,2025-11-04,schools,bond,"Education Facility, proposition B",2230,2105,50.0,1,125,0
 WI,St. Croix,Somerset,school_district,2022-11-08,schools,bond,"Issue debt: Construction of Auditorium, improvements to stadium, track & field, renovating building systems and capital maintenance at ES",2041,2166,50.0,0,125,0
 WI,Iowa,Dodgeville,school_district,2026-11-03,schools,levy_limit_override,"Non-recurring revenue limit increase, 2026-27 to 2028-29: Resolution Authorizing the School District Budget to Exceed Revenue Limit by $1,900,000 Per Year for Three …",2164,2039,50.0,1,125,0
@@ -2830,6 +2901,7 @@ WI,Dane,Stoughton Area,school_district,1996-02-06,schools,bond,Issue debt: Q3: a
 WI,Sauk,Reedsburg,school_district,1998-02-17,schools,levy_limit_override,Recurring revenue limit increase: exceed revenue cap,1651,1786,50.0,0,135,0
 WI,Waukesha,Mukwonago,school_district,2007-04-03,schools,levy_limit_override,"Non-recurring revenue limit increase, 2007-08 to 2011-12: RESOLUTION AUTHORIZING THE SCHOOL DISTRICT BUDGET TO EXCEED REVENUE LIMIT FOR NON-RECURRING PURPOSES",3318,3182,50.0,1,136,0
 MO,St. Charles,Fort Zumwalt R-II,school_district,2009-04-07,schools,bond,"Proposition 2: $2,500,000 bond issue",6601,5188,57.14,0,136,1
+MI,Lapeer,Imlay City Community Schools,school_district,2022-11-08,schools,property_tax,Imlay City Community Schools Operating Millage Proposal,2775,2639,50.0,1,136,1
 TX,Hunt,Hunt County,county,2021-11-02,public_safety,bond,"Jail, proposition 1",2586,2722,50.0,0,136,0
 MI,Ingham,Holt Public Schools,school_district,2024-05-07,schools,bond,"School bond proposal 1, $22,000,000: Acquiring, installing, equipping and re-equipping the high school for instructional technology; erecting, furnishing and equipping …",2598,2462,50.0,1,136,0
 CA,Sonoma,Petaluma City Elementary School District,school_district,2004-03-02,schools,property_tax,"To keep school libraries open, restore music and art programs, restore smaller class sizes grades 4-6, rehire reading specialists, maintain computer and technology …",6760,3177,66.67,1,136,0
@@ -2865,6 +2937,7 @@ MI,Washtenaw,York,township,2004-11-02,public_safety,property_tax,PROPOSAL M Char
 WI,Rock,Beloit,school_district,2025-04-01,schools,levy_limit_override,"Non-recurring revenue limit increase, 2025-26 to 2027-28: Exceed Revenue Limit by $9,170,000 for the 2025-2026 School Year, by $14,120,000 for the 2026-2027 School Year …",4306,4447,50.0,0,141,0
 CA,Los Angeles,Claremont,municipality,2019-11-05,general,sales_tax,"Shall the measure providing general revenue to: maintain existing City services including public safety, youth/senior programs and special events; repair and replace …",3870,4011,50.0,0,141,0
 CA,Placer,Placer Union High School District,school_district,2018-11-06,schools,bond,"To repair/upgrade aging classrooms/facilities at Del Oro High School; repair deteriorating roofs/plumbing; upgrade science, math, computer, engineering labs and career …",7319,5733,55.0,1,141,0
+NH,Rockingham,Exeter Region Cooperative School District,school_district,2016-03-08,schools,property_tax,To see if the school district will vote to establish a Cooperative Middle School Renovation Capital Reserve Fund under the provisions of RSA 35:1 for the renovation and …,2198,2339,50.0,0,141,1
 MI,Macomb,Armada Area Schools,school_district,2022-11-08,schools,bond,"School bond proposal 1, $26,500,000: Erecting, furnishing and equipping additions to school buildings; remodeling, furnishing and refurnishing, and equipping and …",2152,2293,50.0,0,141,0
 MN,Dakota,Lakeville,school_district,2023-11-07,schools,levy_limit_override,Operating levy: Approval of Additional School District Referendum Revenue Authorization - The school board of Independent School District No. 194 (Lakeville Area …,4782,4924,50.0,0,142,0
 LA,East Baton Rouge,Central Community School District,school_district,2009-05-02,schools,bond,"Central Comm. Sch. Bd. #3 -- Prop. #3-not exceed. $20,000,000- SB -20 Yrs.",3610,3468,50.0,1,142,0
@@ -2881,6 +2954,7 @@ MI,Ingham,East Lansing School District,school_district,2017-05-02,schools,bond,"
 TX,Grayson,Sherman ISD,school_district,2017-05-06,schools,bond,"School Building, proposition 1",2050,2195,50.0,0,145,0
 CA,Contra Costa,Orinda,municipality,2016-06-07,roads,bond,"To repair failing roads and storm drains, restore and upgrade other roadways and storm drains, fix potholes, and improve safety on Orinda public streets, shall the City …",5441,2504,66.67,1,145,0
 CA,Alameda,Piedmont,municipality,2020-11-03,parks_culture,bond,"Shall the measure to prevent permanent closure of Piedmont's Community Pool by constructing new pool facilities, restrooms and related areas, to conserve energy and …",5336,2451,66.67,1,145,0
+MI,Lapeer,North Branch Area Schools,school_district,2020-11-03,schools,property_tax,North Branch Area Schools Operating Millage Proposal,3001,2855,50.0,1,146,1
 MI,Berrien,Niles,municipality,2024-11-05,parks_culture,property_tax,Niles City Park Maintenance Millage,2123,2269,50.0,0,146,1
 CA,San Bernadino,Central Elementary School District,school_district,2006-11-07,schools,bond,"Elementary School Safety/Repair Measure: To improve education, school safety, without increasing current tax rates; Repair leaky roofs, outdated plumbing, bathrooms …",4803,2620,66.67,0,146,0
 MI,"Macomb, St. Clair",Anchor Bay School District,school_district,2022-11-08,schools,bond,"School bond proposal 1, $169,300,000: Erecting, furnishing, and equipping additions to, and remodeling, furnishing and refurnishing, and equipping and re-equipping …",8550,8403,50.0,1,147,0
@@ -2921,6 +2995,7 @@ AZ,Pima,Sunnyside Unified District,school_district,2013-11-05,schools,levy_limit
 ID,Boundary,Boundary County,county,2016-11-08,health,levy_limit_override,Community Hospital Override Levy,2652,2496,50.0,1,156,1
 LA,St. John The Baptist,St. John the Baptist Parish School District,school_district,1999-05-01,schools,property_tax,School District No. 1 -- Prop. #1 -- 17.4 Mills -- Sch. Bd.,2223,2379,50.0,0,156,0
 MI,Ottawa,Allendale Public School District,school_district,2024-08-06,schools,bond,"School bond proposal 1, $88,270,000: Erecting additions to, including security improvements for, remodeling, furnishing and refurnishing, and equipping and re-equipping …",2049,2206,50.0,0,157,0
+FL,St. Lucie,St. Lucie County School District,school_district,1995-10-03,schools,sales_tax,Sales tax of one half cent for up to 10 years for school buildings,6976,7134,50.0,0,158,1
 MI,St. Clair,Port Huron Area School District,school_district,2011-05-03,schools,bond,"School bond proposal 1, $22,780,000: Acquiring and installing instructional technology and technology infrastructure and equipment, in and connecting School District …",3730,3572,50.0,1,158,0
 WA,Snohomish,Mukilteo,municipality,2012-11-06,parks_culture,property_tax,City of Mukilteo - Proposition 1 Levy for Purchase of Japanese Gulch Park and Open Space,6219,4409,60.0,0,158,0
 MI,Macomb,Eastpointe Community Schools,school_district,1996-02-13,schools,bond,"School bond proposal 1, $27,440,000",2384,2226,50.0,1,158,0
@@ -3018,6 +3093,7 @@ CA,Los Angeles,Lancaster,municipality,2020-04-14,general,other_tax,"Shall the Ci
 OH,Lorain,Avon Lake City,school_district,2009-11-03,schools,bond,26 Avon Lake CSD Bond Issue/Athletics Stadium,4132,3943,50.0,1,189,0
 CA,San Joaquin,Manteca Unified School District,school_district,2000-03-07,schools,bond,"To repair and renovate every school in the Manteca Unified School District, make the District eligible to receive State matching funds, build new elementary school …",10537,5552,66.67,0,189,0
 CT,Capitol,Ellington,municipality,2008-11-04,parks_culture,bond,"Shall the Town of Ellington appropriate $2,000,000 for acquisition by the town of one or more parcels of land, or of easements or other interests or rights related …",3538,3727,50.0,0,189,0
+OR,Hood River,Hood River County,county,2019-05-21,public_safety,property_tax,"Five-year local option levy of $0.89 per $1,000 for public health and safety",3338,3527,50.0,0,189,1
 MI,Macomb,Harrison,township,2022-08-02,public_safety,property_tax,"Police, Fire and General Operations Millage Increase. Shall the authorized Charter Millage for General Operations purposes within the Charter Township of Harrison …",3036,2847,50.0,1,189,1
 SC,Saluda,Saluda County School District 1,school_district,2022-11-08,schools,bond,"Saluda School Board Question: Shall the Board of Trustees of Saluda County School District No. 1, South Carolina (the ""School District"") be authorized to issue and sell …",2546,2357,50.0,1,189,0
 CA,San Mateo,San Mateo County,county,2012-06-05,general,other_tax,"Shall Chapter 5.150 be added to the San Mateo County Ordinance Code, imposing a business license tax of two and one-half percent (2.5%) of gross receipts on operators of …",57228,57038,50.0,1,190,0
@@ -3048,6 +3124,7 @@ WI,Chippewa,Chippewa Falls Area Unified,school_district,2000-04-04,schools,bond,
 WI,Jefferson,Watertown Unified,school_district,2006-11-07,schools,bond,Issue debt: To construct a new elementary school and renovate (additions/remodel)to Schurz and Webster Elementary Schools,5452,5652,50.0,0,200,0
 IL,Hancock,Hancock County,county,2024-11-05,schools,sales_tax,PROPOSITION TO IMPOSE COUNTY SCHOOL SALES TAX Shall a retailers' occupation tax and a service occupation tax (commonly referred to as a sales tax) be imposed in The …,4285,4485,50.0,0,200,1
 CA,Sonoma,Petaluma City Elementary School District,school_district,2024-03-05,schools,property_tax,To provide locally controlled funding for local elementary schools that cannot be taken away by the state to attract/ retain excellent teachers; expand art and music …,7622,3511,66.67,1,200,0
+OH,Morrow,Morrow County,county,2019-11-05,public_safety,property_tax,"Morrow County EMS (Additional, 1 Mill 5 Yrs)",3689,3488,50.0,1,201,1
 MI,Kent,Alpine,township,2020-11-03,public_safety,property_tax,Alpine Fire Protection Millage,3292,3091,50.0,1,201,1
 MN,St. Louis,Duluth,municipality,2022-11-08,parks_culture,property_tax,"APPROVAL OF DEDICATED PARKS FUND LEVY INCREASE - The city has an existing parks fund levy set as a fixed annual dollar amount of $2,600,000 on the referendum market …",18060,18262,50.0,0,202,0
 WI,Racine,Waterford Graded J1,school_district,2025-04-01,schools,levy_limit_override,"Non-recurring revenue limit increase, 2025-26 to 2028-29: Exceed revenue limit by $3,000,000 per year for four years, beginning with the 2025-2026 school year.",3639,3437,50.0,1,202,0
@@ -3072,6 +3149,7 @@ LA,Bossier,Bossier City,municipality,1991-07-13,unknown,property_tax,City of Bos
 LA,Natchitoches,Natchitoches Parish,county,1986-04-05,public_safety,property_tax,Parishwide -- Prop. #2 - 2 Mill Ambulance Tax - PJ,2839,2628,50.0,1,211,0
 IL,Montgomery,Montgomery County,county,2016-11-08,health,property_tax,"Montgomery County public question (tax for a community mental health board, by the county board's minutes)",6265,6053,50.0,1,212,1
 TX,Harrison,Marshall ISD,school_district,2014-05-10,schools,bond,"School Building, proposition 1",3032,3244,50.0,0,212,0
+MI,St. Clair,Port Huron Area School District,school_district,2016-08-02,schools,bond,Port Huron School Board Bond Proposal,5712,5499,50.0,1,213,1
 CA,Mendocino,Mendocino County,county,1996-11-05,general,other_tax,"Shall an additional transient occupancy tax of two percent (2%) be imposed, as set forth in Ordinance No. 3939 on the rent charged by an operator and payable by a …",15151,15365,50.0,0,214,0
 CT,Capitol,South Windsor,municipality,2008-11-04,water_sewer,bond,"Shall the resolution appropriating and authorizing bonds in the amount of $2,750,000 for the planning, acquisition and construction of upgrades to dry pit pump stations …",6393,6607,50.0,0,214,0
 OH,Stark,Massillon,municipality,2017-11-07,parks_culture,property_tax,"18. City of Massillon, Museum",2959,2745,50.0,1,214,0
@@ -3105,6 +3183,7 @@ IL,St. Clair,O'Fallon CCSD 90,school_district,2002-11-05,schools,property_tax,O'
 WI,Jefferson,Lake Mills Area,school_district,2024-11-05,schools,bond,Issue debt: Facility improvements; renovations and construction of lower gymnasium at the High School,3366,3144,50.0,1,222,0
 OH,Wayne,Wooster City,school_district,2020-03-17,schools,property_tax,Tax Levy for Wooster City SD,2996,2774,50.0,1,222,1
 LA,Terrebonne,Terrebonne Parish,county,2006-09-30,unknown,sales_tax,Parishwide -- 1% S&U - Parish Council,6529,6752,50.0,0,223,0
+OR,Jackson,Ashland,municipality,2006-11-07,public_safety,bond,Ashland City Bond for Fire Depart Aerial Ladder Truck,4406,4629,50.0,0,223,1
 IA,Jasper,Jasper,county,2024-11-05,roads,bond,"general obligation bonds, $6,400,000: secondary roads maintenance building (measure A)",10508,7377,60.0,0,223,1
 AR,Crawford,Crawford County,county,2014-05-20,unknown,sales_tax,Bonds and sales and use tax,4199,3976,50.0,1,223,0
 TX,Bowie,Texarkana ISD,school_district,2022-11-08,schools,bond,"School Building, proposition 1",3534,3311,50.0,1,223,0
@@ -3114,6 +3193,7 @@ MI,Macomb,Romeo Community Schools,school_district,2012-11-06,schools,bond,"Schoo
 LA,Avoyelles,Avoyelles Parish School District,school_district,2011-11-19,schools,sales_tax,PW School Board (S&U) -- 1/4% S&U - SB - 10 Yrs.,5096,4872,50.0,1,224,0
 CA,San Bernadino,Morongo Unified School District,school_district,2005-11-08,schools,bond,"To repair/renovate each school of the Morongo Unified School District, improve student safety and relieve overcrowding by: Repairing deteriorating/aging classrooms …",6563,4964,55.0,1,224,0
 CA,Los Angeles,Compton,municipality,2016-06-07,general,sales_tax,"To repair local streets/sidewalks; retain/hire firefighters/paramedics; increase sheriff's staffing to improve response times; expand gang/drug prevention, economic …",6833,6608,50.0,1,225,0
+KS,Riley,Manhattan,municipality,1970-11-03,other,bond,"Special Bond Election for the purpose of paying the city's share of the cost of acquiring land, easements or servitude's and for the improving of the same at the …",4048,4273,50.0,0,225,1
 CA,Sacramento,Sacramento City Unified School District,school_district,1996-11-05,schools,bond,"Shall the Sacramento City Unified School District incur bonded indebtedness of not to exceed Two Hundred Twenty-Five Million Dollars ($225,000,000), the rate of interest …",61478,31077,66.67,0,226,0
 OH,Stark,North Canton,municipality,2024-11-05,unknown,bond,"Issue 9 - City of North Canton, Bond",4710,4937,50.0,0,227,0
 TX,Taylor,Abilene,municipality,2015-05-09,parks_culture,bond,"Parks & Recreation, proposition 8",4448,4221,50.0,1,227,0
@@ -3156,6 +3236,7 @@ CA,Santa Barbara,Santa Barbara Unified School District,school_district,2012-06-0
 OH,Franklin,Reynoldsburg City,school_district,2002-11-05,schools,bond,Reynoldsburg CSD Proposed Bond Issue (Issue 8),5111,4868,50.0,1,243,0
 CA,Tuolumne,Sonora Union High School District,school_district,2012-11-06,schools,bond,"To modernize, construct and renovate outdated classrooms, restrooms and school facilities; repair or replace leaky roofs; increase student access to computers and modern …",9171,7063,55.0,1,243,0
 OH,Lorain,North Ridgeville City,school_district,2023-11-07,schools,bond,16 N. Ridgevlle CSD / Bond / Construction & Renovation of Schools,8069,7825,50.0,1,244,0
+FL,St. Lucie,St. Lucie County School District,school_district,1995-10-03,schools,bond,"Bonds up to $60,000,000 for school buildings",7398,7154,50.0,1,244,1
 CT,Capitol,Farmington,municipality,2008-11-04,parks_culture,bond,"Shall the town of Farmington appropriate $1,000,000 for costs related to a grant to the Farmington Village Green and Library Association for renovation and expansion of …",6699,6454,50.0,1,245,0
 UT,Salt Lake,Murray City School District,school_district,2014-11-04,schools,property_tax,tax levy,4504,4749,50.0,0,245,1
 MI,Oakland,Oxford,township,2014-11-04,parks_culture,property_tax,Library millage proposal charter township of oxford,3367,3612,50.0,0,245,1
@@ -3185,17 +3266,21 @@ MI,Wayne,Van Buren Public Schools,school_district,2008-11-04,schools,bond,"Schoo
 WA,Grant,Moses Lake,municipality,2026-11-03,public_safety,sales_tax,Proposition No. 1 PUBLIC SAFETY SALES AND USE TAX,3428,3172,50.0,1,256,0
 CA,Kings,Kings County,county,2002-03-05,public_safety,sales_tax,Shall the Board of Supervisors enact a one-half of one percent sales and use tax for the purpose of financing the development and construction of a new Kings County Jail …,9163,4967,66.67,0,257,0
 MI,Jackson,Northwest Community Schools,school_district,2005-05-03,schools,bond,"School bond proposal 1, $57,240,000: Erecting, furnishing and equipping a new senior high school including an auditorium; remodeling, refurnishing and re-equipping …",3290,3547,50.0,0,257,0
+KS,Riley,Riley County,county,1992-04-07,roads,bond,"Shall Riley County, Kansas, be authorized to issue general obligation bonds of the County under the authority of K.S.A. 68-580 et seq., as amended, in an amount not to …",3425,3167,50.0,1,258,1
 LA,Ouachita,City of Monroe School District,school_district,1991-11-16,schools,sales_tax,City of Monroe Spec. Sch. -- Proposition B - Sales Tax,8393,8652,50.0,0,259,0
+MI,Barry,Hastings Area School System,school_district,2022-11-08,schools,levy_limit_override,"Hastings Schools Operating Millage Proposal. This proposal will allow the school district to levy the statutory rate of not to exceed 18 mills on all property, except …",4386,4645,50.0,0,259,1
 CA,Riverside,Perris Union High School District,school_district,2004-03-02,schools,bond,"To ensure the health and safety of students, to repair or replace old and inadequate roofs, electrical, heating and air conditioning systems, to improve technology, and …",9214,8008,55.0,0,259,0
 OH,Franklin,Canal Winchester Local,school_district,2008-11-04,schools,property_tax,Issue 74 canal winchester lsd,4105,4365,50.0,0,260,0
 WA,Chelan,Wenatchee School District,school_district,2026-11-03,schools,bond,Proposition No. 1 PROPOSITION NO. 1 BONDS TO REPLACE DETERIORATING WENATCHEE HIGH SCHOOL AND IMPROVE SCHOOL AIR QUALITY DISTRICTWIDE,10745,7597,60.0,0,261,0
 UT,Salt Lake,Salt Lake City,municipality,2007-11-06,public_safety,bond,City proposition 1: public safety bond,21006,21269,50.0,0,263,1
 IA,Johnson,Iowa City,municipality,1992-11-03,unknown,other_tax,hotel and motel tax: raise the hotel and motel tax from 5 to 7 percent,13310,13047,50.0,1,263,1
+MI,St. Clair,Port Huron Area School District,school_district,2024-05-07,schools,property_tax,Port Huron Area School District Building and Site Sinking Fund Tax Proposal,3875,3612,50.0,1,263,1
 WI,Ozaukee,Grafton,school_district,2016-04-05,schools,bond,"Issue debt: Issue bonds not to exceed $1,800,000 for the purpose of paying the costs of improvements and repairs to outdoor physical education, athletic and community …",3502,3765,50.0,0,263,0
 CA,San Diego,La Mesa-Spring Valley School District,school_district,1999-06-08,schools,bond,"To improve classroom health, safety, and instruction in every neighborhood school by: Reinforcing foundations of sinking schools; Repairing deteriorating roofs …",9367,5078,66.67,0,263,0
 IL,Lake,Gurnee SD 56,school_district,2004-11-02,schools,property_tax,Gurnee School District 56: tax rate,3683,3947,50.0,0,264,1
 LA,Bossier,Bossier Parish,county,2006-09-30,unknown,property_tax,Parishwide -- 6 Mill - Police Jury - 10 Yr.,5268,5533,50.0,0,265,0
 TX,Galveston,Galveston County,county,2017-11-07,general,bond,"County Building, proposition 2",5349,5084,50.0,1,265,0
+MI,Oakland,Oakland,township,2004-11-02,roads,property_tax,Oakland Charter Township Non-Motorized Transportation Improvement Proposal,4215,4480,50.0,0,265,1
 CA,Ventura,Pleasant Valley Elementary School District,school_district,1995-11-07,schools,bond,GO Bond (Education: Bonds),8795,4794,66.67,0,265,0
 CA,Calaveras,Calaveras County,county,2022-11-08,public_safety,sales_tax,"To fund local fire districts and the City of Angels Camp Fire Department for staffing, training, equipment, and other costs, shall the measure enacting a one percent …",10261,10527,50.0,0,266,0
 TX,Rockwall,Rockwall ISD,school_district,2021-11-02,schools,bond,"Technology, proposition 2",4958,4692,50.0,1,266,0
@@ -3234,7 +3319,9 @@ WI,Waukesha,Oconomowoc Area,school_district,2001-02-20,schools,bond,Issue debt: 
 WI,Wood,Marshfield Unified,school_district,2004-04-06,schools,bond,"Issue debt: acquire land, demolition costs, construct 2 new elementary schools, construct additions to and remodel/maintenance/improvement projects at Lincoln ES …",3764,4044,50.0,0,280,0
 WA,Spokane,Spokane,municipality,2009-11-03,public_safety,bond,"Proposition No. 1 General Obligation Fire Bonds - $33,000,000 (Fire Department Improvements)",32256,21971,60.0,0,281,0
 CA,Santa Clara,Los Altos School District,school_district,2024-11-05,schools,bond,"To upgrade aging neighborhood schools, enhance science, technology, engineering, and math classrooms/labs, fix leaky roofs/windows, improve school traffic safety, update …",13032,10153,55.0,1,281,0
+MI,Barry,Barry,county,2017-11-07,health,bond,County Proposal. Ballot Proposal for County Bonds to Fund the New Commission on Aging Project,3629,3910,50.0,0,281,1
 TX,Brazos,Bryan ISD,school_district,2020-11-03,schools,bond,"School Building, proposition 1",17018,16736,50.0,1,282,0
+MI,Macomb,Eastpointe,municipality,1996-11-05,roads,property_tax,"Proposal R Street Repair. be increased by one mill, 1997 to 2001",6341,6623,50.0,0,282,1
 OH,Mahoning,Austintown Township,township,2015-11-03,roads,property_tax,Austintown Township roads 1.5 mills,5587,5305,50.0,1,282,0
 UT,Weber,Weber County,county,2007-11-06,roads,sales_tax,Weber sales tax: 1/4 percent for transport,21268,20985,50.0,1,283,1
 WI,Fond Du Lac,Fond du Lac,school_district,1999-03-16,schools,bond,"Issue debt: new h.s; remodel schools; upgrade wiring, technology",5727,5443,50.0,1,284,0
@@ -3251,6 +3338,7 @@ CT,Capitol,Vernon,municipality,2008-11-04,roads,bond,"Shall the Town of Vernon a
 TX,Bexar,Judson ISD,school_district,2006-11-07,schools,bond,"School Building, proposition 4",4095,3805,50.0,1,290,0
 MN,St. Louis,Duluth,school_district,2023-11-07,schools,property_tax,Capital levy: APPROVAL OF SCHOOL DISTRICT’S CAPITAL PROJECT LEVY - The School Board of Independent School District No. 709 (Duluth) has proposed a capital project levy …,14443,14734,50.0,0,291,0
 CA,Santa Clara,Campbell Union High School District,school_district,1999-11-02,schools,bond,"To repair classrooms, modernize schools for computer learning, and acquire and improve school facilities, shall the Campbell Union High School District incur bonded …",13006,6066,66.67,1,292,0
+OH,Morrow,Morrow County,county,2017-11-07,public_safety,property_tax,Morrow County Sheriff (Additional 1 Mill Continuing),4155,4447,50.0,0,292,1
 LA,Caddo,Shreveport,municipality,1996-04-20,unknown,bond,City of Shreveport -- Prop. #6 -- Bond (Sportran) -- City Council,10557,10263,50.0,1,294,0
 CA,Solano,Benicia,municipality,2022-11-08,general,sales_tax,"Shall the City of Benicia enact a measure raising local funds under local control for general government purposes, including: repairing, paving and maintaining …",6300,6594,50.0,0,294,0
 CA,Riverside,Menifee Union Elementary School District,school_district,2008-02-05,schools,bond,Shall Menifee Union Elementary School District relieve overcrowding and improve education throughout the district by constructing two new elementary schools and a middle …,9561,7289,55.0,1,294,0
@@ -3281,6 +3369,9 @@ RI,Providence,Cranston,municipality,2004-11-02,schools,bond,Tech center repair b
 WA,Pierce,Bethel School District,school_district,2018-11-06,schools,bond,"Proposition No. 1 General Obligation Bonds - $443,000,000",23393,16106,60.0,0,307,0
 TX,Williamson,Georgetown,municipality,2023-11-07,general,bond,"City Building, proposition A",7472,7164,50.0,1,308,0
 WA,Skagit,Mount Vernon School District,school_district,2019-11-05,schools,property_tax,Local Proposition No. 1 - Supplemental Educational Programs and Operations Levy Proposition No. 1 - Supplemental Educational Programs and Operations Levy,4801,4492,50.0,1,309,0
+MI,Lapeer,Lapeer,county,2020-11-03,public_safety,other_tax,County 911 Surcharge Proposal,23705,23395,50.0,1,310,1
+MN,St. Louis,Duluth,school_district,2013-11-05,schools,property_tax,"School levy (which kind is not told), question 2",9796,9485,50.0,1,311,1
+MI,Oakland,Oakland,township,2004-11-02,roads,property_tax,Oakland Charter Township Road Improvement Millage Proposal,4191,4502,50.0,0,311,1
 TX,Denton,Denton,municipality,2019-11-05,parks_culture,bond,"Art Project, proposition 4",5008,5320,50.0,0,312,0
 CA,San Luis Obispo,Atascadero Unified School District,school_district,2024-11-05,schools,bond,"With funds that cannot be taken by the State and spent elsewhere, shall Atascadero Unified School District's measure to renovate vocational and career technical …",10990,8426,55.0,1,312,0
 CA,Stanislaus,Sylvan Union Elementary School District,school_district,2006-11-07,schools,bond,"To enhance student learning, shall the Sylvan Union School District repair, renovate, and upgrade aging school facilities, including technology, infrastructure, and …",9402,7124,55.0,1,313,0
@@ -3425,6 +3516,7 @@ CA,Yolo,West Sacramento,municipality,2018-11-06,general,sales_tax,"To fund publi
 WI,Racine,Racine Unified,school_district,2004-04-06,schools,levy_limit_override,"Non-recurring revenue limit increase, 2004-05 to 2005-06: upgrading facilities",10643,11091,50.0,0,448,0
 CA,Sonoma,Petaluma Joint Union High School District,school_district,2004-11-02,schools,property_tax,"To keep school libraries open, restore smaller class sizes grades 7-12, restore and maintain computer and technology programs, maintain music and fine art programs, and …",22119,10386,66.67,1,449,0
 LA,Livingston,Livingston Parish,county,1992-11-03,unknown,property_tax,P/W Police Jury -- Tax,12651,12200,50.0,1,451,0
+OR,Multnomah,Reynolds SD 7,school_district,1995-05-16,schools,bond,Bond of $29.5 million: school buildings,5536,5991,50.0,0,455,1
 TX,Harris,Harris County,county,2013-11-05,public_safety,bond,"Jail, proposition 1",112289,111833,50.0,1,456,0
 MI,Oakland,Orion,township,2026-11-03,parks_culture,bond,Orion Township Public Library Improvement Bond Proposal,10171,9715,50.0,1,456,1
 MO,St. Charles,St. Charles,municipality,2012-11-06,general,bond,"Proposition 1: $8,300,000 general obligation bonds for a public works facility",16839,11832,57.14,1,456,1
@@ -3441,6 +3533,7 @@ MI,Jackson,Jackson,county,2016-08-02,health,property_tax,"Jackson County Medical
 CA,Placer,Roseville Joint Union High School District,school_district,2002-11-05,schools,bond,"To relieve school overcrowding and enhance student safety; to design, acquire property, construct and equip a new high school; to provide new classrooms and related …",21653,18576,55.0,0,473,0
 OH,Franklin,Worthington City,school_district,1997-11-04,schools,bond,Worthington CSD Proposed Bond Issue (Issue 19),8301,7826,50.0,1,475,0
 GA,Floyd,Floyd County,county,2025-11-04,general,sales_tax,Flost,5993,6468,50.0,0,475,0
+OR,Multnomah,Gresham,municipality,2023-05-16,public_safety,property_tax,"5-year local option levy of $1.50 per $1,000: operations (police, fire, homeless and crisis response)",8418,8894,50.0,0,476,1
 CA,Nevada,Nevada Joint Union High School District,school_district,2016-11-08,schools,bond,"To upgrade/improve local high schools, retain/attract quality teachers by repairing classrooms/leaky roofs, updating facilities for career/technical education jobs in …",25783,20229,55.0,1,477,0
 TX,Travis,Austin ISD,school_district,2013-05-11,schools,bond,"Equipment & Technology, proposition 1",19647,19165,50.0,1,482,0
 AZ,Pima,Vail Unified District,school_district,2018-11-06,schools,bond,"Proposition 468: $61,300,000 of school bonds",13200,12717,50.0,1,483,1
@@ -3456,6 +3549,7 @@ NC,Buncombe,Buncombe County,county,2011-11-08,general,sales_tax,Buncombe county 
 WI,Portage,Stevens Point Area Public,school_district,2024-04-02,schools,levy_limit_override,Recurring revenue limit increase: Maintain General Operations,7533,7029,50.0,1,504,0
 MN,Washington,South Washington County,school_district,2017-11-07,schools,levy_limit_override,"Operating levy: Approval of Additional Referendum Revenue Authorization - The Board of Independent School District No. 833 (South Washington County Schools), Minnesota …",6705,6199,50.0,1,506,0
 CA,Stanislaus,Modesto,municipality,2013-11-05,general,sales_tax,"To address crime, gangs, drugs and youth violence, improve the local economy/jobs, and maintain/improve essential City services, including: Police/Fire Protection …",11815,12322,50.0,0,507,0
+IL,Adams,Adams County,county,1992-03-17,other,property_tax,Adams County prop co-op extension (in November 1991: levy tax for cooperative extension service),6598,6091,50.0,1,507,1
 OH,Franklin,Worthington City,school_district,1991-02-05,schools,property_tax,"Worthington CSD Proposed Tax Levy additional 9.7 mills, current expenses, continuing",7178,6670,50.0,1,508,0
 CA,Santa Barbara,Santa Maria Joint Union School District,school_district,2000-11-07,schools,bond,"To construct one new comprehensive high school to relieve classroom overcrowding throughout the Santa Maria Joint Union High School District, upgrade electrical wiring …",24208,11341,66.67,1,509,0
 CA,San Diego,Escondido Union Elementary School District,school_district,2020-03-03,schools,bond,"To repair deteriorating roofs, plumbing/electrical systems, remove asbestos, improve student safety/campus security; acquire, renovate, construct/equip classrooms …",21723,18707,55.0,0,514,0
@@ -3522,6 +3616,7 @@ LA,Caddo,Shreveport,municipality,1991-10-19,unknown,other_tax,City of Shreveport
 OH,Franklin,Upper Arlington City,school_district,2026-11-03,schools,bond,#7 Proposed Bond Issue and Tax Levies Upper Arlington City School District - Upper Arlington City School District - Proposed Tax Levy Current Operating Expenses 4.9 …,10688,11322,50.0,0,634,0
 CA,Alameda,Oakland,municipality,2004-03-02,health,property_tax,"For the purpose of providing: (1) job training and employment opportunities for young adults; (2) counseling and mentoring for at-risk youth; (3) after-school, parent …",51581,26743,66.67,0,635,0
 TX,Collin,Wylie ISD,school_district,2008-11-04,schools,bond,"School Building, proposition 1",7846,8483,50.0,0,637,0
+MI,St. Clair,St. Clair County,county,2012-08-07,roads,property_tax,"Road Improvement Millage. impose an additional .25 of a mill, 2012 to 2015",12009,11371,50.0,1,638,1
 CA,San Diego,Escondido Union Elementary School District,school_district,2014-11-04,schools,bond,"Maintain Quality Education in Escondido Measure. ""To repair/replace outdated classrooms/school buildings with safe, modernized facilities, improve student safety/campus …",18615,14072,55.0,1,638,0
 TX,Montgomery,Conroe ISD,school_district,2023-11-07,schools,bond,"Natatorium, proposition D",20662,21303,50.0,0,641,0
 CA,Riverside,Menifee Union School District,school_district,2024-11-05,schools,bond,"To prevent overcrowding by building three elementary schools and one middle school with technologically advanced designs; improve school safety, security, disability …",29543,23003,55.0,1,643,0
@@ -3584,6 +3679,7 @@ CA,Stanislaus,Modesto City High School District,school_district,2022-11-08,schoo
 ND,Ward,Ward,county,2012-11-06,general,sales_tax,County Measure 2012-01,12793,11889,50.0,1,904,0
 CA,Contra Costa,Richmond,municipality,2008-11-04,general,other_tax,"Shall the Richmond Business License Act be adopted effective January 1, 2009, to define the category of Manufacturer and to establish a license fee equal to one fourth …",15473,14563,50.0,1,910,0
 MI,Jackson,Jackson,county,2024-08-06,public_safety,property_tax,Jackson County Public Safety Millage Question,12188,13103,50.0,0,915,1
+OR,Coos,Coos County,county,2020-11-03,general,other_tax,Tax of 9.5% on short-term lodging in the Charleston area (vote of the whole county),16460,17376,50.0,0,916,1
 LA,Caddo,Shreveport,municipality,1996-04-20,parks_culture,bond,City of Shreveport -- Prop. #2 -- Bond (Parks) -- City Council,12377,11456,50.0,1,921,0
 WI,Washington,West Bend,school_district,2012-11-06,schools,bond,Issue debt: constructing a classroom and cafeteria addition to Green Tree Elementary School; constructing an addition to and remodeling and renovating Silverbrook Middle …,13825,12895,50.0,1,930,0
 LA,Orleans,New Orleans,municipality,2021-12-11,other,property_tax,PW Prop. (Neighborhood Housing) -- 0.91 Mills - CC - 20 Yrs.,27579,28519,50.0,0,940,0
@@ -3729,6 +3825,7 @@ CA,Sacramento,Sacramento County,county,2016-11-08,roads,sales_tax,"To: Fill poth
 SC,Charleston,Charleston County,county,2016-11-08,roads,sales_tax,Question: Question 1 I approve a special sales and use tax in the amount of one-half (1/2) of one percent to be imposed in Charleston County for not more than …,85866,80490,50.0,1,5376,0
 CA,San Joaquin,San Joaquin County,county,2020-11-03,health,other_tax,"Shall the measure supporting early childhood education and youth programs, including literacy, gang reduction, after-school programs, and drug prevention, with emphasis …",177557,96926,66.67,0,5432,0
 SC,Richland,Richland County,county,2012-11-06,roads,bond,"Sales And Use Tax 2: I approve the issuance of not exceeding $450,000,000 of general obligation bonds of Richland County, payable from the special sales and use tax …",77420,71795,50.0,1,5625,0
+OR,Multnomah,Portland,municipality,2010-11-02,public_safety,bond,Bond of $72.4 million: public safety,107453,101813,50.0,1,5640,1
 NM,Bernalillo,Bernalillo County,county,2012-11-06,public_safety,bond,Public safety building bond question,118923,113185,50.0,1,5738,1
 SC,Greenville,Greenville County,county,2026-11-03,roads,sales_tax,Sales and Use Tax Referendum - Question 1: I approve a special sales and use tax in the amount of one percent to be imposed in Greenville County for not more than eight …,102059,108383,50.0,0,6324,0
 CA,Los Angeles,Los Angeles,municipality,2011-03-08,general,other_tax,"In order to fund general municipal services, including but not limited to such matters as police protection and crime suppression services, fire prevention and …",99500,105928,50.0,0,6428,0
