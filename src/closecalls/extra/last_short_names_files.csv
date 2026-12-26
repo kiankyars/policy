@@ -1,0 +1,55 @@
+county,date,file,url,count
+Christian,2007-04-03,mo_more_counties/christian/April_2007_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/April-3-2007-Official-Returns-by-Precinct.pdf,official
+Christian,2007-08-07,mo_more_counties/christian/August_2007_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/August-7-2007-Election-Returns-By-Precinct.pdf,official
+Christian,2008-04-08,mo_more_counties/christian/April_2008_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/April-8-2008-Election-Summary-Report.pdf,official
+Christian,2008-11-04,mo_more_counties/christian/November_2008_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/2008-Nov.-Cumlative-Election-Returns-Totals.pdf,official
+Christian,2009-04-07,mo_more_counties/christian/April_2009_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/April-7-2009-Official-Election-Summary-Rerport.pdf,official
+Christian,2009-11-03,mo_more_counties/christian/November_2003_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/November-3-2009-Election-Official-Returns.pdf,official
+Christian,2010-04-06,last_short_names/christian/April_2010_Statement_of_Votes_Cast.pdf,https://www.christiancountymo.gov/wp-content/uploads/April-6-2010-Official-Returns-Statement-of-Voters-Cast.pdf,official
+Christian,2011-04-05,mo_more_counties/christian/April_2011_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/April-5-2011-Election-Cumlative-Report.pdf,official
+Christian,2013-04-02,mo_more_counties/christian/April_2013_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/2013-April-Elections-Returns.pdf,official
+Christian,2014-04-08,mo_more_counties/christian/April_2014_Statement_of_Votes_Cast.pdf,https://www.christiancountymo.gov/wp-content/uploads/OFFICIALSOVC_Apr_8_2014.pdf,official
+Christian,2017-04-04,mo_more_counties/christian/April_2017_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/125_PALL_Election_Summary.pdf,official
+Christian,2017-08-08,mo_more_counties/christian/August_2017_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/Aug-8-2017-Total-Election-Results.pdf,official
+Christian,2018-04-03,mo_more_counties/christian/April_2018_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/OFFICIAL127_PALL_Election_Summary.pdf,official
+Christian,2019-04-02,mo_more_counties/christian/April_2019_Election_Summary_Report.pdf,https://christiancountymo.gov/wp-content/uploads/April-2019-Cumulative-Election-Summary.pdf,official
+Christian,2020-06-02,mo_more_counties/christian/June_2020_Election_Summary_Report.pdf,https://christiancountymo.gov/wp-content/uploads/OFFICIAL_JUNE2020_Election_Summary.pdf,official
+Christian,2021-04-06,mo_more_counties/christian/April_2021_Election_Summary_Report.pdf,https://wordpress.christiancountymo.gov/wp-content/uploads/130_PALL_OFFICIAL_Election_Summary.pdf,official
+Christian,2022-04-05,mo_more_counties/christian/April_2022_Election_Summary_Report.pdf,https://wordpress.christiancountymo.gov/wp-content/uploads/OFFICIAL131_PALL_Election_Summary.pdf,official
+Christian,2022-11-08,mo_more_counties/christian/November_2022_Election_Summary_Report.pdf,https://wordpress.christiancountymo.gov/wp-content/uploads/OFFICIAL153_PALL_Election_Summary.pdf,official
+Christian,2023-04-04,mo_more_counties/christian/April_2023_Election_Summary_Report.pdf,https://wordpress.christiancountymo.gov/wp-content/uploads/207_PALL_Election_SummaryOFFICIAL.pdf,official
+Christian,2024-04-02,mo_more_counties/christian/April_2024_Election_Summary_Report.pdf,https://wordpress.christiancountymo.gov/wp-content/uploads/OFFICIAL42024208_All-Election-Sum.pdf,official
+Christian,2025-11-04,mo_more_counties/christian/November_2025_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/OFFICIALElection_Summary.pdf,official
+Christian,2026-04-07,mo_more_counties/christian/April_2026_Election_Summary_Report.pdf,https://www.christiancountymo.gov/wp-content/uploads/OFFICIAL214_PALL_Election_Summary.pdf,official
+Cole,2010-11-02,mo_more_counties/cole/11-02-10_CUM.pdf,https://www.colecounty.org/DocumentCenter/View/1074/11-02-10_CUM,unofficial
+Cole,2011-02-08,mo_more_counties/cole/02-08-2011_CUM.pdf,https://www.colecounty.org/DocumentCenter/View/1068/02-08-2011_CUM,unofficial
+Cole,2011-08-02,mo_more_counties/cole/08-02-11_CUM.pdf,https://www.colecounty.org/DocumentCenter/View/1066/08-02-11_CUM,unofficial
+Cole,2012-02-07,mo_more_counties/cole/02-07-12_CUM.pdf,https://www.colecounty.org/DocumentCenter/View/1062/02-07-12_CUM,unofficial
+Cole,2012-08-07,mo_more_counties/cole/08-07-12_CUM.pdf,https://www.colecounty.org/DocumentCenter/View/1710/08-07-12_CUM,official
+Cole,2016-08-02,mo_more_counties/cole/8-2-16_Cumulative.pdf,https://www.colecounty.org/DocumentCenter/View/1880/8-2-16_Cumulative,official
+Cole,2021-04-06,mo_more_counties/cole/4-6-2021_Cumulative.pdf,https://www.colecounty.org/DocumentCenter/View/6725/4-6-2021-Cumulative,official
+Cole,2021-11-02,mo_more_counties/cole/11-2-2021_Cumulative.pdf,https://www.colecounty.org/DocumentCenter/View/7275/11-2-2021-Cumulative,official
+Cole,2022-04-05,mo_more_counties/cole/April_5_2022_Cumulative.pdf,https://www.colecounty.org/DocumentCenter/View/7879/April-5-2022-Cumulative,official
+Cole,2023-04-04,mo_more_counties/cole/April_4_2023_Cumulative.pdf,https://www.colecounty.org/DocumentCenter/View/8832/April-4-2023-Cumulative,official
+Cole,2023-08-08,mo_more_counties/cole/August_8_2023_Cumulative.pdf,https://www.colecounty.org/DocumentCenter/View/9009/August-8-2023-Cumulative,official
+Cole,2024-04-02,mo_more_counties/cole/April_2_2024_Cumulative.pdf,https://www.colecounty.org/DocumentCenter/View/9441/April-2-2024-Cumulative,official
+Cole,2025-11-04,mo_more_counties/cole/November_4_2025_Cumulative.pdf,https://www.colecounty.org/DocumentCenter/View/10270/November-4-2025-Cumulative,official
+Cole,2026-04-07,mo_more_counties/cole/April_7_2026_Cumulative_and_Write-In_Report.pdf,https://www.colecounty.org/DocumentCenter/View/14172/April-7-2026-Cumulative-and-Write-In-Report,official
+Cole,2026-08-04,mo_more_counties/cole/August_4_2026_Cumulative.pdf,https://www.colecounty.org/DocumentCenter/View/14385/August-4-2026-Cumulative,official
+Cole,2026-11-03,mo_more_counties/cole/November_3_2026_Cumulative.pdf,https://www.colecounty.org/DocumentCenter/View/14459/November-3-2026-Cumulative,official
+St. Francois,2000-11-07,mo_more_counties/stfrancois/General_Election_-_November_7_2000.pdf,https://www.sfcgov.org/media/enob3w4c/general-election-november-7-2000.pdf,official
+St. Francois,2002-08-06,mo_more_counties/stfrancois/Primary_Election_-_August_06_2002.pdf,https://www.sfcgov.org/media/mhlgljpm/primary-election-august-06-2002.pdf,official
+St. Francois,2004-08-03,mo_more_counties/stfrancois/Primary_Election_-_August_4_2004.pdf,https://www.sfcgov.org/media/x3ypgacx/primary-election-august-4-2004.pdf,official
+St. Francois,2006-11-07,mo_more_counties/stfrancois/General_Election_-_November_7_2006.pdf,https://www.sfcgov.org/media/dwbd5kt0/general-election-november-7-2006.pdf,official
+St. Francois,2009-04-07,mo_more_counties/stfrancois/Municipal_Election_-_April_7_2009.pdf,https://www.sfcgov.org/media/kjzp2moh/municipal-election-april-7-2009.pdf,official
+St. Francois,2009-08-04,mo_more_counties/stfrancois/Special_Election_-_August_4_2009.pdf,https://www.sfcgov.org/media/xneajkee/special-election-august-4-2009.pdf,official
+St. Francois,2014-08-05,mo_more_counties/stfrancois/Primary_Election_-_August_5_2014.pdf,https://www.sfcgov.org/media/ayrd2caj/primary-election-august-5-2014.pdf,official
+St. Francois,2014-11-04,mo_more_counties/stfrancois/General_Election_-_November_4_2014.pdf,https://www.sfcgov.org/media/grod4sen/general-election-november-4-2014.pdf,official
+St. Francois,2019-04-02,mo_more_counties/stfrancois/Municipal_Election_-_April_2_2019.pdf,https://www.sfcgov.org/media/vanmwnua/municipal-election-april-2-2019.pdf,official
+St. Francois,2021-11-02,mo_more_counties/stfrancois/November_2nd_2021_Official_Results.pdf,https://www.sfcgov.org/media/issa10pn/november-2nd-2021-official-results.pdf,official
+St. Francois,2022-04-05,mo_more_counties/stfrancois/April_5_2022_Official_Results.pdf,https://www.sfcgov.org/media/xinanujy/statement-of-votes-cast-april-5-2022.pdf,official
+St. Francois,2023-04-04,mo_more_counties/stfrancois/April_4_2023_-_Offical_Election_Results.pdf,https://www.sfcgov.org/media/eg5gohye/april-4-2023-offical-election-results.pdf,official
+Douglas,2022-03-01,last_short_names/ks/9.html,https://www.livevoterturnout.com/douglasks/LiveResults/en/Index_9.html,official
+Douglas,2022-11-08,last_short_names/ks/11.html,https://www.livevoterturnout.com/ENR/douglasksenr/11/en/Index_11.html,official
+Douglas,2023-05-16,last_short_names/ks/12.html,https://www.livevoterturnout.com/ENR/douglasksenr/12/en/Index_12.html,official
+Douglas,2024-11-05,last_short_names/ks/18.html,https://www.livevoterturnout.com/ENR/douglasksenr/18/en/Index_18.html,official

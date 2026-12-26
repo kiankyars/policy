@@ -1,0 +1,63 @@
+date,county,government,question,yes,no,amount,file
+2020-04-07,55035,Eleva-Strum,question,119,101,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2020-04-07,55035,Elk Mound Area,question,31,11,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2020-04-07,55035,Osseo-Fairchild,question 1,193,158,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2020-04-07,55035,Osseo-Fairchild,question 2,212,137,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2022-11-08,55035,Augusta,question 1,1000,520,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2022-11-08,55035,Augusta,question 2,938,573,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2022-11-08,55035,Eau Claire Area,question,24083,13298,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2022-11-08,55083,Gillett,question,908,760,,last_wisconsin/oconto/2022-11.pdf
+2022-11-08,55083,Oconto Falls,question,3168,2231,,last_wisconsin/oconto/2022-11.pdf
+2022-11-08,55083,Pulaski Community,question 1,1790,1728,,last_wisconsin/oconto/2022-11.pdf
+2022-11-08,55083,Pulaski Community,question 2,1951,1559,,last_wisconsin/oconto/2022-11.pdf
+2022-11-08,55109,Somerset,question 1,2041,2166,25500000,last_wisconsin/stcroix/2022-11_summary.pdf
+2022-11-08,55109,Somerset,question 2,2051,2126,11000000,last_wisconsin/stcroix/2022-11_summary.pdf
+2023-04-04,55035,Altoona,question,1531,1614,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2023-04-04,55035,Cadott Community,question,8,2,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2023-04-04,55035,Eleva-Strum,question,122,144,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2023-04-04,55109,Hudson,question 1,5227,5958,,last_wisconsin/stcroix/2023-04_summary.pdf
+2023-04-04,55109,Hudson,question 2,5902,5174,,last_wisconsin/stcroix/2023-04_summary.pdf
+2023-04-04,55109,Somerset,question,1603,1322,22900000,last_wisconsin/stcroix/2023-04_summary.pdf
+2023-04-04,55109,Spring Valley,question 1,146,256,,last_wisconsin/stcroix/2023-04_summary.pdf
+2023-04-04,55109,Spring Valley,question 2,126,261,7100000,last_wisconsin/stcroix/2023-04_summary.pdf
+2024-02-20,55093,River Falls,question 1,1598,1196,1000000,last_wisconsin/pierce/2024-02_river_falls.xlsx
+2024-02-20,55109,River Falls,question 1,988,744,1000000,last_wisconsin/stcroix/2024-02_summary.pdf
+2024-02-20,55093,River Falls,question 2,1411,1377,28000000,last_wisconsin/pierce/2024-02_river_falls.xlsx
+2024-02-20,55109,River Falls,question 2,878,853,28000000,last_wisconsin/stcroix/2024-02_summary.pdf
+2024-04-02,55109,Boyceville Community,question,0,3,,last_wisconsin/stcroix/2024-04_summary.pdf
+2024-04-02,55035,Cadott Community,question,6,6,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2024-04-02,55035,Chippewa Falls Area Unified,question,15,5,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2024-04-02,55093,Ellsworth Community,question,1463,1341,,last_wisconsin/pierce/2024-04.xlsx
+2024-04-02,55057,Mauston,question,785,1265,,last_wisconsin/juneau/2024-04_school.pdf
+2024-04-02,55109,New Richmond,question,2562,1851,,last_wisconsin/stcroix/2024-04_summary.pdf
+2024-04-02,55125,North Lakeland,question 1,804,366,,last_wisconsin/vilas/2024-04_school.pdf
+2024-04-02,55125,North Lakeland,question 2,835,329,,last_wisconsin/vilas/2024-04_school.pdf
+2024-04-02,55109,Osceola,question,43,57,,last_wisconsin/stcroix/2024-04_summary.pdf
+2024-04-02,55035,Osseo-Fairchild,question,161,142,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2024-04-02,55093,Prescott,question,986,998,,last_wisconsin/pierce/2024-04.xlsx
+2024-04-02,55035,Stanley-Boyd Area,question,11,47,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2024-11-05,55083,Crivitz,question,9,4,,last_wisconsin/oconto/2024-11.xlsx
+2024-11-05,55035,Eau Claire Area,question,30765,17124,,last_wisconsin/eauclaire/2020-2024_all.pdf
+2024-11-05,55109,Hudson,question,9682,10810,5000000,last_wisconsin/stcroix/2024-11_summary.pdf
+2024-11-05,55093,Plum City,question,563,484,,last_wisconsin/pierce/2024-11.xlsx
+2024-11-05,55093,Prescott,question,2643,2521,,last_wisconsin/pierce/2024-11.xlsx
+2025-04-01,55109,Hudson,question,7412,7405,5000000,last_wisconsin/stcroix/2025-04_summary.pdf
+2025-04-01,55093,Spring Valley,question 1,799,685,9800000,last_wisconsin/pierce/2025-04.xlsx
+2025-04-01,55109,Spring Valley,question 1,200,286,9800000,last_wisconsin/stcroix/2025-04_summary.pdf
+2025-04-01,55093,Spring Valley,question 2,808,680,3350000,last_wisconsin/pierce/2025-04.xlsx
+2025-04-01,55109,Spring Valley,question 2,205,284,3350000,last_wisconsin/stcroix/2025-04_summary.pdf
+2026-04-07,55035,Altoona,question,1655,1131,,last_wisconsin/eauclaire/2026-04_summary.pdf
+2026-04-07,55035,Augusta,question,550,693,,last_wisconsin/eauclaire/2026-04_summary.pdf
+2026-04-07,55035,Eleva-Strum,question,129,88,,last_wisconsin/eauclaire/2026-04_summary.pdf
+2026-04-07,55093,Ellsworth Community,question,1344,2041,,last_wisconsin/pierce/2026-04.xlsx
+2026-04-07,55035,Fall Creek,question,810,524,,last_wisconsin/eauclaire/2026-04_summary.pdf
+2026-11-03,55089,Fox Point J2,question,33,32,,last_wisconsin/ozaukee/2026-11_summary.pdf
+2026-11-03,55083,Gillett,question,683,931,,last_wisconsin/oconto/2026-11.pdf
+2026-11-03,55109,Glenwood City,question,619,762,,last_wisconsin/stcroix/2026-11_summary.pdf
+2026-11-03,55057,Hillsboro,question,6,6,,last_wisconsin/juneau/2026-11_school.pdf
+2026-11-03,55083,Oconto Unified,question,1543,1628,,last_wisconsin/oconto/2026-11.pdf
+2026-11-03,55083,Pulaski Community,question,1587,1965,,last_wisconsin/oconto/2026-11.pdf
+2026-11-03,55057,Reedsburg,question,23,15,,last_wisconsin/juneau/2026-11_school.pdf
+2026-11-03,55109,Somerset,question,1862,2613,,last_wisconsin/stcroix/2026-11_summary.pdf
+2026-11-03,55057,Wisconsin Dells,question,176,264,,last_wisconsin/juneau/2026-11_school.pdf
+2026-11-03,55057,Wonewoc-Union Center,question,403,363,,last_wisconsin/juneau/2026-11_school.pdf

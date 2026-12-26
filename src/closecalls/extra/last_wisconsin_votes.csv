@@ -1,0 +1,317 @@
+key,date,county,file,government,gov_type,kind,question,yes,no,amount,renewal,words,purpose,unofficial,read,note,left_out
+2000-11-07 Green 242,2000-11-07,Green,last_wisconsin/green/2000-11-07.pdf,Green,county,,support a law to reform the state's finance system,11353,970,,,report,,,eye,,advisory
+2005-04-05 Green 243,2005-04-05,Green,last_wisconsin/green/2005-04-05.pdf,Green,county,,County Referendum 1,4933,699,,,report,,,eye,,no words found
+2005-04-05 Green 244,2005-04-05,Green,last_wisconsin/green/2005-04-05.pdf,Green,county,,County Referendum 2,4859,765,,,report,,,eye,,no words found
+2008-04-01 Dekorra 263,2008-04-01,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_cNW7W7dTJno_3d_tabid_1126_portalid_2_mid_2205,Dekorra,township,clerk,town clerk,215,462,,,report,,,,,
+2008-04-01 Dekorra 264,2008-04-01,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_cNW7W7dTJno_3d_tabid_1126_portalid_2_mid_2205,Dekorra,township,clerk,town treasurer,213,467,,,report,,,,,
+2008-04-01 Dekorra 304,2008-04-01,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_cNW7W7dTJno_3d_tabid_1126_portalid_2_mid_2205,Dekorra,township,primary,,442,215,,,report,,,,,
+2008-04-01 Pardeeville 306,2008-04-01,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_cNW7W7dTJno_3d_tabid_1126_portalid_2_mid_2205,Pardeeville,municipality,,lowering of Park Lake,70,103,,,report,,,,,not known if the vote was binding
+2008-04-01 Wyocena 305,2008-04-01,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_cNW7W7dTJno_3d_tabid_1126_portalid_2_mid_2205,Wyocena,township,,lowering of Park Lake,24,54,,,report,,,,,not known if the vote was binding
+2010-11-02 Green 245,2010-11-02,Green,last_wisconsin/green/2010-11-02.pdf,Green,county,,County Referendum,7392,3404,,,report,,,eye,,no words found
+2010-11-02 Waukesha 169,2010-11-02,Waukesha,last_wisconsin/waukesha/2010-11.xls,Waukesha,county,,county referendum,113826,37735,,,report,,,,,no words found
+2012-04-03 Whitewater 307,2012-04-03,Walworth,wi_counties/walworth/DocumentCenter_View_243_04_03_2012_Summary_PDF,Whitewater,township,clerk,town clerk/treasurer,280,265,,,report,,yes,eye,the report prints only Clerk/Treas,
+2012-04-03 Whitewater 308,2012-04-03,Walworth,wi_counties/walworth/DocumentCenter_View_243_04_03_2012_Summary_PDF,Whitewater,township,alcohol,Class B licenses,339,237,,,report,,yes,eye,,
+2012-11-06 Lake Hallie 36,2012-11-06,Chippewa,wi_counties/last/chip_2012-11.pdf,Lake Hallie,municipality,,question 1,1687,1437,,,report,,,,,no words found
+2012-11-06 Lake Hallie 37,2012-11-06,Chippewa,wi_counties/last/chip_2012-11.pdf,Lake Hallie,municipality,,"question 2, first alternative",1256,1126,,,report,,,,,no words found
+2012-11-06 Lake Hallie 38,2012-11-06,Chippewa,wi_counties/last/chip_2012-11.pdf,Lake Hallie,municipality,,"question 2, second alternative",1183,891,,,report,,,,,no words found
+2012-11-06 Newport 267,2012-11-06,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_2ON6Z7b9y3c_3d_tabid_2357_portalid_2_mid_5475,Newport,township,,referendum,172,215,,,report,,yes,,,no words found
+2012-11-06 Portage 268,2012-11-06,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_2ON6Z7b9y3c_3d_tabid_2357_portalid_2_mid_5475,Portage,municipality,,referendum,1918,1806,,,report,,yes,,,no words found
+2012-11-06 Poynette 265,2012-11-06,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_2ON6Z7b9y3c_3d_tabid_2357_portalid_2_mid_5475,Poynette,municipality,,referendum,869,357,,,report,,yes,,,no words found
+2012-11-06 Wyocena 266,2012-11-06,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_2ON6Z7b9y3c_3d_tabid_2357_portalid_2_mid_5475,Wyocena,municipality,,referendum,93,262,,,report,,yes,,,no words found
+2012-11-06 Arpin 174,2012-11-06,Wood,last_wisconsin/wood/2G2WIWOO.html,Arpin,township,,83 percent of a new fire station with the village,137,280,,,report,,,,,not known if the vote was binding
+2012-11-06 Arpin 175,2012-11-06,Wood,last_wisconsin/wood/2G2WIWOO.html,Arpin,municipality,,17 percent of a new fire station with the town,64,69,,,report,,,,,not known if the vote was binding
+2012-11-06 Grand Rapids 173,2012-11-06,Wood,last_wisconsin/wood/2G2WIWOO.html,Grand Rapids,township,levy,"increase of 31.5 percent, each year",1097,3242,369723,new,report,,,,"the page prints the new levy as $1,542.185; read as $1,542,185, less $1,172,462",
+2013-04-02 Chippewa 39,2013-04-02,Chippewa,wi_counties/last/chip_2013-04.pdf,Chippewa,county,,county referendum,4911,2274,,,report,,,,,no words found
+2013-04-02 Caledonia 269,2013-04-02,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_cyi41YB_kBo_3d_tabid_2388_portalid_2_mid_5737,Caledonia,township,,referendum,193,128,,,report,,yes,,,no words found
+2013-04-02 Bloomfield 309,2013-04-02,Walworth,wi_counties/walworth/DocumentCenter_View_239_04_02_2013_Summary_PDF,Bloomfield,township,,referendum,40,60,,,report,,yes,eye,,no words found
+2013-04-02 Whitewater 310,2013-04-02,Walworth,wi_counties/walworth/DocumentCenter_View_239_04_02_2013_Summary_PDF,Whitewater,municipality,,referendum,909,177,,,report,,yes,eye,a part of the city lies in Jefferson County,no words found
+2014-04-01 Fountain Prairie 311,2014-04-01,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_u8PkZdtYcho_3d_tabid_2555_portalid_2_mid_6244,Fountain Prairie,township,,referendum,39,8,,,report,,yes,,,no words found
+2014-04-01 Bloomfield 70,2014-04-01,Walworth,wi_counties/walworth/DocumentCenter_View_237_04_01_2014_Summary_PDF,Bloomfield,township,,referendum,58,45,,,report,,yes,,,no words found
+2014-04-01 Delavan 72,2014-04-01,Walworth,wi_counties/walworth/DocumentCenter_View_237_04_01_2014_Summary_PDF,Delavan,municipality,,referendum,1045,337,,,report,,yes,,,no words found
+2014-04-01 Elkhorn 73,2014-04-01,Walworth,wi_counties/walworth/DocumentCenter_View_237_04_01_2014_Summary_PDF,Elkhorn,municipality,,referendum,664,294,,,report,,yes,,,no words found
+2014-04-01 Spring Prairie 71,2014-04-01,Walworth,wi_counties/walworth/DocumentCenter_View_237_04_01_2014_Summary_PDF,Spring Prairie,township,,referendum,226,241,,,report,,yes,,,no words found
+2014-11-04 Brussels 277,2014-11-04,Door,wi_counties/door/DocumentCenter_View_1103,Brussels,township,,referendum,329,218,,,report,,yes,scan,,no words found
+2014-11-04 Gardner 278,2014-11-04,Door,wi_counties/door/DocumentCenter_View_1103,Gardner,township,,referendum,295,350,,,report,,yes,scan,,no words found
+2014-11-04 Union 279,2014-11-04,Door,wi_counties/door/DocumentCenter_View_1103,Union,township,,referendum,230,332,,,report,,yes,scan,,no words found
+2014-11-04 Lake Geneva 312,2014-11-04,Walworth,wi_counties/walworth/DocumentCenter_View_265_11_04_2014_Summary_PDF,Lake Geneva,municipality,,referendum,1095,1407,,,report,,yes,,,no words found
+2014-11-04 Wood 176,2014-11-04,Wood,last_wisconsin/wood/4G2WIWOO.html,Wood,county,,federal money for BadgerCare,21192,8882,,,report,,yes,,,advisory
+2014-11-04 Wood 177,2014-11-04,Wood,last_wisconsin/wood/4G2WIWOO.html,Wood,county,,minimum wage,17057,13357,,,report,,yes,,,advisory
+2016-04-05 Cedar Lake 211,2016-04-05,Barron,last_wisconsin/barron/Election_2016_04Municipal.pdf,Cedar Lake,township,,all-terrain vehicles on town roads,375,188,,,report,,yes,,,not known if the vote was binding
+2016-04-05 Brussels 299,2016-04-05,Door,wi_counties/door/DocumentCenter_View_1096,Brussels,township,,advisory referendum,320,153,,,report,,yes,scan,,advisory
+2016-04-05 Ephraim 302,2016-04-05,Door,wi_counties/door/DocumentCenter_View_1096,Ephraim,municipality,alcohol,Class B licenses,127,98,,,report,,yes,eye,,
+2016-04-05 Ephraim 303,2016-04-05,Door,wi_counties/door/DocumentCenter_View_1096,Ephraim,municipality,alcohol,Class C licenses,152,73,,,report,,yes,eye,,
+2016-04-05 Gardner 300,2016-04-05,Door,wi_counties/door/DocumentCenter_View_1096,Gardner,township,,advisory referendum,288,258,,,report,,yes,scan,,advisory
+2016-04-05 Union 301,2016-04-05,Door,wi_counties/door/DocumentCenter_View_1096,Union,township,,advisory referendum,284,257,,,report,,yes,scan,,advisory
+2016-04-05 Linn 74,2016-04-05,Walworth,wi_counties/walworth/DocumentCenter_View_248_04_05_2016_Summary_PDF,Linn,township,,referendum,411,408,,,report,,yes,,,no words found
+2016-04-05 Troy 75,2016-04-05,Walworth,wi_counties/walworth/DocumentCenter_View_248_04_05_2016_Summary_PDF,Troy,township,,referendum,538,500,,,report,,yes,,,no words found
+2016-04-05 Hiles 178,2016-04-05,Wood,last_wisconsin/wood/6PPWIWOO.html,Hiles,township,clerk,town clerk,24,28,,,report,,yes,,,
+2016-08-09 Marshfield 179,2016-08-09,Wood,last_wisconsin/wood/6PWIWOOD.html,Marshfield,municipality,,Municipal Tax Rate,821,1485,,,report,,yes,,a small part of the city lies in Marathon County; the page has no words,only a part of the voters
+2016-11-08 Dovre 213,2016-11-08,Barron,last_wisconsin/barron/election_november2016_municipal.xlsx,Dovre,township,clerk,town clerk/treasurer,192,184,,,report,,yes,,,
+2016-11-08 Doyle 212,2016-11-08,Barron,last_wisconsin/barron/election_november2016_municipal.xlsx,Doyle,township,clerk,town clerk/treasurer,161,125,,,report,,yes,,,
+2016-11-08 Lake Hallie 40,2016-11-08,Chippewa,wi_counties/last/chip_2016-11.pdf,Lake Hallie,municipality,,referendum,1679,1609,,,report,,yes,,,no words found
+2016-11-08 West Point 270,2016-11-08,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_rZJv9oG8N3M_3d_tabid_2911_portalid_2_mid_7516,West Point,township,,referendum,860,313,,,report,,yes,,,no words found
+2016-11-08 St. Francis 45,2016-11-08,Milwaukee,wi_counties/last/mke_2016-11_summary.txt,St. Francis,municipality,,referendum,1986,2403,,,report,,yes,,,no words found
+2016-11-08 Portage 0,2016-11-08,Portage,wi_counties/portage/DocumentCenter_View_373_Election_Results_Summary_November_8_2016_PDF,Portage,county,,Government Center,13593,21769,,,report,,,,,no words found
+2016-11-08 Port Edwards 180,2016-11-08,Wood,last_wisconsin/wood/16GWIWOO.html,Port Edwards,township,,all-terrain vehicles on town roads chosen by the town board,459,202,,,report,,yes,,,not known if the vote was binding
+2017-04-04 Egg Harbor 280,2017-04-04,Door,wi_counties/door/DocumentCenter_View_1090,Egg Harbor,municipality,,referendum,96,41,,,report,,yes,scan,,no words found
+2017-04-04 Milwaukee 46,2017-04-04,Milwaukee,last_wisconsin/milwaukee/2017-04_wheel_tax_canvass.pdf,Milwaukee,county,,wheel tax,26015,67610,,,report,,,eye,341.35 lets the county board decide on this tax; no law asks for a vote,advisory
+2018-02-20 Cedar Lake 214,2018-02-20,Barron,last_wisconsin/barron/Election_february2018_municipal.xlsx,Cedar Lake,township,,Law Enforcement Coverage Referendum,143,169,,,report,,yes,,,not clear what it does
+2018-02-20 Sister Bay 171,2018-02-20,Door,wi_counties/door/DocumentCenter_View_977,Sister Bay,municipality,,referendum,168,33,,,report,,yes,eye,,no words found
+2018-04-03 Sturgeon Bay 172,2018-04-03,Door,wi_counties/door/DocumentCenter_View_978,Sturgeon Bay,municipality,,referendum,1461,628,,,report,,yes,eye,,no words found
+2018-04-03 Green 246,2018-04-03,Green,last_wisconsin/green/2018-04-03.pdf,Green,county,,County of Green Referendum,5550,1601,,,report,,,eye,,no words found
+2018-04-03 Cary 181,2018-04-03,Wood,last_wisconsin/wood/18GWIWOO.html,Cary,township,,town contract for the pick-up of garbage,104,24,,,report,,yes,,,not known if the vote was binding
+2018-04-03 Marshfield 182,2018-04-03,Wood,last_wisconsin/wood/18GWIWOO.html,Marshfield,municipality,,amendment on money in politics,2416,567,,,report,,yes,,,advisory
+2018-11-06 Barron 259,2018-11-06,Barron,last_wisconsin/barron/Election_nov2018_county.xlsx,Barron,county,,Dark Store Loophole Referendum,11853,5760,,,report,,yes,,,no words found
+2018-11-06 Bear Lake 215,2018-11-06,Barron,last_wisconsin/barron/Election_nov2018_municipal.xlsx,Bear Lake,township,,referendum,169,137,,,report,,yes,,,no words found
+2018-11-06 Lakeland 218,2018-11-06,Barron,last_wisconsin/barron/Election_nov2018_municipal.xlsx,Lakeland,township,,referendum,251,219,,,report,,yes,,,no words found
+2018-11-06 Maple Plain 220,2018-11-06,Barron,last_wisconsin/barron/Election_nov2018_municipal.xlsx,Maple Plain,township,clerk,town clerk,262,141,,,report,,yes,,,
+2018-11-06 Prairie Lake 216,2018-11-06,Barron,last_wisconsin/barron/Election_nov2018_municipal.xlsx,Prairie Lake,township,,question 1,426,293,,,report,,yes,,,no words found
+2018-11-06 Prairie Lake 217,2018-11-06,Barron,last_wisconsin/barron/Election_nov2018_municipal.xlsx,Prairie Lake,township,,question 2,422,296,,,report,,yes,,,no words found
+2018-11-06 Sumner 219,2018-11-06,Barron,last_wisconsin/barron/Election_nov2018_municipal.xlsx,Sumner,township,,referendum,190,122,,,report,,yes,,,no words found
+2018-11-06 Auburn 41,2018-11-06,Chippewa,last_wisconsin/chippewa/2018-11.pdf,Auburn,township,,referendum,180,115,,,report,,yes,,,no words found
+2018-11-06 Green 247,2018-11-06,Green,last_wisconsin/green/2018-11-06.pdf,Green,county,levy,Levy Increase Referendum,9738,6788,,renewal,report,,,eye,"an older increase of about $790,000 a year ran to 2019, says the tax office",
+2018-11-06 Cudahy 47,2018-11-06,Milwaukee,wi_counties/last/mke_2018-11_summary_official.xlsx,Cudahy,municipality,ordinance,charter ordinance,4679,2308,,,report,,,,,
+2018-11-06 Franklin 49,2018-11-06,Milwaukee,wi_counties/last/mke_2018-11_summary_official.xlsx,Franklin,municipality,,referendum,7512,9815,,,report,,,,,no words found
+2018-11-06 Glendale 51,2018-11-06,Milwaukee,wi_counties/last/mke_2018-11_summary_official.xlsx,Glendale,municipality,,dark stores,6064,837,,,report,,,,,advisory
+2018-11-06 Greenfield 48,2018-11-06,Milwaukee,wi_counties/last/mke_2018-11_summary_official.xlsx,Greenfield,municipality,,referendum,9776,7243,,,report,,,,,no words found
+2018-11-06 St. Francis 50,2018-11-06,Milwaukee,wi_counties/last/mke_2018-11_summary_official.xlsx,St. Francis,municipality,,street improvement costs,2281,2388,,,report,,,,,advisory
+2018-11-06 West Milwaukee 52,2018-11-06,Milwaukee,wi_counties/last/mke_2018-11_summary_official.xlsx,West Milwaukee,municipality,,dark stores,1016,171,,,report,,,,,advisory
+2018-11-06 Portage 1,2018-11-06,Portage,wi_counties/portage/DocumentCenter_View_358_Election_Results_Summary_November_6_2018_PDF,Portage,county,levy,"Exceed levy, County Health Care Center",20574,12952,,unknown,report,,,,,
+2018-11-06 Portage 2,2018-11-06,Portage,wi_counties/portage/DocumentCenter_View_358_Election_Results_Summary_November_6_2018_PDF,Portage,county,,dark stores,26683,5919,,,report,,,,,advisory
+2018-11-06 Portage 3,2018-11-06,Portage,wi_counties/portage/DocumentCenter_View_358_Election_Results_Summary_November_6_2018_PDF,Portage,county,,medical marijuana,28133,5755,,,report,,,,,advisory
+2018-11-06 Bloomfield 78,2018-11-06,Walworth,wi_counties/walworth/DocumentCenter_View_269_11_06_2018_Election_Night_Summary_PDF,Bloomfield,municipality,,referendum,480,1118,,,report,,yes,,,no words found
+2018-11-06 Darien 79,2018-11-06,Walworth,wi_counties/walworth/DocumentCenter_View_269_11_06_2018_Election_Night_Summary_PDF,Darien,municipality,,referendum,373,206,,,report,,yes,,,no words found
+2018-11-06 Delavan 76,2018-11-06,Walworth,wi_counties/walworth/DocumentCenter_View_269_11_06_2018_Election_Night_Summary_PDF,Delavan,township,,referendum,1729,715,,,report,,yes,,,no words found
+2018-11-06 Sugar Creek 77,2018-11-06,Walworth,wi_counties/walworth/DocumentCenter_View_269_11_06_2018_Election_Night_Summary_PDF,Sugar Creek,township,,referendum,1052,875,,,report,,yes,,,no words found
+2018-11-06 Walworth 80,2018-11-06,Walworth,wi_counties/walworth/DocumentCenter_View_269_11_06_2018_Election_Night_Summary_PDF,Walworth,county,,dark stores,31039,10620,,,report,,yes,,,advisory
+2018-11-06 Arpin 183,2018-11-06,Wood,last_wisconsin/wood/18G2WOOD.html,Arpin,township,,"town board to support a new fire station for $600,000",201,189,,,report,,yes,,,not known if the vote was binding
+2018-11-06 Arpin 184,2018-11-06,Wood,last_wisconsin/wood/18G2WOOD.html,Arpin,municipality,,"village board to support a new fire station for $600,000",59,56,,,report,,yes,,,not known if the vote was binding
+2018-11-06 Hansen 185,2018-11-06,Wood,last_wisconsin/wood/18G2WOOD.html,Hansen,township,,town contract for the pick-up of garbage,196,174,,,report,,yes,,,not known if the vote was binding
+2018-11-06 Rock 186,2018-11-06,Wood,last_wisconsin/wood/18G2WOOD.html,Rock,township,clerk,town treasurer,212,210,,,report,,yes,,,
+2019-04-02 Lafayette 42,2019-04-02,Chippewa,wi_counties/last/chip_2019-04.pdf,Lafayette,township,,referendum,515,662,,,report,,,,,no words found
+2019-04-02 Egg Harbor 281,2019-04-02,Door,wi_counties/door/DocumentCenter_View_1046,Egg Harbor,municipality,,referendum,77,63,,,report,,yes,scan,,no words found
+2019-04-02 Egg Harbor 295,2019-04-02,Door,wi_counties/door/DocumentCenter_View_1046,Egg Harbor,municipality,,"referendum, question 1",116,25,,,report,,yes,scan,,no words found
+2019-04-02 Sturgeon Bay 282,2019-04-02,Door,wi_counties/door/DocumentCenter_View_1046,Sturgeon Bay,municipality,,referendum,2490,724,,,report,,yes,scan,,no words found
+2019-04-02 Sturgeon Bay 283,2019-04-02,Door,wi_counties/door/DocumentCenter_View_1046,Sturgeon Bay,municipality,,referendum,1622,1585,,,report,,yes,scan,,no words found
+2019-04-02 Wood 187,2019-04-02,Wood,last_wisconsin/wood/19GWIWOO.html,Wood,county,,medical marijuana,11597,4757,,,report,,yes,,,advisory
+2019-04-02 Wood 188,2019-04-02,Wood,last_wisconsin/wood/19GWIWOO.html,Wood,county,,marijuana for adults,6665,9861,,,report,,yes,,,advisory
+2020-04-07 Chetek 221,2020-04-07,Barron,last_wisconsin/barron/elections_cfm_categoryID_3.html,Chetek,township,clerk,town clerk and town treasurer,287,170,,,report,,yes,,,
+2020-04-07 Stanfold 222,2020-04-07,Barron,last_wisconsin/barron/elections_cfm_categoryID_3.html,Stanfold,township,clerk,town clerk and town treasurer,108,79,,,report,,yes,,,
+2020-04-07 Stanley 223,2020-04-07,Barron,last_wisconsin/barron/elections_cfm_categoryID_3.html,Stanley,township,council,larger town board,367,238,,,report,,yes,,,
+2020-04-07 Eagle Point 43,2020-04-07,Chippewa,last_wisconsin/chippewa/2020-04.pdf,Eagle Point,township,,referendum,575,487,,,report,,yes,,,no words found
+2020-04-07 Forestville 284,2020-04-07,Door,wi_counties/door/DocumentCenter_View_2434,Forestville,township,,referendum,239,130,,,report,,yes,,,no words found
+2020-04-07 Milwaukee 53,2020-04-07,Milwaukee,last_wisconsin/milwaukee/2020-04_summary.txt,Milwaukee,county,,county advisory referendum,149743,38640,,,report,,yes,,,advisory
+2020-04-07 Bloomfield 81,2020-04-07,Walworth,wi_counties/walworth/DocumentCenter_View_3391_04_07_2020_Summary_Report_PDF,Bloomfield,township,,boundary agreement with the village,125,169,,,last_wisconsin/walworth/2020-04_listing.pdf,,yes,,,advisory
+2020-04-07 Delavan 82,2020-04-07,Walworth,wi_counties/walworth/DocumentCenter_View_3391_04_07_2020_Summary_Report_PDF,Delavan,township,clerk,town clerk,657,717,,,last_wisconsin/walworth/2020-04_listing.pdf,,yes,,,
+2020-04-07 Wood 189,2020-04-07,Wood,last_wisconsin/wood/20PGWIWO.html,Wood,county,,maps of the districts,14077,5367,,,report,,yes,,,advisory
+2020-11-03 Barron 227,2020-11-03,Barron,last_wisconsin/barron/elections_2020_11_cfm_categoryID_3.html,Barron,municipality,,nonpartisan maps of the districts,966,393,,,report,,yes,,,advisory
+2020-11-03 Lakeland 224,2020-11-03,Barron,last_wisconsin/barron/elections_2020_11_cfm_categoryID_3.html,Lakeland,township,,referendum,355,241,,,report,,yes,,,no words found
+2020-11-03 Vance Creek 225,2020-11-03,Barron,last_wisconsin/barron/elections_2020_11_cfm_categoryID_3.html,Vance Creek,township,clerk,town clerk,249,117,,,report,,yes,,,
+2020-11-03 Vance Creek 226,2020-11-03,Barron,last_wisconsin/barron/elections_2020_11_cfm_categoryID_3.html,Vance Creek,township,clerk,town treasurer,254,113,,,report,,yes,,,
+2020-11-03 Arlington 271,2020-11-03,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_GuC4JIUXlZ8_3d_tabid_9214_portalid_2_mid_16233,Arlington,township,,referendum,301,187,,,report,,yes,,,no words found
+2020-11-03 Door 285,2020-11-03,Door,wi_counties/door/DocumentCenter_View_3284,Door,county,,referendum,13853,4968,,,report,,yes,,,no words found
+2020-11-03 Pleasant Valley 140,2020-11-03,Eau Claire,last_wisconsin/eauclaire/2020-2024_all.pdf,Pleasant Valley,township,,referendum,1109,1301,,,report,,yes,,,no words found
+2020-11-03 Jefferson 117,2020-11-03,Jefferson,last_wisconsin/jefferson/11032020.html,Jefferson,county,,county referendum,24631,17662,,,report,,,,,no words found
+2020-11-03 Palmyra 118,2020-11-03,Jefferson,last_wisconsin/jefferson/11032020.html,Palmyra,township,,referendum,463,316,,,report,,,,,no words found
+2020-11-03 Cudahy 313,2020-11-03,Milwaukee,last_wisconsin/milwaukee/2020-11_night.html,Cudahy,municipality,,referendum,4862,3180,,,report,,yes,,,no words found
+2020-11-03 Spruce 151,2020-11-03,Oconto,last_wisconsin/oconto/2020-11_spruce.pdf,Spruce,township,clerk,town clerk and town treasurer,296,224,,,report,,yes,,,
+2020-11-03 Grant 4,2020-11-03,Portage,wi_counties/portage/DocumentCenter_View_344_Election_Results_Summary_November_3_2020_PDF,Grant,township,clerk,town clerk,191,994,,,report,,yes,,,
+2020-11-03 Grant 5,2020-11-03,Portage,wi_counties/portage/DocumentCenter_View_344_Election_Results_Summary_November_3_2020_PDF,Grant,township,clerk,town treasurer,185,1002,,,report,,yes,,,
+2020-11-03 Plover 6,2020-11-03,Portage,wi_counties/portage/DocumentCenter_View_344_Election_Results_Summary_November_3_2020_PDF,Plover,township,clerk,town clerk/treasurer,426,437,,,report,,yes,,,
+2020-11-03 Darien 86,2020-11-03,Walworth,wi_counties/walworth/DocumentCenter_View_4650_11_03_2020_Summary_Report_PDF,Darien,municipality,,more tax for a contract for emergency medical service,500,241,,,last_wisconsin/words/walworth_town_2020-11_notice.pdf,,yes,,,not known if the vote was binding
+2020-11-03 Elkhorn 89,2020-11-03,Walworth,wi_counties/walworth/DocumentCenter_View_4650_11_03_2020_Summary_Report_PDF,Elkhorn,municipality,,referendum,2502,2375,,,report,,yes,,,no words found
+2020-11-03 Geneva 83,2020-11-03,Walworth,wi_counties/walworth/DocumentCenter_View_4650_11_03_2020_Summary_Report_PDF,Geneva,township,,referendum,1471,1819,,,report,,yes,,,no words found
+2020-11-03 Sharon 84,2020-11-03,Walworth,wi_counties/walworth/DocumentCenter_View_4650_11_03_2020_Summary_Report_PDF,Sharon,township,,more tax for a contract for emergency medical service,407,129,,,last_wisconsin/words/walworth_town_2020-11_notice.pdf,,yes,,,not known if the vote was binding
+2020-11-03 Sharon 87,2020-11-03,Walworth,wi_counties/walworth/DocumentCenter_View_4650_11_03_2020_Summary_Report_PDF,Sharon,municipality,,more tax for a contract for emergency medical service,472,252,,,last_wisconsin/words/walworth_town_2020-11_notice.pdf,,yes,,,not known if the vote was binding
+2020-11-03 Sugar Creek 85,2020-11-03,Walworth,wi_counties/walworth/DocumentCenter_View_4650_11_03_2020_Summary_Report_PDF,Sugar Creek,township,,referendum,1429,965,,,report,,yes,,,no words found
+2020-11-03 Walworth 88,2020-11-03,Walworth,wi_counties/walworth/DocumentCenter_View_4650_11_03_2020_Summary_Report_PDF,Walworth,municipality,,more tax for a contract for emergency medical service,801,560,,,last_wisconsin/words/walworth_town_2020-11_notice.pdf,,yes,,,not known if the vote was binding
+2020-11-03 Walworth 90,2020-11-03,Walworth,wi_counties/walworth/DocumentCenter_View_4650_11_03_2020_Summary_Report_PDF,Walworth,township,,more levy for a contract for emergency medical service,612,392,,,last_wisconsin/words/walworth_town_2020-11_notice.pdf,,yes,,,advisory
+2020-11-03 Seneca 190,2020-11-03,Wood,last_wisconsin/wood/20GWIWOO.html,Seneca,township,clerk,town clerk,363,264,,,report,,yes,,,
+2020-11-03 Seneca 191,2020-11-03,Wood,last_wisconsin/wood/20GWIWOO.html,Seneca,township,clerk,town treasurer,359,266,,,report,,yes,,,
+2021-04-06 Almena 228,2021-04-06,Barron,last_wisconsin/barron/elections_2021_04_cfm_categoryID_3.html,Almena,township,clerk,town clerk/treasurer,69,74,,,report,,yes,,,
+2021-04-06 Chippewa Falls 44,2021-04-06,Chippewa,last_wisconsin/chippewa/2021-04b.pdf,Chippewa Falls,municipality,,referendum,489,971,,,report,,,,,no words found
+2021-04-06 Egg Harbor 287,2021-04-06,Door,wi_counties/door/DocumentCenter_View_3854_ElectionSummaryReport_4_6_21,Egg Harbor,municipality,,referendum,87,74,,,report,,yes,,,no words found
+2021-04-06 Ephraim 288,2021-04-06,Door,wi_counties/door/DocumentCenter_View_3854_ElectionSummaryReport_4_6_21,Ephraim,municipality,,referendum,91,31,,,report,,yes,,,no words found
+2021-04-06 Gardner 286,2021-04-06,Door,wi_counties/door/DocumentCenter_View_3854_ElectionSummaryReport_4_6_21,Gardner,township,,referendum,195,165,,,report,,yes,,,no words found
+2021-04-06 Cambridge 119,2021-04-06,Jefferson,last_wisconsin/jefferson/4062021.html,Cambridge,municipality,,Exceed Levy Limit,11,12,,,report,,,,,only a part of the voters
+2021-04-06 Cambridge 120,2021-04-06,Jefferson,last_wisconsin/jefferson/4062021.html,Cambridge,municipality,,Fire Station Referendum,13,12,,,report,,,,,only a part of the voters
+2021-04-06 Lake Mills 121,2021-04-06,Jefferson,last_wisconsin/jefferson/4062021.html,Lake Mills,township,,referendum,346,269,,,report,,,,,no words found
+2021-04-06 Oakland 122,2021-04-06,Jefferson,last_wisconsin/jefferson/4062021.html,Oakland,township,,referendum,393,502,,,report,,,,,no words found
+2021-04-06 Amherst 8,2021-04-06,Portage,wi_counties/portage/DocumentCenter_View_341_Election_Results_Summary_April_6_2021_PDF,Amherst,municipality,,all-terrain vehicles on village streets,212,117,,,report,,yes,,,advisory
+2021-04-06 Portage 7,2021-04-06,Portage,wi_counties/portage/DocumentCenter_View_341_Election_Results_Summary_April_6_2021_PDF,Portage,county,,clean water,8067,2169,,,report,,,,,advisory
+2021-04-06 Delavan 91,2021-04-06,Walworth,wi_counties/walworth/DocumentCenter_View_6011_04_06_2021_Summary_Report_PDF,Delavan,township,,referendum,600,462,,,report,,yes,,,no words found
+2021-04-06 Geneva 92,2021-04-06,Walworth,wi_counties/walworth/DocumentCenter_View_6011_04_06_2021_Summary_Report_PDF,Geneva,township,,referendum,519,356,,,report,,yes,,,no words found
+2021-04-06 Chicog 257,2021-04-06,Washburn,last_wisconsin/washburn/2021-04.pdf,Chicog,township,,referendum,83,49,,,report,,,,,no words found
+2021-04-06 Rudolph 193,2021-04-06,Wood,last_wisconsin/wood/21GWIWOO.html,Rudolph,municipality,levy,"current services, each year",79,16,2476,new,report,general,yes,,,
+2021-04-06 Wood 192,2021-04-06,Wood,last_wisconsin/wood/21GWIWOO.html,Wood,county,,clean water,8090,2550,,,report,,yes,,,advisory
+2022-04-05 Almena 229,2022-04-05,Barron,last_wisconsin/barron/elections_2022_04_cfm_categoryID_3.html,Almena,township,clerk,town clerk/treasurer,120,67,,,report,,yes,,,
+2022-04-05 Columbus 272,2022-04-05,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_t8FVf00DHfQ_3d_tabid_9383_portalid_2_mid_16783,Columbus,municipality,,referendum,409,603,,,report,,yes,,,no words found
+2022-04-05 Bridge Creek 142,2022-04-05,Eau Claire,last_wisconsin/eauclaire/2020-2024_all.pdf,Bridge Creek,township,,referendum,98,102,,,report,,yes,,,no words found
+2022-04-05 Eau Claire 141,2022-04-05,Eau Claire,last_wisconsin/eauclaire/2020-2024_all.pdf,Eau Claire,county,,county referendum,13703,3706,,,report,,yes,,,no words found
+2022-04-05 Cambridge 123,2022-04-05,Jefferson,last_wisconsin/jefferson/4052022.html,Cambridge,municipality,,Fire & EMS Referendum,10,10,,,report,,,,,only a part of the voters
+2022-04-05 Fort Atkinson 124,2022-04-05,Jefferson,last_wisconsin/jefferson/4052022.html,Fort Atkinson,municipality,levy,Levy Referendum,1293,1127,,unknown,report,,,,,
+2022-04-05 Oakland 125,2022-04-05,Jefferson,last_wisconsin/jefferson/4052022.html,Oakland,township,,Fire & EMS Referendum,420,526,,,report,,,,,no words found
+2022-04-05 Palmyra 126,2022-04-05,Jefferson,last_wisconsin/jefferson/4052022.html,Palmyra,township,,all-terrain vehicles,275,116,,,report,,,,,not known if the vote was binding
+2022-04-05 Watertown 127,2022-04-05,Jefferson,last_wisconsin/jefferson/4052022.html,Watertown,township,clerk,town treasurer,124,135,,,report,,,,,
+2022-04-05 Watertown 128,2022-04-05,Jefferson,last_wisconsin/jefferson/4052022.html,Watertown,township,clerk,town clerk,119,140,,,report,,,,,
+2022-04-05 Wauwatosa 54,2022-04-05,Milwaukee,wi_counties/last/mke_2022-04_summary.txt,Wauwatosa,municipality,ordinance,charter ordinance,5082,5077,,,report,,yes,,,
+2022-04-05 Lanark 10,2022-04-05,Portage,wi_counties/portage/DocumentCenter_View_279_Election_Results_Summary_PDF,Lanark,township,,go on allowing all-terrain vehicles on town roads,363,124,,,report,,,,,advisory
+2022-04-05 Portage 9,2022-04-05,Portage,wi_counties/portage/DocumentCenter_View_279_Election_Results_Summary_PDF,Portage,county,levy,"county health care center, each year from 2024 to 2042",9977,6848,4500000,renewal,report,,,,"an older increase of $1,400,000 a year ran to 2021, says the tax office",
+2022-04-05 Grand Rapids 194,2022-04-05,Wood,last_wisconsin/wood/22GWIWOO.html,Grand Rapids,township,,all town roads as routes for all-terrain vehicles,1047,1377,,,report,,yes,,,not known if the vote was binding
+2022-04-05 Grand Rapids 195,2022-04-05,Wood,last_wisconsin/wood/22GWIWOO.html,Grand Rapids,township,,certain town roads as routes for all-terrain vehicles,1432,968,,,report,,yes,,,not known if the vote was binding
+2022-08-09 Stevens Point 11,2022-08-09,Portage,wi_counties/portage/DocumentCenter_View_264_Election_Results_Summary_August_9_2022_PDF,Stevens Point,municipality,ordinance,"a binding vote is needed for road projects of $1,000,000 or more",2757,2726,,,report,,,,,
+2022-11-08 Barron 230,2022-11-08,Barron,last_wisconsin/barron/elections_2022_11_cfm_categoryID_3.html,Barron,township,clerk,town clerk/treasurer,221,116,,,report,,yes,,,
+2022-11-08 Maple Plain 231,2022-11-08,Barron,last_wisconsin/barron/elections_2022_11_cfm_categoryID_3.html,Maple Plain,township,clerk,town treasurer,274,157,,,report,,yes,,,
+2022-11-08 Prairie Lake 232,2022-11-08,Barron,last_wisconsin/barron/elections_2022_11_cfm_categoryID_3.html,Prairie Lake,township,,all-terrain vehicles,473,347,,,report,,yes,,,not known if the vote was binding
+2022-11-08 Sioux Creek 233,2022-11-08,Barron,last_wisconsin/barron/elections_2022_11_cfm_categoryID_3.html,Sioux Creek,township,,all-terrain vehicles,223,102,,,report,,yes,,,not known if the vote was binding
+2022-11-08 Stanfold 234,2022-11-08,Barron,last_wisconsin/barron/elections_2022_11_cfm_categoryID_3.html,Stanfold,township,alcohol,Alcohol Beverage Licenses Referendum,183,137,,,report,,yes,,the law lets voters decide on licences in April only,not known if the vote was binding
+2022-11-08 Boyd 30,2022-11-08,Chippewa,last_wisconsin/chippewa/2022-11.pdf,Boyd,municipality,levy,Increasing Tax Levy,114,113,,new,report,,,,,
+2022-11-08 Chippewa Falls 31,2022-11-08,Chippewa,last_wisconsin/chippewa/2022-11.pdf,Chippewa Falls,municipality,levy,Increasing Tax Levy,3023,2297,,new,report,,,,,
+2022-11-08 Lafayette 28,2022-11-08,Chippewa,last_wisconsin/chippewa/2022-11.pdf,Lafayette,township,clerk,town clerk/treasurer,1585,1701,,,report,,,,,
+2022-11-08 Lafayette 29,2022-11-08,Chippewa,last_wisconsin/chippewa/2022-11.pdf,Lafayette,township,levy,Increasing Tax Levy,1136,2168,,new,report,,,,,
+2022-11-08 Columbus 274,2022-11-08,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_2Jd_CV3uDF4_3d_tabid_9445_portalid_2_mid_17134,Columbus,municipality,,referendum,1276,1080,,,report,,yes,,,no words found
+2022-11-08 Randolph 273,2022-11-08,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_2Jd_CV3uDF4_3d_tabid_9445_portalid_2_mid_17134,Randolph,township,,referendum,203,201,,,report,,yes,,,no words found
+2022-11-08 Nasewaupee 296,2022-11-08,Door,wi_counties/door/DocumentCenter_View_5780_Election_Summary_Report_11_08_2022,Nasewaupee,township,,referendum 1,601,509,,,report,,yes,eye,,no words found
+2022-11-08 Nasewaupee 297,2022-11-08,Door,wi_counties/door/DocumentCenter_View_5780_Election_Summary_Report_11_08_2022,Nasewaupee,township,,referendum 2,595,512,,,report,,yes,eye,,no words found
+2022-11-08 Dunn 237,2022-11-08,Dunn,last_wisconsin/dunn/2022-11.pdf,Dunn,county,,Health Care Referendum,9049,8564,,,report,,yes,,,no words found
+2022-11-08 Eau Claire 143,2022-11-08,Eau Claire,last_wisconsin/eauclaire/2020-2024_all.pdf,Eau Claire,county,,cannabis,32798,14943,,,report,,yes,,,advisory
+2022-11-08 Eau Claire 144,2022-11-08,Eau Claire,last_wisconsin/eauclaire/2020-2024_all.pdf,Eau Claire,municipality,,referendum,18409,10601,,,report,,yes,,,the part in Chippewa County is not in its report
+2022-11-08 Green 248,2022-11-08,Green,last_wisconsin/green/2022-11-08.pdf,Green,county,,Clean Water Advisory Referendum,13931,2631,,,report,,,eye,,advisory
+2022-11-08 Koshkonong 129,2022-11-08,Jefferson,last_wisconsin/jefferson/11082022.html,Koshkonong,township,,question,1350,501,,,report,,,,,no words found
+2022-11-08 Watertown 130,2022-11-08,Jefferson,last_wisconsin/jefferson/11082022.html,Watertown,township,,question 1,639,462,,,report,,,,,no words found
+2022-11-08 Watertown 131,2022-11-08,Jefferson,last_wisconsin/jefferson/11082022.html,Watertown,township,,question 2,634,466,,,report,,,,,no words found
+2022-11-08 Watertown 132,2022-11-08,Jefferson,last_wisconsin/jefferson/11082022.html,Watertown,township,,question 3,664,440,,,report,,,,,no words found
+whitewater 2022,2022-11-08,Jefferson,last_wisconsin/jefferson/11082022.html,Whitewater,municipality,,referendum,423,258,,,report,,,,,no words found
+2022-11-08 Milwaukee 56,2022-11-08,Milwaukee,wi_counties/last/mke_2022-11_summary.txt,Milwaukee,county,,firearms,227952,100084,,,report,,yes,,,advisory
+2022-11-08 Milwaukee 57,2022-11-08,Milwaukee,wi_counties/last/mke_2022-11_summary.txt,Milwaukee,county,,marijuana,244074,84100,,,report,,yes,,,advisory
+2022-11-08 River Hills 55,2022-11-08,Milwaukee,wi_counties/last/mke_2022-11_summary.txt,River Hills,municipality,levy,Tax Levy,595,435,,unknown,report,,yes,,,
+2022-11-08 How 152,2022-11-08,Oconto,last_wisconsin/oconto/2022-11.pdf,How,township,,question 1,188,79,,,report,,yes,,,no words found
+2022-11-08 How 153,2022-11-08,Oconto,last_wisconsin/oconto/2022-11.pdf,How,township,,question 2,191,76,,,report,,yes,,,no words found
+2022-11-08 Oconto Falls 154,2022-11-08,Oconto,last_wisconsin/oconto/2022-11.pdf,Oconto Falls,township,,question 1,378,275,,,report,,yes,,,no words found
+2022-11-08 Belmont 12,2022-11-08,Portage,wi_counties/portage/DocumentCenter_View_237_Election_Results_Summary_PDF,Belmont,township,clerk,town clerk and town treasurer,166,134,,,report,,yes,,,
+2022-11-08 Lanark 13,2022-11-08,Portage,wi_counties/portage/DocumentCenter_View_237_Election_Results_Summary_PDF,Lanark,township,clerk,town treasurer,623,200,,,report,,yes,,,
+2022-11-08 Sharon 14,2022-11-08,Portage,wi_counties/portage/DocumentCenter_View_237_Election_Results_Summary_PDF,Sharon,township,clerk,town clerk/treasurer,549,577,,,report,,yes,,,
+2022-11-08 Stevens Point 15,2022-11-08,Portage,wi_counties/portage/DocumentCenter_View_237_Election_Results_Summary_PDF,Stevens Point,municipality,,marijuana,7946,2741,,,report,,yes,,,advisory
+2022-11-08 Stevens Point 16,2022-11-08,Portage,wi_counties/portage/DocumentCenter_View_237_Election_Results_Summary_PDF,Stevens Point,municipality,rail project,railroad sidetrack on the south side,5163,5028,4100000,,report,,yes,,,
+2022-11-08 Stevens Point 17,2022-11-08,Portage,wi_counties/portage/DocumentCenter_View_237_Election_Results_Summary_PDF,Stevens Point,municipality,street project,extension of Badger Avenue,6683,3584,1800000,,report,,yes,,,
+2022-11-08 Stevens Point 18,2022-11-08,Portage,wi_counties/portage/DocumentCenter_View_237_Election_Results_Summary_PDF,Stevens Point,municipality,street project,rebuilding of Minnesota Avenue and near streets,7365,2930,1900000,,report,,yes,,,
+2022-11-08 Stevens Point 19,2022-11-08,Portage,wi_counties/portage/DocumentCenter_View_237_Election_Results_Summary_PDF,Stevens Point,municipality,street project,new pavement on Bush Street and near streets,7175,3097,2200000,,report,,yes,,,
+2022-11-08 Hill 166,2022-11-08,Price,wi_counties/price/Archive.aspx_ADID_160,Hill,township,,municipal referendum,105,90,,,report,,,,,no words found
+2022-11-08 Kennan 167,2022-11-08,Price,wi_counties/price/Archive.aspx_ADID_160,Kennan,township,,municipal referendum,70,61,,,report,,,,,no words found
+2022-11-08 Lake 168,2022-11-08,Price,wi_counties/price/Archive.aspx_ADID_160,Lake,township,,municipal referendum,243,330,,,report,,,,,no words found
+2022-11-08 Price 165,2022-11-08,Price,wi_counties/price/Archive.aspx_ADID_160,Price,county,,county referendum,5224,1260,,,report,,,,,no words found
+2022-11-08 Fontana 95,2022-11-08,Walworth,wi_counties/walworth/DocumentCenter_View_9971_11_08_2022_Summary_Report_PDF,Fontana,municipality,,referendum,747,303,,,report,,yes,,,no words found
+2022-11-08 Linn 93,2022-11-08,Walworth,wi_counties/walworth/DocumentCenter_View_9971_11_08_2022_Summary_Report_PDF,Linn,township,,referendum,539,758,,,report,,yes,,,no words found
+2022-11-08 Mukwonago 97,2022-11-08,Walworth,wi_counties/walworth/DocumentCenter_View_9971_11_08_2022_Summary_Report_PDF,Mukwonago,municipality,,referendum,49,44,,,report,,yes,,,only a part of the voters
+2022-11-08 Troy 94,2022-11-08,Walworth,wi_counties/walworth/DocumentCenter_View_9971_11_08_2022_Summary_Report_PDF,Troy,township,,referendum,944,427,,,report,,yes,,,no words found
+whitewater 2022,2022-11-08,Walworth,wi_counties/walworth/DocumentCenter_View_9971_11_08_2022_Summary_Report_PDF,Whitewater,municipality,,referendum,2053,1121,,,report,,yes,,,no words found
+2022-11-08 Williams Bay 96,2022-11-08,Walworth,wi_counties/walworth/DocumentCenter_View_9971_11_08_2022_Summary_Report_PDF,Williams Bay,municipality,,referendum,985,595,,,report,,yes,,,no words found
+2022-11-08 Cary 197,2022-11-08,Wood,last_wisconsin/wood/22G2WIWO.html,Cary,township,clerk,town clerk and town treasurer,134,75,,,report,,yes,,,
+2022-11-08 Richfield 198,2022-11-08,Wood,last_wisconsin/wood/22G2WIWO.html,Richfield,township,clerk,town clerk and town treasurer,465,273,,,report,,yes,,,
+2022-11-08 Wood 196,2022-11-08,Wood,last_wisconsin/wood/22G2WIWO.html,Wood,county,,laws by petition in the state,13855,14914,,,report,,yes,,,advisory
+2023-02-21 Nelsonville 20,2023-02-21,Portage,wi_counties/portage/DocumentCenter_View_224_Election_Results_Summary_February_21_2023_PDF,Nelsonville,municipality,,three choices for the village hall,26,18,,,report,,yes,,,not a yes or no question
+2023-04-04 Cadott 32,2023-04-04,Chippewa,wi_counties/last/chip_2023-04.pdf,Cadott,municipality,levy,Exceed Levy,145,164,,unknown,report,,yes,,,
+2023-04-04 Lake Hallie 34,2023-04-04,Chippewa,wi_counties/last/chip_2023-04.pdf,Lake Hallie,municipality,levy,"question 1, law enforcement expenses",1053,753,,unknown,last_wisconsin/eauclaire/2020-2024_all.pdf,,yes,,the words are the heading of the same question in Eau Claire County's report,
+2023-04-04 Lake Hallie 35,2023-04-04,Chippewa,wi_counties/last/chip_2023-04.pdf,Lake Hallie,municipality,levy,"question 2, public safety and road improvements",1079,727,,unknown,last_wisconsin/eauclaire/2020-2024_all.pdf,,yes,,the words are the heading of the same question in Eau Claire County's report,
+2023-04-04 Sigel 33,2023-04-04,Chippewa,wi_counties/last/chip_2023-04.pdf,Sigel,township,clerk,town clerk/treasurer,160,168,,,report,,yes,,,
+2023-04-04 Courtland 275,2023-04-04,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_24_Wq2y5yJo_3d_tabid_9476_portalid_2_mid_17342,Courtland,township,,referendum,140,37,,,report,,yes,,,no words found
+2023-04-04 Pacific 276,2023-04-04,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_24_Wq2y5yJo_3d_tabid_9476_portalid_2_mid_17342,Pacific,township,,referendum,571,512,,,report,,yes,,,no words found
+2023-04-04 Egg Harbor 289,2023-04-04,Door,wi_counties/door/DocumentCenter_View_5757_Election_Summary_Report_4_4_23,Egg Harbor,township,,referendum,409,210,,,report,,yes,,,no words found
+2023-04-04 Eau Claire 145,2023-04-04,Eau Claire,last_wisconsin/eauclaire/2020-2024_all.pdf,Eau Claire,county,,abortion law of 1849,21218,11133,,,report,,yes,,,advisory
+2023-04-04 Jefferson 135,2023-04-04,Jefferson,last_wisconsin/jefferson/4042023.html,Jefferson,municipality,levy,"staff for fire and emergency medical service, and their pay, each year",1088,1044,500000,new,last_wisconsin/words/jefferson_city_2023_faq.pdf,,,,,
+2023-04-04 Johnson Creek 134,2023-04-04,Jefferson,last_wisconsin/jefferson/4042023.html,Johnson Creek,municipality,,referendum,532,437,,,report,,,,,no words found
+2023-04-04 Palmyra 133,2023-04-04,Jefferson,last_wisconsin/jefferson/4042023.html,Palmyra,township,,referendum,392,148,,,report,,,,,no words found
+2023-04-04 Hales Corners 58,2023-04-04,Milwaukee,wi_counties/last/mke_2023-04_summary.txt,Hales Corners,municipality,levy,Tax Levy Referendum,1351,1355,,unknown,report,,yes,,,
+2023-04-04 Hales Corners 59,2023-04-04,Milwaukee,wi_counties/last/mke_2023-04_summary.txt,Hales Corners,municipality,,optional powers,1305,1188,,,report,,yes,,,not clear what it does
+2023-04-04 Milwaukee 60,2023-04-04,Milwaukee,last_wisconsin/milwaukee/2023-04_referendum_canvass.pdf,Milwaukee,county,,abortion,172153,51696,,,report,,,eye,,advisory
+2023-04-04 Morgan 155,2023-04-04,Oconto,last_wisconsin/oconto/2023-04.pdf,Morgan,township,,"industrial solar, question 1",141,285,,,report,,yes,,,advisory
+2023-04-04 Morgan 156,2023-04-04,Oconto,last_wisconsin/oconto/2023-04.pdf,Morgan,township,,"industrial solar, question 2",312,107,,,report,,yes,,,advisory
+2023-04-04 Nelsonville 21,2023-04-04,Portage,wi_counties/portage/DocumentCenter_View_181_Election_Results_Summary_April_4_2023_PDF,Nelsonville,municipality,levy,"a village employee for parks and maintenance, each year",43,43,15000,new,report,,yes,,,
+2023-04-04 Park Ridge 22,2023-04-04,Portage,wi_counties/portage/DocumentCenter_View_181_Election_Results_Summary_April_4_2023_PDF,Park Ridge,municipality,levy,"contracted services, village operations, fire protection and debt service, each year",203,85,130000,new,report,general,yes,,,
+2023-04-04 Stevens Point 23,2023-04-04,Portage,wi_counties/portage/DocumentCenter_View_181_Election_Results_Summary_April_4_2023_PDF,Stevens Point,municipality,street project,rebuilding of Bliss Avenue,6153,1708,1300000,,report,,yes,,,
+2023-04-04 Stevens Point 24,2023-04-04,Portage,wi_counties/portage/DocumentCenter_View_181_Election_Results_Summary_April_4_2023_PDF,Stevens Point,municipality,street project,rebuilding of Maria Drive,6115,1781,2900000,,report,,yes,,,
+2023-04-04 Sawyer 256,2023-04-04,Sawyer,last_wisconsin/sawyer/2023-04.pdf,Sawyer,county,,Private Party Election Funding,4663,803,,,report,,yes,,,no words found
+2023-04-04 Hammond 63,2023-04-04,St. Croix,last_wisconsin/stcroix/2023-04_summary.pdf,Hammond,municipality,levy,"question 1, street maintenance, each year",187,370,250000,new,last_wisconsin/stcroix/2023-04_sample.pdf,,yes,,the order of the two questions is that of the printed notices,
+2023-04-04 Hammond 64,2023-04-04,St. Croix,last_wisconsin/stcroix/2023-04_summary.pdf,Hammond,municipality,levy,"question 2, public safety, each year",191,350,150000,new,last_wisconsin/stcroix/2023-04_sample.pdf,,yes,,the order of the two questions is that of the printed notices,
+2023-04-04 St. Croix 62,2023-04-04,St. Croix,last_wisconsin/stcroix/2023-04_county_canvass.pdf,St. Croix,county,levy,"public safety, each year",10994,17018,3536507,new,last_wisconsin/stcroix/2023-04_sample.pdf,,,eye,"election night: 10,874 to 17,018",
+2023-04-04 LaFayette 98,2023-04-04,Walworth,wi_counties/walworth/DocumentCenter_View_11197_04_04_2023_Summary_Report_PDF,LaFayette,township,atv,,571,299,,,last_wisconsin/walworth/2023-04_listing.pdf,,yes,,,
+2023-04-04 Lake Geneva 100,2023-04-04,Walworth,wi_counties/walworth/DocumentCenter_View_11197_04_04_2023_Summary_Report_PDF,Lake Geneva,municipality,,sales tax of 0.5% on things that tourists buy,1062,1118,,,last_wisconsin/walworth/2023-04_listing.pdf,,yes,,,advisory
+2023-04-04 Walworth 99,2023-04-04,Walworth,wi_counties/walworth/DocumentCenter_View_11197_04_04_2023_Summary_Report_PDF,Walworth,municipality,levy,"contract for full-time emergency medical service and other public safety, each year",335,423,322013,renewal,last_wisconsin/walworth/2023-04_listing.pdf,,yes,,"an older increase of $163,492 a year ran to 2022, says the tax office",
+2023-04-04 Marshfield 199,2023-04-04,Wood,last_wisconsin/wood/23GWIWOO.html,Marshfield,municipality,levy,"firefighters/paramedics, a police officer and clerical staff, each year",2816,2925,1130000,new,report,,yes,,a small part of the city lies in Marathon County,only a part of the voters
+2024-02-20 Portage 170,2024-02-20,Columbia,wi_counties/columbia/columbiacounty_LinkClick.aspx_fileticket_thWkKMHD7d8_3d_tabid_9566_portalid_2_mid_17645,Portage,municipality,,referendum,1076,420,,,report,,yes,eye,,no words found
+2024-04-02 Chetek 235,2024-04-02,Barron,last_wisconsin/barron/elections_2024_04_cfm_categoryID_3.html,Chetek,municipality,levy,Levy Increase Referendum,170,283,,new,report,,yes,,,
+2024-04-02 Brussels 290,2024-04-02,Door,wi_counties/door/DocumentCenter_View_7279_ElectionSummaryReportRPT4_2_24,Brussels,township,,referendum,143,207,,,report,,yes,,,no words found
+2024-04-02 Gardner 291,2024-04-02,Door,wi_counties/door/DocumentCenter_View_7279_ElectionSummaryReportRPT4_2_24,Gardner,township,,referendum,170,313,,,report,,yes,,,no words found
+2024-04-02 Union 292,2024-04-02,Door,wi_counties/door/DocumentCenter_View_7279_ElectionSummaryReportRPT4_2_24,Union,township,,referendum,116,254,,,report,,yes,,,no words found
+2024-04-02 Downing 238,2024-04-02,Dunn,last_wisconsin/dunn/2024-04.pdf,Downing,municipality,,referendum,44,18,,,report,,yes,,,no words found
+2024-04-02 Pleasant Valley 146,2024-04-02,Eau Claire,last_wisconsin/eauclaire/2020-2024_all.pdf,Pleasant Valley,township,,referendum,394,676,,,report,,yes,,,no words found
+2024-04-02 Green 249,2024-04-02,Green,last_wisconsin/green/2024-04-02.pdf,Green,county,levy,Pleasant View Nursing Home Levy Referendum,5601,3015,,renewal,report,health,,eye,"an older increase of $790,000 a year ran to 2023, says the tax office",
+2024-04-02 Lake Mills 136,2024-04-02,Jefferson,last_wisconsin/jefferson/4022024.html,Lake Mills,township,,referendum,225,408,,,report,,,,,no words found
+2024-04-02 St. Croix 65,2024-04-02,St. Croix,last_wisconsin/stcroix/2024-04_county_canvass.pdf,St. Croix,county,levy,"eight positions for public safety, each year",10402,8857,896000,new,last_wisconsin/stcroix/2024-04_county_notice.pdf,,,eye,,
+2024-04-02 Geneva 101,2024-04-02,Walworth,wi_counties/walworth/DocumentCenter_View_14646_04_02_2024_Summary_Report_PDF,Geneva,township,levy,"police officers, operating costs, buildings and debt, each year",652,908,1500000,new,last_wisconsin/walworth/2024-04_listing.pdf,,yes,,,
+2024-08-13 Nelsonville 25,2024-08-13,Portage,wi_counties/portage/DocumentCenter_View_4376_Election_Results_Official_Summary_August_13_2024_PDF,Nelsonville,municipality,levy,Increase Levy Referendum,41,27,,new,report,,,,,
+2024-08-13 Sharon 102,2024-08-13,Walworth,wi_counties/walworth/DocumentCenter_View_15417_08_13_2024_Summary_Report_PDF,Sharon,municipality,levy,"contract for full-time emergency medical service, each year from 2025 to 2029",217,53,120000,new,last_wisconsin/walworth/2024-08_listing.pdf,,yes,,,
+2024-08-13 Walworth 103,2024-08-13,Walworth,wi_counties/walworth/DocumentCenter_View_15417_08_13_2024_Summary_Report_PDF,Walworth,municipality,levy,"fire and emergency medical service at all hours, and pay in other departments, each year",298,311,585000,new,last_wisconsin/walworth/2024-08_listing.pdf,,yes,,,
+2024-11-05 Sturgeon Bay 293,2024-11-05,Door,wi_counties/door/DocumentCenter_View_8759_Election_Summary_Report_11_5_24,Sturgeon Bay,township,,referendum,310,233,,,report,,yes,,,no words found
+2024-11-05 Sturgeon Bay 294,2024-11-05,Door,wi_counties/door/DocumentCenter_View_8759_Election_Summary_Report_11_5_24,Sturgeon Bay,township,,referendum,297,239,,,report,,yes,,,no words found
+2024-11-05 Bridge Creek 147,2024-11-05,Eau Claire,last_wisconsin/eauclaire/2020-2024_all.pdf,Bridge Creek,township,,referendum,436,260,,,report,,yes,,,no words found
+2024-11-05 Curran 251,2024-11-05,Jackson,last_wisconsin/jackson/2024-11_totals.pdf,Curran,township,clerk,town clerk,107,58,,,report,,,,,
+2024-11-05 Hixton 252,2024-11-05,Jackson,last_wisconsin/jackson/2024-11_totals.pdf,Hixton,township,clerk,town clerk,197,137,,,report,,,,,
+2024-11-05 Hixton 253,2024-11-05,Jackson,last_wisconsin/jackson/2024-11_totals.pdf,Hixton,township,clerk,town treasurer,190,140,,,report,,,,,
+2024-11-05 Melrose 250,2024-11-05,Jackson,last_wisconsin/jackson/2024-11_totals.pdf,Melrose,municipality,levy,Levy Increase Referendum,125,167,,new,report,,,,,
+2024-11-05 Lake Mills 137,2024-11-05,Jefferson,last_wisconsin/jefferson/11052024.html,Lake Mills,municipality,,referendum,1635,2339,,,report,,,,,no words found
+whitewater 2024,2024-11-05,Jefferson,last_wisconsin/jefferson/11052024.html,Whitewater,municipality,,tax money for the old water tower,410,521,,,last_wisconsin/walworth/2024-11_listing.pdf,,,,,advisory
+2024-11-05 Finley 159,2024-11-05,Juneau,last_wisconsin/juneau/2024-11_finley.pdf,Finley,township,clerk,town clerk,47,12,,,report,,yes,,,
+2024-11-05 Finley 160,2024-11-05,Juneau,last_wisconsin/juneau/2024-11_finley.pdf,Finley,township,clerk,town treasurer,47,12,,,report,,yes,,second page,
+2024-11-05 Oconto 158,2024-11-05,Oconto,last_wisconsin/oconto/2024-11.xlsx,Oconto,municipality,council,from six to eight members,1101,1036,,,report,,,,,
+2024-11-05 Stiles 157,2024-11-05,Oconto,last_wisconsin/oconto/2024-11.xlsx,Stiles,township,clerk,town clerk/treasurer,419,469,,,report,,,,,
+2024-11-05 Ellsworth 163,2024-11-05,Pierce,last_wisconsin/pierce/2024-11.xlsx,Ellsworth,township,clerk,town clerk,372,347,,,report,,,,,
+2024-11-05 Martell 164,2024-11-05,Pierce,last_wisconsin/pierce/2024-11.xlsx,Martell,township,clerk,town clerk and town treasurer,402,358,,,report,,,,,
+2024-11-05 Sharon 27,2024-11-05,Portage,wi_counties/portage/DocumentCenter_View_4709_Election_Results_Official_Summary_November_5_2024_PDF,Sharon,township,clerk,town clerk/treasurer,737,667,,,report,,,,,
+2024-11-05 Stevens Point 26,2024-11-05,Portage,wi_counties/portage/DocumentCenter_View_4709_Election_Results_Official_Summary_November_5_2024_PDF,Stevens Point,municipality,levy,Levy Increase Referendum,7889,6023,,new,report,,,,,
+2024-11-05 Erin Prairie 66,2024-11-05,St. Croix,last_wisconsin/stcroix/2024-11_summary.pdf,Erin Prairie,township,clerk,town clerk/treasurer,180,242,,,last_wisconsin/stcroix/2024-11_sample.pdf,,yes,,,
+2024-11-05 Manitowish Waters 162,2024-11-05,Vilas,last_wisconsin/vilas/2024-11_town.pdf,Manitowish Waters,township,clerk,town clerk,349,197,,,report,,,,,
+2024-11-05 Darien 104,2024-11-05,Walworth,wi_counties/walworth/DocumentCenter_View_15917_11_05_2024_Summary_Report_PDF,Darien,township,clerk,town clerk and town treasurer,550,341,,,last_wisconsin/walworth/2024-11_listing.pdf,,yes,,,
+2024-11-05 Geneva 105,2024-11-05,Walworth,wi_counties/walworth/DocumentCenter_View_15917_11_05_2024_Summary_Report_PDF,Geneva,township,levy,"police officers, operating costs, buildings and debt, each year",1306,2184,1500000,new,last_wisconsin/walworth/2024-11_listing.pdf,,yes,,,
+2024-11-05 Spring Prairie 106,2024-11-05,Walworth,wi_counties/walworth/DocumentCenter_View_15917_11_05_2024_Summary_Report_PDF,Spring Prairie,township,clerk,town clerk/treasurer,840,668,,,last_wisconsin/walworth/2024-11_listing.pdf,,yes,,,
+2024-11-05 Sugar Creek 107,2024-11-05,Walworth,wi_counties/walworth/DocumentCenter_View_15917_11_05_2024_Summary_Report_PDF,Sugar Creek,township,clerk,town clerk and town treasurer,1201,1272,,,last_wisconsin/walworth/2024-11_listing.pdf,,yes,,,
+2024-11-05 Walworth 108,2024-11-05,Walworth,wi_counties/walworth/DocumentCenter_View_15917_11_05_2024_Summary_Report_PDF,Walworth,municipality,levy,"staff for fire and emergency medical service at all hours, each year",825,628,298472,new,last_wisconsin/walworth/2024-11_listing.pdf,,yes,,,
+whitewater 2024,2024-11-05,Walworth,wi_counties/walworth/DocumentCenter_View_15917_11_05_2024_Summary_Report_PDF,Whitewater,municipality,,tax money for the old water tower,1799,2315,,,last_wisconsin/walworth/2024-11_listing.pdf,,yes,,,advisory
+2024-11-05 Auburndale 200,2024-11-05,Wood,last_wisconsin/wood/10.html,Auburndale,township,clerk,town clerk,270,227,,,report,,yes,,,
+2024-11-05 Cameron 201,2024-11-05,Wood,last_wisconsin/wood/10.html,Cameron,township,clerk,town clerk and town treasurer,202,108,,,report,,yes,,,
+2024-11-05 Dexter 202,2024-11-05,Wood,last_wisconsin/wood/10.html,Dexter,township,clerk,town clerk,142,85,,,report,,yes,,,
+2024-11-05 Dexter 203,2024-11-05,Wood,last_wisconsin/wood/10.html,Dexter,township,clerk,town treasurer,139,83,,,report,,yes,,,
+2024-11-05 Lincoln 204,2024-11-05,Wood,last_wisconsin/wood/10.html,Lincoln,township,clerk,town clerk and town treasurer,560,408,,,report,,yes,,,
+2024-11-05 Sherry 205,2024-11-05,Wood,last_wisconsin/wood/10.html,Sherry,township,clerk,town clerk,248,172,,,report,,yes,,,
+2024-11-05 Wisconsin Rapids 207,2024-11-05,Wood,last_wisconsin/wood/10.html,Wisconsin Rapids,municipality,ordinance,"Ordinance No. 1373, all-terrain vehicles on the city's streets",3924,4895,,,report,,yes,,,
+2024-11-05 Wood 206,2024-11-05,Wood,last_wisconsin/wood/10.html,Wood,township,clerk,town clerk or town treasurer,231,240,,,report,,yes,,,
+2025-04-01 Sigel 314,2025-04-01,Chippewa,wi_counties/last/chip_2025-04.pdf,Sigel,township,clerk,town clerk/treasurer,234,193,,,report,,,,,
+2025-04-01 Fairchild 148,2025-04-01,Eau Claire,last_wisconsin/eauclaire/2025-04_summary.pdf,Fairchild,municipality,,referendum,77,65,,,report,,yes,,,no words found
+2025-04-01 Melrose 254,2025-04-01,Jackson,last_wisconsin/jackson/2025-04_totals.pdf,Melrose,municipality,levy,Levy Increase Referendum,70,140,,new,report,,,,,
+2025-04-01 Lake Mills 139,2025-04-01,Jefferson,last_wisconsin/jefferson/4012025.html,Lake Mills,municipality,,more levy to enlarge the library,1668,1277,,,last_wisconsin/words/lakemills_library.html,,,,,the city's page says that no vote was required for it
+2025-04-01 Palmyra 138,2025-04-01,Jefferson,last_wisconsin/jefferson/4012025.html,Palmyra,municipality,,referendum,196,461,,,report,,,,,no words found
+whitewater 2025,2025-04-01,Jefferson,last_wisconsin/jefferson/4012025.html,Whitewater,municipality,levy,"more staff, police, fire and emergency medical service, each year",303,290,1305782,new,last_wisconsin/walworth/2025-04_listing.pdf,,,,,
+2025-04-01 Walworth 109,2025-04-01,Walworth,wi_counties/walworth/DocumentCenter_View_19346_04_01_2025_Summary_Report_PDF,Walworth,municipality,levy,"general operations, each year",228,838,350000,new,last_wisconsin/walworth/2025-04_listing.pdf,general,yes,,,
+whitewater 2025,2025-04-01,Walworth,wi_counties/walworth/DocumentCenter_View_19346_04_01_2025_Summary_Report_PDF,Whitewater,municipality,levy,"more staff, police, fire and emergency medical service, each year",1577,1309,1305782,new,last_wisconsin/walworth/2025-04_listing.pdf,,yes,,,
+2025-04-01 Williams Bay 110,2025-04-01,Walworth,wi_counties/walworth/DocumentCenter_View_19346_04_01_2025_Summary_Report_PDF,Williams Bay,municipality,levy,"police officers, each year",841,741,399980,new,last_wisconsin/walworth/2025-04_listing.pdf,,yes,,,
+2025-04-01 Casey 258,2025-04-01,Washburn,last_wisconsin/washburn/2025-04.pdf,Casey,township,,referendum,140,125,,,report,,yes,,,no words found
+2025-04-01 Marshfield 208,2025-04-01,Wood,last_wisconsin/wood/12.html,Marshfield,municipality,levy,"two firefighters/paramedics, each year",3566,2848,256903,new,report,,yes,,a small part of the city lies in Marathon County,only a part of the voters
+2026-04-07 Gardner 298,2026-04-07,Door,last_wisconsin/door/2026-04_summary.pdf,Gardner,township,,referendum,286,319,,,report,,yes,,,no words found
+2026-04-07 Downing 240,2026-04-07,Dunn,last_wisconsin/dunn/2026-04.pdf,Downing,municipality,levy,"road repair and operating costs, each year from 2027 to 2030",44,12,15000,new,last_wisconsin/dunn/ballots_2026-04.pdf,roads,yes,,,
+2026-04-07 Stanton 239,2026-04-07,Dunn,last_wisconsin/dunn/2026-04.pdf,Stanton,township,,remain a town without sales of alcohol,92,171,,,last_wisconsin/dunn/ballots_2026-04.pdf,,yes,,,not known if the vote was binding
+2026-04-07 South Milwaukee 61,2026-04-07,Milwaukee,wi_counties/last/mke_2026-04_summary.pdf,South Milwaukee,municipality,,referendum,3261,1949,,,report,,yes,,,no words found
+2026-04-07 New Richmond 67,2026-04-07,St. Croix,last_wisconsin/stcroix/2026-04_summary.pdf,New Richmond,municipality,fluoride,,1666,942,,,last_wisconsin/stcroix/2026-04_sample.pdf,,yes,,,
+2026-11-03 Arland 236,2026-11-03,Barron,last_wisconsin/barron/elections_2026_11_cfm_categoryID_3.html,Arland,township,,Zoning Referendum,114,170,,,report,,yes,,,not clear what it does
+2026-11-03 Burnett 260,2026-11-03,Burnett,wi_counties/burnett/er_View_18897_RECOUNT_11_3_2026_State_and_County_Contests_By_Reporting_Unit_For_County_Use,Burnett,county,council,smaller county board,4152,4140,,,report,,,,"after the recount; before it 4,161 to 4,152",
+2026-11-03 Meenon 261,2026-11-03,Burnett,wi_counties/burnett/DocumentCenter_View_18860_Canvass_Results,Meenon,township,clerk,town clerk,153,366,,,report,,,eye,,
+2026-11-03 Meenon 262,2026-11-03,Burnett,wi_counties/burnett/DocumentCenter_View_18860_Canvass_Results,Meenon,township,clerk,town treasurer,153,367,,,report,,,eye,,
+eau claire 2026,2026-11-03,Chippewa,wi_counties/last/chip_2026-11.pdf,Eau Claire,municipality,ordinance,a citizens' committee on health care,477,541,,,last_wisconsin/words/eauclaire_city_item343.pdf,,yes,,,
+2026-11-03 Downing 241,2026-11-03,Dunn,last_wisconsin/dunn/2026-11.pdf,Downing,municipality,levy,"road repair and operating costs, each year from 2027 to 2031",62,29,15000,new,last_wisconsin/dunn/ballots_2026-11.pdf,roads,yes,,asked a second time; it also passed in April,
+eau claire 2026,2026-11-03,Eau Claire,last_wisconsin/eauclaire/2026-11_summary.pdf,Eau Claire,municipality,ordinance,a citizens' committee on health care,16154,13031,,,last_wisconsin/words/eauclaire_city_item343.pdf,,yes,,,
+2026-11-03 Necedah 161,2026-11-03,Juneau,last_wisconsin/juneau/2026-11_muni.pdf,Necedah,municipality,,term limits,173,189,,,report,,yes,,,not clear what it does
+2026-11-03 Hayward 255,2026-11-03,Sawyer,last_wisconsin/sawyer/2026-11.pdf,Hayward,township,levy,Exceed Levy,657,1067,,unknown,report,,,,,
+2026-11-03 Hudson 68,2026-11-03,St. Croix,last_wisconsin/stcroix/2026-11_summary.pdf,Hudson,municipality,levy,"nine more full-time firefighters and other fire department expenses, each year",3983,3165,1293285.68,new,last_wisconsin/stcroix/2026-11_sample.pdf,,yes,,,
+2026-11-03 Hudson 69,2026-11-03,St. Croix,last_wisconsin/stcroix/2026-11_summary.pdf,Hudson,township,levy,"the town's share of the fire department of the City of Hudson, each year",2473,2148,492612,new,last_wisconsin/stcroix/2026-11_sample.pdf,,yes,,,
+2026-11-03 Eagle River 315,2026-11-03,Vilas,last_wisconsin/vilas/2026-11_local.pdf,Eagle River,municipality,,term limits,508,177,,,report,,,,,not clear what it does
+2026-11-03 Auburndale 209,2026-11-03,Wood,last_wisconsin/wood/17.html,Auburndale,township,primary,,269,85,,,report,,yes,,,
+2026-11-03 Grand Rapids 210,2026-11-03,Wood,last_wisconsin/wood/17.html,Grand Rapids,township,levy,"general operations and public safety, each year",1350,2654,300000,new,report,general,yes,,,
