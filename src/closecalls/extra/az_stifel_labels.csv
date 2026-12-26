@@ -1,6 +1,6 @@
 date,gov_name,what,new_or_renewal,known_from
-2022-11-08,Casa Grande Elementary District,running costs,unknown,only papers from after the vote say that it was to extend an old one: not known
-2022-11-08,Casa Grande Union High School District,running costs,renewal,press: a continuance of the 10% override
+2022-11-08,Casa Grande Elementary District,running costs,renewal,"press of May 2022: the district has an override of 10%, and a yes would extend it"
+2022-11-08,Casa Grande Union High School District,running costs,renewal,"press of May 2022, before the vote: a continuance of the 10% override"
 2022-11-08,Catalina Foothills Unified District,capital,renewal,ballot text in the county's canvass: continuation of the existing one
 2022-11-08,Catalina Foothills Unified District,running costs,renewal,ballot text in the county's canvass: continuation of the existing one
 2022-11-08,Sahuarita Unified District,capital,renewal,ballot text in the county's canvass: continuation of the existing one
@@ -8,18 +8,18 @@ date,gov_name,what,new_or_renewal,known_from
 2022-11-08,Stanfield Elementary District,running costs,new,"the district's financial report and county results: the votes of 2012 to 2020 all failed, so there was none to renew"
 2022-11-08,Tanque Verde Unified District,running costs,renewal,ballot text in the county's canvass: continuation of the existing one
 2023-11-07,Altar Valley Elementary District,running costs,renewal,ballot text in the county's canvass: continuation of the existing one
-2023-11-07,Casa Grande Elementary District,running costs,renewal,press: extends the override for another seven years
-2023-11-07,Casa Grande Union High School District,running costs,renewal,press: extends the override for another seven years
+2023-11-07,Casa Grande Elementary District,running costs,renewal,"press of May 2022: the override in force has to be extended by November 2023"
+2023-11-07,Casa Grande Union High School District,running costs,renewal,"press of May 2022: the district has an override of 10%, and a yes would extend it"
 2023-11-07,Deer Valley Unified District,running costs,renewal,voters' pamphlet: continuation of the 15% override of 2019
 2023-11-07,Flowing Wells Unified District,running costs,renewal,ballot text in the county's canvass: replaces the existing one
 2023-11-07,Gila Bend Unified District,running costs,unknown,only a voters' pamphlet from after the vote says that an old one was in force: not known
-2023-11-07,Gilbert Unified District,running costs,renewal,press: continuation of the 15% override of 2019
+2023-11-07,Gilbert Unified District,running costs,renewal,"press of May 2023, before the vote: continuation of the 15% override of 2019"
 2023-11-07,Glendale Elementary District,running costs,renewal,voters' pamphlet: continuation of the 15% override of 2018
 2023-11-07,Kyrene Elementary District,capital,renewal,voters' pamphlet: continuation of the existing capital override
-2023-11-07,Mesa Unified District,running costs,renewal,press: continues the 15% override
-2023-11-07,Miami Unified District,running costs,renewal,press: continues the 10% override and raises it to 15%
+2023-11-07,Mesa Unified District,running costs,renewal,"press of May 2023, before the vote: continues the 15% override of 2019"
+2023-11-07,Miami Unified District,running costs,unknown,only a paper from after the vote says that it continues an old one: not known
 2023-11-07,Payson Unified District,running costs,renewal,voters' pamphlet and press: continues the existing 10% override
-2023-11-07,Pendergast Elementary District,running costs,renewal,press: budget override continuation
+2023-11-07,Pendergast Elementary District,running costs,renewal,"title on the ballot, as printed in tables of all results, won and lost: budget override continuation"
 2023-11-07,Sunnyside Unified District,capital,new,ballot text in the county's canvass: names no existing one
 2023-11-07,Sunnyside Unified District,running costs,new,ballot text in the county's canvass: names no existing one
 2024-11-05,Amphitheater Unified District,running costs,renewal,ballot text in the county's canvass: continuation of the existing one
