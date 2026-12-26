@@ -76,7 +76,7 @@ at a winner. A coin would make half of the votes fit.
 **Pairs with the last lists.** The last votes were read from the papers of counties, so they show the study's lists from another side. The winner was the same in all of these pairs.
 
 - `mi_treasury_vs_last_michigan.csv` (32 school bonds) and `mi_treasury_vs_last_michigan_scans_left_out.csv` (28): Michigan's treasury beside the papers of eight counties. In 13 of the 60 the state's count is wrong: seven lack the votes of a second county, three those of some towns or precincts, and three are off by a few votes.
-- `wi_dpi_vs_last_counties.csv` (53) and `wi_dpi_vs_last_wisconsin.csv` (27): Wisconsin's school votes beside the reports of more counties. Two counts in the study are wrong: Shorewood (April 2023) and Whitnall (November 2024).
+- `wi_dpi_vs_last_counties.csv` (53) and `wi_dpi_vs_last_wisconsin.csv` (27): Wisconsin's school votes beside the reports of more counties. Three counts in the study are wrong: Shorewood (April 2023), North Lakeland (April 2024, first question) and Whitnall (November 2024). Gillett's vote of 8 November 2022 stands there one day late. The winners are right.
 - `mn_sos_vs_last_minnesota.csv` (32): Minnesota's votes beside the pages of Minneapolis, Bloomington, Bemidji, Duluth and Anoka County. All have the same counts.
 - `ia_doe_vs_last_iowa.csv` (2) and `fl_counties_vs_last_florida.csv` (4).
 - Not in this repository: Oregon's school votes beside seven counties (74) and beside the reports of Portland's tax commission (28, and 44 beside its list of bonds sold and levies charged), Ohio's two lists beside Morrow County (24), and LandVote and TaxWatch beside

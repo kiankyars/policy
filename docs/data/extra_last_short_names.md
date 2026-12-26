@@ -12,7 +12,7 @@ QUESTION" or "PROPOSITION A". That is why nobody had used them.
 - Douglas County, Kansas, with the city of Lawrence: https://www.dgcoks.gov/county-clerk/voting-and-elections/results-and-archive leads to eleven
   elections of 2021 to 2024 at https://www.livevoterturnout.com.
 Read by `src/closecalls/extra/last_short_names.py`. The list is `data/extra/votes_last/last_short_names.csv.gz`. Most reports are pictures or badly
-read pictures, so the counts were typed in by hand. Beside the module, last_short_names_files.csv has one line for each report,
+read pictures, so the counts were typed in by hand. Beside the module, last_short_names_files.csv has one line for each of the 54 reports from which a question was typed,
 last_short_names_votes.csv one line for each question, and last_short_names_words.csv the pages from which words were taken.
 
 **Which votes are in.** A question is in the list, whoever won, if one of two things tells what it was:
@@ -38,7 +38,7 @@ votes is marked as lost because it needed four sevenths: that of the Chadwick sc
 **What was left out.**
 - 230 questions whose name says nothing and for which no older page was found: 86 in Christian, 67 in Cole, 77 in St. Francois. We have the counts of 202
   of them. 49 of these (24%) had no more yes than no votes. In the list 30% lost. So the missing words do not hide more defeats than wins. All 230
-  stand in the work notes of the two readers.
+  stand in the work notes of the two readers, which are not kept here.
 - One of the 230 was very close: Nixa's question of 8 April 2014, 1,740 to 1,316 after a recount (56.94%). The report on the recount calls it a bond, which
   needed 57.14%. A radio page of 8 May 2014 calls it a sales tax. Both are younger than the count, so the vote is out.
 - 15 votes of governments that reach into another county, refused when the list was saved: the Clever schools (5), the Nixa schools (3), the Cole County

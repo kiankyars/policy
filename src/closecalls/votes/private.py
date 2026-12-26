@@ -13,6 +13,8 @@ CUTS = {
     "ma_dls-a836f01412": [(r"(?<=Owned By ).+", "Private People")],
     "ma_dls-2b21093ecf": [(r"(?<=Owned By ).+", "A Private Person")],
     "ma_dls-41e08d5c5c": [(r"(?<=Owned By ).+(?=, Trustee)", "A Private Person")],
+    "ma_dls-661fbc4fb9": [(r"(?<=Owned By The Heirs Of ).+", "A Private Person")],
+    "oh_counties-8e19aa0f61": [(r"(?<=\(10am-midnight\) ).+?(?=, dba )", "a private person")],
     "ma_dls-32a12cf75e": [(r"^.+(?= Land Purchase)", "Private")],
     "ma_local-162fcc0cf3": [(r"(?<=insurance coverage to ).+?(?= and her dependents)", "the widow of a fallen firefighter")],
     "ct_local-d1c4b95237": [(r"(?<=Assessor's Map from ).+(?=, or current owner)", "private people")],

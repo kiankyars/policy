@@ -126,7 +126,7 @@ BOOK = {  # the printed wording: (question, mechanism, purpose, new_or_renewal)
                            "land_use", "other", "unknown"),
 }
 # The results site has yes and no the wrong way round here. The state's own GIS list of adoptions (57% yes on 7 November
-# 2006, surcharge 1%) and LandVote (3,730 to 2,824) both show that Pembroke accepted the act.
+# 2006, surcharge 1%) and LandVote both show that Pembroke accepted the act.
 SWAPPED = {6701}
 NO_EFFECT = " [no effect: the town already allowed all alcoholic beverages (part A)]"
 

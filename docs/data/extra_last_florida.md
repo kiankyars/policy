@@ -21,7 +21,7 @@
 - For 90 of these 120 the report prints percentages. All agree with the counts.
 - 38 of the 40 typed questions of St. Lucie have the same counts, on the same sides, in the document that repeats all questions. The document has three slips. It has Port St. Lucie's charter question of 1 September 1992 on 10 March, with 1 and 4 votes too few. It has Fort Pierce's question of 4 October 1994 on 8 November. And for Port St. Lucie's question of December 2021 it prints the votes of a council race. The list follows the reports.
 - The 43 questions read from pages of enr.electionsfl.org were read again by a second program. All counts and percentages agree.
-- 46 questions were read a second time in the original, title and side included: all 22 within five points and 24 drawn by chance. All were right. For the five taxes and bonds within two points, the side was checked on the page itself.
+- 46 questions were read a second time in the original, title and side included: all 22 that the list then had within five points (it has 26 now) and 24 drawn by chance. All were right. For the five taxes and bonds within two points, the side was checked on the page itself.
 - The second reader then read all 26 taxes and bonds in the original, and 25 other questions drawn by chance. All 51 were right in place, day, counts, side and kind.
 - 15 votes that finished lists hold were compared with the counties' reports. All have the same winner, and 13 have the same counts. In the other two the finished list is off by 70 votes (St. Lucie parks, 2002) and by 15 (Pasco, March 2004). Pasco's four bonds of 2018 also have the same counts in the county's own report.
 
