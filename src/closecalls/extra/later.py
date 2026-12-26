@@ -12,7 +12,8 @@ test_scores.py and police.py, which were written without sight of any vote. Fixe
 - From every change in officers and crimes the average change of the state's places of the same kind is taken off, as in the study.
 - A place with several police agencies gets the one with the most officers.
 - A force that closes leaves the FBI's tables, and so does one that only stops reporting. The deciding number uses the forces on file. Beside it stands
-  the same number with every force counted as closed that leaves both tables, officers and crimes, for good while others in its state stay.
+  the same number with every force of fewer than ten officers counted as closed that leaves both tables, officers and crimes, for good while the rest of
+  its state's list stays.
 - Where a state changes its high school test, districts with high schools alone jump. So beside each number on test scores stands one that allows for the
   grades a district has.
 - Rates per resident after votes on alcohol: places count by their residents, 3,000 at most. With the study's 100,000 some fifteen places carry the
@@ -40,6 +41,7 @@ POLICE = r"\bpolic(?:e|ing)\b(?! jur)|\bsheriff|\blaw[ -]?enforcement"         #
 FORBIDS, TAG = r"\bprohibit|\bforbid|\bban(?:ned|ning)?\b|\brepeal", "yes=prohibits"
 TURNED = {"la_sos-2e3d496e22", "la_sos-2fc9e2ecb5"}                # two votes of the study whose titles forbid sales, without the tag
 CAP = 3000                                                         # residents: how much one place can count in a rate per resident
+SMALL = 10                                                         # officers: a larger police force that leaves the tables has most likely stopped reporting
 PUBLISHED = {"score_1to4": 0.04, "score_5to8": 0.09}               # Biasi, Lafortune and Schönholzer (2024), same unit
 AFTER, BEFORE, EARLIER = (1, 3), (-3, -1), (-6, -4)                # years around a vote on police money or alcohol
 NAMES = {"officers": "full-time officers", "violent": "violent crimes", "property": "property crimes"}
@@ -106,12 +108,18 @@ def agencies() -> pd.DataFrame:
 
 
 def with_closed(t: pd.DataFrame) -> pd.DataFrame:
-    """Zero officers for a force from the year after its last report, in years in which the FBI has reports from its state, if it has been gone for
-    three years or more. A force whose crimes are still printed later is not closed."""
+    """Zero officers for a small force from the year after its last report, in years in which the FBI has reports from its state, if it has been gone for
+    three years or more. Not counted as closed is a force whose crimes are still printed later, one of ten officers or more (these seldom close, but
+    some stop reporting), and one that left together with a tenth of its state's list."""
     staff, seen = t[t["officers_reported"].astype(bool)], t.groupby("gov_id")["year"].max()
-    state, last = staff["gov_id"].str[1:3], staff.groupby("gov_id")["year"].max()
-    years = {s: np.sort(y.unique()) for s, y in staff["year"].groupby(state)}
-    rows = [(g, y, 0.0) for g, end in last.items() if seen[g] <= end and years[g[1:3]][-1] >= end + 3 for y in years[g[1:3]] if y > end]
+    size = staff.assign(state=staff["gov_id"].str[1:3]).groupby(["state", "year"])["gov_id"].nunique()
+    years = {s: x.index.get_level_values("year").to_numpy() for s, x in size.groupby(level="state")}
+    rows = []
+    for g, end, officers in staff.sort_values("year").drop_duplicates("gov_id", keep="last")[["gov_id", "year", "officers"]].itertuples(index=False):
+        s = g[1:3]
+        after = years[s][years[s] > end]
+        if seen[g] <= end and officers < SMALL and len(after) and after[-1] >= end + 3 and size[s, after[0]] > 0.9 * size[s, end]:
+            rows += [(g, y, 0.0) for y in after]
     return pd.concat([staff[["gov_id", "year", "officers"]], pd.DataFrame(rows, columns=["gov_id", "year", "officers"])], ignore_index=True)
 
 

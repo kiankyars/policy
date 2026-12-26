@@ -4,7 +4,7 @@ These lists name places that did something. Each is kept by a group that is in f
 
 `adopted` is 1 where the place has the rule. It is 0 where the place is on the list for less, or for something else. `date` is the day of the rule. `date_kind` says whether that is the place's own day or whether only the year is known. In that case the date is 1 July. A place that has the rule since an unknown day has `adopted` = 1 and an empty date. `ended` is the year in which the rule was given up. `detail` says in a few words what was adopted. `gov_id` is empty where we could not say for certain which government a name means, and `linked_by` says how we knew it or why we did not.
 
-`src/closecalls/extra/rules_lists_b.py` downloads and builds all files. All sources were downloaded on 25 December 2026. Four small tables stand beside the module and hold what was settled by hand, with the reason: `rules_lists_b_names.csv` (64 names), `_parking.csv` (25 reforms), `_zoning.csv` (54 reforms) and `_networks.csv` (64 networks).
+`src/closecalls/extra/rules_lists_b.py` downloads and builds all files. All sources were downloaded on 25 December 2026. Four small tables stand beside the module and hold what was settled by hand, with the reason: `rules_lists_b_names.csv` (64 names), `_parking.csv` (32 reforms), `_zoning.csv` (58 reforms) and `_networks.csv` (64 networks).
 
 Names are linked by what the list itself prints: the word for the kind of place, the county, the point on the map, the number of residents. In 13 states a city and a township often share a name. There the lists write "Township" or "Town of" when they mean one, so a bare name is the city, village or borough.
 
@@ -16,12 +16,12 @@ Places with a date, by year of adoption:
 | 1990 to 1994 | 4 | 2 | 0 | 0 | 6 |
 | 1995 to 1999 | 34 | 9 | 0 | 0 | 41 |
 | 2000 to 2004 | 127 | 11 | 0 | 0 | 42 |
-| 2005 to 2009 | 411 | 19 | 1 | 2 | 34 |
-| 2010 to 2014 | 397 | 22 | 1 | 3 | 57 |
-| 2015 to 2019 | 365 | 47 | 11 | 21 | 71 |
-| 2020 to 2024 | 84 | 301 | 77 | 56 | 68 |
+| 2005 to 2009 | 411 | 19 | 1 | 3 | 34 |
+| 2010 to 2014 | 397 | 21 | 0 | 2 | 57 |
+| 2015 to 2019 | 365 | 47 | 11 | 22 | 71 |
+| 2020 to 2024 | 84 | 300 | 76 | 55 | 68 |
 | 2025 and 2026 | 6 | 117 | 35 | 7 | 7 |
-| All | 1,428 | 550 | 125 | 89 | 329 |
+| All | 1,428 | 548 | 123 | 89 | 329 |
 
 ## Smoke-free bars and restaurants
 
@@ -60,8 +60,8 @@ Places with a date, by year of adoption:
 
 | | Rows | Places | Rows with a date |
 |---|---|---|---|
-| Rule removed, somewhere or everywhere | 3,835 | 3,772 | 386 |
-| of these: removed everywhere and for all uses | 310 | 309 | 126 |
+| Rule removed, somewhere or everywhere | 3,835 | 3,772 | 384 |
+| of these: removed everywhere and for all uses | 310 | 309 | 124 |
 | Number cut | 2,710 | 2,649 | 248 |
 | Only a ceiling on parking (`adopted` = 0) | 490 | 490 | 0 |
 | Only a proposal: Greenfield, Massachusetts (`adopted` = 0) | 1 | 1 | 0 |
@@ -69,20 +69,22 @@ Places with a date, by year of adoption:
 6,112 places are linked. Nine are states. Two names stay open: Harrison (New York) is a town and a village on the same ground, and Liberty (Pennsylvania) may be either of two boroughs. Eleven reforms were given up, two of them only in part (Miami and Mount Airy). For ten of them `ended` has the year. For Crown Point (Indiana) the year is not known. 82 proposals and three places in the territories (Saipan, San Juan, U.S. Virgin Islands) were left out.
 
 **Checks.**
-- The network gives the same data a second time as plain tables. We compared every row with them: place, day, area, uses, conditions. The only differences are ten of our corrections by hand and the three places in the territories.
+- The network gives the same data a second time as plain tables. We compared every row with them: place, day, area, uses, conditions. The only differences are 17 of our corrections by hand and the three places in the territories.
 - 40 rows drawn by lot and 22 places that are easy to get wrong were read beside the network's own description. All were right but for one thing. Yukon (Oklahoma) gave its reform up in 2017, and we had missed that. It is in now.
 - The network marks 126 places as having no parking rule left. 125 of them have `full` = 1. The last one, Washington County in Oregon, ended the rule only near the cities. Another 184 places have `full` = 1 without the network's mark. For 181 of them the list says that no parking is required, but not that it ever was. Two never had the rule (Ward in Arkansas and Muir in Michigan). In Central Falls the rules came back.
-- The zoning tracker below has the day of 19 of the same removals. Eight days are the same, five differ by one to eleven days. Six differ by three months to a year: South Bend, Hudson, Canandaigua, Gastonia, Gainesville and Gilman.
+- All 126 full removals that had a day were read a second time beside the network's texts and sources. For 34 of them these do not name the month. We looked for the day in city codes and in the news. Seven days were wrong. Five are put right: Dover (New Hampshire, 17 November 2015, not January 2020), Hudson (New York, 18 June 2019), Emeryville (California, 21 May 2020), Gastonia (North Carolina, 18 May 2021) and Portsmouth (Ohio, 12 December 2022). Gilman (Wisconsin) and Chattahoochee Hills (Georgia) have no day any more, because nobody says since when they go without the rule. For three we found nothing that backs the day: Thompson (Connecticut), Jackson (Tennessee) and Northfield (Minnesota).
+- The zoning tracker below has the day of 18 of the same removals. Ten days are the same, five differ by one to eleven days. Three differ by five months to a year: South Bend, Canandaigua and Gainesville. There the day in this list is right, by the town's code or by reports of the time.
 - For each link we compared the point on the map and the residents. 32 places lie far from their point and 22 have other numbers of residents. In no case both.
 
 **What is missing.**
-- The date of 5,911 of the 6,545 reforms. These places stay in with an empty date, so that nobody takes them for places without the rule.
-- 184 of the 310 full rows have no date. Most are small places that may never have had such a rule. Half have fewer than 1,200 residents, and at least 53 have no zoning at all.
+- The date of 5,913 of the 6,545 reforms. These places stay in with an empty date, so that nobody takes them for places without the rule.
+- 186 of the 310 full rows have no date. Most are small places that may never have had such a rule. Half have fewer than 1,200 residents, and at least 53 have no zoning at all.
 
 **What to watch.**
-- States push. The list has rows for nine states with a law of their own on parking (`kind` = state). Oregon told 61 cities in 2022 to drop such rules near public transport, and more later. 25 of the 125 places with a dated full removal are in Oregon.
-- 88 dated cuts only let chargers for electric cars count as parking spaces. 86 of them are in New Jersey, where a law of 2021 asked this of every town, as far as we know. `detail` says "only for chargers of electric cars". For 85 of the 550 places in the table above this is the first dated reform. They say little about a choice of the town.
+- States push. The list has rows for nine states with a law of their own on parking (`kind` = state). Oregon told 61 cities in 2022 to drop such rules near public transport, and more later. 25 of the 123 places with a dated full removal are in Oregon.
+- 88 dated cuts only let chargers for electric cars count as parking spaces. 86 of them are in New Jersey, where a law of 2021 asked this of every town, as far as we know. `detail` says "only for chargers of electric cars". For 85 of the 548 places in the table above this is the first dated reform. They say little about a choice of the town.
 - Four places had a smaller reform with a date before the full one: Champaign, Granite Quarry, Port Townsend and Toledo. 122 places have both a reform with a date and one without, so the dated one may not be the first.
+- Most days are those of a vote: seven in ten fall on a Monday or a Tuesday. The days of smaller reforms may be wrong. Without the chargers there are 420 of them with a date, and for 243 neither the text nor the source names the month or the year. We looked four of these up in the official codes (Pottstown, Wellsboro, Salisbury in Missouri, Waterville). The day was that of the last change of the section or of the whole code, so the reform may be older.
 - For 17 rows only the year is known. Four of them are printed with 1 January, which we took for a year only. For seven rows only the month is known, and we took the 15th.
 - In four places the table says the whole place and all uses, but the text names exceptions. So `full` is 0 for Albemarle and Chapel Hill (North Carolina), Kingston (New York) and Windham (Maine).
 - Central Falls (Rhode Island) had no parking rules from October 2022 to December 2025.
@@ -110,7 +112,8 @@ Two ended in 2023. Austin's rule on homes in business areas was declared invalid
 
 **Checks.**
 - All numbers that the institute gives fit: 179 reforms, 116 places, 165 approved, 90 with second homes on a lot, 124 made by ordinance, and the numbers for five states and ten counties.
-- 40 rows drawn by lot and the 54 settled by hand were read against the full text. All agree.
+- 40 rows drawn by lot and the 54 settled by hand at first were read against the full text. All agree.
+- Later all 179 rows were read a second time, and the days of the 125 rules were compared with the sources and ordinance numbers that the tracker names. Four days were wrong and are put right: Ashland (July 2018, not June 2021), Seattle (2 November 2009, not August 2010; the ordinance that the tracker names is about hens and greenhouses), Bellingham (21 May 2018, not 15 March) and Raleigh (6 July 2021, not 6 June).
 
 **What is missing.** The tracker is a collection, not a count of all reforms. It has no place that did nothing.
 

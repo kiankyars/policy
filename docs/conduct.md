@@ -66,6 +66,27 @@ And while the 24 pairs were traced, written up and checked:
 | The file server behind WeConservePA's library answered the request for its robots file with "forbidden". | Read as "no robots file". A stricter reader would have stopped. |
 | The first draft of one card cited BallotReady, whose terms do not allow it. | Taken out. The fact comes from the state's list. |
 
+And while the [extra sources](extra_sources_plan.md) were gathered, on 25 December 2026:
+
+| What happened | What was done about it |
+|---|---|
+| **Terms read too late.** About 240 files had been taken from Indiana's state site before its terms were read. The robots file allows all of it, but the terms speak of "personal use, and not for republication" and call "excessive use of scripts" a disruption. | Stopped. The votes are used here, and the list is not shared. |
+| In Florida, 18 files and five pages of the state (dos.fl.gov), about 160 result pages of the counties and one to four pages from 31 county sites were taken before the terms had been read. Three of those counties (Calhoun, Holmes and Liberty) forbid robots. The state's terms allow personal use only. | The pages of the three counties were deleted. The state's files serve only as a check, and no row comes from them. |
+| Three lists of rules (smoke-free laws, parking, public internet networks) were downloaded before their terms were read. The same happened with five files of Ohio's education department, by about a minute. | The first two lists ask only for credit. The publisher of the third turned our program away from its terms, so that list is not shared. Ohio's terms do not forbid programs. |
+| Two pages of patch.com and four of news.yahoo.com were opened before their terms were read. The terms forbid automated reading. | Deleted, not used. |
+| To check the study's votes, 19 files and pages were taken from Loudoun County, three from Fairfax County and two from the TV station WSLS (all in Virginia) before their terms had been read. | Loudoun's terms say nothing against programs. The other two hide theirs behind a check for browsers, so nothing more is taken there. |
+| **Checks for browsers.** Clinton County, Illinois, answered 13 of 39 requests with a page that said "your request is being verified". It was saved like a document, so nobody noticed at first. | Stopped when noticed. The files that had come normally are used. Our download program now knows such pages. |
+| **Asked again after a no.** The log of all requests and the agents' notes show it for nine county sites. Nine more pages were asked for in Hardin County (Iowa), three in Clinton County (Iowa), two in Miami-Dade (to find its terms), and one each in Dickinson, Guthrie and Sioux County (Iowa), DuPage County (Illinois), Multnomah County (Oregon) and Mercer County (Ohio). One command sent two requests to the site of an author of the published study, and both met a check for browsers. | Left alone since. Nothing came from any of them. The scripts behind most of these requests were changed so that they leave a site at the first no. DuPage's official result files stand on another host, whose rules allow programs, and were read there. |
+| **Pages found by trying numbers.** Nobody publishes a list of the result pages of Florida's counties. Besides the numbers found by a search engine, about 300 other numbers were tried. Most led to nothing. | The counties link to these pages from their own sites, and the site has no robots file. It is named here because its owner may not expect this, and because the front page of the company that runs it does refuse programs. |
+| **An exception to our own rule.** We read a robots file that is answered with "forbidden" as a no. The data server of Common Crawl, a public web archive, answers this way. But [its guide](https://commoncrawl.org/get-started) tells people to fetch the files with any download program. It also refuses single files when it is busy, and [asks](https://status.commoncrawl.org/) programs to slow down then. | About 100 result files of Ohio counties were read there, one at a time, with a rest of ten minutes or more after each refusal. The counties had posted them on a site of the state that turns programs away today. So these votes are not shared here, like the older ones of Ohio's Secretary of State. |
+| Our download program did not know the rule `ai-input=no`, with which a site can ask that AI models not read it. | Found by one of our own tests and fixed. No site read until then uses it. |
+
+Two agencies let programs in on one site and not on another. The FBI's data site and the Department of Education's main site refuse to show their robots file, so
+nothing was taken from them. The police numbers come from the FBI's older site and from California instead. The older site refused one page, its home page, and served all others.
+
+One case was a close call. The website of St. Louis County, Missouri, turns programs away, but its result files lie open on another server. They would have been the largest set of
+votes in the state. We left them, because the county's terms could not be read and the files are offered through the site that refused us.
+
 One rule about the analysis was also broken: a reviewer saw the real result of eight votes next to their later home values before the
 analysis was frozen. [`deviations.md`](deviations.md) says how, what followed, and which smaller slips there were.
 

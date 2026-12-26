@@ -137,8 +137,9 @@ def compare(ours: pd.DataFrame, other: pd.DataFrame, name: str, private: bool = 
     b["_money"] = b["mechanism"].isin(money) if "mechanism" in b else True
     a = ours[ours["gov_id"].notna()].assign(_money=lambda d: d["is_money"].astype(bool))
     a, b = (d.assign(_n=d.groupby(["gov_id", "date", "_money"])["gov_id"].transform("size")) for d in (a, b[b["gov_id"].notna()]))
+    b["vote_id_2"] = b["vote_id"] if "vote_id" in b else ""                                     # its own id, where the second record comes from a list too
     cols = ["gov_id", "date", "_money", "_n", "source_ref", "title", "yes", "no", "yes_share", "passed", "amount"]
-    m = a[[*cols, "vote_id", "source", "gov_name", "threshold", "margin"]].merge(b[cols], on=["gov_id", "date", "_money"], suffixes=("", "_2"))
+    m = a[[*cols, "vote_id", "source", "gov_name", "threshold", "margin"]].merge(b[[*cols, "vote_id_2"]], on=["gov_id", "date", "_money"], suffixes=("", "_2"))
     m["how"] = np.where((m["_n"] == 1) & (m["_n_2"] == 1), "one question in each", "")
     x, y = pd.to_numeric(m["amount"], errors="coerce"), pd.to_numeric(m["amount_2"], errors="coerce")
     same = (x > 0) & np.isclose(x, y, rtol=0.002)

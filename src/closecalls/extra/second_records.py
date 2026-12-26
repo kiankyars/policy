@@ -59,6 +59,35 @@ def traced() -> pd.DataFrame:
     return pd.concat([pd.read_csv(f).assign(pair=f.stem.removesuffix("_traced")) for f in files], ignore_index=True) if files else pd.DataFrame(columns=["vote_id", "finding", "pair"])
 
 
+def of_the_study(p: pd.DataFrame, t: pd.DataFrame, used: pd.Series) -> pd.DataFrame:
+    """The pairs as seen from the copy of the vote that the study uses (its ids are in `used`), with what a look at the originals showed. Some votes stand
+    in two or three lists of the study. Then a pair may be filed under a copy that the study threw out. Where the other half is the copy it kept, the
+    pair is turned around. `one` is the same for all copies of a vote."""
+    p = p.merge(t.drop_duplicates(["vote_id", "pair"])[["vote_id", "pair", "finding"]], how="left", on=["vote_id", "pair"])
+    p[["finding", "vote_id_2"]] = p.reindex(columns=["finding", "vote_id_2"]).fillna("").astype(str)
+    of = {}
+
+    def first(x):
+        while of.setdefault(x, x) != x:
+            x = of[x]
+        return x
+    for a, b in p.loc[p["vote_id_2"].str.rsplit("-", n=1).str[0].isin(STUDY), ["vote_id", "vote_id_2"]].itertuples(index=False):
+        of[first(b)] = first(a)
+    p["one"] = p["vote_id"].map(first)
+    turn = ~p["vote_id"].isin(used) & p["vote_id_2"].isin(used)
+    p["yes_share_2"] = p["yes_share_2"].where(~turn, p["yes_share"])
+    p["vote_id"] = p["vote_id"].where(~turn, p["vote_id_2"])
+    p.loc[turn, "finding"] = p.loc[turn, "finding"].replace({"study right": "second right", "second right": "study right"})
+    return p
+
+
+def in_all(p: pd.DataFrame) -> pd.DataFrame:
+    """How many different votes have a second record, on how many of them it names another winner, and on how many of these the study is known to be wrong."""
+    p = p[~p["finding"].str.startswith(("both right", "both partial"))]
+    of = lambda x: p.loc[x, "one"].nunique()
+    return pd.DataFrame([dict(votes=p["one"].nunique(), other_winner=of(p["differ"]), wrong_winner=of(p["differ"] & p["finding"].eq("second right")))])
+
+
 def by_list(p: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
     """One line per list, the study's and the extra ones. A vote with several second records counts once, by its worst one. Some records name the
     winner and no counts: they say nothing on how far apart the shares are."""
@@ -80,22 +109,20 @@ def by_list(p: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
     return out.reset_index().assign(in_study=lambda d: d["source"].isin(STUDY))
 
 
-def differing(p: pd.DataFrame, t: pd.DataFrame) -> pd.Series:
+def differing(p: pd.DataFrame) -> pd.Series:
     """The share of yes votes in the second record, by vote, wherever the two records differ. It is empty where both have the same share, or the second
     has none, and yet name another winner: then something else decided, such as a turnout rule. Left aside are pairs of which a look at the originals
     showed that the study is right, or that they are two different questions."""
-    known = p[["vote_id", "pair"]].merge(t.drop_duplicates(["vote_id", "pair"]), how="left", on=["vote_id", "pair"])["finding"].astype(str).to_numpy()
-    settled = pd.Series(known).str.startswith(("study right", "ours right", "both right", "both partial")).to_numpy()
-    p = p.assign(sure=known == "second right")[~settled & ((p["points_apart"] > APART) | p["differ"]).to_numpy()]
+    settled = p["finding"].str.startswith(("study right", "ours right", "both right", "both partial"))
+    p = p.assign(sure=p["finding"].eq("second right"))[~settled & ((p["points_apart"] > APART) | p["differ"])]
     p = p.sort_values(["sure", "points_apart"], ascending=[False, True]).drop_duplicates("vote_id").set_index("vote_id")
     return p["yes_share_2"].where(p["points_apart"] > APART)
 
 
-def main_number(p: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
+def main_number(p: pd.DataFrame, v: pd.DataFrame) -> pd.DataFrame:
     """The study's main number as it stands, with the second record's share where the two differ, and without the votes on which they differ."""
-    v = pd.read_parquet(ROOT / "data" / "interim" / "wide.parquet")
     s = sample_new_money(v)
-    shares = differing(p, t)
+    shares = differing(p)
     hit = s["vote_id"].isin(shares.index)
     other = s["vote_id"].map(shares) - s["threshold"]
     kw = dict(y="hv_3", covs=ADJ)
@@ -118,9 +145,13 @@ def main(argv=None):
     p, t = pairs(), traced()
     out = by_list(p, t)
     out.to_csv(folder / "second_records.csv", index=False)
-    print(out.round(3).to_string())
+    v = pd.read_parquet(ROOT / "data" / "interim" / "wide.parquet", columns=None if a.unblind else ["vote_id"])
+    p = of_the_study(p[p["source"].isin(STUDY)], t, v["vote_id"])
+    total = in_all(p)
+    total.to_csv(folder / "second_records_total.csv", index=False)
+    print(out.round(3).to_string(), total.to_string(index=False), sep="\n\n")
     if a.unblind:
-        m = main_number(p, t)
+        m = main_number(p, v)
         m.to_csv(folder / "second_records_main.csv", index=False)
         print(m.round(3).to_string())
 

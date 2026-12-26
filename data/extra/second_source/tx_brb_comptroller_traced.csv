@@ -1,2 +1,6 @@
 vote_id,source_ref_2,finding,evidence
 tx_brb-b120ccb0c5,HB103DataExport.csv line 6612,study right,"The Rockdale Reporter wrote in May 2018 that voters turned down all three bond questions, this one by 280 to 227. The comptroller's list has it as carried."
+tx_brb-65708ac59f,HB103DataExport.csv line 6873,second right,"The Gonzales Inquirer of May 2023 (page opened): Proposition A for $7.1 million lost by 185 to 155 and Proposition B for $3.2 million by 187 to 149. The comptroller has the $10.3 million as defeated. The state bond board has 146 to 59 for A, a count of a part of the votes."
+tx_brb-c2802ef1ca,HB103DataExport.csv line 6873,second right,"The Gonzales Inquirer of May 2023 (page opened): Proposition B lost by 187 to 149. The state bond board has 139 to 62 in favor, a count of a part of the votes."
+tx_brb-1d0eb5f20b,HB103DataExport.csv line 6171,study right,"Fisher County's own summary of 5 November 2024 (report opened): Proposition A 307 for and 395 against in that county alone, close to the study's 315 to 406 for the whole district. The comptroller has one line without an amount, marked as carried."
+tx_brb-5f0637c86b,HB103DataExport.csv line 6171,study right,"Fisher County's own summary of 5 November 2024 (report opened): Proposition B 293 for and 404 against in that county alone, close to the study's 300 to 416."

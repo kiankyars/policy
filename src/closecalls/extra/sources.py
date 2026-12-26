@@ -24,6 +24,7 @@ LISTS = {                                           # source: (rank, name for th
     "ny_dissolutions": (2, "New York, votes on ending a village"),
     "az_pima": (1, "Arizona, Pima County"),
     "az_stifel": (3, "Arizona, list of a bank"),
+    "ca_debtwatch": (3, "California, state treasurer"),
 }
 STUDY = {
     "ar_sos": "Arkansas, secretary of state", "ca_ceda": "California, elections data archive", "co_clarity": "Colorado, counties and associations",

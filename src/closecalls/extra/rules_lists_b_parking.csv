@@ -1,7 +1,9 @@
 state,name,list,status,printed,adopted,date,date_kind,full,ended,why
 AR,Ward,rm_min,adopted,2025-11-18,1,,none,1,,the code before this one had no parking rules either
+CA,Emeryville,rm_min,adopted,2019-07-19,1,2020-05-21,own date,1,,"in July 2019 it was only talked about; the city code has the rule since 21 May 2020 (Ordinance 20-005)"
 FL,Miami,reduce_min,repealed,,1,,none,0,2022,taken back in part
 FL,Winter Haven,rm_min,adopted,2000-01-01,1,2000-07-01,year only,0,,"the list prints 1 January, its text names only the year"
+GA,Chattahoochee Hills,rm_min,adopted,2021-10-05,1,,none,1,,"the text says since at least 2014, the day printed is that of a new code"
 GA,Dunwoody,rm_min,adopted,2019-01-01,1,2019-07-01,year only,1,,"the list prints 1 January, its text names only the year"
 ID,Council,reduce_min,repealed,,1,,none,0,2025,until 10 June 2025
 IN,Crown Point,rm_min,repealed,,1,,none,0,,"given up, at the latest with the new code of June 2021"
@@ -13,14 +15,19 @@ MI,Muir,rm_min,adopted,2023-12-16,1,,none,1,,"the village's first zoning code, s
 MT,Libby,rm_min,repealed,2023-06-19,1,,none,0,2023,the day printed is that of its end
 NC,Albemarle,rm_min,adopted,,1,,none,0,,not for a few uses
 NC,Chapel Hill,rm_min,adopted,,1,,none,0,,only some districts and uses before 2026
+NC,Gastonia,rm_min,adopted,2021-08-18,1,2021-05-18,own date,1,,"passed on 18 May 2021 (Ordinance 21-737), not on 18 August"
 NC,Mount Airy,rm_min,repealed,2022-12-02,1,2022-12-02,own date,0,2025,taken back in part
+NH,Dover,rm_min,adopted,2020-01-14,1,2015-11-17,own date,1,,"changed on 17 November 2015; the city's rules of 2018 print no minimum any more"
 NM,Ruidoso,rm_min,repealed,2025-01-14,1,,none,0,2025,the day printed is that of its end
+NY,Hudson,rm_min,adopted,2019-02-01,1,2019-06-18,own date,1,,"the city code names Local Law 2 of 18 June 2019"
 NY,Kingston,rm_min,adopted,2023-08-02,1,2023-08-02,own date,0,,not in special districts
+OH,Portsmouth,rm_min,adopted,2023-03-15,1,2022-12-12,own date,1,,"passed on 12 December 2022 (Ordinance 2022-110)"
 OK,Yukon,rm_min,repealed,,1,,none,0,2017,"given up after two years, in July 2017"
 RI,Central Falls,rm_min,adopted,2022-10-26,1,2022-10-26,own date,1,2025,parking rules came back on 8 December 2025
 RI,Central Falls,rm_min,adopted,2025-12-08,1,2025-12-08,own date,0,,on the day on which the parking rules came back
 RI,Central Falls,reduce_min,adopted,2025-12-08,1,2025-12-08,own date,0,,on the day on which the parking rules came back
 RI,Jamestown,reduce_min,repealed,,1,,none,0,2025,given up on 3 February 2025
 UT,Ephraim,reduce_min,repealed,2026-10-21,1,,none,0,2026,the day printed is that of its end
+WI,Gilman,rm_min,adopted,2011-06-01,1,,none,1,,"the text says since at least 2011"
 WI,Town of Lac du Flambeau,rm_min,repealed,,1,,none,0,2024,the town gave up its zoning code
 WY,Cheyenne,rm_min,adopted,2012-01-01,1,2012-07-01,year only,0,,"the list prints 1 January, its text names only the year"

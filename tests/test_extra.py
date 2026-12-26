@@ -176,12 +176,15 @@ def test_words_for_police():
 
 
 def test_forces_that_leave_the_tables_for_good():
-    t = pd.DataFrame([(g, y, 5.0) for g, years in (("M1700001", (2010, 2011)), ("M1700002", (2010, 2011, 2012, 2013, 2014)), ("M1700003", (2010, 2011, 2012, 2013)), ("M1800001", (2010, 2011)))
+    every = (2010, 2011, 2012, 2013, 2014)
+    t = pd.DataFrame([(g, y, n) for g, years, n in (("M1700001", (2010, 2011), 5.0), ("M1700005", (2010, 2011), 12.0), ("M1700003", (2010, 2011, 2012, 2013), 5.0), ("M1800001", (2010, 2011), 5.0),
+                                                    *[(f"M17001{i:02d}", every, 5.0) for i in range(40)], *[(f"M19001{i:02d}", every if i < 6 else (2010, 2011), 5.0) for i in range(8)])
                       for y in years], columns=["gov_id", "year", "officers"]).assign(officers_reported=True)
     crimes_only = pd.DataFrame({"gov_id": "M1700004", "year": [2010, 2011, 2012, 2013, 2014], "officers": [3.0, 3.0, np.nan, np.nan, np.nan], "officers_reported": [True, True, False, False, False]})
     t = pd.concat([t, crimes_only], ignore_index=True)                # still there with its crimes: not closed
     got = later.with_closed(t).iloc[int(t["officers_reported"].sum()):]
-    assert [tuple(x) for x in got.to_numpy()] == [("M1700001", 2012, 0.0), ("M1700001", 2013, 0.0), ("M1700001", 2014, 0.0)]       # gone for one year only, or with its whole state: not closed
+    assert [tuple(x) for x in got.to_numpy()] == [("M1700001", 2012, 0.0), ("M1700001", 2013, 0.0), ("M1700001", 2014, 0.0)]
+    # not closed: gone for one year only, twelve officers, or gone together with a quarter of the state's list or all of it
 
 
 def test_a_vote_that_forbids_must_say_so():
@@ -219,6 +222,7 @@ def test_the_report_says_what_the_gap_decides():
     assert "do not contradict" in wide and "too few to confirm" in wide and "2.9% would have been noticed four times in five" in wide and "1,500 close votes" in wide
     assert "The fresh votes agree with" in same
     assert "disagree with" in other and "leaves out zero" in other and "noticed" not in other
+    assert "fail two of the study's own tests (a, b), so they decide nothing" in agree_words(fresh, study, row(-0.009, -0.030, 0.010, smallest_detectable=0.029), ["a", "b"])
     failed = agree_words(fresh, study, row(-0.030, -0.050, -0.010, smallest_detectable=0.029), ["no pile-up at the line"])
     assert failed.startswith("**The fresh votes fail one of the study's own tests (no pile-up at the line), so they decide nothing.**") and "they disagree with" in failed
     with pytest.raises(ValueError, match="nothing can be said"):
@@ -226,6 +230,23 @@ def test_the_report_says_what_the_gap_decides():
     assert change_words("Scores", row(np.nan, np.nan, np.nan), "") == "Scores: too few votes to say."
     assert "no clear change" in change_words("Scores", row(0.05, -0.02, 0.12), "")
     assert "lower" in change_words("Scores", row(-0.05, -0.08, -0.02), "")
+
+
+def test_the_report_never_says_more_than_its_tables():
+    from types import SimpleNamespace as N
+    from closecalls.extra import report
+    say = lambda r: "so much"
+    one = lambda name, reading: dict(name=name, outcome="home values", decides=True, reading=reading, scale=False)
+    t = pd.DataFrame([one("Shops", "a hint"), one("Smoke", "a difference, but its own check fails"), one("Parking", "too few to say"), one("Schools", "no clear difference")])
+    words = report.rules_words(t, say)
+    assert "**Hints:** shops, home values: so much." in words and "Smoke, home values: a difference shows (so much), but it was there before the rule too" in words and words.endswith("to say anything: parking.")
+    assert report.rules_words(t[t["name"].isin(["Parking", "Schools"])], say).startswith("The one rule that could be judged gives no hint. Too few")
+    assert report.rules_words(t[t["name"].isin(["Smoke", "Schools"])], say).startswith("None of the two rules that could be judged gives a hint. Smoke, home values: a difference shows")
+    casino = lambda est, lo, hi: report.casino_words(dict(est=est, lo=lo, hi=hi, smallest_detectable=1.0), "so much")
+    assert "too few places" in casino(np.nan, np.nan, np.nan) and "None shows" in casino(0.3, -0.4, 1.0) and "does not work well here" in casino(0.9, 0.2, 1.6)
+    row = lambda est, lo, hi: N(est=est, lo=lo, hi=hi)
+    clear, unclear, none = row(2.0, 1.0, 3.0), row(0.5, -1.0, 2.0), row(np.nan, np.nan, np.nan)
+    assert report.also_before(clear, clear) and not report.also_before(clear, unclear) and not report.also_before(unclear, clear) and not report.also_before(clear, none)
 
 
 @needs_govs
@@ -410,12 +431,23 @@ def test_second_records_are_counted_list_by_list(monkeypatch, tmp_path):
     assert t.loc["nj_counties", ["votes", "other_winner", "with_share"]].tolist() == [2, 1, 0] and not t.loc["nj_counties", "in_study"]
 
 
+def test_a_pair_starts_from_the_copy_that_the_study_kept():
+    p = pd.DataFrame([("oh_osba-1", "oh_sos-1", "x", 60.0, 59.0, 1.0, False), ("oh_osba-1", "oh_counties-1", "y", 60.0, 59.5, 0.5, True), ("oh_sos-2", "oh_counties-2", "z", 40.0, 41.0, 1.0, True),
+                      ("oh_sos-3", "oh_more_counties-3", "u", 70.0, 71.0, 1.0, True), ("ct_local-4", np.nan, "v", 55.0, 45.0, 10.0, False)],
+                     columns=["vote_id", "vote_id_2", "pair", "yes_share", "yes_share_2", "points_apart", "same_winner"]).assign(differ=lambda d: ~d["same_winner"])
+    t = pd.DataFrame([("oh_osba-1", "x", "second right"), ("ct_local-4", "v", "second right")], columns=["vote_id", "pair", "finding"])
+    got = second_records.of_the_study(p, t, pd.Series(["oh_sos-1", "oh_sos-2", "oh_sos-3", "ct_local-4"]))
+    assert got["vote_id"].tolist() == ["oh_sos-1", "oh_osba-1", "oh_sos-2", "oh_sos-3", "ct_local-4"] and got["yes_share_2"].tolist() == [60.0, 59.5, 41.0, 71.0, 45.0]
+    assert got["finding"].tolist() == ["study right", "", "", "", "second right"]                    # the study kept the better copy
+    assert second_records.in_all(got).iloc[0].tolist() == [4, 2, 1]                                   # one vote in three lists counts once
+
+
 def test_the_second_records_that_are_put_into_the_main_number():
     p = pd.DataFrame([("same", "x", 0.0, True, 51.0), ("slip", "x", 2.0, True, 53.0), ("other question", "x", 9.0, False, 44.0), ("study right", "x", 5.0, False, 46.0), ("turnout rule", "x", 0.0, False, 55.0),
                       ("winner only", "x", np.nan, False, np.nan), ("two records", "x", 1.0, True, 52.0), ("two records", "y", 4.0, False, 47.0)], columns=["vote_id", "pair", "points_apart", "same_winner", "yes_share_2"])
     p["differ"] = ~p["same_winner"]
     t = pd.DataFrame([("other question", "x", "both right (another question)"), ("study right", "x", "study right"), ("two records", "y", "second right"), ("turnout rule", "x", "second right")], columns=["vote_id", "pair", "finding"])
-    got = second_records.differing(p, t)
+    got = second_records.differing(second_records.of_the_study(p.assign(yes_share=50.0), t, p["vote_id"]))
     assert {*got.index} == {"slip", "turnout rule", "winner only", "two records"}
     assert got[["slip", "two records"]].tolist() == [53.0, 47.0] and got[["turnout rule", "winner only"]].isna().all()
 

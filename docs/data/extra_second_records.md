@@ -15,6 +15,10 @@
 - `ct_local_town_returns.csv`: Connecticut's town votes beside the towns' own yearly reports, returns and council papers. The votes were drawn by lot.
 - `ri_local_newspaper.csv`: one vote in Rhode Island beside the count that a newspaper, The Day, printed.
 - `tx_brb_comptroller.csv`: the bond votes of the Texas Bond Review Board beside the [list of local bond elections](https://assets.comptroller.texas.gov/bradi/HB103DataExport.csv) of the state's comptroller. That list names the winner and no counts, and holds few votes from before 2015. The study had already used it to look up some doubtful cases.
+- `va_elect_county_pages.csv`: Virginia's votes beside the result pages of single counties and cities, above all Loudoun and Fairfax. In a few cases it is a news page.
+- `nc_sbe_lists_of_winners.csv`: North Carolina's tax and bond votes beside the lists of the Association of County Commissioners and the state's Department of Public Instruction. They name winners, not counts. `nc_sbe_town_pages_and_news.csv` holds ten votes more, from town pages and news.
+- `sc_elect_county_reports.csv`: South Carolina's votes beside the reports of the counties on the state's results site.
+- `la_sos_parish_records.csv`: Louisiana's votes beside the pages of parish clerks, minutes of parish governments and news. Most come from Acadia Parish.
 - `nj_counties_school_boards_association.csv`: the new list of New Jersey's counties beside the results that the state's School Boards Association lists. The association's own site turns programs away, so these results come from what a search engine shows of it.
 
 **Who was right.** The files named `*_traced.csv` cover pairs that differ. For each one an agent looked at both originals, or at a third source, and wrote down who was right and how this is known. `study right` and `second right` speak for themselves, `cannot tell` means that no better source was found, and `both right` that the two rows are different questions or different counts of the same one.

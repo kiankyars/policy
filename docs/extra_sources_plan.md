@@ -284,3 +284,16 @@ goes with them is in the same commit.
 - **The trial without real answers was not blind.** The code can be tried with the rule dealt out by lot. A second reviewer found, on made-up data, that a part of the real
   difference showed in that trial: places that took up the rule soon afterwards were dropped only if the lot had not picked them. This was repaired before the code was run on
   any of the lists. A made-up difference of 5% no longer shows in the trial and is found in the real mode.
+
+**Changed after a second review of the code,** which used made-up data and winners drawn by lot. No result had been seen by then.
+
+- **Second records (2).** Some votes stand in two or three lists of the study, and the study kept one copy. The code looked for that copy only under the first list's number and so passed over most of the votes on which two
+  lists differ. Now each pair starts from the copy that the study kept, and a vote with several second records counts once in the total.
+- **Closed police forces (4).** Large forces were still counted as closed, such as the sheriff of Denver, because they had stopped reporting. Now a force counts as closed only if it had fewer than
+  ten officers, left both tables for good, and at least nine in ten of its state's forces stayed in the list that year. That leaves 737 forces. Some of them may only have stopped reporting. So the plan's
+  thought that the truth lies between the two rows is dropped, and the row is only a rough check.
+- **The rules (4d)** were tried again on made-up lists, with the repaired code. It found a made-up difference and nothing where there was none. The error bars leave out zero in 7 or 8 of 100 tries, and in 13 for
+  New Jersey alone, which has only 21 counties.
+- **The words of the report** could contradict their own tables in a few cases: a rule with a clear difference that its own check does not support, a change after a vote that was there before it,
+  casinos for which there is no number. These cases now have words of their own.
+- **The five tests notice only gross faults** when votes are few. With 700 votes they catch a jump as large as the whole spread between places in 3 of 10 tries. The report says so.

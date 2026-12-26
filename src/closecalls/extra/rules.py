@@ -12,8 +12,8 @@ close in size, home values and trend. Fixed here, before the real run, where the
 - So is a place that the list names with a part of the rule only: a smoke-free law for offices, a network of a union of towns, a mere ceiling on parking,
   a cut in parking that only counts car chargers, a plan for new zoning that is no rule yet.
 - A smoke-free law counts if both restaurants and bars were smoke-free, from the later of the two days, and if the state had no such law of
-  its own within the three years that follow. A county's law that holds in its cities too counts as theirs, except where the list names a city as an
-  exception: such a city is nobody's look-alike, and its own later law is not new.
+  its own within the three years that follow. A county's law that holds in its cities too counts as theirs: such a city is nobody's look-alike, and its
+  own later law is not new. Cities that the list names as exceptions are free of it.
 - A rule that was given up later counts from its day like any other. A place that had one is nobody's look-alike afterwards.
 - A public network counts if it serves homes. Networks for public buildings and businesses alone are shown apart.
 - The first school year with four days is year 1, so the last one with five days is the base.
