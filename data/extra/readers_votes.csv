@@ -1,0 +1,70 @@
+vote_id,place,state,date,one_of_the_60,winner,needed_share,new_or_renewed,place_right,home_values,verdict,what
+ne_counties-e4a7f4c716,Rosalie,NE,2010-11-02,True,open,right,open,right,wrong,wrong,"Only 5% of the homes in its index are in the village. Also open: a tie of 30 to 30 on a sheet that shows no absentee ballots, and whether an older override was carried on."
+ca_debtwatch-098229d68f,San Mateo County,CA,2018-11-06,True,right,right,right,right,wrong,wrong,"The federal index has it 25 percent behind the state's places, Zillow 15."
+ia_counties-241c67d9ad,Fremont,IA,2016-05-03,True,right,right,wrong,right,open,wrong,"The town had this tax already: the Census has income from it since 1997. Iowa allows only one. Also only 23% of the homes in its index are in the town, and Zillow has +1 percent where the federal index has +12."
+nj_counties-708adc430a,Ocean Township School District,NJ,2022-11-08,True,right,right,right,right,wrong,wrong,"One tract jumps by 46 percent in 2023 and then ends. The federal index has the district 20 percent ahead, Zillow 1 behind."
+oh_more_counties-692dbfd671,Milton Township,OH,2020-11-03,True,right,right,right,right,wrong,wrong,"One tract with a third of its homes in the township, and it jumps by 30 percent in 2024. The federal index has the township 17 percent behind, Zillow 6."
+ia_counties-e2356924ae,Beacon,IA,2016-05-03,False,,,wrong,,,wrong,The town had this tax already: the Census has income from it since 2002. Iowa allows only one.
+ia_counties-044b148cfd,Keomah Village,IA,2016-05-03,False,,,wrong,,,wrong,The town had this tax already: the Census has income from it since 2002. Iowa allows only one.
+ia_counties-6d948c1d3e,Leighton,IA,2016-05-03,False,,,wrong,,,wrong,The town had this tax already: the Census has income from it since 1997. Iowa allows only one.
+ia_counties-b36460bead,New Sharon,IA,2016-05-03,False,,,wrong,,,wrong,The town had this tax already: the Census has income from it since 1997. Iowa allows only one.
+ia_counties-0396b150c9,Oskaloosa,IA,2016-05-03,False,,,wrong,,,wrong,The town had this tax already: the Census has income from it since 1995. Iowa allows only one.
+ia_counties-ae85f2b940,Rose Hill,IA,2016-05-03,False,,,wrong,,,wrong,The town had this tax already: the Census has income from it since 1997. Iowa allows only one.
+ia_counties-3fe0507b0f,University Park,IA,2016-05-03,False,,,wrong,,,wrong,The town had this tax already: the Census has income from it since 1997. Iowa allows only one.
+mi_counties-a08a919afb,Oak Park,MI,2012-08-07,True,right,right,open,right,right,open,The report prints only 'Retirement system proposal'. That it was a new tax is known only from a newsletter written after the count.
+ia_counties-cc638dd005,State Center,IA,2011-11-08,True,right,right,open,right,right,open,"It renews the power company's franchise, adds a fee and gives the money to property tax relief. Is that new money?"
+mi_counties-c8113666f8,Saginaw,MI,2004-08-03,True,right,right,open,right,right,open,The report prints only 'Saginaw County HealthSource proposal'.
+mi_counties-f9dd058008,Raisin,MI,2021-11-02,True,right,right,open,right,right,open,The report prints only 'Road millage proposal'.
+id_questions-a9ce227b19,Aberdeen School District 58,ID,2016-05-17,True,right,right,right,right,open,open,"56% of the homes in its index are the district's, and it jumps by 16 percent in the base year."
+mi_counties-7a3071a49c,Orchard View Schools,MI,2018-11-06,True,right,right,open,right,right,open,The report prints only 'Sinking fund millage proposal'. Most of the tracts in its index are also in Muskegon Township's.
+oh_web_archive-2a1f05b9ed,,,,True,right,right,right,right,open,open,"From a list that may not be passed on. 57% of the homes in its index are its own, and it jumps by 11 percent in the base year."
+oh_more_counties-16cd3c2d13,North Baltimore,OH,2022-11-08,True,right,right,right,right,open,open,"Zillow has the village 26 percent behind the state's places, the federal index 10."
+ne_counties-23d1693c10,Humboldt,NE,2020-05-12,True,right,right,open,right,open,open,"The report prints only 'Humboldt sales tax'. Zillow's series starts in 2016, half of its homes are the town's, and there is no second index."
+ca_debtwatch-eb5cc9bed9,Summerville Union High School District,CA,2012-11-06,True,open,right,right,right,right,open,"The state Treasurer has 55.10% yes and 'pass'. The state's election archive has 2,601 to 2,130, two votes short of the 55% needed. The study's own list had left the vote out for that."
+oh_more_counties-4168f30fb0,Portage Township,OH,2013-11-05,True,right,right,right,right,open,open,"The federal index has the township 7 percent behind the state's places, Zillow 13 ahead."
+mi_counties-6be381b02a,Muskegon,MI,2017-11-07,True,right,right,open,right,right,open,"The report prints only 'Road repair, maintenance and improvements'."
+il_counties-8a04ddf108,Bannockburn SD 106,IL,1999-04-13,True,right,right,open,right,open,open,The report prints only 'Educational fund tax rate'. 27% of the homes in its index are the district's.
+oh_more_counties-7b44a5abc0,Genoa Area Local,OH,1990-11-06,True,open,right,open,right,right,open,"A pencil note on the report says 'without 237 ballots', and the margin is 30. The district's tax hardly rose, so it may be an older tax carried on."
+il_counties-ddcd7970a0,Diamond Lake SD 76,IL,2008-11-04,True,right,right,right,right,open,open,30% of the homes in its index are the district's.
+il_counties-b230b9c104,Smithton CCSD 130,IL,2018-11-06,True,right,right,right,right,open,open,39% of the homes in its index are the district's.
+ks_johnson-6eba583080,De Soto USD 232,KS,2006-11-07,True,right,right,open,right,right,open,The report prints only the district's name. That it was a bond is known from a trade paper.
+oh_more_counties-32f1105b70,Allen Township,OH,2019-11-05,True,right,right,open,right,open,open,The report prints only 'Tax levy'. The index is a single tract that lies 7 percent below Zillow's.
+ia_measures-e2461b3528,State Center,IA,2023-11-07,True,right,right,right,right,open,open,"Zillow's index jumps by 26 percent after May 2025, the county's by 7."
+ne_counties-5f2b744cd7,Blackbird,NE,2010-11-02,False,open,,,,,open,48 to 46 on the sheet that also has Rosalie and shows no absentee ballots.
+ca_debtwatch-bd18d7d536,Waterford,CA,2005-11-08,False,,open,,,,open,"53% yes. The state Treasurer has 'majority' and 'pass', the state's election archive 'two thirds' and 'fail'. The study's own list had left the vote out for that."
+ut_counties-caa03e7f41,Weber County,UT,2004-11-02,True,right,right,right,right,right,right,
+mi_counties-1d8b7d9313,Oxford,MI,2020-08-04,True,right,right,right,right,right,right,
+mi_counties-a4b4d72314,Godwin Heights Public Schools,MI,2015-05-05,True,right,right,right,right,right,right,
+il_counties-d5ba8e940a,Big Hollow SD 38,IL,2008-02-05,True,right,right,right,right,right,right,
+mi_counties-92901640af,Sylvan,MI,2012-08-07,True,right,right,right,right,right,right,
+mo_more_counties-ed1d36403e,Jefferson County R-VII,MO,2008-08-05,True,right,right,right,right,right,right,
+mi_counties-a6619fadd6,Tyrone,MI,2004-08-03,True,right,right,right,right,right,right,
+de_referendums-51ed70ea7e,Indian River School District,DE,2019-05-07,True,right,right,right,right,right,right,
+az_pima-8a9c4ccad4,Tanque Verde Unified District,AZ,2018-11-06,True,right,right,right,right,right,right,
+ut_counties-a50ee572eb,Ogden City School District,UT,2017-11-07,True,right,right,right,right,right,right,
+nh_sb2-97a5e7699e,Litchfield School District,NH,2003-03-11,True,right,right,right,right,right,right,
+ia_counties-0244404c0c,Council Bluffs Community School District,IA,2018-09-11,True,right,right,right,right,right,right,
+mo_more_counties-888dd60fcf,Hillsboro R-III,MO,2022-08-02,True,right,right,right,right,right,right,
+mi_counties-0034433b74,Grandville Public Schools,MI,2012-05-08,True,right,right,right,right,right,right,
+ca_debtwatch-acfc2a9a61,Gustine,CA,2008-11-04,True,right,right,right,right,right,right,
+mi_counties-1102c4185b,Augusta,MI,2008-11-04,True,right,right,right,right,right,right,
+nh_sb2-04d908c468,Raymond School District,NH,2004-03-09,True,right,right,right,right,right,right,
+mi_counties-954bbc000b,Harrison,MI,2014-11-04,True,right,right,right,right,right,right,
+nh_sb2-7d6c35c146,Epsom School District,NH,2003-03-11,True,right,right,right,right,right,right,
+il_counties-62f4c27380,Mundelein Cons HSD 120,IL,2006-03-21,True,right,right,right,right,right,right,
+mi_counties-deeea54466,Oxford,MI,2010-11-02,True,right,right,right,right,right,right,
+mi_counties-256e5786d7,Oxford,MI,2012-11-06,True,right,right,right,right,right,right,
+oh_more_counties-120126774c,Allen Township,OH,2005-11-08,True,right,right,right,right,right,right,
+mi_counties-efd901c411,Milan,MI,2005-02-22,True,right,right,right,right,right,right,
+ca_debtwatch-8244f8ab03,San Anselmo,CA,1994-11-08,True,right,right,right,right,right,right,
+mi_counties-46e15c278f,Ypsilanti,MI,2016-08-02,True,right,right,right,right,right,right,
+or_more_counties-8142b39d7c,Astoria,OR,2002-11-05,True,right,right,right,right,right,right,
+fl_counties-84a2262d33,Lake Worth Beach,FL,2014-08-26,True,right,right,right,right,right,right,
+mo_jackson-b42a0a550f,Independence,MO,2015-11-03,True,right,right,right,right,right,right,
+ne_counties-83370971b8,Fairbury,NE,2014-11-04,True,right,right,right,right,right,right,
+or_more_counties-953a004fff,Cannon Beach,OR,2021-11-02,True,right,right,right,right,right,right,
+mi_counties-7ad9e4d2c3,Novi,MI,2016-08-02,True,right,right,right,right,right,right,
+mi_counties-3270abab60,Harrison,MI,2013-08-06,True,right,right,right,right,right,right,
+ca_debtwatch-94f3985124,Pismo Beach,CA,1990-11-06,True,right,right,right,right,right,right,
+mi_counties-5b97e6b68a,Orchard View Schools,MI,2022-11-08,True,right,right,right,right,right,right,
+nj_counties-5210093f1c,Montgomery Township School District,NJ,2022-11-08,True,right,right,right,right,right,right,

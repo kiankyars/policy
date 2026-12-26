@@ -217,14 +217,14 @@ def numbers(study: pd.DataFrame, fresh: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([run_jobs(jobs), pd.DataFrame(rows)], ignore_index=True)
 
 
-def by_part(fresh: pd.DataFrame) -> pd.DataFrame:
-    """The deciding number by list, kind of place and kind of measure. For the curious: too few votes to decide anything."""
+def by_part(fresh: pd.DataFrame, **window) -> pd.DataFrame:
+    """The deciding number by list, kind of place and kind of measure. For the curious: too few votes to decide anything. Each part chooses its own window unless one (h and b) is given."""
     s = sample_new_money(fresh)
     cuts = [(col, g, s[s[col].eq(g)]) for col in ("source", "state", "gov_type") for g in s[col].value_counts().index]
     bond = s["mechanism"].isin(BONDS)
     new = s["new_or_renewal"].eq("new")
     cuts += [("kind", "bonds", s[bond]), ("kind", "taxes", s[~bond]), ("label", "known to be new", s[new]), ("label", "not known whether new or renewed", s[~new])]
-    return run_jobs([(d, dict(by=by, group=g), dict(y="hv_3", covs=ADJ)) for by, g, d in cuts])
+    return run_jobs([(d, dict(by=by, group=g), dict(y="hv_3", covs=ADJ, **window)) for by, g, d in cuts])
 
 
 def watched(lost: pd.DataFrame, every: pd.DataFrame) -> pd.Series:
