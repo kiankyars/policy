@@ -18,7 +18,7 @@
 - The state's lists have the 82 sales taxes of counties and school districts in this list that passed, with the same rate. They agree. The 25 that lost are not in them.
 - At least 70% of all voters of the day answered each question of a county or school district. So none of them was held in only a part of it.
 - TaxWatch's list of local tax and bond votes of 2010 to 2020 has 161 votes that these pages have too. No winner differs. For 147 the counts are equal, for eight they differ by a few votes, for six TaxWatch is wrong (see `extra_fl_taxwatch.md`).
-- LandVote has 26 of the same votes. No winner differs, and 25 counts are equal. For Brevard 2022 it has 600 yes votes fewer than the county, whose printed share fits the county's own count.
+- LandVote has 26 of the same votes. No winner differs, and 25 counts are equal. For Brevard 2022 its number of yes votes is another one than the county's. The share that the county prints fits the county's own count.
 - The state's precinct files agree for five votes of Palm Beach and Indian River (2014 and 2016) and differ by a few votes for four of Lake Worth, Delray Beach, South Bay and Polk.
 - Defeats are not missing within an election: a page lists every contest with both counts.
 

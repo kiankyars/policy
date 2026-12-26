@@ -23,7 +23,7 @@
 - The 43 questions read from pages of enr.electionsfl.org were read again by a second program. All counts and percentages agree.
 - 46 questions were read a second time in the original, title and side included: all 22 that the list then had within five points (it has 26 now) and 24 drawn by chance. All were right. For the five taxes and bonds within two points, the side was checked on the page itself.
 - The second reader then read all 26 taxes and bonds in the original, and 25 other questions drawn by chance. All 51 were right in place, day, counts, side and kind.
-- 15 votes that finished lists hold were compared with the counties' reports. All have the same winner, and 13 have the same counts. In the other two the finished list is off by 70 votes (St. Lucie parks, 2002) and by 15 (Pasco, March 2004). Pasco's four bonds of 2018 also have the same counts in the county's own report.
+- 15 votes that finished lists hold were compared with the counties' reports. All have the same winner, and 13 have the same counts. In the other two, St. Lucie parks (2002) and Pasco (March 2004), the finished list is a little off. Pasco's four bonds of 2018 also have the same counts in the county's own report.
 
 **What is missing.**
 - 20 questions in these files were left out because finished lists have them. They stand in `last_florida_second.csv`.
