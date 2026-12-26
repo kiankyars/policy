@@ -41,6 +41,7 @@ CO,city,Calahan,M0811260,,,,,other spelling
 CO,city,Fraser/Winter Park,,,,,,joint force
 CO,city,Haxton,M0834960,,,,,other spelling
 CO,city,Le Veta,M0844100,,,,,other spelling
+CO,county,Broomfield,M0809280,police,,,,"the city became a county of its own in 2001, with one force"
 CT,city,Groton Long Point,,,,,,special district or private place
 CT,city,Newtown,M0952980,,,,,"the town, not the borough: the number of people fits"
 CT,city,Stonington,M0973770,,,,,"the town, not the borough: the number of people fits"
@@ -98,6 +99,7 @@ IL,city,Alorton,,,,,,place merged or dissolved since
 IL,city,Buffalo-Mechanicsburg,,,,,,joint force
 IL,city,Cahokia,,,,,,place merged or dissolved since
 IL,city,Centreville,,,,,,place merged or dissolved since
+IL,city,DeKalb,M1719161,,,,,other spelling
 IL,city,Deer Creek-Goodfield,,,,,,joint force
 IL,city,Effimgham,M1722736,,,,,other spelling
 IL,city,Fox River Valley Gardens,M1761216,,,,,old or short name

@@ -441,6 +441,13 @@ def test_second_records_are_counted_list_by_list(monkeypatch, tmp_path):
     assert t.loc["nj_counties", ["votes", "other_winner", "with_share"]].tolist() == [2, 1, 0] and not t.loc["nj_counties", "in_study"]
 
 
+def test_the_yes_share_of_a_record():
+    both = pd.DataFrame(dict(yes=[60, np.nan, np.nan], no=[40, np.nan, np.nan], yes_share=[61.0, 55.5, np.nan]))
+    np.testing.assert_allclose(common.yes_in_percent(both), [60, 55.5, np.nan])               # the counts first, then what is printed
+    np.testing.assert_allclose(common.yes_in_percent(both.drop(columns="yes_share")), [60, np.nan, np.nan])
+    np.testing.assert_allclose(common.yes_in_percent(both.drop(columns=["yes", "no"])), [61, 55.5, np.nan])
+
+
 def test_a_pair_starts_from_the_copy_that_the_study_kept():
     p = pd.DataFrame([("oh_osba-1", "oh_sos-1", "x", 60.0, 59.0, 1.0, False), ("oh_osba-1", "oh_counties-1", "y", 60.0, 59.5, 0.5, True), ("oh_sos-2", "oh_counties-2", "z", 40.0, 41.0, 1.0, True),
                       ("oh_sos-3", "oh_more_counties-3", "u", 70.0, 71.0, 1.0, True), ("ct_local-4", np.nan, "v", 55.0, 45.0, 10.0, False)],

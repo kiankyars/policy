@@ -1,6 +1,6 @@
 # Police officers and crimes by agency (`police`)
 
-`data/interim/extra_outcomes/police.parquet`: one row per police agency and year, 252,888 rows, 15,476 governments (12,460 cities, towns and townships, 3,016 counties).
+`data/interim/extra_outcomes/police.parquet`: one row per police agency and year, 252,888 rows, 15,474 governments (12,459 cities, towns and townships, 3,015 counties).
 Outside California the years are 1995 to 2003 and 2010 to 2019. In California they are 1985 to 2025, for officers from 1991. An agency that did not report has no row.
 
 **Source.**
@@ -8,7 +8,7 @@ Outside California the years are 1995 to 2003 and 2010 to 2019. In California th
   files of the printed book, and from 2001 also spreadsheets for small places. From 2010 all are spreadsheets. The FBI says its information "may be distributed or copied" ([notice](https://www.fbi.gov/legalnotices)).
 - California's Department of Justice ([OpenJustice](https://openjustice.doj.ca.gov/data)): crimes by agency, the same by month, and police staff. In the public domain ([terms](https://oag.ca.gov/conditions)).
 
-Rebuild with `python -m closecalls.extra.police fetch|build`. Beside the module: `police_files.csv` with all addresses, and `police_names.csv` with the 753 decisions made by hand and their reasons.
+Rebuild with `python -m closecalls.extra.police fetch|build`. Beside the module: `police_files.csv` with all addresses, and `police_names.csv` with the 755 decisions made by hand and their reasons.
 
 **The FBI's bulk files were not used.** The plan names them: one file of police staff (1960 to 2025) and yearly files of the monthly crime reports (1985 to 2025). They are on cde.ucr.cjis.gov, and that site turns programs
 away. So we took the printed tables, which are open. The editions of 2004 to 2009 are on www2.fbi.gov, which is closed to programs too. **So six years are missing outside California.**
@@ -31,8 +31,8 @@ away. So we took the printed tables, which are open. The editions of 2004 to 200
 
 | | Outside California | California |
 |---|---|---|
-| Officers | votes of 1997 to 2001 (9,983 to 10,916 agencies a year) and 2012 to 2017 (9,304 to 10,643) | 1993 to 2023 (381 to 392) |
-| Property crimes | 1997 to 2001 (2,309 to 2,899) and 2012 to 2017 (8,205 to 10,627) | 1987 to 2023 (449 to 512) |
+| Officers | votes of 1997 to 2001 (9,983 to 10,917 agencies a year) and 2012 to 2017 (9,305 to 10,643) | 1993 to 2023 (381 to 392) |
+| Property crimes | 1997 to 2001 (2,309 to 2,900) and 2012 to 2017 (8,206 to 10,627) | 1987 to 2023 (449 to 512) |
 | Years 6 to 4 before the vote as well (the check) | 2000, 2001, 2015, 2016 and 2017 | 1996 to 2023 for officers, 1990 to 2023 for crimes |
 
 The check alone, without the years after the vote, is also possible for votes of 2002 to 2005 and 2018 to 2021. So it may rest on other votes than the main number.
@@ -57,6 +57,7 @@ In Ohio 289 to 472 forces have their officers for votes of 1997 to 2001, but onl
 **Which agencies.** City, town and township police, sheriffs, and county police. A sheriff belongs to the county. A name is linked where the study's list of governments leaves no doubt. The rest was decided by hand, with the FBI's number of
 people as a guide where names repeat (Pennsylvania has many a Washington Township). Left out are state police, campus, park, port, transit, tribal and private police, prosecutors, and 154 joint or regional
 forces that several places share, half of them in Pennsylvania. Nothing in the FBI's tables is left without a decision: 3,151 of 392,438 rows are left out by hand, beside the state police.
+California's staff file has two agencies whose codes are not in the state's own list. They are left out. One, with 58 officers in 2020, is most likely Menifee's police in its first year.
 
 *Different from the task.* It says that a city without police of its own is not in the table. 97 of California's 469 cities have crimes here but never officers, nearly all because the sheriff or a neighbor's police works for them under contract.
 352 places elsewhere also have crimes but never officers, and for them we cannot tell why. We kept both, with officers blank and `officers_reported` False, because the crimes are the city's own.
@@ -68,11 +69,12 @@ forces that several places share, half of them in Pennsylvania. Nothing in the F
 - A year without a single property crime is possible in a village, but not where ten or more a year are usual. By chance that would happen less than once in 20,000 years. It is in the tables in 5% of the years of agencies with 10 to 12 a year, and in 0.05% above 100.
   So we made a zero blank where the agency's usual year (the middle of its years above zero) has ten or more. This took out 536 zeros for property and 240 for violent crimes. 2,817 and 14,196 zeros are left, in small places.
 - In California a month counts as reported if it has a number that is not under a tenth of that year's middle month (this second test only where the middle month has ten crimes or more).
+  Few months can hide a full year: Hercules put all crimes of 2000 into December.
 - Violent crimes are blank where a part is missing. The FBI left out rapes that were not counted by its own rules: Illinois and Delaware in the older books, nearly all of Minnesota until 2012, North Carolina in 2017 and 2018.
 
 **2021.** Many agencies moved to a new reporting system then. The table has no FBI numbers after 2019, so nothing outside California is in it for 2020 to 2025, and the change touches only California. There the number of agencies with all twelve
 months falls from 509 of 512 in 2020 to 493 of 508 in 2021, 489 of 507 in 2022 and 469 of 507 in 2023. It is 490 of 511 in 2024 and 495 of 512 in 2025. Among those with fewer months are San Jose (10 months in 2023), Santa Ana (5 in 2022) and the sheriff of San Bernardino
-with the cities that pay for the sheriff's service (6 in 2023). Even with twelve months a system change can move the numbers: 12 agencies fall by more than half from one year to the next since 2019 (Imperial's sheriff in 2025).
+with the cities that pay for the sheriff's service (6 in 2023). Even with twelve months a system change can move the numbers: 12 agencies with 100 and more property crimes a year fall by more than half from one year to the next since 2019 (Imperial's sheriff in 2025).
 
 **Checks**
 - *National totals 2010 to 2019.* Together with the FBI's lists for campus and other police, the city and county lists give 99.6 to 101.0% of the FBI's national property crimes and 97.8 to 100.7% of its violent crimes. For officers it is 99.8% in 2016.
@@ -80,9 +82,15 @@ with the cities that pay for the sheriff's service (6 in 2023). Even with twelve
 - *National totals 1995 to 2003.* Property crimes of cities are 99.0 to 101.9% of the FBI's total for cities, violent crimes without rape 99.8 to 102.0% (seven years tested). Officers of cities are 93 to 96% and of counties 69 to 74%, because the FBI counts campus and state police in these groups.
 - *The table* holds 99.2 to 100.0% of the officers in the printed city and county lists, and 99.3 to 100.7% of the property crimes.
 - *California's files against the FBI's tables.* Officers are equal in 99.8% of 6,247 city-years and 98.8% of 1,076 sheriff-years. Violent crimes are equal in 95.5 to 100% of the cities a year, property crimes in 97.4 to 100%, for sheriffs both in 90 to 100%.
+  We set each difference beside the same agency's numbers in the two years before and after. Officers differ 25 times. California's number fits better 9 times, the FBI's 9 times, and 7 are open.
+  Crimes differ 106 times, 70 times by 5% or less. In the other 36 the FBI's number fits better 23 times and California's 13 times. Many of these are small numbers, so this is a guide and no proof.
 - *Read a second way.* 40 random rows, 63 comparisons: all equal. 3,000 more random rows: all equal, 23 of them looked up by hand. 31 agencies, from Chicago to Meridian Township (Michigan), were set beside the printed page or the raw cells by hand: all equal.
 - *Sums.* Officers and civilians add up to the printed number of employees in all but 4 of 223,390 rows, and crimes to their printed totals in all but 7. Those are misprints.
 - *Links.* For 12,061 linked cities we compared the FBI's number of people with the Census Bureau's. For 98.3% one is 0.8 to 1.25 times the other. We read all others one by one.
+- *Checked once more by someone who did not build the table* (26 December 2026), with programs written before looking at ours. Every row was found again in the printed tables or in California's files, and every number was equal.
+  In six rows the book has two forces under each other's name (Montgomery County, Maryland, 1995; Hamilton Township, New Jersey, 2000 and 2001). The table has them the right way round.
+  Two workbooks were also read with LibreOffice: 16,860 rows, all equal. The links were tested by name, by kind of place, and against places of the same name. Four rows had the right numbers but the wrong government,
+  and are now mended: DeKalb, Illinois, stood under the township in 2018 and 2019, and Broomfield, Colorado, under the county in 2002 and 2003. Nothing else had to change.
 
 **What could mislead**
 - *A force that leaves the table has not closed.* Of 1,460 forces that are missing for three years in a row after 2010, 2011 or 2012, 47% come back in the list of officers by 2019, and 70% in that list or in the one of crimes. Many of the others

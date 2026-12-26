@@ -118,6 +118,12 @@ def save_extra(source: str, raw: pd.DataFrame, public: bool, percent_only: float
 
 
 # ------------------------------------------------------------------ the same vote in two records
+def yes_in_percent(d: pd.DataFrame) -> pd.Series:
+    """From the counts of a record where it has them, else the percentage it prints. Some lists have counts for a part of their votes, or for none."""
+    printed = pd.to_numeric(d["yes_share"], errors="coerce") if "yes_share" in d else pd.Series(np.nan, index=d.index)
+    return (100 * d["yes"].astype(float) / (d["yes"].astype(float) + d["no"].astype(float))).fillna(printed) if "yes" in d else printed
+
+
 def compare(ours: pd.DataFrame, other: pd.DataFrame, name: str, private: bool = False) -> pd.DataFrame:
     """The study's votes beside a second record of the same votes. Saves the pairs to data/extra/second_source/<name>.csv, or to
     data/interim/extra/second_source where one of the two lists may not be passed on (`private`, or a list named in NOT_SHARED).
@@ -130,7 +136,7 @@ def compare(ours: pd.DataFrame, other: pd.DataFrame, name: str, private: bool = 
     b = other.copy().reset_index(drop=True)
     b["date"] = pd.to_datetime(b["date"])
     b = link(b)
-    b["yes_share"] = (100 * b["yes"] / (b["yes"] + b["no"])) if "yes" in b else b["yes_share"].astype(float)
+    b["yes_share"] = yes_in_percent(b)
     for c in ("yes", "no", "passed", "amount"):
         if c not in b:
             b[c] = np.nan

@@ -63,8 +63,11 @@ Ranges wider than 20 points are left out. That is every district with 15 pupils 
 
 **Checks**
 - All rows were worked out a second time from the raw files with another program. No difference. 40 random rows were also set beside the raw lines: all equal.
+  On 26 December 2026 someone who did not build the table did both again, from the words of the plan alone. All 142,284 rows were equal, and so were 60 rows beside the raw lines.
 - *Ohio's own report cards* (about 8,500 shares by district, grade and subject in each year). They lie within one point of the federal share or range in 99.9% (2009), 89% (2012) and
   89% (2014) of cases. For all grades together the middle difference is 0.25, 0.5 and 0.4 points, and the correlation 0.996 or more. This also shows that the year is the autumn.
+  The years between are alike: 87% in 2010, 89% in 2011 and 90% in 2013. In all six years 129 of 46,610 shares differ by more than five points. We set these beside the same
+  district's grades and years around them. The federal share fits better 59 times, Ohio's 42 times, and 28 are open.
 - *Wisconsin's own counts* (districts with 100 and more pupils tested, about 800 shares a year). Middle difference 0.9 points in 2012, 0.85 in 2014 and 0.8 in 2018, correlation 0.993 or more.
   In units of `score` the middle difference is 0.04 to 0.06, and 95% lie within 0.17 to 0.27.
 - *From one year to the next* the order of a state's districts hardly changes: the middle correlation is 0.948 (425 pairs of years, districts with 100 and more pupils tested).
@@ -85,8 +88,11 @@ Ranges wider than 20 points are left out. That is every district with 15 pupils 
 - *Small districts are noisy.* 200 scores are beyond 5 or below -5 (the range is -12.3 to 9.1). They are tiny districts and small special schools run by states. Give districts weight by `tested`, or leave
   out the smallest.
 - *Ranges.* 24% of the rows rest on a range, 2% on one wider than 10 points.
+- *Single wrong shares* are in the federal file, and we left them. Marietta, Ohio, has at most 5% in grade 7 math in 2013. The state has 71%. So the district's `score` falls from -0.41 to -0.85 for
+  one year. This is rare: of 192,368 scores in one subject (300 and more pupils) only 30 jump by more than 1.5 for one year and come back. 16 of these are California's county offices in 2016.
 - *Districts that are not in the study's list*, mostly charter schools that count as districts of their own, are neither in the table nor in the averages. They have 1.3% of the pupils tested in 2009
-  and 4.6% in 2020. California counts its charters inside the district in some years and apart in others: Los Angeles has 319,838 reading tests in 2016 and 257,996 in 2017.
+  and 4.6% in 2020. California counts its charters inside the district in 2009 to 2011 and in 2016, and apart in 2012, 2014, 2015, 2017 and 2018: Los Angeles has 319,838 reading tests in 2016 and
+  257,996 in 2017. About one in ten of the state's districts loses or gains more than a fifth of its pupils this way. Its score then moves by about 0.4 in the middle, and by 0.12 to 0.14 elsewhere.
 - *`tested` can count a pupil more than once* where high schools give several tests (Texas from 2012, Virginia, New Jersey). That is why the 70% rule looks at grades 3 to 8.
 
 **Not used.** The portal has no later years. The Department of Education's own sites turn programs away (www.ed.gov, data.ed.gov, ED Data Express). So does California's test site. The page with the terms of
