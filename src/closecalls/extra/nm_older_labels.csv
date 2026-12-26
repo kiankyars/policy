@@ -1,0 +1,118 @@
+contest_id|kind|purpose|new|title|why
+4339|bond|parks_culture|new|Library books and materials question|the county asks for bonds in these groups every two years, in 2006 with the word bonds
+4340|bond|public_safety|new|Public safety question|the county asks for bonds in these groups every two years, in 2006 with the word bonds
+4341|bond|parks_culture|new|Parks and recreation question|the county asks for bonds in these groups every two years, in 2006 with the word bonds
+4342|bond|general|new|Facilities construction question|the county asks for bonds in these groups every two years, in 2006 with the word bonds
+4343|bond|roads|new|Roads, bike paths and trails question|the county asks for bonds in these groups every two years, in 2006 with the word bonds
+4344|bond|water_sewer|new|Storm sewer and water question|the county asks for bonds in these groups every two years, in 2008 and 2010 as a storm sewer bond question
+4345|special|water_sewer|new|Flood control bonds (Albuquerque Metropolitan Arroyo Flood Control Authority)|a special district
+4346|governance|other|unknown|City charter question|a question of the city of Albuquerque: 190,077 votes, against 234,501 on the library question of the whole county
+4347|bond|roads|new|City street bond question|a question of the city of Albuquerque: 197,875 votes, against 234,501 on the library question of the whole county
+4374|sales_tax|public_safety|unknown|Fire protection tax|the county fire protection excise tax, asked in four counties under one number
+4378|sales_tax|public_safety|unknown|Emergency services tax|the county emergency communications and medical services tax, asked in four counties under one number
+4404|other_tax|health|renewal|Liquor tax question|only McKinley County has this tax; it runs out and is asked for again every few years
+4411|property_tax|health|unknown|Mil levy tax question|asked in two counties under one number; both asked for it again every eight years, McKinley in 2012 and Rio Arriba in 2020 under the name of a hospital
+4416|bond|unknown|new|General obligation bond question|
+4427|sales_tax|unknown|unknown|Gross receipts tax question|
+4449|other|roads|unknown|Road improvements question|the heading names neither bonds nor a tax
+4450|other|water_sewer|unknown|Water projects question|the heading names neither bonds nor a tax
+4451|other|public_safety|unknown|Fire protection question|the heading names neither bonds nor a tax
+4455|property_tax|health|unknown|Hospital tax question|the hospital levy of the counties, asked in three counties under one number
+4456|other|health|unknown|Hospital conversion question|the heading names neither bonds nor a tax
+4483|sales_tax|other|unknown|Infrastructure gross receipts tax|
+4484|sales_tax|other|unknown|Capital outlay gross receipts tax|
+4498|special|water_sewer|new|Flood control bonds (Southern Sandoval County Arroyo Flood Control Authority)|a special district
+4348|governance|other|unknown|Unification of the city and the county|
+4789|other_tax|health|renewal|Liquor excise tax|only McKinley County has this tax; it runs out and is asked for again every few years
+4816|sales_tax|public_safety|unknown|County fire protection excise tax|
+4832|bond|parks_culture|new|Library bonds|
+4850|sales_tax|other|unknown|County capital outlay gross receipts tax|
+4860|bond|unknown|new|General obligation bond question|
+4861|sales_tax|unknown|unknown|Gross receipts tax question|
+4869|bond|unknown|new|General obligation bond question|
+4890|sales_tax|other|unknown|Infrastructure gross receipts tax|
+4891|sales_tax|other|unknown|Capital outlay gross receipts tax|
+4906|property_tax|health|new|Hospital tax question|the list files it as a property tax; the first hospital levy of the county
+4919|sales_tax|public_safety|unknown|1/8% county fire protection excise tax|
+4933|special|water_sewer|new|Flood control bonds (Albuquerque Metropolitan Arroyo Flood Control Authority)|a special district
+4946|bond|parks_culture|new|Library bonds|
+4947|bond|public_safety|new|County public safety bonds|the county asks for bonds in these groups every two years
+4948|bond|parks_culture|new|County parks and recreation bonds|the county asks for bonds in these groups every two years
+4949|bond|general|new|Facilities construction and ADA improvements bonds|the county asks for bonds in these groups every two years
+4950|bond|roads|new|County roads, bike paths and trails bonds|the county asks for bonds in these groups every two years
+4951|sales_tax|parks_culture|new|Quality of life gross receipts tax|a tax for arts and culture that a law of 2005 made possible
+1617|special|water_sewer|new|Flood control bonds (Albuquerque Metropolitan Arroyo Flood Control Authority)|a special district
+1618|sales_tax|unknown|unknown|Gross receipts tax question|
+1619|property_tax|health|unknown|Hospital tax question|the county asked for this levy again in 2016, when the eight years were over
+1620|special|roads|new|Transit tax question (North Central Regional Transit District)|a special district
+1621|other_tax|health|renewal|Liquor excise tax question|asked before in this table, in 2006
+1622|sales_tax|other|new|Spaceport tax question|a law of 2006 made this tax possible
+1626|special|water_sewer|new|Flood control bonds (Southern Sandoval County Arroyo Flood Control Authority)|a special district
+1627|special|water_sewer|new|Flood control bonds (Eastern Sandoval County Arroyo Flood Control Authority)|a special district
+1628|sales_tax|public_safety|unknown|Emergency communications question|
+1629|bond|parks_culture|new|Library bond question|
+1630|bond|public_safety|new|Public safety bond question|
+1631|bond|parks_culture|new|Parks and recreation bond question|
+1632|bond|general|new|Public facilities bond question|
+1633|bond|roads|new|Road bond question|
+1634|bond|water_sewer|new|Storm sewer bond question|
+1635|property_tax|health|renewal|Hospital mill levy question|the levy for the university hospital is asked for again every eight years
+353|bond|unknown|new|Bond question (the source gives no words)|
+354|bond|unknown|new|Bond question (the source gives no words)|
+355|bond|unknown|new|Bond question (the source gives no words)|
+356|bond|unknown|new|Bond question (the source gives no words)|
+357|bond|unknown|new|Bond question (the source gives no words)|
+358|bond|unknown|new|Bond question (the source gives no words)|
+5100|special|roads|new|Transit tax question (Rio Metro Regional Transit District)|a special district
+5896|property_tax|health|new|Hospital tax question|a levy for two hospitals that were still to be built
+3224|special|water_sewer|new|Flood control bonds (Albuquerque Metropolitan Arroyo Flood Control Authority)|a special district
+3225|bond|parks_culture|new|Library bond question|
+3226|bond|public_safety|new|Public safety bond question|
+3227|bond|parks_culture|new|Parks and recreation bond question|
+3228|bond|health|new|Health facilities bond question|
+3229|bond|roads|new|Road bond question|
+3230|bond|water_sewer|new|Storm sewer bond question|
+3265|bond|unknown|new|General obligation bond question|
+3266|sales_tax|unknown|unknown|Gross receipts tax question|
+3339|governance|other|unknown|County question (the source gives no words)|a county that votes on its charter; no tax is named
+3340|governance|other|unknown|County question (the source gives no words)|a county that votes on its charter; no tax is named
+3341|governance|other|unknown|County question (the source gives no words)|a county that votes on its charter; no tax is named
+3342|governance|other|unknown|County question (the source gives no words)|a county that votes on its charter; no tax is named
+3343|governance|other|unknown|County question (the source gives no words)|a county that votes on its charter; no tax is named
+3344|governance|other|unknown|County question (the source gives no words)|a county that votes on its charter; no tax is named
+3345|governance|other|unknown|County question (the source gives no words)|a county that votes on its charter; no tax is named
+3346|governance|other|unknown|County question (the source gives no words)|a county that votes on its charter; no tax is named
+3347|governance|other|unknown|County question (the source gives no words)|a county that votes on its charter; no tax is named
+3348|governance|other|unknown|County question (the source gives no words)|a county that votes on its charter; no tax is named
+3349|governance|other|unknown|County question (the source gives no words)|a county that votes on its charter; no tax is named
+3356|sales_tax|unknown|unknown|Gross receipts tax question|
+3365|other_tax|health|renewal|Liquor excise tax question|asked before in this table, in 2006 and 2008
+3391|out|other|unknown|Liquor license question|the heading does not say what a yes allows or forbids
+3418|sales_tax|unknown|unknown|Gross receipts tax question|
+15197|special|water_sewer|new|Flood control bonds (Albuquerque Metropolitan Arroyo Flood Control Authority)|a special district
+15199|other|other|unknown|Albuquerque minimum wage question|a question of the city, filed under the county
+15200|bond|parks_culture|new|Library bond question|
+15201|bond|public_safety|new|Public safety building bond question|
+15202|bond|parks_culture|new|Parks and recreation bond question|
+15203|bond|general|new|Public facilities construction bond question|
+15204|bond|roads|new|Roads bond question|
+15205|bond|water_sewer|new|Storm sewer and wastewater system bond question|
+15206|other|roads|unknown|Paseo del Norte and I-25 question|a question of the city of Albuquerque on a road junction; the heading names neither bonds nor a tax
+15242|sales_tax|unknown|unknown|Gross receipts tax question|
+15245|sales_tax|unknown|unknown|Gross receipts tax question|
+15265|governance|other|unknown|Los Alamos question|a county that votes on its charter; no tax is named
+15266|governance|other|unknown|Los Alamos question|a county that votes on its charter; no tax is named
+15267|governance|other|unknown|Los Alamos question|a county that votes on its charter; no tax is named
+15268|governance|other|unknown|Los Alamos question|a county that votes on its charter; no tax is named
+15275|other_tax|health|renewal|Liquor excise tax question|asked before in this table, in 2006, 2008 and 2010
+15276|property_tax|health|renewal|Hospital mill levy question|passed in 2004 in this table and asked for again when the eight years were over
+15281|sales_tax|unknown|unknown|Otero gross receipts tax question|
+15289|property_tax|health|renewal|Mill levy tax question|passed in 2004 in this table and asked for again when the eight years were over; the question of 2020 names the hospital
+15316|sales_tax|unknown|unknown|Gross receipts tax question|
+15322|sales_tax|public_safety|unknown|County fire excise tax|
+15323|bond|unknown|new|Bond question (the source gives no words)|
+15324|bond|unknown|new|Santa Fe general obligation bond question|
+15325|bond|unknown|new|Santa Fe general obligation bond question|
+15340|property_tax|health|renewal|Mill levy tax question|passed in 2004 in this table as a hospital tax and asked for again when the eight years were over
+15354|bond|unknown|new|Socorro bond question|
+15363|alcohol|other|unknown|Sunday liquor sales question|

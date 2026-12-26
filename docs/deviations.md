@@ -327,6 +327,33 @@ The headlines of the page and the README were written after the results were vis
   result. In 200 trials in which chance picked the winners, the intervals left out zero in 10.0% (deaths with a drinker) and 11.5% (all road deaths), where 5% is
   right. The answer "no clear change" stands, since wider intervals hold zero all the more. The other results do not use these weights.
 
+### Found while the extra sources were read
+
+On 25 and 26 December 2026, more than 11,000 votes of the study were held against a second record, made by someone else. The results were known by then, so no vote was changed.
+[`extra_sources.md`](extra_sources.md) computes the main number again with the second records in place.
+
+- **Eight wrong winners.**
+  - Mansfield, Connecticut, three bond votes (3 November 2009, twice, and 8 November 2011): most voters said yes, but the town's charter also asks for yes votes from 15% of all registered voters. So they failed.
+  - Waelder schools, Texas, two bond votes (6 May 2023): the state's list has only a part of the votes, 146 to 59 and 139 to 62. In the end they lost by 155 to 185 and 149 to 187.
+  - Cloverleaf schools, Ohio (5 November 2013): the school boards association has 3,225 to 2,587, the county 2,606 to 3,244.
+  - Genoa schools, Ohio (4 November 2014): the association's list exchanges yes and no. It lost by 1,365 to 1,671.
+  - Amity schools, Oregon (17 May 2022): the association has an early count, 522 to 541. In the final count of both counties it passed by 781 to 757.
+- **Four that we could not settle.** Clovis schools, California (6 March 2001, 64.4% yes): we took 55% as enough, the State Treasurer's file says that two thirds were needed. A service area in Marin County, California (November 2001): 61% yes in the state's archive, 97%
+  in the Treasurer's file. A sales tax of Cedaredge, Colorado (2015): lost by 294 to 377 in the county's results, "passed" in the list of the towns' league. Huber Heights schools, Ohio (6 May 2025): 2,714 to 2,705 on election night, and no official count is online.
+- **Early counts.** The school boards associations of Ohio and Oregon often print the count of election night. In about half of their votes the share of yes votes differs from the official one by more than
+  0.1 points, and in one of twenty by more than one point. California's archive has such counts too, for example for Sonoma County in November 2014.
+- **Counts of another question, or with a slip,** all with the same winner:
+  - LandVote: Fremont Township, Illinois (2002), DuPage County, Illinois (2022), Verona, New Jersey (2019), Brevard County, Florida (2022) and Laguna Beach, California (1990).
+  - California: Patterson (2004), West Sonoma schools (2010) and Amador County (2012).
+  - Ohio: Tecumseh schools (2013: 899 yes votes instead of about 1,922, so a close loss looks like a clear one), Ayersville schools (2021: two questions exchanged), Van Buren schools (2020), and Richmond Township (2011: the no votes and the total stand in place of yes and no).
+  - Oregon: Gervais schools (May 2022), Gladstone (May 2025) and Cascade schools (May 2026, the count of another question).
+  - South Carolina: the two questions of Berkeley County (2014), which are exchanged. New York: three votes of Bethlehem and Newburgh, by a few ballots.
+- **Labels and days.** Sarasota's school tax of 2018 is labeled a renewal, though it was new. In the list of Ohio's school boards association, 27 votes that we call new are renewals by the state's own list, and 9 the other way round. Three Oregon elections stand one day too late.
+- **Votes given to another place of the same name.** Smithfield, a former village in Ohio (five questions), and LaMoure and Willow, two cities in North Dakota (four), were linked to townships. None of the nine has a home
+  value on file and none came within five points, so no number changes. The bond vote of Mascoutah, Illinois (2001), was held by the city and is linked to the township. One vote of 1998 under "Monroe" in Oregon probably belongs to Molalla River schools.
+
+The files in [`data/extra/second_source/`](../data/extra/second_source/) name every difference in lists that we may share, and who was right where that could be found out.
+
 ## Changes to published files that leave every number alone, or nearly
 
 - The yearly tables of road deaths and building permits had been made with an older version of the program that matches names, and were made again.

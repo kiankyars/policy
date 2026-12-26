@@ -11,7 +11,7 @@
 **Result.** Computed. The state's separate statistics database has 556 of the same questions and every one falls on the same side. 18 of the 52 questions within 5 points were compared with newspapers, radio stations, a transport group's list or the district itself, and all agree.
 
 **What to watch.**
-- The state also runs a statistics database that goes back further. Its robots file turns away, by name, crawlers that gather text to train AI models, Anthropic's among them, so the study did not use the 83 questions of 2004 to 2012 found only there. The later check on [extra sources](../extra_sources_plan.md) does.
+- The state also runs a statistics database that goes back further. Its robots file turns away, by name, crawlers that gather text to train AI models, Anthropic's among them, so the study did not use the questions of 2004 to 2012 found only there. The later check on [extra sources](../extra_sources_plan.md) does: see [`extra_nm_older.md`](extra_nm_older.md).
 - Special elections held by mail are missing, and they matter here. Of the nine school questions that failed, at least three were asked again by mail within three to nine months: Aztec and Los Lunas lost in November 2023 and passed in March and August 2024; Clovis lost in November 2025 and again in February 2026. So a "failed" tax in this table may have passed soon after.
 - Few questions fail, so the table adds little near the line: 22 new or possibly new taxes and bonds of towns, counties and schools within 5 points.
 - A school's two-mill tax is asked again every six years. The table calls it a renewal when the words say so or an earlier vote is in the files. 67 of 139 school taxes are "unknown", and most of those probably renew an older one.
