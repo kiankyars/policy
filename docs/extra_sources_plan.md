@@ -357,3 +357,15 @@ belong to the plan. Most of them lie closer to zero than the whole. And the wind
 
 **What we call it.** *Firm*, if in every run of 1 to 4 that uses the fresh votes (false lines, single states, single kinds and single periods aside) the number is below zero and its interval leaves out zero, and if the lot gives such a number less than once in 100 times. If not, we say on what it hangs. Either way it
 stays at the top. Nothing found here changes a list, a label or a rule. If an error turns up, it is reported, and the number is shown with and without it.
+
+**The test scores after school bonds** (26 December 2026, 04:58 UTC, after sections 3 to 5 had been opened). In years 1 to 4 after a narrow yes, scores are lower by 0.11 of the spread between districts (−0.22 to −0.04, 3,510 votes, old and fresh together). In years 5 to 8 the number is −0.03 (−0.21 to +0.14).
+The interval for years 1 to 4 holds neither zero nor the +0.04 of the published study. One of the five tests gives a warning: near the line there are a few more wins than losses (p = 0.049). Because this too was not expected, it gets the same kind of checks, written down before they were run:
+
+1. The study's own checks, as in point 1 above.
+2. Old and fresh votes apart.
+3. Reading and math apart, and with the scores of years 3 to 2 before the vote held constant.
+4. Winners drawn by lot, 2,000 times.
+5. Year by year, from four years before the vote to nine after it.
+6. Does a yes change who is tested? The number of pupils tested, in percent, after a narrow yes.
+
+It is called *firm* by the same bar: below zero with an interval that leaves out zero in every run of 1 to 3 on both sets together (false lines, single states and single periods aside), and less than once in 100 draws by lot. Old and fresh votes apart are too few for that bar. For them we only say whether they point the same way.
