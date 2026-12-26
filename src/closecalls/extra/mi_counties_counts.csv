@@ -1,0 +1,13 @@
+ref,yes,no,why
+macomb contest 10370,548,524,"the county's results site (Clarity 122156) also shows the few early votes, which the database hides"
+report kent-county-mi/2019-11-04_Nov2019.pdf question 10,582,379,kent contest 4022 and the state's record: the whole district; the report has 469-299 for the county's own precincts
+enhanced kent-county-mi/2022-11-08_November2022GeneralElection ec66-08dd211ce24d,6034,5613,kent contest 5729: the whole district; the site has 5710-5192 for the county's own precincts
+archive Muskegon/2026-08-04_cum_22407.pdf question 8,18313,19526,"the report prints the question twice, for two groups of voters: 18152 to 19225 and, as question 9, 161 to 301"
+macomb contest 8051,70554,35511,the county's printed report macomb_county_election_results_august_5_2008.pdf; the database leaves out two precincts
+macomb contest 8344,19307,23139,the county's printed report macomb_county_election_results_november_7_2006.pdf
+macomb contest 8612,166107,186401,the county's printed report macomb_county_election_results_november_6_2012.pdf; the database leaves out six precincts
+macomb contest 8622,8704,8480,the county's printed report macomb_county_election_results_november_6_2012.pdf; the database leaves out Washington Township precinct 3; the state's list has the same count
+macomb contest 12350,23238,12019,the county's printed report macomb_county_election_results_november_2_2010.pdf; the database leaves out precinct 35
+macomb contest 12351,20676,13458,the county's printed report macomb_county_election_results_november_2_2010.pdf; the database leaves out precinct 35
+macomb contest 6450,4131,2535,the county's printed report 2016-05-03-RESULTS.pdf; the database leaves out most absentee votes of Bruce Township precinct 2; the state's list has the same count
+washtenaw question 4576,1562,971,the page's total leaves out the 38-28 of three Jackson precincts that stand in its own table

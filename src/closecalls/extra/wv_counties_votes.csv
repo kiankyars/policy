@@ -62,7 +62,7 @@ date|county|title|gov_type|gov_name|kind|purpose|new_or_renewal|threshold|amount
 2018-05-08|Preston|FIRE PROTECTION ORDINANCE FEE ROWLESBURG|municipality|Rowlesburg|other_tax|public_safety|unknown|50||||
 2018-05-08|Preston|OFFICIAL LEVY BALLOT|school_district|Preston County Schools|property_tax|schools|unknown|50||||"the school levy; later paper: ""just more than 49 percent"", one of a series of failed votes (WV MetroNews, 10 May 2018)"
 2018-05-08|Ritchie|RITCHIE COUNTY BOARD OF EDUCATION|school_district|Ritchie County Schools|bond|schools|new|50||||
-2018-05-08|Summers|OFFICIAL LEVY BALLOT|school_district|Summers County Schools|property_tax|schools|unknown|50||||the school levy (Gazette-Mail, 2018); later paper: none since 1979 (Mountain State Spotlight, 12 July 2026)
+2018-05-08|Summers|OFFICIAL LEVY BALLOT|school_district|Summers County Schools|property_tax|schools|unknown|50||||the school levy (Gazette-Mail, 2018); later paper: none since 1979 (Mountain State Spotlight, 12 July 2026, as quoted by a web search)
 2018-05-08|Taylor|EMERGENCY SQUAD & AMBULANCE LEVY|county|Taylor County|property_tax|public_safety|renewal|60||||
 2018-05-08|Taylor|FIRE DEPARTMENTS LEVY|county|Taylor County|property_tax|public_safety|renewal|60||||
 2018-05-08|Taylor|HEALTH DEPARTMENT BOND|county|Taylor County|bond|health|new|60||||
@@ -312,7 +312,7 @@ date|county|title|gov_type|gov_name|kind|purpose|new_or_renewal|threshold|amount
 2024-05-14|Ritchie|COUNTY SCHOOL LEVY|school_district|Ritchie County Schools|property_tax|schools|renewal|50|7640590|||"""renewal of additional levies"" (state sample ballot of May 2024)"
 2024-05-14|Ritchie|STREET LIGHT LEVY CAIRO|municipality|Cairo|property_tax|roads|renewal|60|9323|||"""municipal levy renewal election"" (state sample ballot of May 2024)"
 2024-05-14|Roane|BOE LEVY|school_district|Roane County Schools|property_tax|schools|unknown|50||||
-2024-05-14|Summers|Levy Question 1|school_district|Summers County Schools|property_tax|schools|unknown|50||||the school levy (order of 23 January 2024 in the Hinton News); later paper: none since 1979 (Mountain State Spotlight, 12 July 2026)
+2024-05-14|Summers|Levy Question 1|school_district|Summers County Schools|property_tax|schools|unknown|50||||the school levy (order of 23 January 2024 in the Hinton News); later paper: none since 1979 (Mountain State Spotlight, 12 July 2026, as quoted by a web search)
 2024-05-14|Taylor|BOE Excess Levy|school_district|Taylor County Schools|property_tax|schools|renewal|50|3704820|||"""continuation of additional levies"" (state sample ballot of May 2024)"
 2024-05-14|Taylor|County Health Dept Levy|county|Taylor County|property_tax|health|renewal|60|202588|||
 2024-05-14|Taylor|EMS Levy|county|Taylor County|property_tax|public_safety|renewal|60|469487|||
@@ -346,7 +346,7 @@ date|county|title|gov_type|gov_name|kind|purpose|new_or_renewal|threshold|amount
 2024-11-05|Roane|EMERGENCY SERVICES LEVY|county|Roane County|property_tax|public_safety|unknown|60||||
 2024-11-05|Roane|PATCH LEVY|county|Roane County|property_tax|other|renewal|60||||renewal by rule
 2024-11-05|Roane|SENIOR NUTRITION LEVY|county|Roane County|property_tax|health|renewal|60||||renewal by rule
-2024-11-05|Summers|BOARD OF EDUCATION LEVY|school_district|Summers County Schools|property_tax|schools|unknown|50||||later paper: no school levy since 1979 (Mountain State Spotlight, 12 July 2026)
+2024-11-05|Summers|BOARD OF EDUCATION LEVY|school_district|Summers County Schools|property_tax|schools|unknown|50||||later paper: no school levy since 1979 (Mountain State Spotlight, 12 July 2026, as quoted by a web search)
 2024-11-05|Summers|CITY OF HINTON LEVY|municipality|Hinton|property_tax|unknown|unknown|60||||
 2024-11-05|Upshur|LIBRARY EXCESS LEVY BUCKHANNON|municipality|Buckhannon|property_tax|parks_culture|renewal|60||||
 2024-11-05|Wirt|RENEWAL LEVY|county|Wirt County|property_tax|general|renewal|60||||county commission, as in May 2024
@@ -394,7 +394,7 @@ date|county|title|gov_type|gov_name|kind|purpose|new_or_renewal|threshold|amount
 2026-05-12|Preston|FIRE PROTECTION ORDINANCE FEE CITY OF ROWLESBURG|municipality|Rowlesburg|other_tax|public_safety|unknown|50||||
 2026-05-12|Preston|SPECIAL LEVY CITY OF KINGWOOD|municipality|Kingwood|property_tax|unknown|renewal|60||||renewal by rule
 2026-05-12|Putnam|CITY LEVY HURRICANE|municipality|Hurricane|property_tax|unknown|unknown|60||||
-2026-05-12|Summers|SPECIAL LEVY|school_district|Summers County Schools|property_tax|schools|unknown|50|990235|||the school levy; later paper: lost by about 80 votes, no school levy since 1979 (Mountain State Spotlight, 12 July 2026)
+2026-05-12|Summers|SPECIAL LEVY|school_district|Summers County Schools|property_tax|schools|unknown|50|990235|||the school levy; later paper: lost by about 80 votes, no school levy since 1979 (Mountain State Spotlight, 12 July 2026, as quoted by a web search)
 2026-05-12|Taylor|4-H LEVY|county|Taylor County|property_tax|other|renewal|60||||renewal by rule
 2026-05-12|Taylor|FIRE DEPT LEVY|county|Taylor County|property_tax|public_safety|renewal|60|401043|||renewal by rule
 2026-05-12|Taylor|RENEWAL EXCESS LEVY|county|Taylor County|property_tax|public_safety|renewal|60|494116|||county commission, for the emergency squad and the Flemington ambulance, order of 16 December 2025 (printed notice)
@@ -423,7 +423,7 @@ date|county|title|gov_type|gov_name|kind|purpose|new_or_renewal|threshold|amount
 2026-11-03|Monongalia|EMS LEVY|county|Monongalia County|property_tax|public_safety|renewal|60|5345131|||renewal by rule
 2026-11-03|Nicholas|CITY QUESTION Richwood|municipality|Richwood|property_tax|general|unknown|60|75000|||streets, fire and police (state sample ballot of November 2026)
 2026-11-03|Pleasants|PLEASANTS COUNTY COMMISSION SPECIAL ELECTION TO AUTHORIZ|county|Pleasants County|property_tax|public_safety|unknown|60|621489|||for the county ambulance authority (state sample ballot of November 2026)
-2026-11-03|Summers|BOE SPECIAL LEVY|school_district|Summers County Schools|property_tax|schools|new|50|1141835|||no school levy since 1979 (Mountain State Spotlight, 12 July 2026)
+2026-11-03|Summers|BOE SPECIAL LEVY|school_district|Summers County Schools|property_tax|schools|new|50|1141835|||no school levy since 1979 (Mountain State Spotlight, 12 July 2026, as quoted by a web search)
 2026-11-03|Taylor|STREET PAVING LEVY CITY OF GRAFTON|municipality|Grafton|property_tax|roads|renewal|60||||"""renewal levy"" (state sample ballot of November 2026)"
 2026-11-03|Upshur|FIRE SERVICE FEE PROPOSAL|county|Upshur County|other_tax|public_safety|unknown|50||||amends the county fire fee
 2026-11-03|Wirt|BOE LEVY|school_district|Wirt County Schools|bond|schools|new|50|9300000|||

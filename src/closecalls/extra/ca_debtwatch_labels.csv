@@ -603,7 +603,7 @@ date,agency,letter,yes,words,gov_name,gov_type,district_kind,mechanism,purpose,n
 2004-11-02,Foresthill Fire Protection District,M,78.10,Parcel Tax: $96 Per Parcel; $384 Per Commercial/Industrial Parcel,Foresthill Fire Protection District,special_district,fire,property_tax,public_safety,unknown,,,,
 2004-11-02,Borrego Springs Fire Protection District,Z,79.00,Parcel Tax: Not to Exceed $75 Per Residential Parcel and $150 Per Non-Residential Parcel,Borrego Springs Fire Protection District,special_district,fire,property_tax,public_safety,unknown,,,,
 2004-11-02,Altadena Library District,B,77.20,Continue to Levy Special Per Parcel Tax to Replace Library Funding,Altadena Library District,special_district,library,property_tax,parks_culture,renewal,,,,
-2004-11-02,Liberty Elementary School District,L,66.70,"$1,920,000",Liberty Elementary School District,school_district,,bond,schools,new,1920000,principal,,
+2004-11-02,Liberty Elementary School District,L,66.70,"$1,920,000",Liberty Elementary School District,school_district,,bond,schools,new,1920000,principal,,in ca_ceda
 2004-11-02,River Delta Unified School District,U,72.70,"$14,000,000",River Delta Unified School District,school_district,,bond,schools,new,14000000,principal,,in ca_ceda
 2004-11-02,Palm Drive Health Care District,W,69.40,"Parcel Tax: Max $155 Per Parcel Per Year, Excluding Low Value Parcels",Palm Drive Health Care District,special_district,hospital,property_tax,health,unknown,,,,
 2004-11-02,Sutter County,J,57.40,Parcel Tax: Increase Tax of $45 Per Parcel by No Greater Than the Percentage Increase of the CPI-U from the Prior Year,Sutter County park service area,special_district,park,property_tax,parks_culture,new,,,,

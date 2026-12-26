@@ -1,0 +1,492 @@
+ref,label,mechanism,purpose,new_or_renewal,why
+archive Clinton/2018_4804.pdf question 1,Separate Tax Limitation,property_tax,general,renewal,"the ballot words: separate tax limitations, asked every four years"
+archive Clinton/2022_7873.pdf question 1 (headed unofficial),Separate Tax Limitation Proposal,property_tax,general,renewal,"the ballot words: separate tax limitations, asked every four years"
+archive Clinton/2026_10049.pdf question 1,Separate Tax Limitation Proposal,property_tax,general,renewal,"the ballot words: separate tax limitations, asked every four years"
+archive Jackson/S_21145_SUM_2024_Aug_OpenPrimary.pdf question 3,Hanover-Horton School District Operating Millage Proposal,levy_limit_override,schools,new,"Jackson County, proposal list: restores the rate that the Headlee amendment cut"
+archive Jackson/S_21145_SUM_2024_Aug_OpenPrimary.pdf question 4,Jackson Public Schools Public Recreation and Playgrounds Millage Proposal,property_tax,parks_culture,new,"Jackson County, proposal list: .75 new additional mill"
+archive Jackson/S_21146_SUM_2024_Feb_ClosedPrimary.pdf question 4,Hanover-Horton School District Operating Millage Proposal,levy_limit_override,schools,new,"Jackson County, proposal list: restores the rate that the Headlee amendment cut"
+archive Jackson/S_21148_SUM_2024_Nov_GeneralElection.pdf question 10,Jackson College Millage Proposal,levy_limit_override,schools,new,"Jackson County, proposal list: back from 1.1327 to the 1.33 mills of 1964"
+archive Jackson/S_21161_SUM_2023_Nov_GeneralElection.pdf question 4,Millage Proposal for Jackson Community College,levy_limit_override,schools,new,"Jackson County, proposal list: back from 1.1327 to the 1.33 mills of 1964"
+archive Jackson/S_21163_SUM_2023_May_GeneralElection.pdf question 1,Columbia School District Operating Millage Proposal,levy_limit_override,schools,new,"Jackson County, proposal list: restores the rate that the Headlee amendment cut"
+archive Jackson/S_21163_SUM_2023_May_GeneralElection.pdf question 6,Western School District Operating Millage Proposal,property_tax,schools,renewal,"Jackson County, proposal list: renews 18.4331 mills and restores .5 mill"
+archive Jackson/S_21178_SUM_2022_Nov_GeneralElection.pdf question 10,Columbia School District Operating Millage Proposal,levy_limit_override,schools,new,"Jackson County, proposal list: restores the rate that the Headlee amendment cut"
+archive Jackson/S_21178_SUM_2022_Nov_GeneralElection.pdf question 9,Village of Grass Lake Operating Millage Restoration Proposal,levy_limit_override,general,new,"Jackson County, proposal list: partly restores the charter rate"
+archive Jackson/S_21195_SUM_2021_Aug_GeneralElection.pdf question 1,Columbia Township Fire Protection Millage,property_tax,public_safety,renewal,"Jackson County, proposal list: fire millage renewal"
+archive Jackson/S_21195_SUM_2021_Aug_GeneralElection.pdf question 2,Columbia Township Police Protection Millage,property_tax,public_safety,renewal,"Jackson County, proposal list: police millage renewal"
+archive Jackson/S_21195_SUM_2021_Aug_GeneralElection.pdf question 3,Parma Township Fire Protection Millage,property_tax,public_safety,renewal,"Jackson County, proposal list: renewal of additional millage"
+archive Jackson/S_21195_SUM_2021_Aug_GeneralElection.pdf question 4,Parma Township Police Protection Millage,property_tax,public_safety,renewal,"Jackson County, proposal list: renewal of additional millage"
+archive Jackson/S_21195_SUM_2021_Aug_GeneralElection.pdf question 5,Sandstone Charter Township Fire Protection Millage,property_tax,public_safety,renewal,"Jackson County, proposal list: fire millage renewal"
+archive Jackson/S_21199_SUM_2021_May_GeneralElection.pdf question 1,Grass Lake Community Schools Operating Millage Proposal,levy_limit_override,schools,new,"Jackson County, proposal list: restores the rate that the Headlee amendment cut"
+archive Jackson/S_21202_SUM_2020_Aug_OpenPrimary.pdf question 3,Jackson Public Schools Operating Millage Restoration Proposal,levy_limit_override,schools,new,"Jackson County, proposal list: 2.1080 mills to restore the full rate"
+archive Jackson/S_21204_SUM_2020_Mar_ElectionReport.pdf question 4,Springport Township Police Millage,property_tax,public_safety,renewal,"Jackson County, proposal list: police millage renewal"
+archive Jackson/S_21208_SUM_2020_May_ElectionReport.pdf question 1,East Jackson Community Schools Proposal,levy_limit_override,schools,new,"Jackson County, proposal list: restores the rate that the Headlee amendment cut"
+archive Jackson/S_21210_SUM_2020_Nov_GeneralElection.pdf question 5,Grass Lake Charter Township Road Improvements Proposition,bond,roads,new,"Jackson County, proposal list: road bonds"
+archive Jackson/S_21210_SUM_2020_Nov_GeneralElection.pdf question 8,Vandercook Lake Schools Operating Millage Proposal,property_tax,schools,renewal,the county's list of candidates and proposals: operating millage renewal
+archive Jackson/S_21233_SUM_2019_May_GeneralElection.pdf question 1,Hanover-Horton Sch Proposal,bond,schools,new,"Jackson County, proposal list: bond of 4.89 million dollars"
+archive Jackson/S_21233_SUM_2019_May_GeneralElection.pdf question 2,East Jackson Sch Proposal,bond,schools,new,the state's list of school bonds has the same counts
+archive Jackson/S_21233_SUM_2019_May_GeneralElection.pdf question 3,Concord Sch Proposal,property_tax,schools,renewal,"Jackson County, proposal list: sinking fund renewal"
+archive Jackson/S_21236_SUM_2019_Nov_OfficialResults.pdf question 1,Napoleon School Prop,property_tax,schools,renewal,"Jackson County, proposal list: operating millage renewal"
+archive Jackson/S_21236_SUM_2019_Nov_OfficialResults.pdf question 2,Spring Arbor Twp Fire Prop,property_tax,public_safety,new,"Jackson County, proposal list: fire millage from 1.1 to 2 mills"
+archive Jackson/S_21236_SUM_2019_Nov_OfficialResults.pdf question 3,Vandercook Lake School Prop,property_tax,schools,unknown,"Jackson County, proposal list: sinking fund"
+archive Jackson/S_21236_SUM_2019_Nov_OfficialResults.pdf question 4,Chelsea School Prop,bond,schools,new,the neighbour county names it: bond (Washtenaw)
+archive Jackson/S_21239_SUM_2018_May_GeneralElection.pdf question 1,Hanover Twp Proposal,property_tax,public_safety,new,"Jackson County, proposal list: ""new millage proposal"""
+archive Jackson/S_21239_SUM_2018_May_GeneralElection.pdf question 10,Western School Proposal,property_tax,schools,unknown,"Jackson County, proposal list: sinking fund"
+archive Jackson/S_21239_SUM_2018_May_GeneralElection.pdf question 2,Liberty Twp Proposal,property_tax,public_safety,unknown,"Jackson County, proposal list: 1.5 mills for fire equipment"
+archive Jackson/S_21239_SUM_2018_May_GeneralElection.pdf question 5,Springport Twp Proposal,property_tax,public_safety,renewal,"Jackson County, proposal list: renews the fire and rescue millage"
+archive Jackson/S_21239_SUM_2018_May_GeneralElection.pdf question 6,Columbia School Proposal,property_tax,schools,renewal,"Jackson County, proposal list: operating millage renewal"
+archive Jackson/S_21239_SUM_2018_May_GeneralElection.pdf question 7,East Jackson School Proposal,property_tax,schools,renewal,"Jackson County, proposal list: operating millage renewal"
+archive Jackson/S_21239_SUM_2018_May_GeneralElection.pdf question 8,Jackson Public School Proposal,bond,schools,new,the state's list of school bonds has the same counts
+archive Jackson/S_21239_SUM_2018_May_GeneralElection.pdf question 9,Northwest School Proposal,bond,schools,new,the state's list of school bonds has the same counts
+archive Jackson/S_21242_SUM_2018_Aug_OpenPrimary.pdf question 10,Michigan Ctr Sch Millage,property_tax,schools,renewal,"Jackson County, proposal list: operating millage renewal"
+archive Jackson/S_21242_SUM_2018_Aug_OpenPrimary.pdf question 13,Western Sch Sinking Fund,property_tax,schools,unknown,"Jackson County, proposal list: sinking fund"
+archive Jackson/S_21242_SUM_2018_Aug_OpenPrimary.pdf question 5,Sandstone Twp Police,property_tax,public_safety,renewal,"Jackson County, proposal list: police millage renewal"
+archive Jackson/S_21246_SUM_2018_Nov_GeneralElection.pdf question 6,Blackman Twp Road Prop,bond,roads,new,"Jackson County, proposal list: road bonds"
+archive Jackson/S_21246_SUM_2018_Nov_GeneralElection.pdf question 7,Cement City VIL Operating Mill,property_tax,general,unknown,"Jackson County, 2022 and 2024: the village's extra operating millage; whether it was new in 2018 is not said"
+archive Jackson/S_21254_SUM_2017_May_Special_Election.pdf question 3,Grass Lake Twp Prop,property_tax,public_safety,renewal,"Jackson County, proposal list: fire millage renewal"
+archive Jackson/S_21254_SUM_2017_May_Special_Election.pdf question 4,Spring Arbor Twp Prop,bond,roads,new,"Jackson County, proposal list: 8.6 million dollars for roads"
+archive Jackson/S_21254_SUM_2017_May_Special_Election.pdf question 5,Hanover Horton Sch Prop,bond,schools,new,"Jackson County, proposal list: bond of 250,000 dollars"
+archive Jackson/S_21259_SUM_2017_Aug_ElectionResults.pdf question 1,PULASKI PROPOSITION,property_tax,roads,unknown,"Jackson County, proposal list: increase of up to two mills for roads"
+archive Jackson/S_21259_SUM_2017_Aug_ElectionResults.pdf question 2,SUMMIT TOWNSHIP PROPOSAL,bond,roads,new,"Jackson County, proposal list: road improvement bonds"
+archive Jackson/S_21260_SUM_2017_Nov_GeneralElection.pdf question 1,Concord Community Schools Prop,bond,schools,new,the state's list of school bonds has the same counts
+archive Jackson/S_21260_SUM_2017_Nov_GeneralElection.pdf question 2,Vandercook Lake Public Schools Prop,property_tax,schools,unknown,"Jackson County, proposal list: sinking fund"
+archive Jackson/S_23911_November_3_2026_Official_Election_Summary_Report.pdf question 3,Jackson County Central Dispatch Proposition for 9-1-1 System Funding,other_tax,public_safety,unknown,"the same proposition as in 2016 and 2022, a charge on telephones"
+archive Lenawee/2008_6547057454_May2008_GEMS_ELECTION_SUMMARY_REPORT.pdf question 13,TECUMSEH SCHOOL PROP I,bond,schools,new,the state's list of school bonds has the same counts
+archive Lenawee/2008_6547057454_May2008_GEMS_ELECTION_SUMMARY_REPORT.pdf question 14,TECUMSEH SCHOOL PROP II,bond,schools,new,the state's list of school bonds has the same counts
+archive Lenawee/2008_6547057454_May2008_GEMS_ELECTION_SUMMARY_REPORT.pdf question 4,MORENCI SCHOOL PROP II,bond,schools,new,the state's list of school bonds has the same counts
+archive Lenawee/2010_6546548054_Feb2010_GEMS_ELECTION_SUMMARY_REPORT.pdf question 1,Blissfield Schools Prop,bond,schools,new,the state's list has a bond on this day (641-1024)
+archive Lenawee/2010_6547170254_Aug2010_GEMS_ELECTION_SUMMARY_REPORT.pdf question 1,Hudson Life Support,property_tax,public_safety,unknown,an ambulance service paid by a millage
+archive Lenawee/2010_6547171154_Nov2010_GEMS_ELECTION_SUMMARY_REPORT.pdf question 1,Columbia Proposal,bond,schools,new,the neighbour county names it: bond (Jackson)
+archive Lenawee/2011_6547173254_Feb2011_GEMS_ELECTION_SUMMARY_REPORT.pdf question 2,Sand Creek School Prop,bond,schools,new,the state's list of school bonds has the same counts
+archive Lenawee/2011_6547174554_May2011_GEMS_ELECTION_SUMMARY_REPORT.pdf question 10,Hudson School Prop,bond,schools,new,the state's list of school bonds has the same counts
+archive Lenawee/2011_6547176954_Nov2011_GEMS_ELECTION_SUMMARY_REPORT.pdf question 4,Hudson School Proposal,bond,schools,new,the state's list of school bonds has the same counts
+archive Lenawee/2012_6547178854_May2012_GEMS_ELECTION_SUMMARY_REPORT.pdf question 6,Sand Crk Schools Prop,bond,schools,new,the state's list of school bonds has the same counts
+archive Lenawee/2012_6547179154_Aug2012_GEMS_ELECTION_SUMMARY_REPORT.pdf question 13,County Medical Care,property_tax,health,unknown,"a county home for the sick, paid by a millage"
+archive Lenawee/2014_6689065154_Nov2014_GEMS_ELECTION_SUMMARY_REPORT.pdf question 4,Clinton School Proposal,property_tax,schools,renewal,the neighbour county names it: operating millage renewal (Washtenaw)
+archive Lenawee/2015_11732507630_Feb_2015_GEMS_ELECTION_SUMMARY_REPORT.pdf question 1,Adrian City School Prop,bond,schools,new,the state's list of school bonds has the same counts
+archive Lenawee/2016_13129973730_Mar2016_GEMS_ELECTION_SUMMARY_REPORT.pdf question 2,Clinton Sch Prop,property_tax,schools,renewal,the neighbour county names it: operating millage renewal (Washtenaw)
+archive Lenawee/2016_13155148030_May2016_GEMS_ELECTION_SUMMARY_REPORT.pdf question 3,Adrian Schl I,bond,schools,new,the state's list of school bonds has the same counts
+archive Lenawee/2016_13155148030_May2016_GEMS_ELECTION_SUMMARY_REPORT.pdf question 4,Adrian Schl II,bond,schools,new,the state's list of school bonds has the same counts
+archive Lenawee/2016_13155148030_May2016_GEMS_ELECTION_SUMMARY_REPORT.pdf question 9,Onsted Comm Schl II,bond,schools,new,the state's list of school bonds has the same counts
+archive Lenawee/2016_13186708630_August2016_GEMS_ELECTION_SUMMARY_REPORT.pdf question 9,Adrian Twp Pub Safety Renew,property_tax,public_safety,renewal,the label
+archive Lenawee/2016_13314351830_Nov2016_GEMS_ELECTION_SUMMARY_REPORT.pdf question 6,Addison Sch Prop,property_tax,schools,renewal,the county's list of the neighbours' votes of that day names it: operating millage renewal
+archive Lenawee/2017_14120948030_Nov2017_ElectionSummaryReport.pdf question 4,V-Britton-Op Mill Rollback,other,general,unknown,"the label ""Op Mill Rollback"" does not say whether yes raises or lowers the tax"
+archive Lenawee/2018_14445468130_Nov2018_ElectionSummaryReport.pdf question 10,Clinton Comm Sch Prop,property_tax,schools,renewal,the neighbour county names it: operating millage renewal (Washtenaw)
+archive Lenawee/2018_14445468130_Nov2018_ElectionSummaryReport.pdf question 7,Vil Cement City Prop,property_tax,general,unknown,"Jackson County, 2022 and 2024: the village's extra operating millage; whether it was new in 2018 is not said"
+archive Lenawee/2019_14421309130_ElectionSummaryReport.pdf question 2,Onsted School Proposal,bond,schools,new,the state's list of school bonds has the same counts
+archive Lenawee/2020_14733790530_ElectionSummaryReportRPT.pdf question 14,Clinton Community Schools Operating Millage Proposal,property_tax,schools,renewal,the ballot words on Washtenaw's page: the district continues to levy the tax
+archive Lenawee/2022_14856369930_ElectionSummaryReportRPT_19_.pdf question 5,Blissfield Township General Operations Purchases Proposal,property_tax,general,unknown,the township's four other questions of the day are millages (doubtful)
+archive Lenawee/2022_14877566930_ElectionSummaryReportRPT_Official.pdf question 7,Columbia School District Operating Millage Proposal,levy_limit_override,schools,new,"Jackson County, proposal list: restores the rate that the Headlee amendment cut"
+archive Lenawee/2024_14934018930_OFFICIAL_ElectionSummaryReportRPT.pdf question 17,"Fire Operation, Maintenance, and Purchase of Township Fire Department Equipment and Apparatus",property_tax,public_safety,unknown,the label
+archive Muskegon/2005_General_cum_9405.pdf question 4,City of Whitehall Proposal - Snowmobiles,other,unknown,unknown,the label: snowmobiles in the city
+archive Muskegon/2008-05-06_cum_9390.pdf question 8,KENT CITY COMMUNITY SCHOOLS PROPOSAL,property_tax,schools,unknown,the neighbour county names it: operating millage (Kent)
+archive Muskegon/2009-05-05_cum_9408.pdf question 5,KENT CITY SCHOOLS OPERATING PROPOSAL,property_tax,schools,renewal,the neighbour county names it: operating millage renewal (Kent)
+archive Muskegon/2009-05-05_cum_9408.pdf question 6,KENT CITY SCHOOLS BUILDING PROPOSAL,property_tax,schools,renewal,the neighbour county names it: building and site millage renewal (Kent)
+archive Muskegon/2010-08-03_cum_9411.pdf question 4,MUSKEGON TOWNSHIP PUBLIC SAFTETY,property_tax,public_safety,unknown,the label: public safety
+archive Muskegon/2012-08-07_cum_9417.pdf question 1,CASNOVIA TWP FIRE CASNOVIA TOWNSHIP,property_tax,public_safety,renewal,Bridge Michigan's list of the tax questions of that day: renewal
+archive Muskegon/2012-08-07_cum_9417.pdf question 2,RAVENNA FIRE MILLAGE RAVENNA TOWNSHIP,property_tax,public_safety,renewal,Bridge Michigan's list of the tax questions of that day: renewal
+archive Muskegon/2012-11-06_cum_9419.pdf question 12,SNOWMOBILES CITY OF WHITEHALL,other,unknown,unknown,the label: snowmobiles in the city
+archive Muskegon/2012-11-06_cum_9419.pdf question 16,KENT CITY OPERATING MILLAGE,property_tax,schools,renewal,the neighbour county names it: operating millage renewal (Kent)
+archive Muskegon/2012-11-06_cum_9419.pdf question 17,KENT CITY SINK FUND PROPOSAL,property_tax,schools,unknown,the label: sinking fund
+archive Muskegon/2012-11-06_cum_9419.pdf question 9,TRANSIT CITY OF MUSKEGON,other,roads,unknown,"one word only, ""Transit""; no tax is named"
+archive Muskegon/2015-05-05_cum_9534.pdf question 5 (headed unofficial),MONA SHORES MONA SHORES SCHOOLS,bond,schools,new,the state's list of school bonds has the same counts
+archive Muskegon/2015-11-03_cum_9425.pdf question 5 (headed unofficial),FRUITPORT TWP MUSKEGON AREA DISTRICT LIBRARY,governance,parks_culture,unknown,the village asked the same: to leave the library district
+archive Muskegon/2016-05-03_cum_9428.pdf question 3 (headed unofficial),LIBRARY MILLAGE PROPOSAL FRUITPORT,property_tax,parks_culture,new,the township had left the library district half a year before; its first tax for a library of its own
+archive Muskegon/2017-05-02_cum_9446.pdf question 10,MILLAGE PROPSAL PARKS AND REC WHITEHALL DISTRICT SCHOOLS,property_tax,parks_culture,unknown,"the label: parks and recreation, asked by the school district"
+archive Muskegon/2017-11-07_cum_10386.pdf question 1,"Muskegon County Youth, Family & Community Millage Question",property_tax,other,unknown,the label: millage for youth and families
+archive Muskegon/2024-08-06_cum_18122.pdf question 1,Activities of Services for Older Persons Millage Renewal,property_tax,health,renewal,the label: services for older persons
+archive Muskegon/2024-08-06_cum_18122.pdf question 2,Egelston Township Streetligh Millage Proposal,property_tax,roads,unknown,the label: street lights
+archive Muskegon/2024-08-06_cum_18122.pdf question 7,Coopersville Area Public Schools,property_tax,schools,renewal,the neighbour county names it: operating millage renewal (Ottawa)
+archive Muskegon/2024-08-06_cum_18122.pdf question 8,Grand Haven Area Public Schools,property_tax,schools,unknown,the neighbour county names it: sinking fund (Ottawa)
+archive Muskegon/2024-08-06_cum_18122.pdf question 9,Oakridge Public Schools,property_tax,schools,unknown,the neighbour county names it: operating millage (Newaygo)
+archive Muskegon/2026-11-03_cum_22403.pdf question 5,Casnovia Township File Millage Proposal,property_tax,public_safety,unknown,"""File"" stands for ""Fire"", a tax the township has asked for since 2004"
+archive Saginaw/2002-november-general.pdf question 11,SAGINAW CITY QUESTION 1 REMOVAL OF TAX DOLLAR LIMITATION,levy_limit_override,general,new,the label: the dollar limit of the city's tax ends
+archive Saginaw/2002-november-general.pdf question 12,SAGINAW CITY QUESTION 2 RAISING MINIMUM MILLAGE RATE,levy_limit_override,general,new,the label: the highest rate rises
+archive Saginaw/2002-november-general.pdf question 13,SAGINAW CITY QUESTION 3 ELIMINATION OF EMERGENCY 3 MILL,other,general,unknown,the label: ends the emergency tax of three mills
+archive Saginaw/2004-august-primary-summary-report.pdf question 7,SCHOOL DISTRICT PROPOSAL,bond,schools,new,the state's list has a bond of this district on this day
+archive Saginaw/2006-may-regular-election.pdf question 5,CHESANING UNION SCHOOLS PROPOSAL,bond,schools,new,the state's list of school bonds has the same counts
+archive Saginaw/2006-may-regular-election.pdf question 7,SAGINAW TWP SCHOOL PROPOSAL,bond,schools,new,the state's list has a bond of this district on this day
+archive Saginaw/2006-november-general-summary-report.pdf question 7,ROAD PATROL MILLAGE RENEWAL,property_tax,public_safety,renewal,the label: the sheriff's road patrol
+archive Saginaw/2006-november-general-summary-report.pdf question 8,ROAD PATROL MILLAGE RENEWAL AND INCREASE,property_tax,public_safety,renewal,the label: the sheriff's road patrol
+archive Saginaw/2007-november-general-summary-report.pdf question 4,Saginaw Township Community Schools Proposal,bond,schools,new,the state's list of school bonds has the same counts
+archive Saginaw/2008-may-election-primary-summary-report.pdf question 1,Merrill School Proposal 1,bond,schools,new,the state's list of school bonds has the same counts
+archive Saginaw/2008-may-election-primary-summary-report.pdf question 2,Merrill School Proposal 2,bond,schools,new,the state's list of school bonds has the same counts
+archive Saginaw/2008-may-election-primary-summary-report.pdf question 3,Saginaw Township School Proposal,bond,schools,new,the state's list of school bonds has the same counts
+archive Saginaw/2010-november-general-election-precinct-report.pdf question 4,Saginaw County Animal Control,property_tax,other,unknown,"2018: ""Animal Care and Control Renewal"""
+archive Saginaw/2010-november-general-election-precinct-report.pdf question 9,Ovid-Elsie Area Schools Operating Millage Proposal,levy_limit_override,schools,new,Clinton County's statement: restores the rate that the Headlee amendment cut
+archive Saginaw/2011-may-election-precinct-report.pdf question 10,Saginaw City Rescission of the Adoption of Act 78,governance,unknown,unknown,"the label: Act 78, civil service for police and fire"
+archive Saginaw/2011-november-general-election-precinct-report.pdf question 5,Merrill Schools Proposal,bond,schools,new,the state's list of school bonds has the same counts
+archive Saginaw/2012-august-primary-election-precinct-report.pdf question 1,Chapin Township Millage Proposal,property_tax,public_safety,new,Bridge Michigan's list of the tax questions of that day: new
+archive Saginaw/2012-august-primary-election-precinct-report.pdf question 11,Tittabawassee Township Public Safety Millage,property_tax,public_safety,renewal,Bridge Michigan's list of the tax questions of that day: renewal
+archive Saginaw/2012-august-primary-election-precinct-report.pdf question 12,City of Frankenmuth Recreation Facility Proposal,property_tax,parks_culture,new,Bridge Michigan's list of the tax questions of that day: new
+archive Saginaw/2012-august-primary-election-precinct-report.pdf question 2,Frankenmuth Township Road Maintenance Millage,property_tax,roads,renewal,Bridge Michigan's list of the tax questions of that day: renewal
+archive Saginaw/2012-august-primary-election-precinct-report.pdf question 3,Swan Valley Schools Operating Millage,property_tax,schools,renewal,Bridge Michigan's list of the tax questions of that day: renewal
+archive Saginaw/2012-august-primary-election-precinct-report.pdf question 4,Lakefield Township Roads and Bridges Millage,property_tax,roads,renewal,Bridge Michigan's list of the tax questions of that day: renewal
+archive Saginaw/2012-august-primary-election-precinct-report.pdf question 5,Maple Grove Proposal,property_tax,parks_culture,new,"Bridge Michigan's table of the local taxes of that day: library, new"
+archive Saginaw/2012-august-primary-election-precinct-report.pdf question 7,Saginaw Township Schools Cushion,levy_limit_override,schools,new,"""cushion"": mills above 18 that make up for the Headlee cut, asked beside the renewal"
+archive Saginaw/2012-august-primary-election-precinct-report.pdf question 8,Spaulding Township Poilce Protection Millage,property_tax,public_safety,renewal,Bridge Michigan's list of the tax questions of that day: renewal
+archive Saginaw/2012-august-primary-election-precinct-report.pdf question 9,St Charles Township General Operating Millage,property_tax,general,renewal,Bridge Michigan's list of the tax questions of that day: renewal
+archive Saginaw/2012-november-general-election-precinct-report.pdf question 11,Bridgeport Township Law,property_tax,public_safety,unknown,"police, asked beside the fire millage; again in 2014"
+archive Saginaw/2012-november-general-election-precinct-report.pdf question 14,Ovid-Elsie Millage,levy_limit_override,schools,new,Clinton County's statement: restores the rate that the Headlee amendment cut
+archive Saginaw/2013-may-election-summary-report.pdf question 1,Hemlock Public School Proposal,bond,schools,new,the state's list of school bonds has the same counts
+archive Saginaw/2013-may-election-summary-report.pdf question 3,Swan Valley School District Proposal,bond,schools,new,the state's list of school bonds has the same counts
+archive Saginaw/2014-august-primary-election-precinct-report.pdf question 2,Saginaw County Commission on Aging,property_tax,health,unknown,"the county's later or earlier ballots show a millage, 2018: ""Commission on Aging Renewal"""
+archive Saginaw/2014-august-primary-election-precinct-report.pdf question 3,Saginaw County Mosquito Abatement Commission,property_tax,other,unknown,"the county's later or earlier ballots show a millage, 2022: ""Mosquito Abatement Commission Renewal"""
+archive Saginaw/2014-august-primary-election-precinct-report.pdf question 4,Saginaw County Parks & Recreation Commission,property_tax,parks_culture,unknown,"the county's later or earlier ballots show a millage, 2000 and 2010: ""Parks and Recreation"" millage"
+archive Saginaw/2014-may-election-precinct-report.pdf question 1,Chesaning Union Schools Proposal 1,bond,schools,new,the state's list of school bonds has the same counts
+archive Saginaw/2014-may-election-precinct-report.pdf question 2,Chesaning Union Schools Proposal 2,bond,schools,new,the state's list of school bonds has the same counts
+archive Saginaw/2014-november-general-election-precinct-report.pdf question 3,Village of Birch Run General Operations,property_tax,general,unknown,the label: general operations
+archive Saginaw/2015-august-primary-election-precinct-report.pdf question 1,City of Saginaw Stars,property_tax,roads,unknown,"2024: ""Saginaw Transit Authority Regional Services Millage"""
+archive Saginaw/2018-august-election-summary-report.pdf question 4,Proposal 18-4 Saginaw County 9-1-1 Authority New Proposal,property_tax,public_safety,new,"the title says ""New Proposal"""
+clarity Grand_Traverse_115404 question 4,Initiation of Ordinance to Prohibit Adult-Use Marihuan,cannabis,unknown,unknown,the label
+clarity Grand_Traverse_115404 question 5,Purchase of Development Rights Millage Proposal Penins,property_tax,parks_culture,renewal,LandVote has the same vote as an extension; the tax of 2002 ran for 20 years
+clarity Grand_Traverse_115411 question 11,Green Lake Township Proposal Green Lake,cannabis,unknown,unknown,local news: marijuana shops
+clarity Grand_Traverse_118577 question 1,Proposal 1 Traverse City,governance,unknown,unknown,Leelanau County's label: section 129 of the city charter
+clarity Grand_Traverse_118577 question 2,Proposal 2 Traverse City,other,parks_culture,unknown,Leelanau County's label: spend money of the Brown Bridge Trust Fund
+clarity Grand_Traverse_118577 question 3,Proposal 3 Traverse City,property_tax,public_safety,unknown,Leelanau County's label: fire and emergency services millage
+clarity Grand_Traverse_122755 question 5,City Proposal 1 Traverse City,governance,unknown,unknown,"local news, 2024: charter amendments on tax increment districts"
+clarity Grand_Traverse_122755 question 6,City Proposal 2 Traverse City,governance,unknown,unknown,"local news, 2024: charter amendments on tax increment districts"
+clarity Grand_Traverse_124296 question 6,Proposal to Restore the Countywide Voted Allocated Mil,levy_limit_override,general,new,the label: restores the allocated mill
+clarity Grand_Traverse_124298 question 1,Proposal 25-1 Traverse City,other,parks_culture,unknown,"Traverse Ticker and county proposal list, 2025: spend up to 3 million dollars of a city fund on parks"
+clarity Grand_Traverse_124298 question 2,Proposal 25-2 Traverse City,other,general,unknown,"Traverse Ticker and county proposal list, 2025: use up to 5 million dollars of a city fund for loans"
+clarity Grand_Traverse_124298 question 3,Proposal 25-3 Traverse City,governance,unknown,unknown,"Traverse Ticker and county proposal list, 2025: ethics rules in the city charter"
+clarity Macomb_127293 question 4,Macomb County Public Transportation Millage,property_tax,roads,renewal,the same bus tax every four years; the ballots of 1998 and 2010 say that it renews the tax of the years before
+clarity Oakland_104189 question 1,Ballot Question - Auburn Hills,property_tax,roads,new,"ClickOnDetroit, August 2020: up to 1.5 mills for public roads"
+clarity Oakland_104189 question 17,Proposed Ballot Question - Franklin Village,governance,unknown,unknown,"village minutes, 2020: clerk appointed or elected"
+clarity Oakland_104189 question 9,Fire and Emergency Services Operating Millage - Independence Township,property_tax,public_safety,renewal,"a tax of four years, called a renewal in 2012 and 2016"
+clarity Oakland_105840 question 9,Library Millage Proposal - Troy,property_tax,parks_culture,renewal,renewed for five years on 2015-11-03
+clarity Oakland_108890 question 1,Proposed Ballot Question - Franklin Village,governance,unknown,unknown,"village minutes, 2021: charter amendment on sidewalks"
+clarity Oakland_109967 question 4,Operating Millage Proposal - Madison District Public Schools,property_tax,schools,renewal,"the operating levy, called a renewal every five years (2011, 2016)"
+clarity Oakland_110599 question 30,Operating Millage Restoration Proposal - Romeo Community Schools (Oakland County portion only),property_tax,schools,renewal,Macomb County's record has the full words: the tax is renewed and the Headlee cut restored
+clarity Oakland_11269 question 18,PROPOSAL ALS - CITY OF MADISON HEIGHTS,property_tax,public_safety,unknown,ALS is the ambulance service
+clarity Oakland_115239 question 30,Library Millage Proposal - White Lake Township,property_tax,parks_culture,renewal,"one tax asked every four years, called a renewal in 2014, 2018 and 2026"
+clarity Oakland_115239 question 7,Township Fire Department Millage - Highland Township,property_tax,public_safety,renewal,"a tax of four years (2018, 2022); Oakland County, Official Proposal List of 2026-08-04: renew the expiring voted 1.85 mills"
+clarity Oakland_115636 question 18,Holly Township Proposal 2022-01 - Holly Township,governance,unknown,unknown,township minutes: two more trustees
+clarity Oakland_115636 question 19,Charter Township of Independence Police Protection Millage - Independence Township,property_tax,public_safety,renewal,"a tax of four years (renewal of 2014, 2018); Oakland County, Official Proposal List of 2026-08-04: the previously voted increase that ended in 2025"
+clarity Oakland_118185 question 3,Operating Millage Proposal - Novi Community School District,property_tax,schools,renewal,"Oakland County, Official Proposal List of 2023-08-08: the whole operating levy for 2023-2033; called a renewal in 2013"
+clarity Oakland_122075 question 1,Ballot Question - Pontiac,governance,unknown,unknown,SEMCOG's list of the local questions of that day: new city charter
+clarity Oakland_122075 question 12,Fire and Emergency Services Operating Millage - Independence Township,property_tax,public_safety,renewal,"a tax of four years, called a renewal in 2012 and 2016"
+clarity Oakland_122075 question 15,Police Operating Millage - Oxford Township (Township only),property_tax,public_safety,renewal,SEMCOG's list of the local questions of that day: raises the 3.8091 mills for police to 4.25 mills through 2028
+clarity Oakland_122075 question 2,Library Millage Proposal - Rochester Hills,property_tax,parks_culture,new,"SEMCOG's list of the local questions of that day: library millage increase, .39 mill for ten years"
+clarity Oakland_122075 question 20,Bond Proposal - West Bloomfield Township,bond,parks_culture,new,SEMCOG's list of the local questions of that day: 25 million dollars for parks and recreation
+clarity Oakland_122075 question 23,Operating Millage Proposal - Madison District Public Schools,property_tax,schools,renewal,SEMCOG's list of the local questions of that day: renewal of 18 mills
+clarity Oakland_122075 question 5,24-1 Fire Department Capital Improvements - Addison Township,property_tax,public_safety,renewal,SEMCOG's list of the local questions of that day: renewal
+clarity Oakland_122075 question 6,24-2 Fire Department Operating and Advanced Life Support Ambulance Services - Addison Township,property_tax,public_safety,renewal,SEMCOG's list of the local questions of that day: renewal
+clarity Oakland_122075 question 7,Library Millage Proposal - Addison Township,property_tax,parks_culture,renewal,SEMCOG's list of the local questions of that day: the levy that ended in 2023 goes on with a small increase
+clarity Oakland_122321 question 1,Oakland County Parks and Recreation Millage - Oakland County,property_tax,parks_culture,renewal,"Oakland County, Official Proposal List of 2024-11-05"
+clarity Oakland_122321 question 14,Millage for Ongoing and Routine Maintenance of Roads and Streets - Wixom,property_tax,roads,renewal,"Oakland County, Official Proposal List of 2024-11-05"
+clarity Oakland_122321 question 15,Library Millage Proposal - Holly Township,property_tax,parks_culture,new,"Oakland County, Official Proposal List of 2024-11-05"
+clarity Oakland_122321 question 16,"Millage for Fire Protection, Emergency Medical Services, and Advanced Life Support Services - Oxford Township",property_tax,public_safety,renewal,"Oakland County, Official Proposal List of 2024-11-05"
+clarity Oakland_122321 question 17,Safety Path Millage - Oxford Township,property_tax,roads,new,"Oakland County, Official Proposal List of 2024-11-05"
+clarity Oakland_122321 question 19,Proposal - Royal Oak Township,cannabis,unknown,unknown,"Oakland County, Official Proposal List of 2024-11-05"
+clarity Oakland_122321 question 2,"Amend City Charter to Specify Historic District Commission Authority, Obligations, and Procedures - Clarkston",governance,unknown,unknown,"Oakland County, Official Proposal List of 2024-11-05"
+clarity Oakland_122321 question 22,Library Millage Proposal - Franklin Village,levy_limit_override,parks_culture,new,"Oakland County, Official Proposal List of 2024-11-05: restores a part of the rate that the Headlee rule cut"
+clarity Oakland_122321 question 3,Proposed City Charter Amendment - Clawson,cannabis,unknown,unknown,"Oakland County, Official Proposal List of 2024-11-05"
+clarity Oakland_122321 question 4,Infrastructure Improvement Bond - Clawson,bond,roads,new,"Oakland County, Official Proposal List of 2024-11-05"
+clarity Oakland_122321 question 5,Charter Amendment Public Roads and Streets Millage - Farmington Hills,property_tax,roads,renewal,"Oakland County, Official Proposal List of 2024-11-05"
+clarity Oakland_122321 question 8,Amend Charter Dedicating Portion of Operating Millage to Police Fire Recreation Facilities and Staff - Ferndale,other,general,unknown,"Oakland County, Official Proposal List of 2024-11-05"
+clarity Oakland_123872 question 3,Library Millage Proposal - Oakland Township,property_tax,parks_culture,new,"Oakland County, Official Proposal List of 2025-08-05"
+clarity Oakland_124349 question 1,Charter Amendment Public Safety Millage - Farmington Hills,property_tax,public_safety,renewal,"Oakland County, Official Proposal List of 2025-11-04"
+clarity Oakland_124349 question 4,Headlee Override Millage Proposal - Lathrup Village,levy_limit_override,general,new,"Oakland County, Official Proposal List of 2025-11-04"
+clarity Oakland_124349 question 9,Bond Proposal - Troy,bond,general,new,"Oakland County, Official Proposal List of 2025-11-04"
+clarity Oakland_126183 question 1,Operating Millage Proposal - Avondale School District,property_tax,schools,renewal,"Oakland County, Official Proposal List of 2026-05-05"
+clarity Oakland_126183 question 2,Building and Site Sinking Fund Proposal - Avondale School District,property_tax,schools,renewal,"Oakland County, Official Proposal List of 2026-05-05"
+clarity Oakland_127074 question 1,"Amendment to Section 7.5 (Adoption of Budget, Tax Limit) of the City of Auburn Hills City Charter - Auburn Hills",property_tax,public_safety,renewal,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 11,Library Millage Proposal - Pontiac,property_tax,parks_culture,renewal,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 17,26-1 Addison Township Police Protection and Police Operations - Addison Township,property_tax,public_safety,renewal,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 2,"City of Auburn Hills Millage for Fire Protection, and Emergency Medical, and Advanced Life Support - Auburn Hills",property_tax,public_safety,renewal,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 21,Township Fire Department Millage - Highland Township,property_tax,public_safety,renewal,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 22,Library Millage Proposal - Holly Township,property_tax,parks_culture,renewal,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 23,Charter Township of Independence Police Protection Millage - Independence Township,property_tax,public_safety,renewal,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 24,Charter Township of Independence School Resource Officer Millage - Independence Township,property_tax,public_safety,new,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 25,Charter Township of Orion Police Operating Millage - Orion Township,property_tax,public_safety,renewal,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 26,Charter Township of Orion Fire and Emergency Medical Services Operating Millage - Orion Township,property_tax,public_safety,new,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 35,Village of Franklin Police Services Millage - Franklin Village,property_tax,public_safety,renewal,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 38,Operating Millage Proposal - Northville Public Schools (Oakland County portion only),property_tax,schools,renewal,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 41,Regional Enhancement Millage Proposal - Oakland Intermediate School District (Oakland County portion only),property_tax,schools,new,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 43,Library Capital Improvement and Maintenance Millage Proposal - Ferndale Area District Library,property_tax,parks_culture,new,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 44,Library Millage Proposal - Hazel Park District Library,property_tax,parks_culture,renewal,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127074 question 6,Proposal R-4 to Amend City Charter - Madison Heights,property_tax,roads,new,"Oakland County, Official Proposal List of 2026-08-04"
+clarity Oakland_127284 question 10,Lathrup Village Library Services Millage Proposal,property_tax,parks_culture,new,"Oakland County, Official Proposal List of 2026-11-03"
+clarity Oakland_127284 question 11,Capital Improvements Millage - Novi,property_tax,general,renewal,"Oakland County, Official Proposal List of 2026-11-03"
+clarity Oakland_127284 question 16,Township Facilities Bond Proposal - Bloomfield Township,bond,public_safety,new,"Oakland County, Official Proposal List of 2026-11-03"
+clarity Oakland_127284 question 19,Township Fire Department Millage - Highland Township,property_tax,public_safety,renewal,"Oakland County, Official Proposal List of 2026-11-03"
+clarity Oakland_127284 question 20,The Charter Township of Independence Police Operating Millage,property_tax,public_safety,renewal,"Oakland County, Official Proposal List of 2026-11-03"
+clarity Oakland_127284 question 21,Charter Township of Lyon Library Millage Proposal,property_tax,parks_culture,new,"Oakland County, Official Proposal List of 2026-11-03"
+clarity Oakland_127284 question 30,Village of Beverly Hills Charter Amendment Public Roads and Streets Millage,other,roads,unknown,"Oakland County, Official Proposal List of 2026-11-03"
+clarity Oakland_127284 question 4,Millage Proposal - Southeast Michigan Public Historical Museum Authority,property_tax,parks_culture,new,"Oakland County, Official Proposal List of 2026-11-03"
+clarity Oakland_127284 question 6,"Police, Fire, and Emergency Response Millage Proposal - Clarkston",property_tax,public_safety,new,"Oakland County, Official Proposal List of 2026-11-03"
+clarity Oakland_30601 question 3,PROPOSAL A - CITY OF FERNDALE,levy_limit_override,general,new,"city, 2011: Headlee override of up to three mills for five years"
+clarity Oakland_41155 question 1,OAKLAND COUNTY ART INSTITUTE AUTHORITY M,property_tax,parks_culture,new,Bridge Michigan's list of the tax questions of that day: new
+clarity Oakland_41155 question 10,LIBRARY MILLAGE PROPOSAL - CHARTER TOWNSHIP OF BRANDON,property_tax,parks_culture,new,Bridge Michigan's table of the local taxes of that day: new
+clarity Oakland_41155 question 17,PROPOSED POLICE MILLAGE - CHARTER TOWNSHIP OF ORION,property_tax,public_safety,new,a second police tax beside the renewal of the same day
+clarity Oakland_41155 question 18,LIBRARY MILLAGE PROPOSAL - CHARTER TOWNSHIP OF OXFORD,property_tax,parks_culture,new,Bridge Michigan's table of the local taxes of that day: new
+clarity Oakland_41155 question 2,OAKLAND COUNTY PUBLIC TRANSPORTATION MIL,property_tax,roads,renewal,Bridge Michigan's list of the tax questions of that day: renewal; called a renewal in 2014 too
+clarity Oakland_41155 question 27,PARKS AND RECREATION MILLAGE - CHARTER TOWNSHIP OF WHITE LAKE,property_tax,parks_culture,new,Bridge Michigan's list of the tax questions of that day: new
+clarity Oakland_41155 question 3,"MUNICIPAL OPERATING, POLICE AND FIRE MILLAGE - CITY OF BERKLEY",property_tax,public_safety,new,Bridge Michigan's list of the tax questions of that day: new
+clarity Oakland_41155 question 31,BUILDING AND SITE SINKING FUND TAX PROP - SCHOOL DIST. OF THE CITY OF HAZEL PARK,property_tax,schools,new,Bridge Michigan's list of the tax questions of that day: new
+clarity Oakland_41155 question 32,"MILLAGE PROPOSAL, BUILDING AND SITE SINKING FUND - HOLLY AREA SCHOOL DISTRICT",property_tax,schools,new,Bridge Michigan's list of the tax questions of that day: new
+clarity Oakland_41155 question 6,PROPOSAL NO. 2012-04. RETIREMENT SYSTEM PROPOSAL - CITY OF OAK PARK,property_tax,public_safety,new,"city newsletter, October 2012: police and fire retirement system under Act 345 with a tax of up to 7 mills (doubtful)"
+clarity Oakland_41155 question 8,CHARTER AMENDMENT FOR OPERATING MILLAGE - CITY OF WIXOM,property_tax,general,new,Bridge Michigan's list of the tax questions of that day: new
+clarity Oakland_43747 question 11,Re-purpose of Drain Bond Millage for Local Roads CITY OF ROCHESTER HILLS,property_tax,roads,new,local news: millage of the old drain bonds used for local roads
+clarity Oakland_43747 question 16,PROPOSAL 2012-01 TOWNSHIP OF HOLLY,governance,unknown,unknown,township minutes: two more trustees
+clarity Oakland_43747 question 9,PROPOSAL 2012-05 CITY OF OAK PARK,property_tax,public_safety,new,"city newsletter, October 2012: police and fire retirement system under Act 345 with a tax of up to 7 mills (doubtful)"
+clarity Oakland_47337 question 3,LAKE ORION COMMUNITY SCHOOLS PROP A,bond,schools,new,"Oakland Press, August 2013: two bonds, 33.2 million dollars together"
+clarity Oakland_47337 question 4,LAKE ORION COMMUNITY SCHOOLS PROP B,bond,schools,new,"Oakland Press, August 2013: two bonds, 33.2 million dollars together"
+clarity Oakland_49872 question 30,PROPOSAL 1 FARMINGTON PUBLIC SCHOOL DISTRICT,bond,schools,new,"local news, November 2013: bond of 154.6 million dollars"
+clarity Oakland_49872 question 31,PROPOSAL 2 FARMINGTON PUBLIC SCHOOL DISTRICT,bond,schools,new,"local news, November 2013: second bond, valid only if the first passed"
+clarity Oakland_52669 question 41,"MILLAGE PROPOSAL, BUILDING AND SITE SINKING FUND TAX LEVY - HOLLY AREA SCHOOL DISTRICT",property_tax,schools,new,the same tax was asked as a new one on 2012-08-07 and lost
+clarity Oakland_54212 question 33,"MILLAGE PROPOSAL, BUILDING AND SITE SINKING FUND TAX LEVY HOLLY AREA SCHOOL DISTRICT",property_tax,schools,new,"the same tax was asked as a new one on 2012-08-07 and lost, and again on 2014-08-05"
+clarity Oakland_76125 question 17,Police Services Operating Millage - Independence Township,property_tax,public_safety,renewal,"a tax of four years, called a renewal in 2014"
+clarity Oakland_76125 question 3,Ballot Proposal No. 18-01 - Oak Park,levy_limit_override,public_safety,unknown,"Oakland County Times, August 2018: ""Public Safety Headlee"""
+clarity Oakland_9047 question 22,INDEPENDENCE MILLAGE PROPOSAL,property_tax,parks_culture,unknown,"LandVote has the same counts: 10 years, .45 mill to buy open space and land for recreation"
+clarity Oakland_91321 question 27,Park and Recreational Millage Proposal - Charter Township of White Lake,property_tax,parks_culture,new,"the same tax was asked as a new one on 2012-08-07 and lost, and the county's reports have no other vote on it before 2018"
+clarity Oakland_96930 question 27,Operating Millage Restoration Proposal - Romeo Community Schools (Oakland County portion only),property_tax,schools,renewal,Macomb County's record has the full words: the tax is renewed and the Headlee cut restored
+clarity Ottawa_123542 question 10,City of Ferrysburg - Proposal 9,governance,unknown,unknown,"MLive and Grand Haven Tribune, 2024: charter amendments"
+clarity Ottawa_123542 question 2,City of Ferrysburg - Proposal 1,governance,unknown,unknown,"MLive and Grand Haven Tribune, 2024: charter amendments"
+clarity Ottawa_123542 question 3,City of Ferrysburg - Proposal 2,governance,unknown,unknown,"MLive and Grand Haven Tribune, 2024: charter amendments"
+clarity Ottawa_123542 question 4,City of Ferrysburg - Proposal 3,governance,unknown,unknown,"MLive and Grand Haven Tribune, 2024: charter amendments"
+clarity Ottawa_123542 question 5,City of Ferrysburg - Proposal 4,governance,unknown,unknown,"MLive and Grand Haven Tribune, 2024: charter amendments"
+clarity Ottawa_123542 question 6,City of Ferrysburg - Proposal 5,governance,unknown,unknown,"MLive and Grand Haven Tribune, 2024: charter amendments"
+clarity Ottawa_123542 question 7,City of Ferrysburg - Proposal 6,governance,unknown,unknown,"MLive and Grand Haven Tribune, 2024: charter amendments"
+clarity Ottawa_123542 question 8,City of Ferrysburg - Proposal 7,governance,unknown,unknown,"MLive and Grand Haven Tribune, 2024: charter amendments"
+clarity Ottawa_123542 question 9,City of Ferrysburg - Proposal 8,governance,unknown,unknown,"MLive and Grand Haven Tribune, 2024: charter amendments"
+clarity Ottawa_127391 question 5,City of Ferrysburg - Proposal 1,governance,unknown,unknown,"Grand Haven Tribune, 2026: charter amendments"
+clarity Ottawa_127391 question 6,City of Ferrysburg - Proposal 2,governance,unknown,unknown,"Grand Haven Tribune, 2026: charter amendments"
+clarity Roscommon_103292 question 1,Village of Roscommon Proposal,governance,unknown,unknown,"Interlochen Public Radio, May 2020: clerk and treasurer appointed or elected"
+clarity Roscommon_104292 question 4,Animal Control Program,property_tax,public_safety,unknown,county proposal list: millage
+clarity Roscommon_115241 question 10,Houghton Lake Community Schools Houghton Lake Community,property_tax,schools,unknown,"9 and 10 News, July 2022: operating millage of 18 mills"
+clarity Roscommon_115741 question 6,Roscommon Area Public Schools Proposal Roscommon Area Pu,property_tax,schools,unknown,county proposal list: operating millage
+clarity Roscommon_119381 question 2,Spongy Moth Suppression Program Services,property_tax,other,unknown,county proposal list: millage
+clarity Roscommon_122074 question 1,Animal Shelter/Animal Control Program Roscommon County,property_tax,public_safety,unknown,county proposal list: millage
+clarity Roscommon_122074 question 2,County Capital Improvement and Maintenance Roscommon Cou,property_tax,general,unknown,county proposal list: millage
+enhanced berrien-county-mi/2022-08-02_August2022PrimaryElection ad25-08dd2065312c,Bridgman Public Schools Recreation and Playgrounds Proposal,property_tax,parks_culture,unknown,a school board asks for recreation as a millage (Act 156 of 1917)
+enhanced berrien-county-mi/2024-08-06_AugustStatePrimary08062024 a120-fbd2d6387942 (headed unofficial),Lincoln Charter Township Public Library 1959 Millage Restoration,levy_limit_override,parks_culture,new,restores a tax without end
+enhanced berrien-county-mi/2024-08-06_AugustStatePrimary08062024 afac-a2a0dfe8a782 (headed unofficial),Lincoln Charter Township Public Library 1990 Millage Restoration,levy_limit_override,parks_culture,new,restores a tax without end
+enhanced branch-county-mi/2022-05-03_May2022Election 0baf-08dd235750a0,Local School District Proposals for Coldwater Community Schools Branch County Michigan,bond,schools,new,the state's list of school bonds has the same counts
+enhanced branch-county-mi/2022-11-08_November2022GeneralElection 2e0f-08dd23581b7f,Branch County Proposal,property_tax,health,new,"WTVB, November 2022: 0.99 mill for Maple Lawn Medical Care Facility"
+enhanced cass-county-mi/2022-05-03_May2022Election 8ec0-08dd23611240,Local School District Proposal for Constantine Public Schools Cass County,bond,schools,new,the state's list has a bond of this district on this day
+enhanced clare-county-mi/2024-11-05_2024General 59ff-08dcf2aa6a61,Isabella County Proposal,property_tax,public_safety,unknown,the neighbour county names it: police millage
+enhanced gratiot-county-mi/2022-11-08_November2022GeneralElection 64f8-08dd23651117,Merrill Community Schools Proposal,bond,schools,new,the state's list has a bond of this district on this day
+enhanced gratiot-county-mi/2022-11-08_November2022GeneralElection 7541-08dd23651115,St. Johns Public Schools Proposal,property_tax,schools,unknown,the neighbour county names it: operating millage (Clinton)
+enhanced gratiot-county-mi/2022-11-08_November2022GeneralElection 96dd-08dd2365110d,City of Alma Proposal,property_tax,roads,renewal,county canvass: street millage in place of that of 2016
+enhanced gratiot-county-mi/2026-11-03_GratiotCountyNovemberElection 3e7c-08df1f0fa6d2,Merrill Community Schools Proposal,property_tax,schools,renewal,the neighbour county names it: operating millage renewal (Midland)
+enhanced iosco-county-mi/2022-08-02_August2022PrimaryElection dbd0-08dd2113493c,Tawas Township Proposition B,property_tax,roads,renewal,"WKJC and Iosco County News: four-year millages, A for the fire department and B for roads"
+enhanced iosco-county-mi/2022-08-02_August2022PrimaryElection e329-08dd2113493a,Tawas Township Proposition A,property_tax,public_safety,renewal,"WKJC and Iosco County News: four-year millages, A for the fire department and B for roads"
+enhanced iosco-county-mi/2026-08-04_AugustPrimary2026 6a11-08def1973f87,Township of Tawas Proposition A,property_tax,public_safety,renewal,"WKJC and Iosco County News: four-year millages, A for the fire department and B for roads"
+enhanced iosco-county-mi/2026-08-04_AugustPrimary2026 6a54-08def1973f87,Township of Tawas Proposition B,property_tax,roads,renewal,"WKJC and Iosco County News: four-year millages, A for the fire department and B for roads"
+enhanced kalamazoo-county-mi/2020-03-10_March102020PresidentalPrimary 88a3-08dd93c6a773,Schoolcraft Community Schools,bond,schools,new,the state's list of school bonds has the same counts
+enhanced kalamazoo-county-mi/2020-11-03_November32020GeneralElection e8e1-08dd9d513751,Kalamazoo County Housing Proposal,property_tax,other,new,"WWMT, November 2020: 0.75 mill for housing in place of 0.1 mill (doubtful: seven times the old rate)"
+enhanced kalamazoo-county-mi/2020-11-03_November32020GeneralElection ec0b-08dd9d513751,Comstock Charter Township Proposal,property_tax,public_safety,renewal,"MLive, September 2020: police millage in place of that of 2016 to 2020"
+enhanced kalamazoo-county-mi/2020-11-03_November32020GeneralElection ecce-08dd9d513751,Oshtemo Charter Township Proposal,bond,water_sewer,new,"MLive, November 2020: sewer bond of up to 10 million dollars"
+enhanced kalamazoo-county-mi/2021-05-04_May42021SpecialElection 6970-08dd93c59e20,Galesburg-Augusta Community Schools Galesburg-Augusta Community Schools,bond,schools,new,the state's list of school bonds has the same counts
+enhanced kalamazoo-county-mi/2022-05-03_May032022-SpecialElection a397-08dd72da8d23,Kalamazoo County,property_tax,public_safety,renewal,"MLive, May 2022: public safety millage, renewed every six years"
+enhanced kalamazoo-county-mi/2022-11-08_Nov082022-GeneralElection 9a29-08dd72d7bb01,Proposal to Offset Millage Rollback of County Operating Tax Levy,levy_limit_override,general,new,the ballot words: brings the county's fixed rate back to 4.85 mills
+enhanced kent-county-mi/2021-08-03_August2021 18f6-08dd21201144,Sparta Township Ordinance No. 20-03,land_use,unknown,unknown,a zoning ordinance
+enhanced kent-county-mi/2022-05-03_May2022Election 91a4-08dd211def2e,Wyoming City Proposal to Limit Property Taxation,other,general,unknown,"the label: limits the property tax, so yes means less tax"
+enhanced kent-county-mi/2022-05-03_May2022Election 951b-08dd211def14,Wyoming City Ordinance No. 22-21,land_use,unknown,unknown,a zoning ordinance
+enhanced kent-county-mi/2022-08-02_August2022PrimaryElection 761e-08dd211d3d0b,Kent County Senior Services Millage,property_tax,health,renewal,renewed on 2014-08-05 for 2014-2021
+enhanced kent-county-mi/2022-08-02_August2022PrimaryElection 8ae9-08dd211d3d05,Kent County Veterans Services Millage,property_tax,health,renewal,voted on 2014-11-04 for 2014-2021
+enhanced kent-county-mi/2023-05-02_May2023SpecialElection 4576-08dd211bdd48,Northview Public Schools Public Rec. and Playground (Prop. 1),property_tax,parks_culture,renewal,voted on 2004-06-14 for 2004-2023
+enhanced kent-county-mi/2023-05-02_May2023SpecialElection 4629-08dd211bdd1b,Algoma Fire Protection Proposal,property_tax,public_safety,renewal,renewed on 2014-08-05 for 2014-2023
+enhanced kent-county-mi/2023-05-02_May2023SpecialElection d4d3-08dd211bdd53,Northview Public Schools Sinking Fund (Prop. 2),property_tax,schools,renewal,the sinking fund renewed on 2014-05-06 up to 2024
+enhanced kent-county-mi/2024-02-27_February27th2024Election 2c2f-08dd30e49495,Kentwood Public Schools Sinking Fund Millage Proposal,property_tax,schools,renewal,the sinking fund renewed on 2015-05-05 for 2016-2025
+enhanced kent-county-mi/2024-02-27_February27th2024Election 7875-08dd30e4949d,Solon Township Fire Protection Millage Proposal,property_tax,public_safety,renewal,the half mill voted on 2014-08-05 for 2014-2023
+enhanced kent-county-mi/2024-05-17_May2024SpecialElection 98f6-08dd6179c991,Comstock Park Public Schools Sinking Fund Millage Proposal,property_tax,schools,renewal,the sinking fund renewed on 2014-05-06 for 2015-2024
+enhanced kent-county-mi/2024-08-06_August2024StatePrimary 9f35-85a29c4bceb1,Grattan Township Fire Protection Millage Proposal,property_tax,public_safety,renewal,"renewed every four years since 2004, last on 2020-11-03"
+enhanced kent-county-mi/2024-08-06_August2024StatePrimary 9fc9-5f19bbb57707,Kent County Sports and Entertainment Facilities Proposal,other_tax,parks_culture,new,"county, 2024: hotel tax from 5 to 8 percent"
+enhanced kent-county-mi/2024-08-06_August2024StatePrimary aa07-746b867f2c1b,Grattan Township Fire Equipment Millage Proposal,property_tax,public_safety,renewal,"renewed every four years since 2004, last on 2020-11-03"
+enhanced kent-county-mi/2024-08-06_August2024StatePrimary b0ed-86e60a60b573,City of East Grand Rapids Street and Sidewalk Millage Proposal,property_tax,roads,renewal,the tax for streets voted on 2015-05-05 for ten years from July 2015
+enhanced kent-county-mi/2024-11-05_2024KentCountyGeneral 5fad-08dcd9a70d9b,Cascade Charter Township - Cascade Library and Wisner Center Millage Proposal,property_tax,parks_culture,renewal,"Kent's search page has the words of the vote of 2013-08-06 for the same two buildings: renewed for ten years, through 2024"
+enhanced kent-county-mi/2025-05-06_2025KentCountySpecial fa7c-08dd625a5e2b,Forest Hills Public Schools Operating Millage Proposal,property_tax,schools,renewal,the operating levy renewed on 2015-05-05 for 2016-2025
+enhanced kent-county-mi/2025-08-05_August52025 432b-08ddb26e54c2,Grattan Township Ordinance No. 2024-003,land_use,unknown,unknown,a zoning ordinance
+enhanced kent-county-mi/2025-11-04_November42025 98ae-08ddfb7c9cc0,East Grand Rapids Public Schools Sinking Fund Millage Proposal,property_tax,schools,renewal,the sinking fund renewed on 2016-03-08 for 2016-2025
+enhanced kent-county-mi/2025-11-04_November42025 9bf7-08ddfb7c9cc0,Wyoming Public Schools I. Sinking Fund Millage Proposal,property_tax,schools,renewal,the sinking fund voted on 2015-11-03 for 2016-2025
+enhanced kent-county-mi/2026-05-05_05052026 6ac3-08de80641178,Wyoming Public Schools Operating Millage Proposal,property_tax,schools,renewal,Kent's search page has the ballot words (contest 9635): continue to levy; the levy renewed in 2016 runs 2017-2026
+enhanced kent-county-mi/2026-08-04_08042026 e0c1-08ded77b8aae,Ada Township Parks Recreation and Land Preservation Millage Proposal,property_tax,parks_culture,renewal,the tax renewed on 2016-08-02 runs for ten years from 2017
+enhanced kent-county-mi/2026-11-03_11032026_20261005115447 7866-08df22f7910d,Comstock Park Public Schools Operating Millage Proposal,levy_limit_override,schools,new,Kent's search page has the ballot words (contest 10150): 3 mills to restore what the Headlee rule took
+enhanced kent-county-mi/2026-11-03_11032026_20261005115447 79ba-08df22f7910d,Kenowa Hills Public Schools Operating Millage Proposal,property_tax,schools,renewal,Kent's search page has the ballot words (contest 10148): continue to levy millage that expired with the 2026 tax levy
+enhanced kent-county-mi/2026-11-03_11032026_20261005115447 7a6a-08df22f7910d,Rockford Public Schools Operating Millage Proposal,property_tax,schools,renewal,Kent's search page has the ballot words (contest 10145): a replacement of millage that expired with the 2026 tax levy
+enhanced leelanau-county-mi/2023-11-07_November7th2023Election a01c-08dd210c8036,Brown Bridge Trust Fund Expenditure Authorization Proposal for City of Traverse City,other,parks_culture,unknown,Leelanau County's label: spend money of the Brown Bridge Trust Fund
+enhanced leelanau-county-mi/2023-11-07_November7th2023Election c5f8-08dd210c8034,Section 129 Amendment Proposal for City of Traverse City,governance,unknown,unknown,Leelanau County's label: section 129 of the city charter
+enhanced leelanau-county-mi/2023-11-07_November7th2023Election e60f-08dd210c8038,Fire and Emergency Services Millage Proposal for City of Traverse City,property_tax,public_safety,unknown,Leelanau County's label: fire and emergency services millage
+enhanced leelanau-county-mi/2024-11-05_November2024General c5c2-08dcea1556de (headed unofficial),City of Traverse City Proposal 1,governance,unknown,unknown,"local news, 2024: charter amendments on tax increment districts"
+enhanced leelanau-county-mi/2024-11-05_November2024General c6a7-08dcea1556de (headed unofficial),City of Traverse City Proposal 2,governance,unknown,unknown,"local news, 2024: charter amendments on tax increment districts"
+enhanced leelanau-county-mi/2025-11-04_November2025SpecialandCityGeneral 27e3-08de1648faba (headed unofficial),City of Traverse City Proposal 25-1,other,parks_culture,unknown,"Traverse Ticker and county proposal list, 2025: spend up to 3 million dollars of a city fund on parks"
+enhanced leelanau-county-mi/2025-11-04_November2025SpecialandCityGeneral 280c-08de1648faba (headed unofficial),City of Traverse City Proposal 25-2,other,general,unknown,"Traverse Ticker and county proposal list, 2025: use up to 5 million dollars of a city fund for loans"
+enhanced leelanau-county-mi/2025-11-04_November2025SpecialandCityGeneral 2830-08de1648faba (headed unofficial),City of Traverse City Proposal 25-3,governance,unknown,unknown,"Traverse Ticker and county proposal list, 2025: ethics rules in the city charter"
+enhanced monroe-county-mi/2023-05-02_May2023SpecialElection 0e3b-08dd21112b6e,Monroe Public Schools Proposition A,property_tax,schools,renewal,"Monroe News, May 2023: operating millage renewal"
+enhanced monroe-county-mi/2023-05-02_May2023SpecialElection 13f0-08dd21112b7b,Monroe Public Schools Proposition B,property_tax,schools,renewal,"Monroe News, May 2023: operating millage renewal"
+enhanced monroe-county-mi/2023-05-02_May2023SpecialElection 4a8a-08dd21112b81,Monroe Public Schools Proposition C,property_tax,schools,unknown,"Monroe News, May 2023: sinking fund"
+enhanced monroe-county-mi/2024-08-06_2024AugustPrimary 9230-ddff4386ddc1,Ash Township - Recycling Operation And Maintenance Proposition,property_tax,water_sewer,new,SEMCOG's list of the local questions of that day: new tax
+enhanced monroe-county-mi/2024-08-06_2024AugustPrimary 939b-9d36bce73ed7,City of Luna Pier - Police Protection Millage,property_tax,public_safety,new,SEMCOG's list of the local questions of that day: new tax
+enhanced monroe-county-mi/2024-08-06_2024AugustPrimary 9e3d-809801b44dbd,LaSalle Township - Fire Department Millage Proposal,property_tax,public_safety,new,SEMCOG's list of the local questions of that day: new tax
+enhanced monroe-county-mi/2024-08-06_2024AugustPrimary b258-a1af951e96c4,City of Luna Pier - Flood Millage Proposal,property_tax,water_sewer,new,SEMCOG's list of the local questions of that day: new tax
+enhanced newaygo-county-mi/2022-08-02_August2022PrimaryElection bd79-08dd237be2e5,Operating Millage Proposal for Grant Public Schools,property_tax,schools,renewal,the operating levy renewed on 2014-08-05 for 2015-2018 and voted every four years since; called a renewal again in 2026
+enhanced newaygo-county-mi/2022-11-08_November2022GeneralElection 1d76-08dd237ba457,Baldwin Schools Proposal,bond,schools,new,the state's list has a bond of this district on this day
+enhanced osceola-county-mi/2024-08-06_2024AugustPrimary b329-917a7afd3081,Osceola County Proposition for 9-1-1 Emergency Service System Funding,other_tax,public_safety,renewal,"Cadillac News, August 2024: goes on with a charge of up to 3 dollars a month on telephones"
+enhanced shiawassee-county-mi/2024-08-06_August2024Primary aab4-d4136ec3e0cc,Rush Township Removal of Ambulance Millage,other,public_safety,unknown,the label: removal of the ambulance tax
+enhanced shiawassee-county-mi/2026-08-04_AUGUST42026 dadf-08deee77dabc (headed unofficial),Shiawassee County Central Dispatch Proposition To Increase 911 Emergency Telephone and Dispatch Services Funding,other_tax,public_safety,new,"Argus-Press, 2026: charge on telephones from 2.65 to 3 dollars a month"
+enhanced van-buren-county-mi/2021-08-03_August2021 4258-08dd21262e68,Lawrence School Proposal,bond,schools,new,the state's list of school bonds has the same counts
+enhanced van-buren-county-mi/2021-08-03_August2021 5fa1-08dd21262e61,Paw Paw School Proposal,bond,schools,new,the state's list of school bonds has the same counts
+enhanced van-buren-county-mi/2021-08-03_August2021 8ff4-08dd21262e5f,Paw Paw Township Proposal,bond,public_safety,new,"WSJM and Fox 17, August 2021: 5.9 million dollars for a fire station"
+enhanced van-buren-county-mi/2021-08-03_August2021 b3a0-08dd21262e64,Paw Paw Village Proposal,property_tax,parks_culture,new,"WSJM and Fox 17, August 2021: new parks millage"
+enhanced van-buren-county-mi/2022-05-03_May2022Election 1952-08dd2125b188,Bangor Public Schools Proposal,bond,schools,new,the state's list of school bonds has the same counts
+enhanced van-buren-county-mi/2022-05-03_May2022Election 1a72-08dd2125b195,Paw Paw Public Schools Proposal 2,bond,schools,new,the state's list of school bonds has the same counts
+enhanced van-buren-county-mi/2022-05-03_May2022Election 52c1-08dd2125b18c,Paw Paw Public Schools Proposal 1,bond,schools,new,the state's list of school bonds has the same counts
+enhanced van-buren-county-mi/2023-05-02_May2023SpecialElection 172b-08dd2131c5fb,Watervliet Public Schools Proposal,bond,schools,new,the state's list has a bond of this district on this day
+enhanced van-buren-county-mi/2023-05-02_May2023SpecialElection 39ea-08dd2131c5f2,Bangor Public School Proposal,bond,schools,new,the state's list of school bonds has the same counts
+enhanced van-buren-county-mi/2023-05-02_May2023SpecialElection 8788-08dd2131c5f9,Dowagiac Union School Proposal,property_tax,schools,unknown,the neighbour county names it: operating millage (Cass)
+enhanced van-buren-county-mi/2023-05-02_May2023SpecialElection 9d59-08dd2131c5f7,Coloma Community School Proposal,bond,schools,new,the state's list has a bond of this district on this day
+enhanced van-buren-county-mi/2025-11-04_2025NovGen 18b2-08de0ce513e5,Proposal Dowagiac Union School,property_tax,schools,unknown,the neighbour county names it: sinking fund (Cass)
+kent contest 2029,Transit Millage Proposal,property_tax,roads,renewal,the 1.47 mills voted on 2011-05-03 for 2011-2017
+kent contest 2030,Operating Millage Proposal,property_tax,schools,renewal,the operating levy renewed on 2009-11-03 up to 2017
+kent contest 3852,Caledonia Township Millage,property_tax,public_safety,renewal,the 1.5 mills for fire and police renewed on 2012-08-07 for 2012-2017; renewed again in 2024
+kent contest 3854,Nelson Township Millage,property_tax,public_safety,renewal,the half mill for the fire service renewed on 2012-08-07 for 2012-2017; renewed again in 2024
+kent contest 4229,"Enhanced 9-1-1 Public Safety Dispatch: Shall Kent County be authorized to assess an additional $0.70 monthly surcharge on communication service suppliers' billings to service users within Kent County for the period beginning July 1, 2017 and continuing through June 30, 2036?",other_tax,public_safety,new,the ballot words: an additional monthly charge on telephones
+kent contest 4236,Grandville Public Schools - Building and Site Sinking Fund Tax Levy,property_tax,schools,renewal,the sinking fund renewed on 2006-11-07 up to 2016
+kent contest 5701,Proposal - East Grand Rapids Proposal - Dedicated Millage for Maintenance and Construction of Streets and Sidewalks The City of East Grand Rapids Charter author,levy_limit_override,roads,new,the ballot words: a partial Headlee override
+kent contest 6752,Kentwood Proposed Charter Amendment No. 2,other,roads,unknown,the ballot words: yes ends the assessment for street lights that the city levies without a vote
+kent contest 8124,Kenowa Hills Public Schools - Operating Millage,property_tax,schools,unknown,"the whole operating levy: 18 mills, 10.8 million dollars a year; the words do not say whether it goes on from an older one"
+kent contest 8239,Proposal,levy_limit_override,general,new,"the same .3577 mill as in August 2006, ""restore Headlee reduction"""
+kent contest 8506,Proposition 1,property_tax,parks_culture,new,"LandVote has the same counts: 15 years, .4 mill for parks and open space"
+kent contest 8514,Proposal To Allow Special Use Permits,land_use,unknown,unknown,a zoning ordinance
+kent contest 8516,North Kent Wastewater Treatment Plant Proposal,other,water_sewer,unknown,not clear what was asked
+macomb contest 10132,General Fund Millage Proposal,levy_limit_override,general,new,"the ballot words: ""Shall a Headlee Override be adopted"""
+macomb contest 10254,ST CLAIR SHORES CHARTER AMENDMENT - STREET REPAIR,property_tax,roads,renewal,"the ballot words: one mill for street repair, voted in 1994 for five years, renewed"
+macomb contest 10255,ST CLAIR SHORES CHARTER AMENDMENT -WATER AND UTILITY,property_tax,water_sewer,unknown,the ballot words: one mill for water and sewers in place of part of the fees
+macomb contest 10256,WARREN CITY FIRE AND EMERGENCY MEDICAL AND RESCUE RENEWAL Proposal,property_tax,public_safety,renewal,the ballot words: renew the levy of .9798 of one mill
+macomb contest 10257,WARREN CITY POLICE PROTECTION RENEWAL PROPOSAL,property_tax,public_safety,renewal,the ballot words: renew the levy of .9798 of one mill
+macomb contest 10365,Library Millage Proposal,property_tax,parks_culture,unknown,a tax for the library; only a ballot of 2022 tells when the first one was voted
+macomb contest 117,Advanced Life Support Millage,property_tax,public_safety,renewal,the county's page has the ballot words (pdf_armada_als.pdf): a renewal of 1.5 mills and an increase of .75 mill
+macomb contest 11974,City Charter Amendment City of Sterling Heights,property_tax,parks_culture,new,"LandVote has the same counts: 15 years, .95 mill for trails, open space and recreation; the county's page shows the words of Roseville's question here"
+macomb contest 122,Library Millage Proposal,property_tax,parks_culture,new,Macomb's text of the question: one mill as new additional millage
+macomb contest 123,Library Millage Proposal,property_tax,parks_culture,renewal,Macomb's text of the question: .8 mills that replace the .5 mills ending in 2023
+macomb contest 12348,Proposal 1,property_tax,public_safety,new,council minutes: competing police and fire millages
+macomb contest 12349,Proposal 2,property_tax,public_safety,new,council minutes: competing police and fire millages
+macomb contest 1238,Public Transportation Millage,property_tax,roads,renewal,the same bus tax every four years; the ballots of 1998 and 2010 say that it renews the tax of the years before
+macomb contest 1239,Police Millage,property_tax,public_safety,renewal,the levy of .9798 of one mill for the police voted on 1998-08-04 for twenty years
+macomb contest 1240,Fire/EMS Millage,property_tax,public_safety,renewal,the levy of .9798 of one mill for fire and rescue voted on 1998-08-04 for twenty years
+macomb contest 12410,"Shall the Romeo Community Schools, Counties of Macomb and Oakland, State of Michigan, borrow the sum of not to exceed Sixty-Two Million Dollars ($62,000,000) and issue its general obligation unlimited",bond,schools,new,"the ballot words: school buildings, buses and playgrounds"
+macomb contest 126,Police Protection Millage,property_tax,public_safety,new,the county's page has the ballot words (pdf_ray_police.pdf): new additional millage
+macomb contest 131,Public Transportation Millage,property_tax,roads,renewal,the same bus tax every four years; the ballots of 1998 and 2010 say that it renews the tax of the years before
+macomb contest 135,Veterans' Millage,property_tax,health,renewal,the county's page has the ballot words (pdf_macomb_vets.pdf): renew for four years the current .069 mill
+macomb contest 3603,Romeo Community Schools Building and Site Sinking Fund Millage Proposal,property_tax,schools,renewal,the 1.25 mills renewed on 2011-11-08 for four years; called a renewal again in 2019
+macomb contest 3681,Regional Services Authority,governance,unknown,unknown,"local news, 2016: City of Wayne to join the fire authority"
+macomb contest 4525,Library Millage,property_tax,parks_culture,renewal,"one tax asked in steps of about five years: 2012-08-07, 2016-11-08, 2021-11-02 and 2026-08-04, the last two in the words renewal of the current millage"
+macomb contest 4682,Millage,property_tax,parks_culture,unknown,a tax of .5 mills for the library; only a ballot of 2022 tells that it was the first one
+macomb contest 4683,Millage,property_tax,roads,renewal,the same bus tax every four years; the ballots of 1998 and 2010 say that it renews the tax of the years before
+macomb contest 5634,Operating Millage Proposal,property_tax,schools,renewal,the whole operating levy (18 mills); called a renewal in 2010 and 2014
+macomb contest 6448,Lake Shore Public Schools Ballot Question,bond,schools,new,the state's list of school bonds has the same counts
+macomb contest 6449,Warren Consolidated Schools Ballot Question,bond,schools,new,the state's list of school bonds has the same counts
+macomb contest 6450,Romeo Community Schools Ballot Question,bond,schools,new,the state's list has a bond of this district on this day
+macomb contest 7253,Macomb County Veterans' Millage,property_tax,health,renewal,Bridge Michigan's list of the tax questions of that day: renewal
+macomb contest 7254,Macomb County Art Institute Authority Millage,property_tax,parks_culture,new,Bridge Michigan's list of the tax questions of that day: new
+macomb contest 7257,Eastpointe Library Millage,property_tax,parks_culture,new,Bridge Michigan's list of the tax questions of that day: new
+macomb contest 7259,Warren Police and Fire Millage,property_tax,public_safety,new,Bridge Michigan's list of the tax questions of that day: new
+macomb contest 7266,Village of New Haven Police Millage,property_tax,public_safety,new,Bridge Michigan's list of the tax questions of that day: new
+macomb contest 8487,Macomb Co. Proposal,property_tax,roads,renewal,the same bus tax every four years; the ballots of 1998 and 2010 say that it renews the tax of the years before
+macomb contest 9019,Millage for Police Protection,property_tax,public_safety,renewal,three quarters of a mill voted on 1998-08-04 for 1998-2001; called a renewal in 2006
+macomb contest 9026,Public Transportation Millage Proposal,property_tax,roads,renewal,the same bus tax every four years; the ballots of 1998 and 2010 say that it renews the tax of the years before
+macomb contest 9032,Police Millage Proposal,property_tax,public_safety,renewal,three quarters of a mill voted on 1998-08-04 for 1998-2001; called a renewal in 2006
+report berrien-county-mi/2020-08-03_Aug2020.pdf question 4,City of Niles Dial-A-Ride Proposal,property_tax,roads,unknown,a bus service paid by a millage
+report berrien-county-mi/2020-08-03_Aug2020.pdf question 5,Baroda Proposal I,property_tax,unknown,unknown,"Moody on the Market, August 2020: one of five township millages"
+report berrien-county-mi/2020-08-03_Aug2020.pdf question 6,Baroda Proposal II,property_tax,unknown,unknown,"Moody on the Market, August 2020: one of five township millages"
+report berrien-county-mi/2020-08-03_Aug2020.pdf question 7,Baroda Proposal III,property_tax,unknown,unknown,"Moody on the Market, August 2020: one of five township millages"
+report berrien-county-mi/2020-08-03_Aug2020.pdf question 8,Baroda Proposal IV,property_tax,general,new,"Moody on the Market, August 2020: general operating millage from .98 to 1.5 mills"
+report berrien-county-mi/2020-08-03_Aug2020.pdf question 9,Baroda Proposal V,property_tax,unknown,unknown,"Moody on the Market, August 2020: one of five township millages"
+report branch-county-mi/2019-11-04_Nov2019.pdf question 1,Coldwater Schools Proposal,property_tax,schools,renewal,"WTVB, November 2019: sinking fund in place of the old .9740 mill"
+report branch-county-mi/2019-11-04_Nov2019.pdf question 2,Reading Schools Proposal,bond,schools,new,the state's list has a bond of this district on this day
+report kent-county-mi/2018-11-06_Nov2018.pdf question 4,Kent County Ready By 5 Prop.,property_tax,other,new,"county, 2018: 0.25 mill for children under six"
+report kent-county-mi/2018-11-06_Nov2018.pdf question 8,Solon Township Ordinance No. 18-4-Z,land_use,unknown,unknown,a zoning ordinance
+report kent-county-mi/2019-05-06_May2019.csv question 10,Sparta Area Schools Sinking Fund Millage,property_tax,schools,renewal,the sinking fund renewed on 2010-05-04 for 2010-2019
+report kent-county-mi/2019-08-05_Aug2019.pdf question 1,"Submission to Electors of Solon Township Ordinance No. 19-2-Z Adopted March 12, 2019",land_use,unknown,unknown,a zoning ordinance
+report kent-county-mi/2019-11-04_Nov2019.pdf question 1,Grand Rapids City Parks Pools and Playgrounds Millage,property_tax,parks_culture,renewal,the .98 mill for parks and pools voted on 2013-11-05 for 2014-2020
+report kent-county-mi/2019-11-04_Nov2019.pdf question 2,Lowell City Proposal No. 1,income_tax,roads,new,"MLive and Lowell's First Look, November 2019: city income tax of 1 percent for roads"
+report kent-county-mi/2020-08-03_Aug2020.pdf question 2,Grattan Twp. Farmland and Open Space Preservation Proposal,property_tax,parks_culture,new,Kent's search page has the ballot words (contest 3682): a new additional millage
+report kent-county-mi/2020-08-03_Aug2020.pdf question 3,Nelson Twp. Millage for Twp Library,levy_limit_override,parks_culture,new,Kent's search page has the ballot words (contest 3683): restores the half mill that the Headlee rule cut
+report kent-county-mi/2020-08-03_Aug2020.pdf question 4,Spencer Twp. Millage for Fire Equipment And Apparatus,property_tax,public_safety,new,Kent's search page has the ballot words (contest 3684): new additional millage
+report lake-county-mi/2020-08-03_Aug2020.pdf question 2,Eden Contract of Lease Proposal,property_tax,public_safety,new,"9 and 10 News, Lake County Star: lease of a new fire station, paid by .8956 mill"
+report lake-county-mi/2020-08-03_Aug2020.pdf question 3,Elk Contract of Lease Proposal,property_tax,public_safety,new,"9 and 10 News, Lake County Star: lease of a new fire station, paid by .8956 mill"
+report lake-county-mi/2020-08-03_Aug2020.pdf question 8,Sauble Contract of Lease Proposal,property_tax,public_safety,new,"9 and 10 News, Lake County Star: lease of a new fire station, paid by .8956 mill"
+report midland-county-mi/2019-11-04_Nov2019.pdf question 1,Hemlock School Proposal,property_tax,schools,unknown,the neighbour county names it: sinking fund (Saginaw)
+report newaygo-county-mi/2020-08-03_Aug2020.pdf question 13,Cedar Springs Schools Proposal,bond,schools,new,the state's list has a bond of this district on this day
+report van-buren-county-mi/2019-11-04_Nov2019.pdf question 1,City of South Haven City Proposal 2019-1,cannabis,unknown,unknown,local news: marijuana shops
+report van-buren-county-mi/2020-08-03_Aug2020.pdf question 1,9-1-1 Service Charge Proposal,other_tax,public_safety,unknown,monthly charge on telephones
+report van-buren-county-mi/2020-08-03_Aug2020.pdf question 14,Covert School District,property_tax,schools,renewal,the neighbour county names it: operating millage renewal (Berrien)
+typed Clinton/2004_696.pdf: Clinton County Separate Tax Limitation Proposal,Clinton County Separate Tax Limitation Proposal,property_tax,general,unknown,the ballot words: separate tax limitations
+typed Clinton/2008_1426.pdf: Clinton County Proposal - Separate Tax Limitations,Clinton County Proposal - Separate Tax Limitations,property_tax,general,renewal,"the ballot words: separate tax limitations, asked every four years"
+typed Clinton/2009_741.pdf: DeWitt Public Schools Operating Millage Proposal,DeWitt Public Schools Operating Millage Proposal,bond,schools,new,the state's list has a bond of 10.43 million dollars with the same counts; the county's heading says operating millage
+typed Clinton/2012_751.pdf: Ovid-Elsie Area Schools Operating Millage Proposal,Ovid-Elsie Area Schools Operating Millage Proposal,levy_limit_override,schools,new,the ballot words: restores .5306 mill cut by the Headlee amendment
+typed Clinton/2012_767.pdf: Clinton County Proposal - Separate Tax Limitations,Clinton County Proposal - Separate Tax Limitations,property_tax,general,renewal,"the ballot words: separate tax limitations, asked every four years"
+typed Clinton/2012_767.pdf: Duplain Township Millage Proposal - Emergency Services Funding,Duplain Township Millage Proposal - Emergency Services Funding,property_tax,public_safety,new,Bridge Michigan's list of the tax questions of that day: new
+typed Clinton/2012_767.pdf: Greenbush Township Millage Proposal - Emergency Services,Greenbush Township Millage Proposal - Emergency Services,property_tax,public_safety,new,Bridge Michigan's list of the tax questions of that day: new
+typed Clinton/2012_767.pdf: Greenbush Township Millage Proposal - Roads and Dust Control,Greenbush Township Millage Proposal - Roads and Dust Control,property_tax,roads,new,Bridge Michigan's list of the tax questions of that day: new
+typed Clinton/2013_769.pdf: Ovid-Elsie Area Schools Operating Millage Proposal,Ovid-Elsie Area Schools Operating Millage Proposal,property_tax,schools,renewal,the ballot words: 17.4694 of the 17.9694 mills are a renewal
+typed Clinton/2013_771.pdf: City of St. Johns Proposal Authorizing the Levy of up to an Additional Four Mills for Four Years,City of St. Johns Proposal Authorizing the Levy of up to an Additional Four Mills for Four Years,property_tax,roads,new,the ballot words: up to four additional mills for streets
+typed Clinton/2013_772.pdf: Greenbush Township Proposal for Dust Control,Greenbush Township Proposal for Dust Control,property_tax,roads,unknown,the ballot words: half a mill for dust control
+typed Clinton/2025_9333.pdf: St. Johns Public Schools Operating Millage Proposal,St. Johns Public Schools Operating Millage Proposal,bond,schools,new,the state's list has a bond of 99.75 million dollars on this day (2305-3834)
+typed Jackson/S_21263_SUM_2016_Mar_PresPrimary.pdf page 2: Rives Township Proposal,Rives Township Proposal,land_use,unknown,unknown,"Jackson County, proposal list: referendum on the zoning ordinance"
+"typed Jackson/S_21271_SUM_2016_Aug_GeneralPrimary.pdf page 35: Jackson County Medical Care Facility Millage Proposal, up to .25 mill for fifteen years","Jackson County Medical Care Facility Millage Proposal, up to .25 mill for fifteen years",property_tax,health,unknown,a county home for the sick
+typed Jackson/S_21274_SUM_2016_Nov_GeneralElection.pdf page 32: Jackson District Library Proposal,Jackson District Library Proposal,property_tax,parks_culture,renewal,"Jackson County's list of the proposals of that day: 1.2593 mills are a renewal, .5 mill is new"
+"typed Jackson/S_21310_SUM_2012_May_Election.pdf page 2: Springport Public Schools Operating Millage Proposal, 1.9230 mills on non-homestead property","Springport Public Schools Operating Millage Proposal, 1.9230 mills on non-homestead property",property_tax,schools,renewal,"Jackson County, proposal list: renews 1.9230 mills"
+typed Jackson/S_21311_SUM_2012_Aug_GeneralPrimary.pdf page 72: Grass Lake Township Proposal,Grass Lake Township Proposal,property_tax,public_safety,renewal,Bridge Michigan's list of the tax questions of that day: renewal
+typed Jackson/S_21311_SUM_2012_Aug_GeneralPrimary.pdf page 72: Parma Township Proposal,Parma Township Proposal,property_tax,public_safety,renewal,Bridge Michigan's list of the tax questions of that day: renewal
+typed Jackson/S_21317_SUM_2012_Nov_GeneralElection.pdf page 41: Columbia School District Proposal,Columbia School District Proposal,property_tax,schools,renewal,Washtenaw's database has the ballot words of its part
+"typed Jackson/S_21329_SUM_2011_Nov_Election.pdf page 4: Northwest Community Schools Operating Millage Proposal II, 3.9487 mills","Northwest Community Schools Operating Millage Proposal II, 3.9487 mills",property_tax,schools,renewal,"Jackson County, proposal list: ""operating millage renewal proposal"""
+"typed Jackson/S_21348_SUM_2009_May_SchoolElection.pdf page 5: Columbia School District Operating Millage Proposal, 3 mills on non-homestead property","Columbia School District Operating Millage Proposal, 3 mills on non-homestead property",property_tax,schools,renewal,"Jackson County, proposal list: renews 3 mills"
+"typed Jackson/S_21348_SUM_2009_May_SchoolElection.pdf page 6: Concord Community Schools Operating Millage Proposal, 5 mills on non-homestead property","Concord Community Schools Operating Millage Proposal, 5 mills on non-homestead property",property_tax,schools,renewal,"Jackson County, proposal list: renews 5 mills"
+"typed Jackson/S_21400_SUM_1999_Jun_AnnualSchool.pdf page 10: Grass Lake Community Schools Operating Millage Proposition, non-homestead property","Grass Lake Community Schools Operating Millage Proposition, non-homestead property",property_tax,schools,new,the ballot words
+"typed Jackson/S_21404_SUM_1999_Mar_SpecialGrassLake.pdf page 1: Grass Lake Charter Township Wolf Lake Sewer Contract, secured by the full faith and credit limited tax pledge of the Township","Grass Lake Charter Township Wolf Lake Sewer Contract, secured by the full faith and credit limited tax pledge of the Township",bond,water_sewer,new,the ballot words: the township pledges its credit for a sewer contract (doubtful)
+typed Jackson/S_21408_SUM_1999_Nov_SpecialColumbia.pdf page 3: Hanover Township Proposition A: increase of the tax limitation by 1 mill for fire equipment and housing,Hanover Township Proposition A: increase of the tax limitation by 1 mill for fire equipment and housing,property_tax,public_safety,renewal,the ballot words: renews one mill that expired in 1999
+typed Jackson/S_21408_SUM_1999_Nov_SpecialColumbia.pdf page 4: Hanover Township Proposition B: levy of the 1 mill provided in Proposition A,Hanover Township Proposition B: levy of the 1 mill provided in Proposition A,property_tax,public_safety,renewal,the ballot words: the levy of the mill of Proposition A
+typed Jackson/S_21425_SUM_1998_Aug_PrimaryElection.pdf page 14: City of Jackson JTA Proposal,City of Jackson JTA Proposal,property_tax,roads,unknown,JTA is the bus authority; the city votes on its millage
+"typed Jackson/S_21439_SUM_1996_Jun_AnnualSchoolElection.pdf page 12: Hanover-Horton School District Operating Millage Proposition, non-homestead property","Hanover-Horton School District Operating Millage Proposition, non-homestead property",property_tax,schools,renewal,the ballot words: partial renewal of 24.2868 mills
+"typed Jackson/S_21450_SUM_1994_May_SpecialElection.pdf page 2: Blackman Charter Township Proposal A: charter millage of 3 mills for general operation and equipment, in addition to 2.1915 mills in the previous year","Blackman Charter Township Proposal A: charter millage of 3 mills for general operation and equipment, in addition to 2.1915 mills in the previous year",property_tax,general,new,the ballot words
+"typed Jackson/S_21452_SUM_1994_Jun_AnnualSchoolElection.pdf page 19: Michigan Center School District Millage Proposal, non-homestead property, 20 mills","Michigan Center School District Millage Proposal, non-homestead property, 20 mills",property_tax,schools,renewal,the ballot words: partial renewal of 28.74 mills
+"typed Jackson/S_21460_SUM_1993_Jun_AnnualElection.pdf page 29: Northwest School District A. Millage Proposition for Operation, 2.9 mills","Northwest School District A. Millage Proposition for Operation, 2.9 mills",property_tax,schools,new,the ballot words
+typed Muskegon/2002-08-06_prec_9338.pdf page 70: Egelston Township Fire Department Millage,Egelston Township Fire Department Millage,property_tax,public_safety,new,a second fire tax beside the renewal of the same day
+typed Muskegon/2002-11-05_prec_9376.pdf page 96: Fruitland Township Proposal for Dwelling Size,Fruitland Township Proposal for Dwelling Size,land_use,other,unknown,the label: a rule on the size of houses
+"typed Saginaw/1997-jail-barracks-proposal.pdf: Saginaw County Special County Election, Jail Barracks Proposal","Saginaw County Special County Election, Jail Barracks Proposal",other,public_safety,unknown,jail barracks; no words say how they would be paid
+typed shiawassee-county-mi/2020-03-10_March2020.pdf page 19: New Haven SATA Proposal,New Haven SATA Proposal,property_tax,roads,unknown,SATA is the bus authority; each township levies for it
+washtenaw question 12092,Proposal A,property_tax,roads,new,SEMCOG's list of the local questions of that day: road millage increase
+washtenaw question 1903,"WHITMORE LAKE PUBLIC SCHOOLS MILLAGE PROPOSAL, BUILDING AND SITE SINKING FUND TAX LEVY",property_tax,schools,renewal,the same mill voted on 2016-11-08 for 2016-2018
+washtenaw question 1910,Charter Township of Superior Law Enforcement Services Millage Proposal,property_tax,public_safety,renewal,2.25 mills renewed on 2014-08-05 for 2015-2018; now 2.75; renewed again in 2022
+washtenaw question 1911,Charter Township of Superior Fire Protection and Prevention Millage Proposal,property_tax,public_safety,renewal,3 mills renewed on 2014-08-05 for 2015-2018; now 3.5; renewed again in 2022
+washtenaw question 3102,Columbia School District Operating Millage Proposal,levy_limit_override,schools,new,"Jackson County, proposal list: restores the rate that the Headlee amendment cut"
+washtenaw question 4227,SALINE AREA SCHOOLS SINKING FUND MILLAGE PROPOSAL,property_tax,schools,renewal,the same .35 mill voted on 2009-05-05 for 2009-2018
+washtenaw question 4228,SALINE AREA SCHOOLS MILLAGE PROPOSAL TO PROVIDE FUNDS TO OPERATE A SYSTEM OF PUBLIC RECREATION AND PLAYGROUNDS,property_tax,parks_culture,renewal,the same half mill voted on 2009-05-05 for 2009-2018
+washtenaw question 4242,CITY OF YPSILANTI WATER STREET DEBT MILLAGE PROPOSAL,property_tax,general,unknown,the ballot words: a tax to pay old city bonds for the Water Street land
+washtenaw question 4360,CITY OF YPSILANTI WATER STREET DEBT MILLAGE PROPOSAL,property_tax,general,unknown,the ballot words: a tax to pay old city bonds for the Water Street land
+washtenaw question 4399,AUGUSTA CHARTER TOWNSHIP FARMLAND AND OPEN SPACE LAND PRESERVATION MILLAGE QUESTION,property_tax,parks_culture,new,the same tax was asked as a new one on 2012-08-07 and lost
+washtenaw question 455,"Proposition A - (Fire Protection, Prevention, Rescue Services and Equipment Reserves)",property_tax,public_safety,renewal,voted on 2016-11-08 for 2017-2020; called a renewal in 2025
+washtenaw question 456,Proposition B - (Police Protection),property_tax,public_safety,renewal,voted on 2016-11-08 for 2017-2020; called a renewal in 2025
+washtenaw question 457,"Proposition C - (Recreation, Bike Path, Sidewalk, Roads, Parks, General Operations Fund)",property_tax,roads,renewal,voted on 2016-11-08 for 2017-2020; called a renewal in 2025
+washtenaw question 458,"Proposition D - (Garbage, Refuse Collection, Recycling, Composting, Disposal of Solid Waste, Energy Conservation, Alternative Energy, Water Quality and Environmental Protection)",property_tax,water_sewer,renewal,voted on 2016-11-08 for 2017-2020; called a renewal in 2025
+washtenaw question 461,Public Safety Millage Proposal,property_tax,public_safety,renewal,the 1.95 mills for public safety voted on 2011-05-03 for 2012-2021 end; this one asks for 3.95 mills for the same department for 2022-2031
+washtenaw question 5095,"Ypsilanti Township PROPOSITION A (Fire Protection, Prevention, Rescue Services and Equipment Reserves)",property_tax,public_safety,renewal,voted on 2009-05-05 for 2009-2012
+washtenaw question 5096,Ypsilanti Township PROPOSITION B (Police Protection),property_tax,public_safety,renewal,voted on 2009-05-05 for 2009-2012
+washtenaw question 5097,"Ypsilanti Township PROPOSITION C (Recreation, Bike Path, Sidewalk, Roads, Parks, General Operations Fund)",property_tax,roads,renewal,voted on 2009-05-05 for 2009-2012
+washtenaw question 5098,"Ypsilanti Township PROPOSITION D (Garbage, Refuse Collection, Recycling, Composting, Disposal Of Solid Waste, Energy Conservation, Alternative Energy, Water Quality and Environmental Protection)",property_tax,water_sewer,renewal,voted on 2009-05-05 for 2009-2012
+washtenaw question 5127,REGIONAL TRANSIT AUTHORITY OF SOUTHEAST MICHIGAN A Proposal Authorizing the Regional Transit Authority of Southeast Michigan (RTA) to Levy an Assessment,property_tax,roads,new,the ballot words: a new tax for 20 years
+washtenaw question 5177,AUGUSTA CHARTER TOWNSHIP ENVIRONMENTAL PROTECTION FUND PROCEEDS,other,public_safety,unknown,the ballot words: spends money left over from an old tax
+washtenaw question 5278,"PROPOSITION A (Fire Protection, Prevention, Rescue Services and Equipment Reserves)",property_tax,public_safety,renewal,voted on 2013-08-06 for 2013-2016
+washtenaw question 5279,PROPOSITION B (Police Protection),property_tax,public_safety,renewal,voted on 2013-08-06 for 2013-2016
+washtenaw question 5280,"PROPOSITION C (Recreation, Bike Path, Sidewalk, Roads, Parks, General Operations Fund)",property_tax,roads,renewal,voted on 2013-08-06 for 2013-2016
+washtenaw question 5281,"PROPOSITION D (Garbage, Refuse Collection, Recycling, Composting, Disposal of Solid Waste, Energy Conservation, Alternative Energy, Water Quality and Environmental Protection)",property_tax,water_sewer,renewal,voted on 2013-08-06 for 2013-2016
+washtenaw question 5407,Dexter Township FIRE MILLAGE,property_tax,public_safety,renewal,1.5 mills voted on 2006-08-08 for 2006-2010; now 1.7; renewed again in 2014
+washtenaw question 5431,ADOPTION OF UNIFORM CITY INCOME TAX,income_tax,general,new,the ballot words: a city income tax is adopted
+washtenaw question 5505,BARTON HILLS PROPOSAL B,governance,unknown,unknown,charter amendment
+washtenaw question 5546,Ypsilanti Township Proposal A Fire Protection,property_tax,public_safety,renewal,voted on 2005-02-22 for 2005-2008
+washtenaw question 5547,Ypsilanti Township Proposal B Police Protection,property_tax,public_safety,renewal,voted on 2005-02-22 for 2005-2008
+washtenaw question 5548,Ypsilanti Township Proposal C Recreation,property_tax,parks_culture,renewal,voted on 2005-02-22 for 2005-2008
+washtenaw question 5549,Ypsilanti Township Proposal D Refuse,property_tax,water_sewer,renewal,voted on 2005-02-22 for 2005-2008
+washtenaw question 5973,Augusta Township Farmland and Open Space Land Preservation Millage To permanently preserve farmland and open space throughout the Township by providing funding for the voluntary purchase of land or in,property_tax,parks_culture,new,Bridge Michigan's list of the tax questions of that day: new
+washtenaw question 5982,City of Ypsilanti WATER STREET DEBT MILLAGE PROPOSAL,property_tax,general,unknown,the ballot words: a tax to pay old city bonds for the Water Street land
+washtenaw question 6743,Fire,property_tax,public_safety,renewal,the mill for the fire service renewed on 2004-08-03 for 2004 and 2005 ended; this one asks for 1.5 mills for 2006-2010
+washtenaw question 6758,"PROPOSITION TO INCREASE THE TAX LIMITATION TO PROVIDE FUNDING TO IMPROVE THE COUNTY ENHANCED EMERGENCY COMMUNICATIONS SYSTEM BY CONSTRUCTING ADDITIONAL TOWERS, UPGRADING THE EXISTING INFRASTRUCTURE AN",property_tax,public_safety,new,a first tax of .2 mill for emergency calls; existing in the title means the equipment
+washtenaw question 6937,PROPOSAL G Township of Freedom Tax-Rate Limitation and Levy Proposal,property_tax,parks_culture,new,the ballot words: buy and run the Pleasant Lake School grounds as a park
+washtenaw question 7142,Ann Arbor Public Schools PROPOSAL TO ASSUME THE BONDED INDEBTEDNESS OF WHITMORE LAKE PUBLIC SCHOOL DISTRICT,other,schools,unknown,the ballot words: take over the debts of Whitmore Lake if that district joins; nothing is borrowed
+washtenaw question 7181,City of Ypsilanti Proposal J,governance,unknown,unknown,charter amendment
+washtenaw question 7184,Barton Hills Village Charter Amendment Proposal 2,governance,unknown,unknown,charter amendment
+washtenaw question 7211,Whitmore Lake Public Schools ANNEXATION AND ASSUMPTION OF BONDED INDEBTEDNESS PROPOSITION,other,schools,unknown,the ballot words: join the Ann Arbor district and take over its debts; nothing is borrowed
+enhanced delta-county-mi/2024-11-05_NovemberGeneral2024 c411-08dcfa810e08,Proposed Gladstone Charter Amendment to Remove the City's Power to Levy and Collect Special Assessments,other,general,unknown,yes takes a power to tax away

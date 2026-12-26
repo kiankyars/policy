@@ -1,0 +1,519 @@
+county,date,label,gov_name,gov_type,district_kind,home,why
+Berrien,2019-05-07,Fire Levy Proposal,Royalton,township,,,the precincts of the question
+Berrien,2019-05-07,Fire Renewal Proposal,Royalton,township,,,the precincts of the question
+Berrien,2020-03-10,St Joseph Millage Proposal,St. Joseph,township,,,the precincts of the question
+Berrien,2020-08-04,Baroda Proposal I,Baroda,township,,,the precincts of the question
+Berrien,2020-08-04,Baroda Proposal II,Baroda,township,,,the precincts of the question
+Berrien,2020-08-04,Baroda Proposal III,Baroda,township,,,the precincts of the question
+Berrien,2020-08-04,Baroda Proposal IV,Baroda,township,,,the precincts of the question
+Berrien,2020-08-04,Baroda Proposal V,Baroda,township,,,the precincts of the question
+Berrien,2020-08-04,Galien Road Maintenance Levy Proposal,Galien,township,,,the precincts of the question
+Berrien,2020-08-04,New Buffalo Millage Proposal,New Buffalo,township,,,the precincts of the question
+Berrien,2020-08-04,Watervliet Fire Protection Millage Renew Proposal 1,Watervliet,township,,,the precincts of the question
+Berrien,2020-08-04,Watervliet Fire Protection Millage Renew Proposal 2,Watervliet,township,,,the precincts of the question
+Berrien,2020-08-04,Watervliet Police Protection Millage Renew Proposal,Watervliet,township,,,the precincts of the question
+Berrien,2020-08-04,Watervliet Renew and Increase Millage for Public Safety Proposal,Watervliet,township,,,the precincts of the question
+Berrien,2020-08-04,Watervliet to Renew and Increase Millage for Roads Proposal,Watervliet,township,,,the precincts of the question
+Berrien,2020-08-04,Riverside School Hagar #6 Operating Millage Renew Proposal,Hagar Township School District 6,school_district,,,the precincts of the question
+Berrien,2020-11-03,City New Buffalo Parks Millage Proposal,New Buffalo,municipality,,,the precincts of the question
+Berrien,2020-11-03,City New Buffalo Road Millage Proposal,New Buffalo,municipality,,,the precincts of the question
+Berrien,2020-11-03,City Watervliet Library Millage Proposal,Watervliet,municipality,,,the precincts of the question
+Berrien,2020-11-03,River School Sodus #5 Operating Millage Restoration Proposal,Sodus Township School District 5,school_district,,,the precincts of the question
+Berrien,2021-08-03,Police Millage Proposal,Oronoko,township,,,the precincts of the question
+Berrien,2022-08-02,Coloma Public Library Millage Renewal Proposal,Coloma Public Library,special_district,library,,the precincts of the question
+Berrien,2026-08-04,Covert Public Schools District No. 18 Operating Millage Renewal Proposal,Covert Public Schools,school_district,,Van Buren,the precincts of the question
+Berrien,2026-11-03,Bridgeman City Library Millage Renewal,Bridgman,municipality,,,the precincts of the question
+Branch,2019-08-06,911 Central Dispatch Proposal,Branch,county,,,the precincts of the question
+Branch,2019-08-06,BATA Proposal,Branch Area Transit Authority,special_district,transit,,the precincts of the question
+Branch,2021-08-03,Union City Community Schools I. Operating Millage Renewal Proposal,Union City Community Schools,school_district,,,the label
+Branch,2021-08-03,Union City Community Schools II. Sinking Fund Millage Renewal Proposal,Union City Community Schools,school_district,,,the label
+Cass,2020-08-04,Marcellus Road Millage Renewal Proposal,Marcellus,township,,,the precincts of the question
+Cass,2020-08-04,Marcellus Fire and Ambulance Millage Renewal Proposal,Marcellus,township,,,the precincts of the question
+Cass,2020-08-04,Marcellus Memorial Building Millage Proposal,Marcellus,township,,,the precincts of the question
+Cass,2020-08-04,Marcellus Police Proposal,Marcellus,township,,,the precincts of the question
+Cass,2024-08-06,Volina Township Proposal to Approve Road Improvement Millage,Volinia,township,,,the precincts of the question
+Cass,2024-11-05,Hudson Memorial Building Millage Renewal Proposition,Marcellus,township,,,the precincts of the question
+Clare,2024-08-06,E911/Central Dispatch Services Millage Renewal Proposal,Clare,county,,,the precincts of the question
+Clare,2024-08-06,Senior Citizens Services Millage Renewal Proposal,Clare,county,,,the precincts of the question
+Delta,2024-11-05,Proposed Gladstone Charter Amendment to Remove the City's Power to Levy and Collect Special Assessments,Gladstone,municipality,,,the precincts of the question
+Eaton,2026-08-04,Juvenile Millage Renewal and Restoration Question,Eaton,county,,,the precincts of the question
+Eaton,2026-08-04,9-1-1 and Central Dispatch Millage Renewal and Restoration Question,Eaton,county,,,the precincts of the question
+Eaton,2026-08-04,Ambulance Service Millage Proposal,Vermontville,township,,,the precincts of the question
+Eaton,2026-08-04,Library Millage Proposal,Charlotte Library District,special_district,library,,the precincts of the question; the county does not name the library
+Eaton,2026-11-03,Local Roads and Streets Preservation and Improvement Millage Proposal,Eaton,county,,,the precincts of the question
+Grand Traverse,2021-11-02,Proposal For Fire Equipment Millage Fife Lake,Fife Lake,township,,,the precincts of the question
+Grand Traverse,2022-08-02,"Bond Proposition For the Purpose of Constructing, Furn",Blair,township,,,the precincts of the question
+Grand Traverse,2022-08-02,Township Emergency and Fire Services Milage Renewal Pa,Paradise,township,,,the precincts of the question
+Grand Traverse,2022-08-02,Initiation of Ordinance to Prohibit Adult-Use Marihuan,Whitewater,township,,,the precincts of the question
+Grand Traverse,2022-08-02,Purchase of Development Rights Millage Proposal Penins,Peninsula,township,,,the precincts of the question
+Grand Traverse,2022-08-02,Fire Protection Millage Renewal Proposal Fife Lake Tow,Fife Lake,township,,,the precincts of the question
+Grand Traverse,2022-08-02,General Operating Funds Millage Renewal Proposal Fife,Fife Lake,township,,,the precincts of the question
+Grand Traverse,2024-11-05,"Local Streets, Roads, Highways, and Bridges Repair and",Grand Traverse,county,,,the precincts of the question
+Grand Traverse,2024-11-05,Farmland and Open Space Preservation Renewal Acme Town,Acme,township,,,the precincts of the question
+Grand Traverse,2024-11-05,Township Fire Protection Services Millage Renewal Para,Paradise,township,,,the precincts of the question
+Grand Traverse,2024-11-05,Township Fire Protection Services Millage Renewal Unio,Union,township,,,the precincts of the question
+Grand Traverse,2025-11-04,Fire Equipment Millage Renewal Fife Lake,Fife Lake,township,,,the precincts of the question
+Grand Traverse,2025-11-04,Ambulance Millage Replacement Fife Lake,Fife Lake,township,,,the precincts of the question
+Grand Traverse,2025-11-04,General Operating Funds Millage Renewal Fife Lake,Fife Lake,township,,,the precincts of the question
+Grand Traverse,2025-11-04,Fire Protection Millage Replacement Fife Lake,Fife Lake,township,,,the precincts of the question
+Grand Traverse,2025-11-04,Police Services Millage Proposal Fife Lake,Fife Lake,township,,,the precincts of the question
+Grand Traverse,2025-11-04,Proposal to Restore the Countywide Voted Allocated Mil,Fife Lake,township,,,the precincts of the question
+Grand Traverse,2026-08-04,"Emergency Services, Fire, and Ambulance Operating and",Green Lake,township,,,the precincts of the question
+Grand Traverse,2026-08-04,"Advanced Life Support, Emergency, Fire and Ambulance O",Green Lake,township,,,the precincts of the question
+Grand Traverse,2026-08-04,Fire and Ambulance Emergency Services Millage Renewal,Grant,township,,,the precincts of the question
+Grand Traverse,2026-08-04,Township Emergency and Fire Services Millage Renewal,Paradise,township,,,the precincts of the question
+Grand Traverse,2026-11-03,911 Public Safety Call Answering and Dispatch Services,Grand Traverse,county,,,the precincts of the question
+Grand Traverse,2026-11-03,Renewal and Reset Proposal for the Grand Traverse Cons,Grand Traverse Conservation District,special_district,other,,the precincts of the question
+Gratiot,2020-03-10,Sunmer Township Rescue Millage Renewal,Sumner,township,,,the precincts of the question
+Gratiot,2020-11-03,II. Mid Michigan Collage Adoption of Maximum tax Rate,Mid Michigan College,special_district,community_college,,the precincts of the question
+Gratiot,2022-08-02,Senior Citizens Services Renewal Millage Proposal,Gratiot,county,,,the precincts of the question
+Gratiot,2022-08-02,Library Millage Renewal Proposal,Gratiot,county,,,the precincts of the question
+Gratiot,2023-11-07,Charter Amendment Proposal,Ithaca,municipality,,,the precincts of the question
+Gratiot,2024-02-27,Road Millage Renewal,North Shade,township,,,the precincts of the question
+Gratiot,2024-02-27,Emergency Rescue and Fire Protection Renewal,North Shade,township,,,the precincts of the question
+Gratiot,2024-08-06,Road Construction and Maintenance Millage Renewal,Emerson,township,,,the precincts of the question
+Gratiot,2024-08-06,Local Proposal No. 2024-1,Seville,township,,,the precincts of the question
+Gratiot,2024-08-06,Fire/Rescue (Renewal),Wheeler,township,,,the precincts of the question
+Gratiot,2024-08-06,Township Roads (Renewal),Wheeler,township,,,the precincts of the question
+Gratiot,2024-11-05,Mosquito Control Millage Proposition,Elba,township,,,the precincts of the question
+Gratiot,2026-08-04,Senior Citizens Services Millage Renewal Proposal,Gratiot,county,,,the precincts of the question
+Iosco,2022-08-02,Library Millage Renewal,Iosco-Arenac District Library,special_district,library,,the precincts of the question
+Isabella,2022-11-08,Proposal 22-1 State Proposal,,,,,a state question
+Isabella,2022-11-08,Proposal 22-2 State Proposal,,,,,a state question
+Isabella,2022-11-08,Proposal 22-3 State Proposal,,,,,a state question
+Isabella,2024-02-27,Community Aquatic Center Bond Proposal,Mt. Pleasant Community Aquatic Center,special_district,park,,the precincts of the question
+Isabella,2020-03-10,Gratiot-Isabella Special Education Millage,Gratiot-Isabella Intermediate School District,special_district,intermediate_school,,the precincts of the question
+Kalamazoo,2022-05-03,CSCS Millage Renewal,Climax-Scotts Community Schools,school_district,,,the precincts of the question
+Kalamazoo,2022-05-03,CSCS Operating Millage,Climax-Scotts Community Schools,school_district,,,the precincts of the question
+Kalamazoo,2022-05-03,CPS Bonding Proposal,Comstock Public Schools,school_district,,,the precincts of the question
+Kalamazoo,2022-05-03,GLCS Sinking Fund Renewal Proposal,Gull Lake Community Schools,school_district,,,the precincts of the question
+Kalamazoo,2022-05-03,KPS Bonding Proposal,Kalamazoo Public Schools,school_district,,,the precincts of the question
+Kalamazoo,2022-05-03,VCS Operating Millage Proposal,Vicksburg Community Schools,school_district,,,the precincts of the question
+Kalamazoo,2026-05-05,KRESA Millage Renewal and Restoration Proposal,Kalamazoo Regional Educational Service Agency,special_district,intermediate_school,,the precincts of the question
+Kalamazoo,2026-08-04,Childcare \ Early Learning Millage - Ballot Proposal,Kalamazoo,county,,,the precincts of the question
+Kalamazoo,2026-08-04,Library Millage Proposal Otsego District Public Library,Otsego District Public Library,special_district,library,,the precincts of the question
+Kent,2018-11-06,I. Rockford Millage Renewal,Rockford Public Schools,school_district,,,the report counts the 19 precincts of the Rockford School District
+Kent,2018-11-06,II. Rockford Operating Millage,Rockford Public Schools,school_district,,,the report counts the 19 precincts of the Rockford School District
+Kent,2018-11-06,"St. Prop. 18-2, Ind. Redistricting Initiative",,,,,a state question
+Kent,2018-11-06,"St. Prop. 18-3, Voting Policies Initiative",,,,,a state question
+Kent,2018-11-06,Kenowa Hills Public Op. Millage,Kenowa Hills Public Schools,school_district,,,the precincts of the question
+Kent,2018-11-06,I. Northview Operating Millage Proposal,Northview Public Schools,school_district,,,the precincts of the question
+Kent,2018-11-06,II. Northview Sinking Fund Proposal,Northview Public Schools,school_district,,,the precincts of the question
+Kent,2019-05-07,EGR Schools Operating Millage Renewal Proposal,East Grand Rapids Public Schools,school_district,,,the precincts of the question
+Kent,2019-05-07,EGR Schools Operating Millage Proposal,East Grand Rapids Public Schools,school_district,,,the precincts of the question
+Kent,2020-11-03,GR Prop 1 Move to Even Year Elections,Grand Rapids,municipality,,,the precincts of the question
+Kent,2020-11-03,GR Prop 2 No Automatic Wins in August,Grand Rapids,municipality,,,the precincts of the question
+Kent,2020-11-03,Godfrey-Lee Bonding Proposal,Godfrey-Lee Public Schools,school_district,,,the precincts of the question
+Kent,2021-08-03,GRPS Operating Millage Restoration,Grand Rapids Public Schools,school_district,,,the precincts of the question
+Kent,2021-11-02,EGR Park Improvements Bond Proposal,East Grand Rapids,municipality,,,the precincts of the question
+Kent,2021-11-02,EGR Public Schools Recreation and Playgrounds Millage,East Grand Rapids Public Schools,school_district,,,the precincts of the question
+Kent,2021-11-02,Lowell Museum Millage Renewal,Lowell,municipality,,,the precincts of the question
+Kent,2022-11-08,FHPS Rec. & Playground Millage Renewal,Forest Hills Public Schools,school_district,,,the precincts of the question
+Kent,2023-05-02,EGR Public Schools Operating Millage Renewal (Prop. 1),East Grand Rapids Public Schools,school_district,,,the precincts of the question
+Kent,2023-05-02,EGR Public Schools Operating Millage (Prop. 2),East Grand Rapids Public Schools,school_district,,,the precincts of the question
+Lake,2021-08-03,WSCC Operating Millage Renewal Proposal,West Shore Community College,special_district,community_college,,the precincts of the question
+Macomb,2011-11-08,macomb contest 7428,Macomb Intermediate School District,special_district,intermediate_school,,the size of the vote: the whole county; the county as a whole had no question that day
+Macomb,2018-05-08,Operating Millage Proposal,Macomb Community College,special_district,community_college,,the size of the vote and the field for the district
+Macomb,2022-11-08,Special Education Facilities Improvement Bond Proposal,Macomb Intermediate School District,special_district,intermediate_school,,the size of the vote and the purpose
+Macomb,2024-11-05,Senior Millage Proposal Village of Shores,Grosse Pointe Shores,municipality,,,the label
+Midland,2022-08-02,Midland ESA Bonding Proposal,Midland County Educational Service Agency,special_district,intermediate_school,,the precincts of the question
+Midland,2024-02-27,Freeland Community District Sinking Fund Millage Renewal Proposal,Freeland Community School District,school_district,,Saginaw,the precincts of the question
+Midland,2024-08-06,9-1-1 Central Dispatch Millage Renewal Proposal,Midland,county,,,the precincts of the question
+Midland,2024-08-06,Road Millage Renewal Proposal,Midland,county,,,the precincts of the question
+Midland,2024-08-06,Pinecrest Infirmary Millage Renewal and Increase Proposal,Midland,county,,,the precincts of the question
+Monroe,2023-08-08,Road Maintenance and Improvement Proposition,Whiteford,township,,,the precincts of the question
+Monroe,2023-08-08,Fire Protection Proposal,Whiteford,township,,,the precincts of the question
+Monroe,2024-08-06,LaSalle Township - Fire Department Millage Proposal,La Salle,township,,,the precincts of the question
+Monroe,2026-05-05,Huron School District Bond Proposal,Huron School District,school_district,,Wayne,the precincts of the question
+Newaygo,2019-05-07,Expanded Community & Policing Millage,Grant,municipality,,,the precincts of the question
+Newaygo,2019-05-07,Public Safety Millage,Grant,municipality,,,the precincts of the question
+Newaygo,2019-05-07,Fire Protection Millage,Grant,municipality,,,the precincts of the question
+Newaygo,2023-11-07,NCRESA I. Special Education Millage Renewal Proposal,Newaygo County Regional Educational Service Agency,special_district,intermediate_school,,the precincts of the question
+Newaygo,2023-11-07,NCRESA II. Vocational-Technical Education Millage Renewal Proposal,Newaygo County Regional Educational Service Agency,special_district,intermediate_school,,the precincts of the question
+Oakland,2010-08-03,PUBLIC TRANSPORTION MILLAGE RENEWAL,Oakland County Public Transportation Authority,special_district,transit,,the communities of the county that take part vote
+Oakland,2026-08-04,Question of Approving the Cass Lake Village Charter - Lakeside Park Village,,,,,the first charter of a village that did not exist yet
+Osceola,2024-08-06,Leroy Township Renewal of Road Maintenance & Improvement Millage,Le Roy,township,,,the precincts of the question
+Ottawa,2026-08-04,Millage Renewal Proposition 0.3 Mill for Public Library Services,Blendon,township,,,the precincts of the question
+Ottawa,2026-08-04,"New Millage Proposition 0.75 Mill for Maintenance, Repair and Improvement of Roads",Crockery,township,,,the precincts of the question
+Ottawa,2026-08-04,Renewal Public Safety Proposition,Holland,township,,,the precincts of the question
+Ottawa,2026-08-04,Proposal No. 1 Millage Renewal Proposition 1.0000 Mill for Fire Department Operating Purposes,Jamestown,township,,,the precincts of the question
+Ottawa,2026-08-04,Proposal No. 2 Millage Renewal Proposition 1.5000 Mills for Road Improvement Purposes,Jamestown,township,,,the precincts of the question
+Ottawa,2026-08-04,Proposal No. 3 New Additional Millage Proposition 0.30 Mill for Fire Department Operating Purposes,Jamestown,township,,,the precincts of the question
+Ottawa,2026-08-04,Library Millage Renewal Proposal,Jamestown,township,,,the precincts of the question
+Ottawa,2026-08-04,Museum Millage Renewal Proposition,Spring Lake,township,,,the precincts of the question
+Ottawa,2026-08-04,Police and Fire Renewal Millage Proposition,Tallmadge,township,,,the precincts of the question
+Ottawa,2026-08-04,Fire Protection Services Millage Renewal Proposal,Wright,township,,,the precincts of the question
+Ottawa,2026-08-04,"Proposal No. 1 Millage Renewal Proposition 1.75 Mills for Fire Protection and Emergency Services, and Related Equipment",Chester,township,,,the precincts of the question
+Ottawa,2026-08-04,Proposal No. 2 New Millage Proposition 1.0 Mill for Acquiring Fire Apparatus and Equipment,Chester,township,,,the precincts of the question
+Ottawa,2026-08-04,Fire Rescue Department (Equipment and Apparatus) Millage Renewal Proposal,Olive,township,,,the precincts of the question
+Ottawa,2026-08-04,Road Millage Proposal,Olive,township,,,the precincts of the question
+Ottawa,2026-08-04,Public Safety Millage Renewal and Increase,Park,township,,,the precincts of the question
+Roscommon,2020-08-04,Road Improvement Millage Proposal,Roscommon,county,,,the precincts of the question
+Roscommon,2020-08-04,Gypsy Moth Suppression Program Millage,Roscommon,county,,,the precincts of the question
+Roscommon,2020-08-04,Veterans Affairs Program Millage,Roscommon,county,,,the precincts of the question
+Roscommon,2020-08-04,Animal Control Program,Roscommon,county,,,the precincts of the question
+Roscommon,2020-08-04,Youth Leadership and Developmnet Millage,Roscommon,county,,,the precincts of the question
+Roscommon,2020-11-03,Houghton Lake Ambulance Millage Roscommon Roscommon Town,Roscommon,township,,,the precincts of the question
+Roscommon,2022-08-02,Sheriff Road Patrol Proposal,Roscommon,county,,,the precincts of the question
+Roscommon,2022-08-02,General Operating Millage Restoration Proposal,Roscommon,county,,,the precincts of the question
+Roscommon,2022-08-02,Senior Services Millage,Roscommon,county,,,the precincts of the question
+Roscommon,2022-08-02,Transportation Authority Proposal,Roscommon County Transportation Authority,special_district,transit,,the precincts of the question
+Roscommon,2022-11-08,Roscommon Operating Millage,Roscommon,county,,,the precincts of the question
+Roscommon,2024-02-27,Spongy Moth Suppression Program Services,Roscommon,county,,,the precincts of the question
+Roscommon,2024-11-05,Police Protection and other Public Safety Services Richf,Richfield,township,,,the precincts of the question
+Roscommon,2024-11-05,RAPS Bond Proposal Roscommon Area Public Schools,Roscommon Area Public Schools,school_district,,,the precincts of the question
+Roscommon,2026-08-04,Local Road Improvement,Roscommon,county,,,the precincts of the question
+Roscommon,2026-08-04,Sheriff’s Road Patrol and Law Enforcement Services,Roscommon,county,,,the precincts of the question
+Roscommon,2026-08-04,Veterans’ Services Millage,Roscommon,county,,,the precincts of the question
+Roscommon,2026-08-04,AuSable Operating Millage,Au Sable,township,,,the precincts of the question
+Roscommon,2026-08-04,Houghton Lake Ambulance,Houghton Lake Ambulance (Lake and Roscommon townships),special_district,ambulance,,the precincts of the question
+Saginaw,2020-08-04,Proposal 20-1 Castle Museum Millage Renewal Proposal,Saginaw,county,,,the precincts of the question
+Saginaw,2024-08-06,Saginaw Public Libraries Millage Renewal Proposal,Public Libraries of Saginaw,special_district,library,,the precincts of the question
+Saginaw,2026-08-04,Richalnd Township Headlee Overide - Millage Restoration Proposal,Richland,township,,,the precincts of the question
+Saginaw,2026-08-04,Frankenmuth James E. Wickson Memorial Library Millage Proposal,Frankenmuth Wickson District Library,special_district,library,,the precincts of the question
+Shiawassee,2022-08-02,Perry Special Southwest Shiawassee Emergency Service Alliance Proposal,Southwest Shiawassee Emergency Services Alliance,special_district,fire,,the precincts of the question
+Shiawassee,2024-08-06,Southwest Shiawassee Emergency Services Alliance Millage Proposal,Southwest Shiawassee Emergency Services Alliance,special_district,fire,,the precincts of the question
+Shiawassee,2026-08-04,Southwest Shiawassee Emergency Services Alliance Millage Proposal,Southwest Shiawassee Emergency Services Alliance,special_district,fire,,the precincts of the question
+Shiawassee,2024-11-05,Livingston ESA Special Education Millage Proposal,Livingston Educational Service Agency,special_district,intermediate_school,,the precincts of the question
+Van Buren,2020-08-04,9-1-1 Service Charge Proposal,Van Buren,county,,,the precincts of the question
+Van Buren,2020-11-03,County Proposal Allegan,,,,,a question of Allegan County
+Van Buren,2024-08-06,Bangor Wood District 8 Operating Millage,Bangor Township School District 8,school_district,,,the precincts of the question
+Van Buren,2024-08-06,VBISD Millage Renewal,Van Buren Intermediate School District,special_district,intermediate_school,,the precincts of the question
+Van Buren,2026-08-04,Public Safety Millage,Van Buren,county,,,the precincts of the question
+Van Buren,2026-08-04,Ambulance Millage,Van Buren,county,,,the precincts of the question
+Van Buren,2020-08-04,AAESA 1,Allegan Area Educational Service Agency,special_district,intermediate_school,,the precincts of the question
+Van Buren,2020-08-04,AAESA 2,Allegan Area Educational Service Agency,special_district,intermediate_school,,the precincts of the question
+Van Buren,2020-08-04,AAESA 3,Allegan Area Educational Service Agency,special_district,intermediate_school,,the precincts of the question
+Van Buren,2026-11-03,AAESA Special Education Millage,Allegan Area Educational Service Agency,special_district,intermediate_school,,the precincts of the question
+Van Buren,2026-11-03,AAESA Career and Tech Education Millage,Allegan Area Educational Service Agency,special_district,intermediate_school,,the precincts of the question
+Leelanau,2024-08-06,Bingham Township Suttons Bay Bingham District Library Renewal and Restoration Millage Proposal,,,,,"reported in two parts, one for each township; the county does not say whether it is one vote"
+Leelanau,2024-08-06,Suttons Bay Bingham District Library Renewal and Restoration Millage Proposal,,,,,"reported in two parts, one for each township; the county does not say whether it is one vote"
+Newaygo,2024-11-05,Authorization to Convey the City of White Cloud's Sanitary Sewer System to the White Cloud/Sherman Area Utility Authority,White Cloud,municipality,,,the precincts of the question
+Macomb,2016-08-02,Regional Services Authority,Eastpointe,municipality,,,the city of Wayne asked to join; each member city voted
+Macomb,2011-11-08,Recreational Authority of Eastpointe Millage Proposal,,,,,one question of an authority; both cities had to agree (MCL 123.1141)
+Macomb,2011-11-08,Recreational Authority of Roseville Millage Proposal,,,,,one question of an authority; both cities had to agree (MCL 123.1141)
+Kent,2009-05-05,Transit Millage Ballot Proposal,Interurban Transit Partnership,special_district,transit,,the ballot words; the precincts are those of its six cities
+Kent,2011-05-03,Transit Millage Proposal,Interurban Transit Partnership,special_district,transit,,the ballot words; the precincts are those of its six cities
+Kent,2017-11-07,Transit Millage Proposal,Interurban Transit Partnership,special_district,transit,,the precincts are those of its six cities
+Ottawa,2024-08-06,City of Ferrysburg - North Ottawa County Council On Aging Millage Renewal Proposition,Ferrysburg,municipality,,,the label and the precincts
+Midland,2023-05-02,Midland County ESA Millage Renewal Proposal,Midland County Educational Service Agency,special_district,intermediate_school,,the precincts of the question
+Newaygo,2020-08-04,Fremont Library Millage Proposal,Fremont Area District Library,special_district,library,,the precincts of the question
+Berrien,2024-08-06,"School District No. 5, Sodus Township (River School) Non-Homestead Operating Millage Renewal Proposal",Sodus Township School District 5,school_district,,,the label
+Berrien,2024-11-05,Hagar Township S/D #6 Operating Millage Renewal Proposal,Hagar Township School District 6,school_district,,,the label
+Monroe,2025-11-04,Frenchtown Resort District Authority Millage Renewal Proposal,Frenchtown Resort District Authority,special_district,other,,the label
+Washtenaw,2024-08-06,Renewal of Road Maintenance Millage,Saline,township,,,the ballot words and the precinct; the database files it under the school district
+Macomb,2018-11-06,macomb contest 1336,Mount Clemens Community Schools,school_district,,,the precincts: also a part of Clinton Township; the database files it under the city
+Washtenaw,2006-08-08,Library Millage Proposal,,,,,"only Superior Township voted, on joining the Ypsilanti District Library"
+Washtenaw,2006-02-28,Kathy Giszczak -,,,,,a recall
+Washtenaw,2006-02-28,JOANN R. KIDDER -,,,,,a recall
+Lenawee,2008-11-04,Medical Marijuana Proposal,,,,,a statewide question
+Lenawee,2008-11-04,Stem Cell Proposal,,,,,a statewide question
+Lenawee,2010-05-04,Addison Bonding Prop,Addison Community Schools,school_district,,,a school election: only school districts voted that day
+Lenawee,2010-05-04,Addison Oper Millage Prop,Addison Community Schools,school_district,,,a school election: only school districts voted that day
+Lenawee,2010-05-04,Morenci Oper Mill Prop,Morenci Area Schools,school_district,,,a school election: only school districts voted that day
+Lenawee,2010-05-04,Onsted Oper Mill Prop,Onsted Community Schools,school_district,,,a school election: only school districts voted that day
+Lenawee,2010-05-04,Onsted Bonding Prop,Onsted Community Schools,school_district,,,a school election: only school districts voted that day
+Lenawee,2010-05-04,Blissfield Bonding Prop,Blissfield Community Schools,school_district,,,a school election: only school districts voted that day
+Lenawee,2010-05-04,Britton-Macon Oper Mill Prop,Britton-Macon Area School District,school_district,,,a school election: only school districts voted that day
+Lenawee,2010-05-04,Clinton Oper Mill Prop,Clinton Community Schools,school_district,,,a school election: only school districts voted that day
+Lenawee,2010-05-04,Deerfield Oper Mill Prop,Deerfield Public Schools,school_district,,,a school election: only school districts voted that day
+Lenawee,2010-05-04,Madison Oper Mill Prop,Madison School District,school_district,,,a school election: only school districts voted that day
+Lenawee,2010-08-03,Hudson Life Support,Hudson,township,,,the label
+Lenawee,2010-08-03,Hudson Fire Prop,Hudson,township,,,the label
+Lenawee,2010-08-03,Deerfield Road Prop,Deerfield,township,,,the label
+Lenawee,2010-08-03,Deerfield Fire Equip,Deerfield,township,,,the label
+Lenawee,2010-08-03,Deerfield Fire Operate,Deerfield,township,,,the label
+Lenawee,2010-08-03,Consolidate Brit Mac Deer,,,,,two school districts join; it is not known whether each had to agree by itself
+Lenawee,2010-08-03,Consolid Op Millage,Britton Deerfield Schools,school_district,,,the label: the tax of the two districts that joined
+Lenawee,2010-11-02,Columbia Proposal,Columbia School District,school_district,,Jackson,the label
+Lenawee,2010-11-02,Addison Proposal,Addison Community Schools,school_district,,,Jackson County lists the same question as that of the school district
+Lenawee,2011-05-03,Sand Crk School Prop,Sand Creek Community Schools,school_district,,,the label
+Lenawee,2011-09-13,Cement Proposal,Cement City,municipality,,,the label
+Lenawee,2012-05-08,Britt-Deerfield Sch Prop,Britton Deerfield Schools,school_district,,,the label
+Lenawee,2012-05-08,Sand Crk Schools Prop,Sand Creek Community Schools,school_district,,,the label
+Lenawee,2012-11-06,SD Waldron Area Prop 1,Waldron Area Schools,school_district,,Hillsdale,the label
+Lenawee,2012-11-06,SD Waldron Area Prop 2,Waldron Area Schools,school_district,,Hillsdale,the label
+Lenawee,2012-11-06,Twp Deerfield Fire Prop,Deerfield,township,,,the label
+Lenawee,2012-11-06,Twp Ridgeway Prop 1,Ridgeway,township,,,the label
+Lenawee,2012-11-06,Twp Ridgeway Prop 2,Ridgeway,township,,,the label
+Lenawee,2012-11-06,TWP Rome Fire Prop,Rome,township,,,the label
+Lenawee,2012-11-06,Twp Rome Road Prop,Rome,township,,,the label
+Lenawee,2012-11-06,SD Sand Creek Prop,Sand Creek Community Schools,school_district,,,the label
+Lenawee,2013-05-07,1 Morenci Schl Millage Renewal,Morenci Area Schools,school_district,,,the label
+Lenawee,2013-05-07,2 Morenci Schl Bond Prop,Morenci Area Schools,school_district,,,the label
+Lenawee,2013-05-07,Clinton Schl Renewal Millage,Clinton Community Schools,school_district,,,the label
+Lenawee,2013-05-07,Madison Schl Renewal Millage,Madison School District,school_district,,,the label
+Lenawee,2013-05-07,Madison Schl Bldg Levy,Madison School District,school_district,,,the label
+Lenawee,2013-05-07,Onsted Schl Renewal Millage,Onsted Community Schools,school_district,,,the label
+Lenawee,2013-05-07,1 Tecumseh Lib Millage,Tecumseh District Library,special_district,library,,the label
+Lenawee,2013-05-07,2 Tecumseh Lib Millage,Tecumseh District Library,special_district,library,,the label
+Lenawee,2014-05-06,Adrian SD Millage Renewal,Adrian Public Schools,school_district,,,the label
+Lenawee,2014-05-06,Britton Deerfld Sch Tax Levy,Britton Deerfield Schools,school_district,,,the label
+Lenawee,2014-08-05,Deerfield Road Prop,Deerfield,township,,,the label
+Lenawee,2014-08-05,Deerfield Fire Equip Prop,Deerfield,township,,,the label
+Lenawee,2014-08-05,Deerfield Fire Oper Prop,Deerfield,township,,,the label
+Lenawee,2014-08-05,Hudson Fire Prop,Hudson,township,,,the label
+Lenawee,2014-08-05,Hudson Ambulance Prop,Hudson,township,,,the label
+Lenawee,2014-08-05,Britton Deer Sch Prop,Britton Deerfield Schools,school_district,,,the label
+Lenawee,2014-08-05,Hudson Carnegie Library,Hudson Carnegie District Library,special_district,library,,the label
+Lenawee,2015-05-05,Adrian City Dist Lib Prop,Adrian District Library,special_district,library,,the label
+Lenawee,2015-08-04,Bliss Twp Prop A,Blissfield,township,,,the label
+Lenawee,2015-08-04,Bliss Twp Prop B,Blissfield,township,,,the label
+Lenawee,2015-08-04,Bliss Twp Prop C,Blissfield,township,,,the label
+Lenawee,2015-08-04,Bliss Twp Prop D,Blissfield,township,,,the label
+Lenawee,2015-08-04,Bliss Twp Prop E,Blissfield,township,,,the label
+Lenawee,2015-11-03,Tecumseh Chickens,Tecumseh,municipality,,,the label
+Lenawee,2015-11-03,Whiteford Sch Prop,Whiteford Agricultural School District,school_district,,Monroe,the label
+Lenawee,2016-05-03,A question that the report does not name,Lenawee,county,,,all precincts of the county voted; the report does not name the question
+Lenawee,2016-05-03,Adrian Schl I,Adrian Public Schools,school_district,,,the label
+Lenawee,2016-05-03,Adrian Schl II,Adrian Public Schools,school_district,,,the label
+Lenawee,2016-05-03,Madison Schl Dist I,Madison School District,school_district,,,the label
+Lenawee,2016-05-03,Madison Schl Dist II,Madison School District,school_district,,,the label
+Lenawee,2016-05-03,Morenci Area Schls,Morenci Area Schools,school_district,,,the label
+Lenawee,2016-05-03,Onsted Comm Schl I,Onsted Community Schools,school_district,,,the label
+Lenawee,2016-05-03,Onsted Comm Schl II,Onsted Community Schools,school_district,,,the label
+Lenawee,2016-05-03,Waldron Area Schls,Waldron Area Schools,school_district,,Hillsdale,the label
+Lenawee,2016-08-02,Deerfld Twp Road Prop,Deerfield,township,,,the label
+Lenawee,2016-08-02,Deerfld Twp Fire Equip,Deerfield,township,,,the label
+Lenawee,2016-08-02,Deerfld Twp Fire Op Renewal,Deerfield,township,,,the label
+Lenawee,2016-08-02,Fairfld Twp Fire Rescue Prop,Fairfield,township,,,the label
+Lenawee,2016-08-02,Fairfld Twp Road Bridge Prop,Fairfield,township,,,the label
+Lenawee,2016-11-08,Vil Blissfield Bond Prop,Blissfield,municipality,,,the label
+Lenawee,2016-11-08,Vil Britton Op Mill,Britton,municipality,,,the label
+Lenawee,2017-05-02,Vil Blissfield Swimming,Blissfield,municipality,,,the label
+Lenawee,2017-05-02,Onseted Comm Sch Prop,Onsted Community Schools,school_district,,,the label
+Lenawee,2017-11-07,Twp Woodstock-Fire Mill Renewal,Woodstock,township,,,the label
+Lenawee,2017-11-07,C-Adrian Charter Amendment,Adrian,municipality,,,the label
+Lenawee,2017-11-07,V-Britton-Op Mill Rollback,Britton,municipality,,,the label
+Lenawee,2017-11-07,SD Blissfield Op Mil Renewal,Blissfield Community Schools,school_district,,,the label
+Lenawee,2017-11-07,SD Sand Creek Sink Fund Mill,Sand Creek Community Schools,school_district,,,the label
+Lenawee,2018-05-08,LSD Onsted Schl Operating Millage,Onsted Community Schools,school_district,,,the label
+Lenawee,2018-05-08,LSD Morenci Operating Millage Renewal,Morenci Area Schools,school_district,,,the label
+Lenawee,2018-11-06,Vil Blissfield Clerk Appoint,Blissfield,municipality,,,the label
+Lenawee,2018-11-06,Vil Blissfield Treas Appoint,Blissfield,municipality,,,the label
+Lenawee,2018-11-06,Vil Deerfield Prop,Deerfield,municipality,,,the label
+Lenawee,2018-11-06,Britt-Deerfield Sch Prop,Britton Deerfield Schools,school_district,,,the label
+Lenawee,2018-11-06,Whiteford Ag Sch Prop,Whiteford Agricultural School District,school_district,,Monroe,the label
+Lenawee,2021-11-02,Renewal of Fire Millage,Woodstock,township,,,the county's precinct report
+Lenawee,2024-08-06,Public Safety Millage Proposal,Cambridge,township,,,the county's precinct report
+Lenawee,2024-08-06,Building and Apparatus Replacement Millage- Fire and Police,Cambridge,township,,,the county's precinct report
+Lenawee,2024-08-06,Additional Operation and Maintenance Millage- Fire and Police,Cambridge,township,,,the county's precinct report
+Lenawee,2024-08-06,Fire Operations Renewal Proposal,Deerfield,township,,,the county's precinct report
+Lenawee,2024-08-06,Fire Equipment Renewal Proposal,Deerfield,township,,,the county's precinct report
+Lenawee,2024-08-06,Roads Renewal Proposal,Deerfield,township,,,the county's precinct report
+Lenawee,2024-08-06,Road and Bridge,Fairfield,township,,,the county's precinct report
+Lenawee,2024-08-06,Fire and Rescue Millage,Fairfield,township,,,the county's precinct report
+Lenawee,2024-08-06,Road Millage Proposal,Macon,township,,,the county's precinct report
+Lenawee,2024-08-06,Fire Millage Proposal,Macon,township,,,the county's precinct report
+Lenawee,2024-08-06,Fire Building and Apparatus Millage Renewal,Madison,township,,,the county's precinct report
+Lenawee,2024-08-06,Road and Bridge Millage Renewal,Medina,township,,,the county's precinct report
+Lenawee,2024-08-06,Fire and Ambulance Millage Renewal Proposal,Ogden,township,,,the county's precinct report
+Lenawee,2024-08-06,Road Millage Renewal Proposal,Ogden,township,,,the county's precinct report
+Lenawee,2024-08-06,"Fire Operation, Maintenance, and Purchase of Township Fire Department Equipment and Apparatus",Palmyra,township,,,the county's precinct report
+Lenawee,2024-08-06,Road/Bridge Millage Renewal,Rome,township,,,the county's precinct report
+Lenawee,2024-08-06,Road/Bridge Millage Increase,Rome,township,,,the county's precinct report
+Lenawee,2024-08-06,Fire Operating Millage Renewal,Rome,township,,,the county's precinct report
+Lenawee,2024-08-06,Renewal of Road Maintenance Millage,Seneca,township,,,the county's precinct report
+Lenawee,2024-08-06,Extra Operating Millage Renewal,Cement City,municipality,,,the county's precinct report: a part of Woodstock Township; Jackson County names the village
+Lenawee,2024-08-06,Library Millage Proposal,Blissfield Library District,special_district,library,,the precincts of the question; the county does not name the library
+Lenawee,2025-11-04,Citizen’s Gas Fuel Company Franchise Agreement,Adrian,municipality,,,the company serves the city; the other question of the day names the city
+Muskegon,2004-11-02,Blue Lake Township Proposal 1 - Ambulance,,,,,a new authority for ambulances or fire; its member towns voted one by one and it is not known who decided
+Muskegon,2004-11-02,Fruitland Township Porposal 1 - Ambulance,,,,,a new authority for ambulances or fire; its member towns voted one by one and it is not known who decided
+Muskegon,2004-11-02,Fruitland Township Proposal 2 - Fire Authority,,,,,a new authority for ambulances or fire; its member towns voted one by one and it is not known who decided
+Muskegon,2004-11-02,Montague Township Proposal 1 - Ambulance,,,,,a new authority for ambulances or fire; its member towns voted one by one and it is not known who decided
+Muskegon,2004-11-02,Whitehall Township Proposal 1 - Ambulance,,,,,a new authority for ambulances or fire; its member towns voted one by one and it is not known who decided
+Muskegon,2004-11-02,Whitehall Township Proposal 2 - Fire Authority,,,,,a new authority for ambulances or fire; its member towns voted one by one and it is not known who decided
+Muskegon,2004-11-02,White River Township Proposal 1 - Ambulance,,,,,a new authority for ambulances or fire; its member towns voted one by one and it is not known who decided
+Muskegon,2004-11-02,City of Montague Proposal 1 - Ambulance,,,,,a new authority for ambulances or fire; its member towns voted one by one and it is not known who decided
+Muskegon,2004-11-02,City of Whitehall Proposal 1 - Ambulance,,,,,a new authority for ambulances or fire; its member towns voted one by one and it is not known who decided
+Muskegon,2004-11-02,City of Whitehall Proposal 2 - Fire Authority,,,,,a new authority for ambulances or fire; its member towns voted one by one and it is not known who decided
+Muskegon,2005-11-08,Fruitport Village Proposal - Unincorporation,,,,,the end of a village: two counts are needed (MCL 74.23h)
+Muskegon,2006-05-02,Grant Schools Prop I Millage Renewal,Grant Public Schools,school_district,,Newaygo,the label
+Muskegon,2008-05-06,GRANT SCHOOLS PROPOSAL,Grant Public Schools,school_district,,Newaygo,the label
+Muskegon,2009-05-05,GRANT SCHOOLS MILLAGE PROPOSAL,Grant Public Schools,school_district,,Newaygo,the label
+Muskegon,2010-05-04,GRANT SCHOOLS MILLAGE RENEWAL,Grant Public Schools,school_district,,Newaygo,the label
+Muskegon,2012-11-06,GRANT SCHOOLS OPERATING MILLAGE,Grant Public Schools,school_district,,Newaygo,the label
+Muskegon,2008-11-04,COUNTY 911 PROPOSAL,Muskegon,county,,,the label
+Muskegon,2009-02-24,MONA SHORES BOND PROPOSAL,Mona Shores Public Schools,school_district,,,the label
+Muskegon,2009-11-03,MONA SHORES PROPOSAL ONE,Mona Shores Public Schools,school_district,,,the label
+Muskegon,2009-11-03,MONA SHORES PROPOSAL TWO,Mona Shores Public Schools,school_district,,,the label
+Muskegon,2009-11-03,REETHS PUFFER BOND ONE,Reeths-Puffer Schools,school_district,,,the label
+Muskegon,2009-11-03,REETHS PUFFER BOND TWO,Reeths-Puffer Schools,school_district,,,the label
+Muskegon,2010-02-23,ROAD MILLAGE,Holton,township,,,the county's precinct report
+Muskegon,2010-05-04,FRUITPORT MILLAGE RENEWAL,Fruitport Community Schools,school_district,,,a school election: only school districts voted that day
+Muskegon,2010-05-04,NCRESA SPECIAL EDUCATION MILLAGE,,,,,the special education tax of Newaygo County; only a part of its voters
+Muskegon,2010-11-02,OAKRIDGE BOND PROPOSAL,Oakridge Public Schools,school_district,,,the label
+Muskegon,2010-11-02,PUBLIC SAFETY FRUITPORT,Fruitport,township,,,the label
+Muskegon,2010-11-02,POLICE DEPT FRUITPORT,Fruitport,township,,,the label
+Muskegon,2010-11-02,FIRE OPERATIONS FRUITPORT,Fruitport,township,,,the label
+Muskegon,2011-11-08,WHITE LAKE AMBULANCE,White Lake Ambulance Authority,special_district,ambulance,,the label
+Muskegon,2011-11-08,VOCATIONAL EDUCATION CASNOVIA,,,,,the taxes of a neighbour county's school service; only the voters of Casnovia
+Muskegon,2011-11-08,SPECIAL EDUCATION CASNOVIA,,,,,the taxes of a neighbour county's school service; only the voters of Casnovia
+Muskegon,2012-11-06,EMERGENCY MANAGER,,,,,a statewide question
+Muskegon,2012-11-06,COLLECTIVE BARGAINING,,,,,a statewide question
+Muskegon,2012-11-06,RENEWABLE ENERGY,,,,,a statewide question
+Muskegon,2012-11-06,HOME HEALTH CARE,,,,,a statewide question
+Muskegon,2012-11-06,2/3 TAX,,,,,a statewide question
+Muskegon,2012-11-06,BRIDGE,,,,,a statewide question
+Muskegon,2012-11-06,KENT CITY OPERATING MILLAGE,Kent City Community Schools,school_district,,Kent,the voters of Casnovia Township; Kent County names the school district
+Muskegon,2012-11-06,KENT CITY SINK FUND PROPOSAL,Kent City Community Schools,school_district,,Kent,the voters of Casnovia Township; Kent County names the school district
+Muskegon,2012-11-06,MUSKEGON HEIGHTS OPERATING MILLAGE,Muskegon Heights School District,school_district,,,"it stands among the school districts, in the order of the ballot"
+Muskegon,2012-11-06,MCC BONDING PROPOSAL,Muskegon Community College,special_district,community_college,,the label
+Muskegon,2013-11-05,MCC BONDING PROPOSAL,Muskegon Community College,special_district,community_college,,the label
+Muskegon,2026-08-04,archive Muskegon/2026-08-04_cum_22407.pdf question 8,Muskegon Community College,special_district,community_college,,the label
+Muskegon,2026-08-04,archive Muskegon/2026-08-04_cum_22407.pdf question 9,,,,,"the same question, printed apart for a few voters; added to question 8 (mi_counties_counts.csv)"
+Muskegon,2022-05-03,archive Muskegon/2022-05-03_Casnovia_cum_13445.pdf question 2,,,,,"printed again, with four more votes, in the county's own report of the day"
+Muskegon,2014-02-25,MAISD MILLAGE,Muskegon Area Intermediate School District,special_district,intermediate_school,,the label
+Muskegon,2014-05-06,FIRE DEPARTMENT MILLAGE HOLTON,Holton,township,,,the label
+Muskegon,2014-11-04,HACKLEY LIBRARY,Hackley Public Library,special_district,library,,the precincts are those of its vote of 2020
+Muskegon,2015-02-24,COUNTY ROAD MILLAGE,Muskegon,county,,,the label
+Muskegon,2015-05-05,MCT STREET LIGHTING MUSKEGON,Muskegon,township,,,MCT is Muskegon Charter Township
+Muskegon,2015-05-05,MCT PUBLIC SAFETY MUSKEGON,Muskegon,township,,,MCT is Muskegon Charter Township
+Muskegon,2015-08-04,MUSKEGON CENTRAL DISPATCH RENEWAL,Muskegon,county,,,the label
+Muskegon,2015-11-03,DISTRICT LIBRARY MILLAGE PROPOSAL,Muskegon Area District Library,special_district,library,,"48 precincts; on the same day the four of Fruitport Township voted on this library, and its vote of 2016 has 44"
+Muskegon,2015-11-03,SINKING FUND TAX LEVY FRUITPORT COMMUNITY,Fruitport Community Schools,school_district,,,the label
+Muskegon,2016-05-03,PUBLIC SAFETY RENEWAL MILLAGE FRUITPORT,Fruitport,township,,,the label
+Muskegon,2016-05-03,POLICE DEPARTMENT RENEWAL MILLAGE FRUITPORT,Fruitport,township,,,the label
+Muskegon,2016-05-03,LIBRARY MILLAGE PROPOSAL FRUITPORT,Fruitport,township,,,the label
+Muskegon,2016-05-03,BUILDING AND SITE SINKING FUND TAX LEVY NORTH,North Muskegon Public Schools,school_district,,,the label
+Muskegon,2016-05-03,OPERATING MILLAGE RENEWAL PROPOSAL,Fruitport Community Schools,school_district,,,the county's precinct report
+Muskegon,2016-05-03,OPERATING MILLAGE RENEWAL PROP GRAND HAVEN,Grand Haven Area Public Schools,school_district,,Ottawa,the label
+Muskegon,2016-05-03,BUILDING AND SITE SINKING FUND MUSKEGON PUBLIC,Public Schools of the City of Muskegon,school_district,,,the label
+Muskegon,2016-08-02,MILLAGE FOR SENIOR CITIZEN SERVICES,Muskegon,county,,,the label
+Muskegon,2016-08-02,WHITE LAKE AMBULANCE,White Lake Ambulance Authority,special_district,ambulance,,the label
+Muskegon,2016-08-02,OAKRIDGE BOND PROPOSAL OAKRIDGE PUBLIC,Oakridge Public Schools,school_district,,,the label
+Muskegon,2018-08-07,Fire Department Millage Renewal,Egelston,township,,,the county's precinct report
+Muskegon,2018-08-07,Streetlight Millage Renewal,Egelston,township,,,the county's precinct report
+Muskegon,2018-08-07,Public Safety Millage Renewal Proposal,Laketon,township,,,the county's precinct report
+Muskegon,2018-08-07,Library Millage,Fruitport District Library,special_district,library,,the four precincts are those of its vote of November 2018
+Muskegon,2019-05-07,9-1-1 Muskegon Central Dispatch Surcharge,Muskegon,county,,,the label
+Muskegon,2019-05-07,Zoning Referendum,Holton,township,,,the county's precinct report
+Muskegon,2020-05-05,Dedicated Public Safety Millage Renewal,Norton Shores,municipality,,,the county's precinct report
+Muskegon,2020-08-04,Hackley Public Library Millage Renewal,Hackley Public Library,special_district,library,,the label
+Muskegon,2021-08-03,Adult Use Marihuana Ordinance,Egelston,township,,,the county's precinct report
+Muskegon,2021-08-03,Public Safety Renewal Millage Proposition,Fruitport,township,,,the county's precinct report
+Muskegon,2021-08-03,Police Department Renewal Millage Proposition,Fruitport,township,,,the county's precinct report
+Muskegon,2021-08-03,Fire Renewal Millage Request,Holton,township,,,the county's precinct report
+Muskegon,2022-08-02,Muskegon Central Dispatch 9-1-1 Operating Millage Renewal,Muskegon,county,,,the label
+Muskegon,2022-08-02,Millage Renewal Proposition 1.4523 Mills for Fire Protection Purposes,Cedar Creek,township,,,the county's precinct report
+Muskegon,2022-08-02,Proposal No. 1 Millage Proposition 0.5 Mill for Fire Protection Purposes,Moorland,township,,,the county's precinct report
+Muskegon,2022-08-02,"Road Repair, Maintentance and Improvements",Muskegon,township,,,the county's precinct report
+Muskegon,2022-11-08,Charter Amendment,Roosevelt Park,municipality,,,the county's precinct report
+Muskegon,2022-11-08,Initiation of an Ordinance,Egelston,township,,,the county's precinct report
+Muskegon,2023-08-08,Millage Renewal Proposal Fire Department Operating Purposes,Dalton,township,,,the county's precinct report
+Muskegon,2023-08-08,Additional 0.85 Mills For Fire Protection,Dalton,township,,,the county's precinct report
+Muskegon,2024-08-06,Activities of Services for Older Persons Millage Renewal,Muskegon,county,,,the label
+Muskegon,2026-11-03,State of Michigan Constitutional Convention Proposal 2026-01,,,,,a statewide question
+Muskegon,2026-11-03,State of Michigan Campaign Finance Proposal 2026-02,,,,,a statewide question
+Saginaw,1996-11-05,PROPOSAL B- AMEND STATE CONSTITUTION TO ESTABLISH QUALIFICATIONS FOR JUDICIAL OFFICES,,,,,a statewide question
+Saginaw,1996-11-05,PROPOSAL C,,,,,a statewide question
+Saginaw,1996-11-05,PROPOSAL D THE USE OF BAIT AND DOGS TO HUNT BEAR,,,,,a statewide question
+Saginaw,1996-11-05,PROPOSAL E,,,,,a statewide question
+Saginaw,1996-11-05,PROPOSAL G MANAGEMENT OF MICHIGAN'S WILDLIFE POPULATIONS,,,,,a statewide question
+Saginaw,1996-11-05,911 SURCHARGE RENEWAL,Saginaw,county,,,the label
+Saginaw,1998-08-04,PROPOSITION 1 OPERATING MILLAGE HEALTHSOURCE SAGINAW,Saginaw,county,,,all precincts of the county voted; HealthSource Saginaw is the county's hospital
+Saginaw,2000-11-07,Michigan Proposal 1,,,,,a statewide question
+Saginaw,2000-11-07,Michigan Proposal 2,,,,,a statewide question
+Saginaw,2002-08-06,911 SURCHARGE,Saginaw,county,,,the label
+Saginaw,2004-08-03,SCHOOL DISTRICT PROPOSAL,Saginaw City School District,school_district,,,"the state's list of school bonds: 5,082 to 4,806"
+Saginaw,2006-08-08,Public Safety Millage,Saginaw,county,,,the label
+Saginaw,2006-11-07,911 SURCHARGE RENEWAL,Saginaw,county,,,the label
+Saginaw,2006-11-07,ROAD PATROL MILLAGE RENEWAL,Saginaw,county,,,the label
+Saginaw,2006-11-07,ROAD PATROL MILLAGE RENEWAL AND INCREASE,Saginaw,county,,,the label
+Saginaw,2006-11-07,BAY CITY SCHOOLS OPERATING MILLAGE,Bay City Public Schools,school_district,,Bay,the label
+Saginaw,2007-05-08,Clio Proposal 1,Clio Area School District,school_district,,Genesee,a school election: only school districts voted that day
+Saginaw,2007-05-08,Clio Proposal 2,Clio Area School District,school_district,,Genesee,a school election: only school districts voted that day
+Saginaw,2007-05-08,Chesaning Millage Renewal,Chesaning Union Schools,school_district,,,a school election: only school districts voted that day
+Saginaw,2007-05-08,Ashley Millage Renewal,Ashley Community Schools,school_district,,Gratiot,a school election: only school districts voted that day
+Saginaw,2007-05-08,Bay City Millage Renewal,Bay City Public Schools,school_district,,Bay,a school election: only school districts voted that day
+Saginaw,2007-05-08,Bridgeport-Spaulding Millage Renewal,Bridgeport-Spaulding Community School District,school_district,,,a school election: only school districts voted that day
+Saginaw,2007-05-08,Swan Valley Millage Renewal,Swan Valley School District,school_district,,,a school election: only school districts voted that day
+Saginaw,2007-05-08,Freeland Millage Renewal 1,Freeland Community School District,school_district,,,a school election: only school districts voted that day
+Saginaw,2007-05-08,Freeland Millage Renewal 2,Freeland Community School District,school_district,,,a school election: only school districts voted that day
+Saginaw,2007-05-08,Merrill Millage Renewal 1,Merrill Community Schools,school_district,,,a school election: only school districts voted that day
+Saginaw,2007-05-08,Merrill Millage Renewal 2,Merrill Community Schools,school_district,,,a school election: only school districts voted that day
+Saginaw,2007-05-08,New Lothrop Renewal,New Lothrop Area Public Schools,school_district,,Shiawassee,a school election: only school districts voted that day
+Saginaw,2009-11-03,Proposal 1,Saginaw,municipality,,,the election of the City of Saginaw; a second report of the day has only the city's precincts
+Saginaw,2009-11-03,Proposal 2,Saginaw,municipality,,,the election of the City of Saginaw; a second report of the day has only the city's precincts
+Saginaw,2009-11-03,Proposal 3,Saginaw,municipality,,,the election of the City of Saginaw; a second report of the day has only the city's precincts
+Saginaw,2009-11-03,Proposal 4,Saginaw,municipality,,,the election of the City of Saginaw; a second report of the day has only the city's precincts
+Saginaw,2009-11-03,Proposal 5,Saginaw,municipality,,,the election of the City of Saginaw; a second report of the day has only the city's precincts
+Saginaw,2009-11-03,Proposal 6,Saginaw,municipality,,,the election of the City of Saginaw; a second report of the day has only the city's precincts
+Saginaw,2009-11-03,Proposal 7,Saginaw,municipality,,,the election of the City of Saginaw; a second report of the day has only the city's precincts
+Saginaw,2009-11-03,Proposal 8,Saginaw,municipality,,,the election of the City of Saginaw; a second report of the day has only the city's precincts
+Saginaw,2010-05-04,Clio School Proposal,Clio Area School District,school_district,,Genesee,the label
+Saginaw,2011-05-03,Bridgeport Twp Trustee Morrison,,,,,a recall
+Saginaw,2012-11-06,Ovid-Elsie Millage,Ovid-Elsie Area Schools,school_district,,Clinton,the label
+Saginaw,2012-11-06,Ovid-Elsie Sinking Fund,Ovid-Elsie Area Schools,school_district,,Clinton,the label
+Saginaw,2013-11-05,Public Libraries of Saginaw,Public Libraries of Saginaw,special_district,library,,the label
+Saginaw,2017-11-07,Bridgeport-Spaulding Proposal,Bridgeport-Spaulding Community School District,school_district,,,the label
+Saginaw,2018-08-07,Proposal 18-1 Saginaw Animal Care and Control Renewal - Increase Proposal,Saginaw,county,,,the label
+Saginaw,2018-08-07,Fire Protection Millage Proposal Renewal and Authorization for New Additional Millage,James,township,,,the county's precinct report
+Clinton,2018-08-07,Separate Tax Limitation,Clinton,county,,,the label
+Clinton,2018-08-07,City Charter Amendment,,,,,"a question of East Lansing, which lies mostly in Ingham County"
+Clinton,2020-08-04,Clinton Area Transit System Millage Proposal,Clinton Area Transit System,special_district,transit,,the label
+Clinton,2024-08-06,Clinton Area Transit System Millage Proposal,Clinton Area Transit System,special_district,transit,,the label
+Clinton,2020-08-04,Emergency Services Millage,Ovid,municipality,,,the county's precinct report
+Clinton,2020-08-04,Roads and Bridges Millage Renewal Proposal,Riley,township,,,the county's precinct report
+Clinton,2020-08-04,Road Improvement Millage Proposal,Greenbush,township,,,the county's precinct report
+Clinton,2020-08-04,Road Millage Renewal Proposal,Bingham,township,,,the county's precinct report
+Clinton,2020-08-04,Police and Fire Protection Millage Renewal,Bath,township,,,the county's precinct report
+Clinton,2020-08-04,Emergency Services Millage Renewal Proposal,Duplain,township,,,the county's precinct report
+Clinton,2020-08-04,"Millage Increase Proposal Road Improvement, Repair, and Maintenance",Duplain,township,,,the county's precinct report
+Clinton,2020-08-04,"Proposal for Renewal of Millage for Road Improvement, Repair and Maintenance",Victor,township,,,the county's precinct report
+Clinton,2020-11-03,Headlee Override Millage Proposal,St. Johns,municipality,,,the county's precinct report
+Clinton,2020-11-03,Ballot Question,Watertown,township,,,the county's precinct report
+Clinton,2020-11-03,Elsie Public Library Library Millage Proposal,Elsie Public Library,special_district,library,,"the only precinct is Duplain Township, as in its vote of 2012"
+Clinton,2012-11-06,"Elsie Public Library Proposal, new additional tax for all library purposes",Elsie Public Library,special_district,library,,the ballot: a district library formed by the village and Duplain Township
+Clinton,2021-05-04,Road Millage Proposal,Westphalia,township,,,the only precinct of the election
+Clinton,2021-05-04,Fire Millage Proposal,Westphalia,township,,,the only precinct of the election
+Clinton,2022-08-02,Separate Tax Limitation Proposal,Clinton,county,,,the label
+Clinton,2022-08-02,Millage Rate for Emergency Services,Ovid,municipality,,,"the same question of 2018 or 2026 names the township, and the report goes by township"
+Clinton,2022-08-02,Police and Fire Protection Millage Renewal,Bath,township,,,"the same question of 2018 or 2026 names the township, and the report goes by township"
+Clinton,2022-08-02,Millage to Renew Present Tax Limitations to Maintain & Improve Roads & Construction of Bridges,Bengal,township,,,"the same question of 2018 or 2026 names the township, and the report goes by township"
+Clinton,2022-08-02,Millage Proposal to Renew Present Tax Limitations for Dust Control,Bengal,township,,,"the same question of 2018 or 2026 names the township, and the report goes by township"
+Clinton,2022-08-02,Fire and Emergency Service Millage Proposal,Bingham,township,,,"the same question of 2018 or 2026 names the township, and the report goes by township"
+Clinton,2022-08-02,Fire and Rescue Operating & Equipment Millage Renewal,Dallas,township,,,"the same question of 2018 or 2026 names the township, and the report goes by township"
+Clinton,2022-08-02,Rescue Runs Millage Renewal,Dallas,township,,,"the same question of 2018 or 2026 names the township, and the report goes by township"
+Clinton,2022-08-02,Renewal Question for Extra-Voted Millage,Essex,township,,,"the same question of 2018 or 2026 names the township, and the report goes by township"
+Clinton,2022-08-02,Renewal of 2 Mill for Road Maintenance,Lebanon,township,,,"the same question of 2018 or 2026 names the township, and the report goes by township"
+Clinton,2022-08-02,"Proposal for Renewal of Millage to Equip, Operate and Maintain Emergency Services",Victor,township,,,"the same question of 2018 or 2026 names the township, and the report goes by township"
+Clinton,2022-11-08,Renewal of East Lansing Pubic Library Millage,,,,,"a question of East Lansing, which lies mostly in Ingham County"
+Clinton,2023-05-02,archive Clinton/2023_8384.pdf question 1,,,,,a second report of the day has the whole district
+Clinton,2024-08-06,Road Improvement Millage Renewal,Greenbush,township,,,the precincts in the report
+Clinton,2024-11-05,Parks and Recreation Millage Proposal,Westphalia,township,,,the precincts in the report
+Clinton,2024-11-05,Road Millage Renewal Proposal,Westphalia,township,,,the precincts in the report
+Clinton,2024-11-05,Fire Millage Renewal Proposal,Westphalia,township,,,the precincts in the report
+Clinton,2025-11-04,"Proposal for Millage to Equip, Operate, and Maintain Emergency Medical Response Services",Victor,township,,,the precincts in the report
+Clinton,2026-08-04,Separate Tax Limitation Proposal,Clinton,county,,,the label
+Clinton,2026-08-04,Road Millage Renewal and Increase Proposal,Essex,township,,,the precincts in the report
+Clinton,2026-08-04,"Proposal for Renewal of Millage to Equip, Operate, and Maintain Emergency Services",Victor,township,,,the precincts in the report
+Clinton,2026-08-04,I. Millage Proposal for the Maintenance and Improvement of Roads and Construction of Bridges,Bengal,township,,,the precincts in the report
+Clinton,2026-08-04,II. Millage Proposal to Partially Renew Present Tax Limitations for Dust Control,Bengal,township,,,the precincts in the report
+Clinton,2026-08-04,III. Emergency Medical Services Millage Proposal,Bengal,township,,,the precincts in the report
+Clinton,2026-08-04,Library Millage Proposal,Briggs District Library,special_district,library,,the nine towns are those of its vote of 2016
+Jackson,2017-05-02,archive Jackson/S_21254_SUM_2017_May_Special_Election.pdf question 2,,,,,the report prints a web address in place of the name; typed by hand with the words of the ballot
+Jackson,2017-05-02,archive Jackson/S_21254_SUM_2017_May_Special_Election.pdf question 6,,,,,no votes
+Jackson,2018-08-07,Michigan Ctr Sch Millage,Michigan Center School District,school_district,,,the label
+Jackson,2022-05-03,Concord Communty Schools Bonding Proposal,Concord Community Schools,school_district,,,the label
+Jackson,2017-05-02,Jackson ISD Prop,,,,,only the voters of this county; the district reaches into its neighbours
+Jackson,2023-05-02,Jackson County Intermediate School District Special Education Millage Renewal Proposal,,,,,only the voters of this county; the district reaches into its neighbours
+Jackson,2026-11-03,State Proposal 2026-1,,,,,a statewide question
+Jackson,2026-11-03,State Proposal 2026-2,,,,,a statewide question
+Clinton,2004-08-03,DeWitt Public Library Millage Proposal,DeWitt District Library,special_district,library,,voted by the city and the township of DeWitt together
+Clinton,2008-08-05,DeWitt Public Library Proposal,DeWitt District Library,special_district,library,,"voted by the city and the township of DeWitt together, and by a part of Watertown Township"
+Clinton,2004-11-02,Clinton County Proposal - Clinton Area Transit System for Public Transportation,Clinton Area Transit System,special_district,transit,,all precincts of the county voted
+Clinton,2005-08-02,County Proposal - Clinton Area Transit System Millage,Clinton Area Transit System,special_district,transit,,all precincts of the county voted
+Clinton,2009-08-04,Clinton Area Transit System,Clinton Area Transit System,special_district,transit,,all precincts of the county voted
+Clinton,2012-08-07,Clinton Area Transit System - Millage Renewal Proposal,Clinton Area Transit System,special_district,transit,,all precincts of the county voted
+Clinton,2016-11-08,Clinton Area Transit System Millage Renewal,Clinton Area Transit System,special_district,transit,,all precincts of the county voted
+Jackson,2007-08-07,Grass Lake Fire Protection Proposal,Grass Lake,township,,,"three precincts with 3,863 voters; later questions name the township"
+Muskegon,2002-08-06,Central Dispatch Millage,Muskegon,county,,,all precincts of the county voted
+Muskegon,2002-11-05,911 Central Dispatch Millage Proposal,Muskegon,county,,,all precincts of the county voted
+Washtenaw,2012-11-06,washtenaw question 5741,,,,,the vote of one of two districts on joining; whether each had to agree by itself is not known
+Washtenaw,2012-11-06,washtenaw question 5742,,,,,the vote of one of two districts on joining; whether each had to agree by itself is not known
+Washtenaw,2012-11-06,washtenaw question 5743,,,,,the vote of one of two districts on joining; whether each had to agree by itself is not known
+Washtenaw,2012-11-06,washtenaw question 5744,,,,,the vote of one of two districts on joining; whether each had to agree by itself is not known
+Clinton,2005-02-22,typed Clinton/2005_699.pdf: St. Johns Public Schools Annexation Proposition I,,,,,the vote of one of two districts on joining; whether each had to agree by itself is not known
+Clinton,2005-02-22,typed Clinton/2005_699.pdf: St. Johns Public Schools Annexation Millage Proposal II,,,,,the vote of one of two districts on joining; whether each had to agree by itself is not known
+Gratiot,2021-05-04,Ithaca Only School Bonding Proposal,Ithaca Public Schools,school_district,,,the state's list has the same counts for the school district

@@ -141,8 +141,8 @@ scales by the share of homes in the index that are the government's own. The pre
 their taxes and no more; **about -0.4 to -0.6** if the money were wasted; above zero if the projects are worth more than residents pay
 for them. The middle figure is the share of property tax that falls on homes:
 [44% in 2010](https://taxfoundation.org/research/all/state/state-and-local-property-taxes-target-commercial-and-industrial-property/)
-by one count, [52 to 64% between 1981 and 2004](https://www.brookings.edu/articles/residential-property-taxes-in-the-united-states)
-by another. A gain says that buyers valued the spending above what *homes* pay, not above its full cost: businesses and the state pay a
+by one count, [52% in 1981 and 64% in 2004](https://www.urban.org/sites/default/files/publication/24216/412959-Residential-Property-Taxes-in-the-United-States.PDF)
+by another, which covers only the states that report it. A gain says that buyers valued the spending above what *homes* pay, not above its full cost: businesses and the state pay a
 part. And at the line the deciding voter is indifferent, so a value near zero is what theory expects.
 
 Details of that estimate, all fixed in advance: bonds of 30% or more of the value of all homes are left out as wrong amounts or wrong places

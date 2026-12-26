@@ -49,7 +49,7 @@ tax of half a cent. They were written because the park was built, so the vote st
 **What to watch.**
 - For 3 taxes it is not known whether the tax was new or a renewal (Goddard 2014 and two school budget votes in Haysville).
 - 4 sales taxes are renewals. Haysville's own page says that its 1% ran from July 2014 to June 2024, so its votes of 2023 and 2024 were about going on with
-  it. A newspaper says that Derby's half cent ran out in 2009, 2014 and 2024, so its votes of 2007 and 2013 are renewals. Its vote of 2023 counts as new,
+  it. The city of Derby [says](https://www.derbyks.gov/611/History) that its half cent ran out in 2009, 2014 and 2024, so its votes of 2007 and 2013 are renewals. Its vote of 2023 counts as new,
   for it asked for twice the rate.
 - The other sales taxes count as new. The county's pages show no earlier one that passed in the same city, and the state's list of tax rates shows none
   today or one that began after the vote. Valley Center has had 1% since 2021. Its notice of 2026 asks for 1% and names no tax that ends.

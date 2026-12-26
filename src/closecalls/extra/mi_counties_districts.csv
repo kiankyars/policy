@@ -1,0 +1,88 @@
+read,name,counties,why
+Community College District|Monroe County Community College,Monroe County Community College,Monroe,the whole county
+Macomb Community College,Macomb Community College,Macomb,the whole county
+Washtenaw Community College,Washtenaw Community College,Washtenaw,the whole county
+Macomb County Art Institute Authority,Macomb County Art Institute Authority,Macomb,the whole county
+Oakland County Art Institute Authority,Oakland County Art Institute Authority,Oakland,the whole county
+(Macomb County )?Zoological Authority,Macomb County Zoological Authority,Macomb,the whole county
+Oakland County Zoological Authority,Oakland County Zoological Authority,Oakland,the whole county
+South Macomb Oakland Regional Services Authority,South Macomb Oakland Regional Services Authority,Macomb|Oakland,its member towns are all here
+Oakland County Public Transportation Authority,Oakland County Public Transportation Authority,Oakland,its member towns are all here
+Ann Arbor Area Transportation Authority,Ann Arbor Area Transportation Authority,Washtenaw,its member towns are all here
+Itp the Rapid|(Interurban )?Transit Partnership,Interurban Transit Partnership,Kent,its member towns are all here
+Frenchtown Resort District Authority,Frenchtown Resort District Authority,Monroe,it lies in one township
+.*Branch Area Transit Authority,Branch Area Transit Authority,Branch,the whole county
+Eaton County Transportation Authority,Eaton County Transportation Authority,Eaton,the whole county
+Grand Ledge Area Emergency Services Authority,Grand Ledge Area Emergency Services Authority,Eaton,its member towns are all here
+Dexter (District Library|Library District),Dexter District Library,Washtenaw|Livingston,the ballot of 2005 and 2010 says: Counties of Washtenaw and Livingston; Washtenaw's precinct lists hold the part in Livingston County
+Cass County Transportation Authority,Cass County Transportation Authority,Cass,the whole county
+Central County Transportation Authority,Central County Transportation Authority,Kalamazoo,its member towns are all here
+Kalamazoo County Transportation Authority,Kalamazoo County Transportation Authority,Kalamazoo,the whole county
+Delta Area Transit Authority,Delta Area Transit Authority,Delta,the whole county
+Roscommon County Transportation Authority,Roscommon County Transportation Authority,Roscommon,the whole county
+Bay Area Transportation Authority,Bay Area Transportation Authority,Grand Traverse|Leelanau,the whole county
+St. Louis Ithaca Pine River Transit Authority,"St. Louis, Ithaca and Pine River Transit Authority",Gratiot,its member towns are all here
+Grand Traverse Conservation District,Grand Traverse Conservation District,Grand Traverse,the whole county
+Conservation District,Van Buren Conservation District,Van Buren,the whole county
+Washtenaw County County Conservation District,Washtenaw County Conservation District,Washtenaw,the whole county
+Chelsea Area Fire Authority,Chelsea Area Fire Authority,Washtenaw,its member towns are all here
+Ashley Area Fire Authority,Ashley Area Fire Authority,Gratiot,its member towns are all here
+Gratiot Emergency Services Authority,Gratiot Emergency Services Authority,Gratiot,its member towns are all here
+Southeast Public Safety Authority,Southeast Public Safety Authority,Cass,its member towns are all here
+Southwest Shiawassee Emergency Services Alliance,Southwest Shiawassee Emergency Services Alliance,Shiawassee,its member towns are all here
+Sparta Area Fire Authority,Sparta Area Fire Authority,Kent,its member towns are all here
+Suttons Bay Bingham Fire and Rescue Authority,Suttons Bay-Bingham Fire and Rescue Authority,Leelanau,its member towns are all here
+Ann Arbor (Library District|District Library),Ann Arbor District Library,Washtenaw,"the ballot of 2012 says: formed by the Ann Arbor Public Schools and the City of Ann Arbor, County of Washtenaw"
+Berrien Springs Community Library,Berrien Springs Community Library,Berrien,the county's precinct list of 2024: Oronoko Township and a part of Berrien Township; the Berrien Springs schools lie wholly in this county
+Buchanan District Library,Buchanan District Library,Berrien,the county's precinct lists of 2020 and 2025: Buchanan and precincts of three townships; the Buchanan schools lie wholly in this county
+Cedar Solon District Library,Cedar-Solon District Library,Kent,the county's precinct list of 2003: Cedar Springs and Solon Township
+Chelsea Library District,Chelsea District Library,Washtenaw,the ballot of 2019 says: County of Washtenaw
+Clarkston Independence District Library,Clarkston Independence District Library,Oakland,"the county's precinct lists of 2012, 2014 and 2022: Independence Township and Clarkston"
+Clinton Macomb Public District Library,Clinton-Macomb Public Library,Macomb,"the county's precinct lists of 1998, 2014 and 2020: Clinton Township and Macomb Township"
+Coloma Public Library,Coloma Public Library,Berrien,the county's precinct list of 2022: Coloma and Coloma Township; Van Buren County's results of that day have no such question
+Community District Library,Community District Library,Shiawassee,"the county's precinct list of 2020: Corunna, Perry and six townships, all in this county"
+Farmington (Community|District) Library,Farmington Community Library,Oakland,the county's precinct list of 2024: Farmington and Farmington Hills
+Ferndale Area District Library,Ferndale Area District Library,Oakland,the county's precinct lists of 2016 and 2026: Ferndale
+Hazel Park District Library,Hazel Park District Library,Oakland,the county's precinct lists of 2016 and 2026: Hazel Park
+Galesburg Charleston District Library,Galesburg-Charleston District Library,Kalamazoo,the county's precinct list of 2025: Galesburg and Charleston Township
+Glen Lake Community Library District,Glen Lake Community Library,Leelanau,"the county's precinct list of 2026: Empire, Glen Arbor and Kasson Townships"
+Kent District Library,Kent District Library,Kent,"the county's precinct lists of 2004 and 2014: 26 cities and townships, all in this county"
+Loutit District Library,Loutit District Library,Ottawa,"the county's precinct list of 2024: Grand Haven, Ferrysburg and three townships; Muskegon County's results of that day have no such question"
+Manchester (District Library|Library District),Manchester District Library,Washtenaw,"the ballot of 2004, 2014 and 2024 says: County of Washtenaw"
+Mount Clemens Public District Library,Mount Clemens Public Library,Macomb,"the ballot of 2020 says: County of Macomb, formed by the City of Mount Clemens and its school district"
+Paw Paw District Library,Paw Paw District Library,Van Buren,the county's precinct list of 2026: precincts of five townships; the Paw Paw schools lie wholly in this county
+Public Libraries of Saginaw,Public Libraries of Saginaw,Saginaw,"the county's precinct lists of 2013 and 2024: Saginaw, Zilwaukee and Kochville Township"
+Frankenmuth Wickson District Library,Frankenmuth Wickson District Library,Saginaw,"the county's precinct lists of 2008 and 2026: Frankenmuth, Frankenmuth Township and Blumfield Township"
+Richland Community Library,Richland Community Library,Kalamazoo,the ballot of 2025 says: County of Kalamazoo
+Saline Library District,Saline District Library,Washtenaw,the ballot of 2006 says: County of Washtenaw
+Salem South Lyon (District Library|Library District),Salem-South Lyon District Library,Oakland|Washtenaw,the precinct lists of both counties of 2014: South Lyon and Salem Township
+Shiawassee District Library,Shiawassee District Library,Shiawassee,"the county's precinct list of 2022: Owosso, Durand and three townships, all in this county"
+Suttons Bay Bingham District Library,Suttons Bay Bingham District Library,Leelanau,"named after the two townships whose votes the county reported in 2024, Suttons Bay and Bingham"
+Traverse Area District Library,Traverse Area District Library,Grand Traverse|Leelanau,the precinct lists of both counties of 2024: all of Grand Traverse County and the part of Traverse City in Leelanau County
+Van Buren District Library,Van Buren District Library,Van Buren,"the county's precinct list of 2025: 17 precincts, all in this county; the results of Berrien and Kalamazoo Counties of that day have no such question"
+Watervliet District Library,Watervliet District Library,Berrien,the county's precinct list of 2024: Watervliet and Watervliet Township; Van Buren County's results of that day have no such question
+Ypsilanti (District Library|Library District),Ypsilanti District Library,Washtenaw,the ballot of 2010 and 2018 says: County of Washtenaw
+Adrian District Library,Adrian District Library,Lenawee,the county's precinct list of 2015: the six precincts of Adrian
+Lenawee District Library,Lenawee District Library,Lenawee,"the county's precinct list of 2013: 16 townships, all in this county"
+Stair District Library,Stair District Library,Lenawee,the county's precinct list of 2024: Morenci and parts of two townships; the Morenci schools lie wholly in this county
+Tecumseh District Library,Tecumseh District Library,Lenawee,the county's precinct list of 2018 (election of its board): Tecumseh and parts of six townships; the Tecumseh schools lie wholly in this county
+Hudson Carnegie District Library,Hudson Carnegie District Library,Lenawee|Hillsdale,"it follows the Hudson schools, which reach into Hillsdale County; Lenawee County's lists of 2014 and 2022 hold only its own five precincts"
+Muskegon Area District Library,Muskegon Area District Library,Muskegon,"named after the county, which counted it in 44 of its own precincts in 2016; Kent and Newaygo Counties never report such a question"
+Fruitport District Library,Fruitport District Library,Muskegon,the county's precinct list of 2018: the four precincts of Fruitport Township
+White Lake Community Library,White Lake Community Library,Muskegon,the county's precinct list of 2020: Whitehall and precincts of four townships; the Whitehall schools lie wholly in this county
+Hackley Public Library,Hackley Public Library,Muskegon,the county's precinct lists of 2014 and 2020: Muskegon and one precinct each of its neighbours; the Muskegon schools lie wholly in this county
+Muskegon Community College,Muskegon Community College,Muskegon,the whole county
+White Lake Ambulance Authority,White Lake Ambulance Authority,Muskegon,its member towns are all here
+White Lake Fire Authority,White Lake Fire Authority,Muskegon,its member towns are all here
+Montague Fire District,Montague Fire District,Muskegon,its member towns are all here
+Merrill District Library,Merrill District Library,Saginaw,the county's precinct list of 2006: Jonesfield and Lakefield Townships; the results of Midland and Gratiot Counties of 2026 have no such question
+Frankenmuth District Library,Frankenmuth Wickson District Library,Saginaw,"the county's precinct lists of 2008 and 2026: Frankenmuth, Frankenmuth Township and Blumfield Township"
+Jackson District Library,Jackson District Library,Jackson,the whole county
+Jackson (Community )?College,Jackson College,Jackson,the whole county
+Jackson Area Transportation Authority,Jackson Area Transportation Authority,Jackson,its member towns are all here
+Clinton Area Transit System,Clinton Area Transit System,Clinton,the whole county
+De[Ww]itt District Library,DeWitt District Library,Clinton,the ballot of 2013 says: County of Clinton
+Elsie Public Library,Elsie Public Library,Clinton,"the ballot of 2012 says: formed by the Village of Elsie and Duplain Township, County of Clinton"
+Briggs District Library,Briggs District Library,Clinton,the county's precinct lists of 2016 and 2026: St. Johns and precincts of eight townships; 99.6% of the residents of the St. Johns schools live in this county
+Charlotte Library District,Charlotte Library District,Eaton,"the county's precinct list of 2026: Charlotte, Olivet and the townships of Carmel and Eaton"
+Blissfield Library District,Blissfield Library District,Lenawee,the county's precinct list of 2024: Blissfield Township and parts of three others; 99.8% of the residents of the Blissfield schools live in this county

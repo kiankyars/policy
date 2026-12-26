@@ -32,7 +32,7 @@ The results site prints the share needed next to most questions. For 162 taxes, 
 Fifteen more were refused by the common check: ten show only some of the government's counties, five have fewer than 20 votes.
 
 **What to watch.**
-- New or renewal is unknown for 260 of the taxes and bonds, 64 of them within five points of the line. The archive does not say it. Since November 2025 the ballot says when a levy replaces another one. Most school supplemental levies come back every two years, so most of the unknown ones are likely renewals.
+- New or renewal is unknown for 262 of the taxes and bonds, 65 of them within five points of the line. The archive does not say it. Since November 2025 the ballot says when a levy replaces another one. Most school supplemental levies come back every two years, so most of the unknown ones are likely renewals. Two school levies (Mountain View, May 2014, and Cascade, November 2024) were first called renewals because news reports written after the count said so. Both had won. They are unknown now, like all others whose ballot does not say it.
 - For some old questions of cities and districts the share came from newspapers or city papers found by web search. The hand list names the share.
 - Sandpoint, November 2024: the archive shows the text of a sewer bond next to the counts of a 1% sales tax. The vote is used as the sales tax.
 

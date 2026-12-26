@@ -37,6 +37,8 @@ def find_pairs(only: list[str] | None = None) -> None:
     same votes. The second record is the one from the better source. New Jersey's pairs with LandVote were read by eye: its counties seldom print the amount."""
     link = ["gov_id", "linked", "link_how"]
     study, new = load_votes(), load_extra()
+    late = study["source"].eq("or_osba") & study["date"].dt.dayofweek.eq(2)                            # 45 votes in Oregon's list are dated a day late, on a Wednesday
+    study["date"] = study["date"].where(~late, study["date"] - pd.Timedelta(days=1))
     jobs = [("landvote_vs_state_lists", study[study["source"].ne("landvote")], study[study["source"].eq("landvote")], False)]
     jobs += [(f"{a}_vs_{b}", study[study["source"].eq(a)], study[study["source"].eq(b)], False) for a, b in (("oh_osba", "oh_counties"), ("oh_osba", "oh_sos"), ("oh_sos", "oh_counties"))]
     for b, d in new.groupby("source"):

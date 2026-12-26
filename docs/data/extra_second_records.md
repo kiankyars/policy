@@ -20,6 +20,10 @@
 - `sc_elect_county_reports.csv`: South Carolina's votes beside the reports of the counties on the state's results site.
 - `la_sos_parish_records.csv`: Louisiana's votes beside the pages of parish clerks, minutes of parish governments and news. Most come from Acadia Parish.
 - `wi_dpi_vs_wi_county_reports.csv`: Wisconsin's school votes beside the reports of six counties that let programs read them (Burnett, Columbia, Door, Manitowoc, Portage and Walworth), 2008 to 2026. An agent took every vote that it found there, so they were not drawn by lot. Days on which one district asked two questions are left out, because the reports do not name them clearly. More than half of the votes come from Walworth County, whose reports are counts of election night.
+- `mi_treasury_vs_mi_counties.csv`: 297 school bonds of Michigan beside the reports of the counties. The state's list often has only the votes of a district's home county. Votes of
+  which our county records hold a part only are in `mi_treasury_vs_mi_counties_parts.csv` and are not counted.
+- `ia_doe_vs_ia_counties.csv`: Iowa's school bonds beside the reports of the counties.
+- `mi_counties_vs_kent_search_page_parts.csv`: a check of the new list, not of the study: one county's printed reports beside its own search page.
 - `mn_sos_vs_mn_board_minutes.csv`: eight school votes of Minnesota beside the minutes in which four school boards wrote down the count. Nearly all counties only point to the state's election site, which programs may not read.
 - `nj_counties_school_boards_association.csv`: the new list of New Jersey's counties beside the results that the state's School Boards Association lists. The association's own site turns programs away, so these results come from what a search engine shows of it.
 
@@ -33,8 +37,16 @@ counts these votes apart, since they were not chosen by chance.
 
 **A tax that came or did not come.** Ohio's tax department publishes every income tax of a school district with its first day and its rate. A tax that voters
 allow starts on 1 January after the vote. So for a district that had no such tax, the table says who won, without any count.
-`src/closecalls/extra/oh_income_taxes.py` states the rule and holds the study's two statewide lists of Ohio against the table, 2003 to 2025. The files are not
-in this repository, because the association's list may not be passed on.
+`src/closecalls/extra/oh_income_taxes.py` states the rule and holds the study's two statewide lists of Ohio against the table, 2003 to 2025.
+
+Oregon's Department of Revenue prints [every year](https://www.oregon.gov/dor/gov-research/Pages/property_tax_statistics.aspx) what each district charges, from 1997-98 on. A bond or a
+levy that won shows up there as a new tax. `src/closecalls/extra/or_tax_tables.py` states the rule, which was written down before any winner was looked at, and holds the list of
+Oregon's school boards association against the tables. They can tell who won in 488 of 762 votes, and in 485 of these the list has the same winner. Of the other three, one is a
+wrong winner in the list (Amity schools, 2022), one is a gap of a year in the state's own table (Creswell schools, 2023), and one cannot be settled (Central Point schools, 1998). A second
+agent tried to prove this wrong. It read the tables with a program of its own. Of the 48 votes within two points of the line that the rule leaves open, it settled 45 from the
+tables read by eye and from other papers, and all 45 have the winner that the list has.
+
+The files on both states are not in this repository, because the associations' lists may not be passed on.
 
 **Files made by a program of their own.** Some second records are published as lists, but not in our format. `src/closecalls/extra/west_records.py` reads them. It pairs the votes by place, day and the letter of the question.
 

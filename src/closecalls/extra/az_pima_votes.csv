@@ -43,7 +43,7 @@ file,question,gov_name,gov_type,district_kind,mechanism,purpose,new_or_renewal,a
 2014-11-04.txt,PROPOSITION 419 TANQUE VERDE S.D. 13,Tanque Verde Unified District,school_district,,levy_limit_override,schools,unknown,,press,Proposition 419: budget override,,,
 2014-11-04.txt,PROPOSITION 420 TUCSON S.D. 1,Tucson Unified District,school_district,,other,schools,unknown,,press,"Proposition 420: sale, lease or exchange of closed schools",,,
 2014-11-04.txt,PROPOSITION 421 SAHUARITA S.D. 30,Sahuarita Unified District,school_district,,levy_limit_override,schools,renewal,,press,"Proposition 421: maintenance and operation budget override, renews the existing one",,,
-2014-11-04.txt,PROPOSITION 422 SAHUARITA S.D. 30,Sahuarita Unified District,school_district,,levy_limit_override,schools,renewal,,press,Proposition 422: additional budget override,,,
+2014-11-04.txt,PROPOSITION 422 SAHUARITA S.D. 30,Sahuarita Unified District,school_district,,levy_limit_override,schools,unknown,,press,Proposition 422: additional budget override,,,
 2014-11-04.txt,PROPOSITION 423 ALTAR VALLEY S.D. 51,Altar Valley Elementary District,school_district,,levy_limit_override,schools,renewal,,press,Proposition 423: budget override,,,
 2014-11-04.txt,PROPOSITION 424 VAIL UNIFIED S.D. 20,Vail Unified District,school_district,,bond,schools,new,,press,Proposition 424: school bonds,,,
 2015-11-03.csv,CITY OF TUCSON PROPOSITION 201,Tucson,municipality,,other,public_safety,unknown,,press,Proposition 201: ban on traffic cameras,,,

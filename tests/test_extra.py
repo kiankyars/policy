@@ -134,6 +134,19 @@ def test_the_terms_of_public_bodies_are_read_too(monkeypatch, tmp_path, home, te
     assert web.terms("www.example.gov")[0] == verdict and answers == ([] if terms else [None])
 
 
+@pytest.mark.parametrize("second, verdict", [("https://policies.example.org/web", "open"), ("/policies/web", "closed")])
+def test_a_refused_page_of_somebody_else_does_not_close_a_site(monkeypatch, tmp_path, second, verdict):
+    home = f'<a href="/terms">Terms of use</a> <a href="{second}">Web policy</a>'
+    answers = [(200, home), (200, "You may read this."), (403, "Forbidden")]
+    def ask(url, out, *args, pause, seconds):
+        code, page = answers.pop(0)
+        out.write_text(page)
+        return code, "text/html"
+    monkeypatch.setattr(web, "DIR", tmp_path)
+    monkeypatch.setattr(web, "_ask", ask)
+    assert web.terms("www.example.gov")[0] == verdict and not answers
+
+
 def test_hosts_of_files_have_no_terms_of_their_own(monkeypatch):
     monkeypatch.setattr(web, "_ask", lambda *a, **k: pytest.fail("asked"))
     assert all(web.terms(h)[0] == "open" for h in ("archive.org", "results.enr.clarityelections.com"))

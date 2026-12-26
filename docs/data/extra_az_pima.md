@@ -26,7 +26,7 @@
 **What to watch.**
 - `az_pima` and `az_stifel` hold 31 votes twice. The ones here are the better ones.
 - The zoo tax of Tucson in November 2017 was asked in two questions, and both had to pass. The second one decided: 41,642 to 41,009.
-- New or renewal is unknown for 8 overrides, 3 of them within five points, because the ballot text was not found. For seven others the ballot text was not found either, but the district or a local newspaper or broadcaster says that they renew an older one.
+- New or renewal is unknown for 9 overrides, 4 of them within five points, because the ballot text was not found. For six others the ballot text was not found either, but the district or a local newspaper or broadcaster says that they renew an older one. One of the nine is Sahuarita 422 of 2014 (3,162 to 3,235). Only pages from after the vote say that it was a renewal, and they say so because it lost. A label must not depend on who won, so it stays unknown.
 - The Sunnyside school district asked for a budget override six times from 2011 to 2019 and lost each time. In 2023 it won two.
 - November 2021 (Vail) is a summary printed six days after the vote, marked "unofficial". The county's table by precinct has the same counts.
 

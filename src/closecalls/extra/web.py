@@ -167,7 +167,8 @@ def terms(host: str, pause: float = PAUSE) -> tuple[str, str]:
             code, _ = _ask(u, page, pause=pause, seconds=40)
             words = _words(page.read_text(encoding="utf-8", errors="replace")) if page.exists() else ""
             if code in (401, 403, 429):
-                verdict = "closed", f"{u} is refused ({code})"
+                if "says nothing" not in verdict[1] or urlsplit(u).netloc == host:              # its own terms were read; a page of somebody else behind a check does not undo that
+                    verdict = "closed", f"{u} is refused ({code})"
             elif ban(words):
                 verdict = "closed", f"{u}: ... {ban(words)} ..."
                 break

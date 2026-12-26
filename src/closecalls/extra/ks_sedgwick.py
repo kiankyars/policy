@@ -21,7 +21,7 @@ basic amount: levy_limit_override. Township questions on paying for a building f
 
 New or renewed. A sales tax that takes the place of one that runs out, at the same rate, is a renewal. Haysville's 1% ran from July 2014 to June 2024
 (https://www.haysvilleks.gov/sales-tax), so the votes of 2023 and 2024 are renewals. Derby's half cent ran from 2003 to 2009, then to 2014, then to 2024
-(https://ca.news.yahoo.com/wichita-largest-suburb-votes-approve-044724506.html): 2007 and 2013 are renewals, and 2023 is new, for it asked for twice the
+(the city's own page, https://www.derbyks.gov/611/History, as quoted by a web search): 2007 and 2013 are renewals, and 2023 is new, for it asked for twice the
 rate. The other sales taxes are new: the county's pages show no earlier one that passed in the same city, and the state's list of local tax rates
 (Publication 1700, January 2027, https://www.ksrevenue.gov/salesratechanges.html) shows none today or one that began after the vote. Valley Center has
 had 1% since 2021; its notice of 2026 asks for 1% for police and fire and names no tax that ends. The state's list also shows that the "tax questions" of

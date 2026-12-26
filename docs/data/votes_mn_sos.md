@@ -21,4 +21,5 @@
 - 13 school questions of November 2019 have counts but no wording; their kind is unknown.
 - Two Waite Park questions are left out because the threshold could not be established.
 
-**Terms.** Public state records, no restrictions stated.
+**Terms.** Public state records. The file server names no terms. Those of the office's main site forbid "data scraping" (first read on 26 December 2026, see [how the data was
+gathered](../conduct.md)).

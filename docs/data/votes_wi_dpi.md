@@ -19,4 +19,4 @@
 - In 13 revenue-limit questions (1997-2008) the wording and DPI's type code disagree about recurring or not; the code is used.
 - Two or more questions on one ballot are common and are not independent votes.
 
-**Terms.** Public state records, no restrictions stated.
+**Terms.** Public state records, no restrictions stated. The server answers the request for its robots file with "forbidden".

@@ -14,10 +14,10 @@ Kinds. As in az_stifel.py. A school budget override lets the district spend, and
 levy_limit_override. The county's files name only the number of a question and mostly the place. az_pima_votes.csv says what was asked. The column
 known_from tells where that comes from: "ballot" is the text on the ballot (in the county's official canvasses; for 2010 as printed by a local
 broadcaster), "press" is a local newspaper or broadcaster, or the district's own site. An override that continues, extends or replaces an existing one is
-a renewal; one whose ballot text names no existing one is new; if the text was not seen and the press does not say, it is unknown. Seven renewals were
+a renewal; one whose ballot text names no existing one is new; if the text was not seen and the press does not say, it is unknown. Six renewals were
 found with a second web search: Altar Valley 2012 to 2014 (the district writes that its 10% override was approved in 2002 and again in 2008, 2014 and
-2019), Catalina Foothills 2013 (both last approved in 2008, says the Arizona Daily Star), Continental 2015 ("the continuation of the current budget
-override", says KOLD) and Sahuarita 422 of 2014 (the district writes that its capital override of 2007 was not renewed on the ballot of 2014).
+2019), Catalina Foothills 2013 (both last approved in 2008, says the Arizona Daily Star) and Continental 2015 (its 15% override of 2011
+ran for seven years, so it was still in force). Sahuarita 422 of 2014 stays unknown: only pages from after the vote say that it was to renew an override, and because it lost.
 
 Corrections (columns right_yes and right_no). The summary of November 2020 shows a few hundred votes for Propositions 484 and 485, where the official
 canvass shows 19,991 and 23,223. The canvass is used for these two:
