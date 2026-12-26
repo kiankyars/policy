@@ -25,7 +25,7 @@ DIR = RAW / "extra"
 AGENT = "natural-experiments-research/0.1"
 NAMES = ("*", "claude-user")
 # Sites whose terms keep programs out, though their robots files do not say so. We found this out by reading the terms.
-TERMS = ("ecode360.com", "codepublishing.com", "municipal.codes", "scribd.com", "ballotready.org", "minnesota.publicradio.org", "patch.com", "news.yahoo.com", "deseret.com",
+TERMS = ("ecode360.com", "codepublishing.com", "municipal.codes", "scribd.com", "ballotready.org", "minnesota.publicradio.org", "patch.com", "yahoo.com", "deseret.com",
          "daytondailynews.com", "journal-news.com", "springfieldnewssun.com", "knoxpages.com", "richlandsource.com", "ashlandsource.com", "news5cleveland.com", "wcpo.com", "democratherald.com",
          "gazettetimes.com", "pressofatlanticcity.com", "wtol.com", "10tv.com", "wkyc.com", "littletonindependent.net", "coloradocommunitymedia.com", "theeveningleader.com", "westmilfordmessenger.com",
          "theintelligencer.net", "morningjournalnews.com", "heraldstaronline.com", "reviewonline.com", "salemnews.net", "sanduskyregister.com", "norwalkreflector.com", "advertiser-tribune.com",

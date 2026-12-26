@@ -1,4 +1,5 @@
-"""Write docs/extra_sources.md from the tables in data/results/extra, in words that were fixed before any result was seen.
+"""Write docs/extra_sources.md from the tables in data/results/extra. The words for the numbers that decide were fixed before any result was seen.
+The two parts on how firm a number is ("How firm is that?") were added after it, when two numbers had come out against what we expected.
 
     python -m closecalls.extra.report             from data/results/extra/real
     python -m closecalls.extra.report --blind     from the scrambled results, printed only, to test it
@@ -16,12 +17,14 @@ from ..power_note import table
 from ..report import clear, credible, interval, num
 from .fresh import GAP, OLD_TOO
 from .later import ALCOHOL, PUBLISHED
+from .police import STATES
 from .side import BEFORE
 from .sources import NAMES
 
 PLACES = {"school_district": "school districts", "municipality": "cities, towns and villages", "county": "counties", "township": "townships"}
 NEAR_ENOUGH = 0.012                                 # what the study can see: its own bar for "agrees" (docs/deviations.md)
 COUNT = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight"]
+STATE = {code: name.title() for name, code in reversed(STATES.items())}   # the first name of each code wins; two later ones are misprints of the FBI
 CUTS = {"source": "List", "state": "State", "gov_type": "Kind of place", "kind": "Kind of measure", "label": "New or renewed"}
 
 
@@ -112,7 +115,107 @@ def fresh_part(read) -> list[str]:
             f"**After a narrow loss.** Of {t.loc['all', 'lost']:,.0f} fresh taxes and bonds that lost by less than five points, {t.loc['all', 'won_within_3_years']:.0%} were followed by a win for the same purpose within "
             f"three years ({t.loc['school districts', 'won_within_3_years']:.0%} in school districts, {t.loc['cities, towns and counties', 'won_within_3_years']:.0%} elsewhere). Some lists have gaps, so a few wins may have been missed.", "",
             "By list, state, kind and label. Questions that do not say whether they are new count as new, as in the study. These are small samples that decide nothing; one in twenty leaves out zero by chance alone.", "",
-            table([[CUTS[r.by], NAMES.get(r.group, PLACES.get(r.group, r.group)), percent(r), f"{r.eff_left + r.eff_right:,.0f}"] for r in parts[parts["est"].notna()].itertuples()], ["Cut", "Votes", "Home values, 3 years", "Votes used"]), ""]
+            table([[CUTS[r.by], NAMES.get(r.group, PLACES.get(r.group, r.group)), percent(r), f"{r.eff_left + r.eff_right:,.0f}"] for r in parts[parts["est"].notna()].assign(group=lambda d: d["group"].where(d["by"].ne("state"), d["group"].map(STATE))).itertuples()], ["Cut", "Votes", "Home values, 3 years", "Votes used"]), "",
+            *(homes_part(read) if clear(row(every, GAP)) else [])]
+
+
+WINDOWS = {"0.5 x chosen": "half the window", "0.75 x chosen": "three quarters of the window", "1 x chosen": "the window that the program chooses", "1.5 x chosen": "one and a half times the window", "2 x chosen": "twice the window"}
+SAMPLES = {"no new-money vote in the three years before": "Only places without such a vote in the three years before", "with every list and year on file, whether or not it passed the fairness screen": "With the lists that the fairness screen sets aside"}
+PARTS = {"As planned, where 80%+ of the homes measured are the government's own": "At least 80% of the homes in the index are the place's own", "As planned, where the index covers a wider area": "The index covers a wider area",
+         "As planned, without votes whose window crosses Zillow's spring 2012 seam": "Without votes whose years cross a break in Zillow's index (spring 2012)", "As planned, measures known to be new": "Questions known to be new", "As planned, official results only": "Lists that name the official winner"}
+YARDSTICKS = {"Zillow city only": "Zillow's city index alone", "FHFA tracts only": "The federal index (FHFA) alone", "Zillow by ZIP": "Zillow's index by ZIP code alone"}
+
+
+def weakest(rows, name) -> list[tuple[str, pd.Series]]:
+    """Of many runs that each leave something out, the one whose interval comes closest to zero or holds the most of the other side."""
+    rows = rows[rows["est"].notna()]
+    if rows.empty:
+        return []
+    down = rows["est"].median() < 0
+    r = rows.loc[(rows["hi"] if down else -rows["lo"]).idxmax()]
+    return [(name(r, len(rows)), r)]
+
+
+def study_runs(c) -> list[tuple[str, pd.Series]]:
+    """The study's own checks, as far as they count for the bar of the plan: no false lines, no single states, kinds or periods."""
+    pick = lambda check: c[c["check"].eq(check)]
+    out = [(f"Votes within {r['h']:.1f} points of the line ({WINDOWS[r['detail']]})", r) for _, r in pick("bandwidth").iterrows()]
+    out += [("All votes of a county move together", r) for _, r in pick("error bars").iterrows()] + [("Without votes within 0.25 points of the line", r) for _, r in pick("doughnut").iterrows()]
+    out += weakest(pick("leave one state out"), lambda r, n: f"Without one state: the weakest of {n} runs, without {STATE[r['detail']]}")
+    return out + [(SAMPLES[r["detail"]], r) for _, r in pick("sample").iterrows() if r["n"] != c["n"].iloc[2] or r["detail"].startswith("no ")]
+
+
+def firm(runs, lot, say) -> str:
+    """Does a number clear the bar that was fixed before the checks were run?"""
+    est = lot["number"]
+    side = 1 if est > 0 else -1
+    clears = [name for name, r in runs if clear(pd.Series(r)) == side]
+    rest = [(name, r) for name, r in runs if clear(pd.Series(r)) != side]
+    turned = [name for name, r in runs if r["est"] * side <= 0]
+    word = "above" if side > 0 else "below"
+    hits = round(lot["as_far_from_zero"] * (lot["draws"] + 1)) - 1                      # the real number itself was counted as one more draw
+    chance = f"When winners are drawn by lot, {hits if hits else 'none'} of {lot['draws']:,.0f} draws {'gives' if hits == 1 else 'give'} a number this far from zero."
+    bar = f"The bar: {word} zero with an interval that leaves out zero in every row, and less than once in 100 draws by lot. "
+    if not rest and lot["as_far_from_zero"] < 0.01:
+        return bar + f"**It clears the bar.** {chance}"
+    if not rest:
+        return bar + f"**It clears the bar in every row, but not by lot.** {chance}"
+    return bar + (f"**It does not clear the bar in every row.** In {len(clears)} of {len(runs)} rows the interval leaves out zero. It holds zero here: " + "; ".join(f"{name[0].lower() + name[1:] if not name.startswith('Zillow') else name}, {say(r)}" for name, r in rest) + ". "
+                  + (f"The number itself lies {word} zero in every row. " if not turned else f"The number itself changes its sign here: {'; '.join(turned)}. ") + chance)
+
+
+def run_table(heads, runs, say) -> str:
+    return table([[name, say(r), "yes" if clear(pd.Series(r)) else "no", f"{r['eff_left'] + r['eff_right']:,.0f}"] for name, r in runs], [heads[0], heads[1], "Leaves out zero", "Votes used"])
+
+
+def by_year(t, say) -> str:
+    return table([[("the year of the vote" if r["at"] == 0 else f"{abs(int(r['at']))} years {'before' if r['at'] < 0 else 'after'}".replace("1 years", "1 year")), say(r), f"{r['eff_left'] + r['eff_right']:,.0f}"] for r in t.to_dict("records") if r["est"] == r["est"]],
+                 ["When", "Effect and 95% interval", "Votes used"])
+
+
+def homes_part(read) -> list[str]:
+    """How firm is the number of the fresh votes, and where does it come from?"""
+    c, more, marks, years, mix = (read(f"why_{x}") for x in ("checks", "more", "yardsticks", "years", "same_mix"))
+    lot = read("why_lot").iloc[0]
+    say = lambda r: f"{num(r['est'], 'hv')} ({num(r['lo'], 'hv')} to {num(r['hi'], 'hv')})"
+    pick = lambda check: more[more["check"].eq(check)]
+    window = pick("window").set_index("detail")
+    runs = study_runs(c) + [(f"Votes within {window.loc[x, 'h']:.1f} points of the line, as in the study", window.loc[x]) for x in window.index if x.startswith("fresh votes")]
+    runs += weakest(pick("without one list"), lambda r, n: f"Without one list: the weakest of {n} runs, without {NAMES.get(r['detail'], r['detail'])}")
+    runs += [("Without the ten places that move it most", r) for _, r in pick("without the places that move it most").iterrows()]
+    runs += [(YARDSTICKS[r["index"]], r) for _, r in marks.iterrows() if r["index"] in YARDSTICKS]
+    runs += [("The change in the county's other places taken into account", r) for _, r in pick("other yardstick").iterrows()]
+    study = window.loc[next(x for x in window.index if x.startswith("the study"))]
+    wide, narrow = (next(r for name, r in runs if w in name) for w in ("(twice", "(half"))
+    m = mix.set_index("detail")
+    whole = m.loc["states, kinds, years and sizes"]
+    alike = whole["lo"] <= lot["number"] <= whole["hi"]
+    return ["### How firm is that?", "",
+            "Nobody expected this number. So after it had been seen, and before anything else was computed, a list of checks was written down, with a bar for calling the number firm ([plan](extra_sources_plan.md), \"After the new votes had disagreed\"). " + firm(runs, lot, say), "",
+            f"How large it is depends on how close a vote must be to count: {num(narrow['est'], 'hv')} with the votes within {narrow['h']:.1f} points of the line, {num(wide['est'], 'hv')} with those within {wide['h']:.1f}.", "",
+            run_table(["Fresh votes", "Home values, 3 years"], runs, say), "",
+            "Parts of the votes. They do not count for the bar, because each part is small:", "",
+            run_table(["Fresh votes", "Home values, 3 years"], [(f"Votes of {r['detail'].replace('-', ' to ')}", r) for _, r in c[c["check"].eq("period")].iterrows()] + [(PARTS[r["index"]], r) for _, r in marks.iterrows() if r["index"] in PARTS], say), "",
+            "**When the gap opens.** Year by year, without taking the trend before the vote into account:", "", by_year(years, say), "",
+            f"**Is it the kind of vote?** The fresh votes come from other states, kinds of places and years than the study's. So the study's votes were weighted until they had the same mix of states, bonds and taxes, kinds of places, years and sizes. They then say {say(whole)}. "
+            + ("That interval also holds the number of the fresh votes, so the mix may explain the gap. " if alike else "So the mix does not explain the gap. ")
+            + f"But after the weighting they are worth only some {whole['worth']:,.0f} votes, because the study has few votes in some of these states. With the states alone matched it is {say(m.loc['states alone'])}, with kinds, years and sizes alone {say(m.loc['kinds, years and sizes'])}. "
+            f"The study's votes with the window of the fresh ones ({study['h']:.1f} points): {say(study)}.", ""]
+
+
+def scores_part(read) -> list[str]:
+    """The same for the test scores in the first four years after a school bond."""
+    c, more, years, lot = read("why_scores_checks"), read("why_scores_more"), read("why_scores_years"), read("why_scores_lot").iloc[0]
+    say = lambda r: f"{num(r['est'], digits=2)} ({num(r['lo'], digits=2)} to {num(r['hi'], digits=2)})"
+    d = more.set_index("detail")
+    runs = study_runs(c) + [("Reading alone", d.loc["reading"]), ("Math alone", d.loc["math"]), ("Scores before the vote held constant", d.loc["years 3 to 2 before the vote"])]
+    pupils = d.loc["number of pupils tested, percent, years 1 to 4"]
+    return ["### How firm is that?", "",
+            "This was not expected either, so it went through the same kind of list, written down before the checks were run ([plan](extra_sources_plan.md), \"The test scores after school bonds\"). " + firm(runs, lot, say), "",
+            run_table(["Old and fresh votes together", "Test scores, years 1 to 4"], runs, say), "",
+            f"The study's votes alone: {say(d.loc[chr(39).join(['the study', 's votes'])])}. The fresh votes alone: {say(d.loc['the fresh votes'])}; they are few. "
+            f"The number of pupils tested changes by {num(pupils['est'], digits=1)} percent ({num(pupils['lo'], digits=1)} to {num(pupils['hi'], digits=1)}).", "",
+            "**Year by year:**", "", by_year(years, say), ""]
 
 
 def second_table(a) -> str:
@@ -177,6 +280,7 @@ def later_part(read) -> list[str]:
     r = row("new money for police", "full-time officers, years 1")
     crime, crime_before = (row(ALCOHOL, f"violent crimes per 1,000 residents, years {y}") for y in ("1", "6"))
     return out + ["", "In the spread between the districts of a state. 0.1 would lift a middle district past about 4 in 100 others.", "", table(cells(t[scores], 2), heads), "",
+                  *(scores_part(read) if clear(row("school bonds", "test scores, years 1 to 4")) else []),
                   "## 4. Police", "", f"{change_words('Full-time officers in years 1 to 3 after a narrowly passed tax or bond for police', r, ' percent')}" + ("" if missing(r) else f" The five tests: {good('new money for police', 'Full-time officers, years 1 to 3')}."), "",
                   table(cells(t[police], 1), heads), "", "In percent of the average of before and after, less the state's average change. A force that closes leaves the FBI's tables, and so does one that only stops reporting. "
                   "The row with closed forces counts a force of fewer than ten officers as closed if it leaves officers and crimes for good while the rest of its state's list stays. Some of these may only have stopped reporting, so it is a rough check. "

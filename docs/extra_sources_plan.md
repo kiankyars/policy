@@ -339,7 +339,7 @@ goes with them is in the same commit.
   In Texas, 0.4 crashes with a drinking driver per 1,000 residents, where 0.8 are usual. Incomes 0.9%, tax returns 0.6%, jobs 1.8%, businesses 0.9%, asking rents 5%. Home values after cannabis shops or a refused casino (4d) 0.9%, after smoke-free laws 1.4%, after public networks 1.8%.
   New homes after zoning reforms 2.9 per 1,000 residents and year, and test scores after a school week of four days 0.25 of the spread. For violent crimes after votes on alcohol, and for parking reforms, there are too few places to say anything.
 
-**After the new votes had disagreed** (26 December 2026, 05:00 UTC). The first real number was opened at 04:50 UTC. In the fresh votes home values are 3.0% lower three years after a narrow yes (−5.2 to −1.5, 5,893 votes). The gap to the study is −3.2 points (−5.7 to −1.7). All five tests pass. So section 1 decides: the
+**After the new votes had disagreed** (26 December 2026, 04:52 UTC). The first real number was opened at 04:50 UTC. In the fresh votes home values are 3.0% lower three years after a narrow yes (−5.2 to −1.5, 5,893 votes). The gap to the study is −3.2 points (−5.7 to −1.7). All five tests pass. So section 1 decides: the
 fresh votes *disagree*, and this goes to the top of the README and of the page, whatever we find below.
 
 The checks below ask how firm this number is and where it comes from. They are the first thing here that was chosen after a result was seen, so the list was written down before any of it was computed. Seen by then: the numbers by list, state, kind of place, kind of measure and label, which
@@ -358,7 +358,7 @@ belong to the plan. Most of them lie closer to zero than the whole. And the wind
 **What we call it.** *Firm*, if in every run of 1 to 4 that uses the fresh votes (false lines, single states, single kinds and single periods aside) the number is below zero and its interval leaves out zero, and if the lot gives such a number less than once in 100 times. If not, we say on what it hangs. Either way it
 stays at the top. Nothing found here changes a list, a label or a rule. If an error turns up, it is reported, and the number is shown with and without it.
 
-**The test scores after school bonds** (26 December 2026, 04:58 UTC, after sections 3 to 5 had been opened). In years 1 to 4 after a narrow yes, scores are lower by 0.11 of the spread between districts (−0.22 to −0.04, 3,510 votes, old and fresh together). In years 5 to 8 the number is −0.03 (−0.21 to +0.14).
+**The test scores after school bonds** (26 December 2026, 04:55 UTC, after sections 3 to 5 had been opened). In years 1 to 4 after a narrow yes, scores are lower by 0.11 of the spread between districts (−0.22 to −0.04, 3,510 votes, old and fresh together). In years 5 to 8 the number is −0.03 (−0.21 to +0.14).
 The interval for years 1 to 4 holds neither zero nor the +0.04 of the published study. One of the five tests gives a warning: near the line there are a few more wins than losses (p = 0.049). Because this too was not expected, it gets the same kind of checks, written down before they were run:
 
 1. The study's own checks, as in point 1 above.

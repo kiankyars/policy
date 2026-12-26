@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from closecalls.extra import common, fair, fresh, later, oh_income_taxes, report, rules, second_records, side, web, west_records
+from closecalls.extra import common, fair, fresh, later, oh_income_taxes, report, rules, second_records, side, web, west_records, why
 from closecalls.geo import ROOT
 
 from conftest import needs_govs
@@ -342,6 +342,42 @@ def test_the_report_says_what_the_gap_decides():
     assert change_words("Scores", row(np.nan, np.nan, np.nan), "") == "Scores: too few votes to say."
     assert "no clear change" in change_words("Scores", row(0.05, -0.02, 0.12), "")
     assert "lower" in change_words("Scores", row(-0.05, -0.08, -0.02), "")
+
+
+def test_the_bar_for_a_firm_number():
+    """The bar was fixed before the checks were run: every run on the same side of zero, and less than once in 100 draws by lot."""
+    say = lambda r: f"{r['est']:.1f}"
+    run = lambda est, lo, hi: dict(est=est, lo=lo, hi=hi)
+    lot = lambda share, number=-3.0: dict(number=number, draws=2000, as_far_from_zero=share)
+    good = [("a", run(-3, -5, -1)), ("b", run(-2, -4, -0.1))]
+    assert "**It clears the bar.**" in report.firm(good, lot(1 / 2001), say) and "none of 2,000 draws give a number" in report.firm(good, lot(1 / 2001), say)
+    assert "clears the bar in every row, but not by lot" in report.firm(good, lot(41 / 2001), say) and "40 of 2,000 draws" in report.firm(good, lot(41 / 2001), say)
+    holds = report.firm([*good, ("The third", run(-1, -3, 0.5))], lot(2 / 2001), say)
+    assert "It does not clear the bar in every row" in holds and "In 2 of 3 rows" in holds and "the third, -1.0" in holds and "lies below zero in every row" in holds and "1 of 2,000 draws gives" in holds
+    assert "changes its sign here: Other" in report.firm([*good, ("Other", run(1, -3, 5))], lot(2 / 2001), say)
+    assert "In 0 of 1 rows" in report.firm([("a", run(-3, -5, -1))], lot(2 / 2001, 3.0), say)              # below zero is no support for a number above it
+
+
+def test_the_weakest_of_many_runs():
+    t = pd.DataFrame(dict(detail=list("abc"), est=[-3.0, -2.0, -2.5], lo=[-5.0, -4.0, -6.0], hi=[-1.0, -0.5, 0.4]))
+    name = lambda r, n: f"{r['detail']} of {n}"
+    assert report.weakest(t, name)[0][0] == "c of 3"
+    assert report.weakest(t.assign(est=-t["est"], lo=-t["hi"], hi=-t["lo"]), name)[0][0] == "c of 3"         # the same for numbers above zero
+    assert report.weakest(t.assign(est=np.nan), name) == []
+
+
+def test_the_studys_votes_with_the_mix_of_the_fresh_ones(monkeypatch):
+    rng = np.random.default_rng(3)
+    n = 4000
+    def votes(states, taxes):
+        return pd.DataFrame(dict(gov_id=rng.choice(["small", "large"], n), state=rng.choice(["OH", "MI", "IL", "TX"], n, p=states), gov_type=rng.choice(["school_district", "municipality"], n), year=rng.integers(1995, 2022, n),
+                                 mechanism=np.where(rng.random(n) < taxes, "levy", "bond"), w=rng.uniform(0.2, 1.0, n)))
+    monkeypatch.setattr(why, "load_govs", lambda: pd.DataFrame(dict(gov_id=["small", "large"], population=[2_000.0, 20_000.0], kind="municipality")))
+    old, new = votes([0.4, 0.1, 0.05, 0.45], 0.7), votes([0.3, 0.4, 0.3, 0.0], 0.4)
+    w, mix = why.same_mix(old, new)
+    assert np.allclose(mix["study_weighted"], mix["fresh"], atol=0.005) and not np.allclose(mix["study"], mix["fresh"], atol=0.05)
+    assert w[old["state"].eq("TX")].sum() == 0 and w.sum() == pytest.approx(old["w"].sum())               # a state without fresh votes counts for nothing
+    assert (w / w.sum() <= why.MOST * old["w"] / old["w"].sum() * 1.05).all()
 
 
 def test_the_report_never_says_more_than_its_tables():
