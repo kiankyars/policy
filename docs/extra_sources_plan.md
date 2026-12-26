@@ -395,3 +395,36 @@ years, and show it next to the planned number. The planned number stays the one 
 fresh number depends on the window more than on anything else. And neither of the two indexes is quite the one of the main number, which takes Zillow's city index where there is one and FHFA's elsewhere. With their own code, the window of the main number in every row, and its index, the reader finds −2.6% (−4.8 to −1.0) for the
 place, −1.6% (−3.3 to −0.3) for the rest of its county, and −1.0% (−2.5 to +0.3) for the place less the rest. We repeat both with our code: a third index, "as in the main number" (where the place has Zillow's city index, the rest of its county is measured by Zillow's ZIP codes), and a second table with the window of the
 main number in every row. The words fixed above still follow the first table and its two indexes. The new rows stand beside them, and we say in words where they differ.
+
+**With and without the errors, and where the number sits** (26 December 2026, 05:53 UTC). All readers of the home-value number have reported. The number itself, its home values, its lists and its error bars came out the same from their own code. What follows is what they asked for, or what this plan had promised. We
+say for each point which numbers we had already seen from them.
+
+*Point 8 of the first list is done.* Two readers held the 60 votes that move the fresh number most (35 of them downward) against their originals. In all 60 the place and the needed share are right, and no winner is shown to be wrong. Something else is wrong in five of them. Fremont, Iowa, 3 May 2016: not a new tax,
+the town had it since 1997. Rosalie, Nebraska, 2010: the index speaks of other places, 5% of its homes are in the village. San Mateo County 2018, Ocean Township's schools (New Jersey) 2022 and Milton Township (Ohio) 2020: the federal index lies 11 to 21 points from Zillow's. In 19 more something could not be settled.
+Beside the 60 they found eight more wrong labels, the same tax as Fremont's in seven other towns of its county on the same day and a renewal of Genoa's schools (Ohio, 2006) marked as unknown, and two more open cases (Blackbird Township, Nebraska, 2010: the count seems to lack the absentee ballots; Waterford, California,
+2005: the state's two records name a different needed share). Every one of these votes, with what is wrong or open, stands in `data/extra/readers_votes.csv`. No list and no label is changed. The number is shown with and without them:
+
+1. without the 13 votes in which something is wrong; also without the 21 open ones;
+2. Fremont's flaw looked for in all votes, whoever won: without every vote on a local sales tax in Iowa that is not known to be new, in a place that took in such a tax in an earlier year. Iowa allows only one such tax, so the question cannot have brought a new one;
+3. without all of these.
+
+Each time also the gap to the study. Of these we had seen only the number without the open vote that pulls most (Oak Park, Michigan, 2012), −2.7%. *How to read it.* The 60 were picked because they move the number most, and more of them pull it down than up. So leaving some of them out brings it nearer to zero almost by
+itself, and nobody knows how many such flaws the votes hold that were not read. Rows that treat all votes alike are in the report already: questions known to be new, places whose own homes make up most of the index, lists that name the official winner, renewals kept in.
+
+*Where the number sits.* Our table by distance showed it, and two readers worked it out: the whole difference comes from the votes within one point of the line. We repeat with our own code, all of it already seen from them:
+
+4. without the votes within 0.5, 0.75 and 1 point (−1.4 to −1.5%, +0.9%, +0.8%);
+5. the plain difference between winners and losers, with the trend before the vote held constant, within one point (−3.0%) and from one to five points (+0.5%);
+6. the table by list, state, kind and label once more with one window, that of the main number, in all rows. Until now every row chose its own, and small groups get wide windows. So bonds said −1.6% and taxes −1.8%, and both together −3.0% (seen: −2.6% and −2.9%);
+7. votes compared only with votes of the same state and year (seen: −1.3%, −2.6 to 0.0). The number is a change less the state's average, so it can also move because the winners happened to lie in other states and years than the losers;
+8. only the counties in which both the fresh lists and the study have votes near the line (seen: −3.4% and +1.0%). This is the direct form of point 7 of the first list.
+
+**What we say.** Section 1 still decides, and its sentence stays at the top: the fresh votes disagree. Right after it the report says where the difference sits, what homes in the rest of the county did, and that we therefore do not read it as an effect of the votes. If the number without the 13 votes, or its gap to the study,
+holds zero, that is said there too. We do not say that it *is* chance: drawn by lot, such a number comes up less than once in a thousand times.
+
+**What would settle it: a test for votes that nobody can have seen yet.** Written down now, for whoever comes next. *Votes:* new taxes and bonds from 1 February 2023 to 31 December 2024 within five points of the line, from the study's lists and the fresh ones, about 1,100 on file. Their three years are over at the end of 2027.
+*Number:* the change in home values of the place less that of the rest of its county, as in "The rest of the county", index as in the main number, windows of 5 and of 9 points. *It confirms a fall* if the interval lies below zero in both windows, and still does without the votes within one point. *It speaks against one* if the interval
+in either window leaves out −3%. With as many close votes as now it would see falls of about 1.8% and more.
+
+**Two facts on the rules** (05:54 UTC). The reader of section 5 got the same numbers and found two sentences that are not quite true. Only California opened zoning in all its cities; the laws of Oregon and Washington reach their larger ones. And Michigan's list of cannabis shops names the places that told the state they refuse.
+All others count as open to shops, though some refused without saying so, and at least 40 of the 401 opened only later. Both make a difference look smaller, if there is one. No number changes.
