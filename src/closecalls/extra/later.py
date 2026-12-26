@@ -42,8 +42,9 @@ FORBIDS, TAG = r"\bprohibit|\bforbid|\bban(?:ned|ning)?\b|\brepeal", "yes=prohib
 TURNED = {"la_sos-2e3d496e22", "la_sos-2fc9e2ecb5"}                # two votes of the study whose titles forbid sales, without the tag
 CAP = 3000                                                         # residents: how much one place can count in a rate per resident
 SMALL = 10                                                         # officers: a larger police force that leaves the tables has most likely stopped reporting
-PUBLISHED = {"score_1to4": 0.04, "score_5to8": 0.09}               # Biasi, Lafortune and Schönholzer (2024), same unit
+PUBLISHED = {"score_1to4": 0.04, "score_5to8": 0.08}               # Biasi, Lafortune and Schönholzer (2024), table 3; they count districts by pupils tested
 AFTER, BEFORE, EARLIER = (1, 3), (-3, -1), (-6, -4)                # years around a vote on police money or alcohol
+EARLY = "years 6 to 4 before (should be zero)"
 NAMES = {"officers": "full-time officers", "violent": "violent crimes", "property": "property crimes"}
 
 
@@ -175,10 +176,10 @@ def estimates(v: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     for who in ("new money for police", "new or renewed money for police"):
         d = police(g[who])
         for y, what in (NAMES | {"with_closed": "full-time officers, forces that left the tables counted as closed"}).items():
-            jobs += [(d, dict(sample=who, what=f"{what}, years 1 to 3"), dict(y=f"{y}_after")), (d, dict(sample=who, what=f"{what}, years 6 to 4 before (should be zero)"), dict(y=f"{y}_early"))]
+            jobs += [(d, dict(sample=who, what=f"{what}, years 1 to 3"), dict(y=f"{y}_after")), (d, dict(sample=who, what=f"{what}, {EARLY}"), dict(y=f"{y}_early"))]
         if who == "new money for police":
             tests.append(five_tests(d, [("Full-time officers, years 1 to 3", "officers_after", [])], {"officers_after": "officers_early"}).assign(sample=who))
-    deaths = [dict(sample=ALCOHOL, what=f"{r['outcome'][0].lower()}{r['outcome'][1:]}, {r['when']}", **{k: x for k, x in r.items() if k not in ("question", "outcome", "when")})
+    deaths = [dict(sample=ALCOHOL, what=f"{r['outcome'][0].lower()}{r['outcome'][1:]}, {EARLY if r['when'] == 'before the vote' else r['when']}", **{k: x for k, x in r.items() if k not in ("question", "outcome", "when")})
               for r in road_deaths_after_alcohol(v)]
     t = pd.concat([run_jobs(jobs), pd.DataFrame(crimes_after_alcohol(v) + deaths)], ignore_index=True)
     t["holds_published"] = np.where(t["published"].notna() & t["lo"].notna(), (t["lo"] <= t["published"]) & (t["published"] <= t["hi"]), None)

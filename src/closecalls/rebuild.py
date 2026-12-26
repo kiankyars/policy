@@ -30,7 +30,7 @@ EXTRA_TABLES = ["test_scores", "police", "zip_outcomes", "tx_crashes", "rules_li
 REAL = "--unblind"
 RESULTS = [("analysis", REAL), ("method_test", REAL), ("explore", REAL), ("after_a_loss", REAL), ("look_alike_schools", REAL), ("added", REAL),
            ("school_tests", REAL), ("published_recipe",), ("report",), ("site_data",)]                                   # `added` reads what `analysis` wrote; the last two read all
-CHECKS = [("extra.second_records", "--pairs"), ("extra.fresh", REAL), ("extra.why", "homes", "scores"), ("extra.later", REAL), ("extra.side", REAL), ("extra.rules", REAL), ("extra.second_records", REAL), ("extra.report",), ("extra.all_sources",), ("site_data",)]
+CHECKS = [("extra.second_records", "--pairs"), ("extra.fresh", REAL), ("extra.why", "homes", "scores"), ("extra.around",), ("extra.closer", REAL), ("extra.later", REAL), ("extra.side", REAL), ("extra.rules", REAL), ("extra.second_records", REAL), ("extra.report",), ("extra.all_sources",), ("site_data",)]
 
 
 def run(*args: str) -> bool:

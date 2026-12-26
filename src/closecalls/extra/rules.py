@@ -58,14 +58,15 @@ class Outcome:
     match: list[str]
     years: int                                    # how long a look-alike must stay without the rule
     scale: float = 100.0
+    turn: float = 1.0                             # -1 where `early` is an earlier level less the years just before the rule: then every check reads as a change over the years before it
 
 
 HOME3 = Outcome("home values, 3 years, percent", "hv_3", "hv_early", [*BASIC, "hv_trend"], 3)
 HOME5 = Outcome("home values, 5 years, percent", "hv_5", "hv_early", [*BASIC, "hv_trend"], 5)
-HOMES = Outcome("new homes per 1,000 residents and year, years 1 to 3", "permits_1to3", "permits_before", [*BASIC, "permits_level"], 3, 1.0)
+HOMES = Outcome("new homes per 1,000 residents and year, years 1 to 3", "permits_1to3", "permits_before", [*BASIC, "permits_level"], 3, 1.0, -1.0)
 JOBS = Outcome("jobs, 3 years, percent", "jobs_after", "jobs_early", [*BASIC, "jobs_trend"], 3)
 SHOPS = Outcome("businesses, 3 years, percent", "businesses_after", "businesses_early", [*BASIC, "businesses_trend"], 3)
-SCORES = Outcome("test scores, years 1 to 4, in spreads between districts", "score_after", "score_early", [*BASIC, "score_base"], 4, 1.0)
+SCORES = Outcome("test scores, years 1 to 4, in spreads between districts", "score_after", "score_early", [*BASIC, "score_base"], 4, 1.0, -1.0)
 
 
 @dataclass
@@ -78,7 +79,7 @@ class Rule:
     rest: str = "smaller reforms"                 # what the others are called
     listed: bool = False                          # the list names every place of the state, yes or no
     says_no: tuple[str, ...] = ()                 # answers in the list that are a real no, so that the place may be a look-alike
-    state_law: dict[str, str] = field(default_factory=dict)      # states whose own law brought a like rule to all their cities; shown once more without them
+    state_law: dict[str, str] = field(default_factory=dict)      # states whose own law brought a like rule to all their cities (California) or the larger ones; shown once more without them
 
 
 RULES = {
@@ -221,11 +222,11 @@ def compare(d: pd.DataFrame, o: Outcome, seed: int | None = None) -> dict:
     if seed is not None:
         d = deal_anew(d, seed)
     m, _ = match_att(d[d["adopted"] == 1], d[d["adopted"] == 0], o.y, o.match, CELL, extra=(o.early,), area="county")
-    out = dict(chose=int((d["adopted"] == 1).sum()), n_matched=m["n_matched"], n_twins=m.get("n_twins", 0))
+    out = dict(chose=int((d["adopted"] == 1).sum()), with_numbers=m["n_treated"], n_matched=m["n_matched"], n_twins=m.get("n_twins", 0))
     if "est" not in m:
         return out
     for tag, name in (("", ""), (f"_{o.early}", "_before")):
-        est, se = m[f"est{tag}"], m[f"se_area{tag}"]
+        est, se = m[f"est{tag}"] * (o.turn if tag else 1.0), m[f"se_area{tag}"]
         out |= {f"est{name}": o.scale * est, f"se{name}": o.scale * se, f"lo{name}": o.scale * (est - 1.96 * se), f"hi{name}": o.scale * (est + 1.96 * se),
                 f"p{name}": float(2 * norm.sf(abs(est) / se)) if se > 0 else np.nan}
     plain = naive_gap(d.assign(passed=d["adopted"] == 1), o.y, CELL, area="county")

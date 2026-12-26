@@ -28,6 +28,8 @@ from .sources import LISTS, STUDY
 APART = 0.1                                       # points: more than rounding
 WORTH_SAYING = 0.4                                # percent: half of the main number's error bar, fixed in the plan
 LOOKED_UP = "_looked_up"
+COUNTED = ["official count", "recount", "newspaper on the official count"]       # looked-up records that give the final count, not only the winner
+USED_BEFORE = {"ca_ceda_vs_debtwatch_all", "tx_brb_comptroller", "wa_sos_vs_school_office"}      # second records from sources that had already helped to mend the study's own lists
 EARLY, NEAREST = ["oh_osba", "or_osba"], 0.5      # lists that often print the count of election night; points from the line at which that may name the wrong winner
 FILLED_IN, WIDER = ["oh_osba", "or_osba", "tx_brb", "mi_treasury", "landvote", "nd_leg"], 3.0      # lists that can lack one county's votes; points from the line up to which that was looked into
 
@@ -94,13 +96,24 @@ def of_the_study(p: pd.DataFrame, t: pd.DataFrame, used: pd.Series) -> pd.DataFr
 
 
 def in_all(p: pd.DataFrame) -> pd.DataFrame:
-    """How many different votes have a second record, on how many of them it names another winner, and what a look at the originals showed for these:
-    the study is wrong, the study is right, or it could not be settled."""
+    """How many different votes have a second record, on how many of them it names another winner, and what a closer look showed for these: the study is
+    wrong, the study is right, or it could not be settled. The same for votes whose shares lie more than a point apart, few of which were traced. And how
+    many votes rest on second records from sources that the study had used before, so that they could hardly show a mistake."""
     p = p[~p["finding"].str.startswith(("both right", "both partial"))]
-    other = p[p["differ"]].groupby("one")["finding"].agg(set)
-    wrong = other.map(lambda f: "second right" in f)
-    right = ~wrong & other.map(lambda f: bool(f & {"study right", "ours right"}))
-    return pd.DataFrame([dict(votes=p["one"].nunique(), other_winner=len(other), wrong_winner=int(wrong.sum()), right_winner=int(right.sum()), not_settled=int((~wrong & ~right).sum()))])
+
+    def who_was_right(d):
+        f = d.groupby("one")["finding"].agg(set)
+        wrong = f.map(lambda x: "second right" in x).astype(bool)
+        right = ~wrong & f.map(lambda x: bool(x & {"study right", "ours right"})).astype(bool)
+        return f, wrong, right
+    other, wrong, right = who_was_right(p[p["differ"]])
+    far, far_wrong, far_right = who_was_right(p[p["points_apart"] > 1])
+    apart = p.groupby("one")["points_apart"].max().dropna()
+    before = p.groupby("one")["pair"].agg(lambda x: set(x) <= USED_BEFORE).astype(bool)
+    return pd.DataFrame([dict(votes=p["one"].nunique(), other_winner=len(other), wrong_winner=int(wrong.sum()), right_winner=int(right.sum()), not_settled=int((~wrong & ~right).sum()),
+                              with_share=len(apart), apart_a_tenth=int((apart > APART).sum()), apart_a_point=len(far), far_study_wrong=int(far_wrong.sum()), far_study_right=int(far_right.sum()),
+                              far_open=int((~far_wrong & ~far_right & far.map(lambda x: "cannot tell" in x).astype(bool)).sum()),
+                              used_before=int(before.sum()), used_before_wrong=int((wrong & before.reindex(wrong.index)).sum()))])
 
 
 def by_list(p: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
@@ -125,11 +138,13 @@ def by_list(p: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
 
 
 def looked_up(p: pd.DataFrame, asked: pd.DataFrame) -> pd.DataFrame:
-    """The votes whose official count was looked for one by one: how many, for how many it was found, and how many of these have another winner. `asked` has all
-    of them and says why each was picked (`picked`: "nearest" to the line, or a place in "several" counties). `p` has the pairs that were found."""
+    """The votes whose official count was looked for one by one: how many, for how many another record names the winner, for how many of these it has the final
+    count, and how many have another winner. `asked` has all of them and says why each was picked (`picked`: "nearest" to the line, or a place in "several"
+    counties) and what was found (`kind`). `p` has the pairs that were found."""
     p = p[~p["finding"].str.startswith("both right")].drop_duplicates("vote_id")
-    found = asked[["vote_id", "picked", "source"]].merge(p[["vote_id", "differ", "finding"]], on="vote_id").assign(wrong=lambda d: d["differ"] & d["finding"].eq("second right"))
-    found = found.groupby(["picked", "source"]).agg(found=("vote_id", "size"), other_winner=("differ", "sum"), wrong_winner=("wrong", "sum"))
+    found = asked[["vote_id", "picked", "source", "kind"]].merge(p[["vote_id", "differ", "finding"]], on="vote_id")
+    found = found.assign(wrong=found["differ"] & found["finding"].eq("second right"), counted=found["kind"].isin(COUNTED))
+    found = found.groupby(["picked", "source"]).agg(found=("vote_id", "size"), counted=("counted", "sum"), other_winner=("differ", "sum"), wrong_winner=("wrong", "sum"))
     return asked.groupby(["picked", "source"]).size().rename("asked").to_frame().join(found).fillna(0).astype(int).reset_index()
 
 
@@ -143,6 +158,12 @@ def differing(p: pd.DataFrame) -> pd.Series:
     return p["yes_share_2"].where(p["points_apart"] > APART)
 
 
+def other_line(p: pd.DataFrame) -> pd.Series:
+    """The share that was needed as the second record has it, by vote, where it is another one than in the study. Left aside are pairs that a closer look has settled for the study."""
+    settled = p["finding"].str.startswith(("study right", "ours right", "both right", "both partial"))
+    return p[~settled & ((p["threshold_2"] - p["threshold"]).abs() > 0.5)].drop_duplicates("vote_id").set_index("vote_id")["threshold_2"]
+
+
 def may_lack_a_county(s: pd.DataFrame, confirmed: pd.Series, shares: dict[str, dict[str, float]]) -> pd.Series:
     """Close votes that nobody else confirms, from lists that others fill in, in places with more than 5% of their residents in a second county.
     Before 2005 the school districts of Michigan ran their own elections and counted all their voters."""
@@ -153,21 +174,28 @@ def may_lack_a_county(s: pd.DataFrame, confirmed: pd.Series, shares: dict[str, d
 
 def main_number(p: pd.DataFrame, v: pd.DataFrame) -> pd.DataFrame:
     """The study's main number as it stands, with the second record's share where the two differ, without the votes on which they differ, and without
-    the votes whose winner is less certain and that nobody else confirms: the nearest ones of the two school boards associations, and close ones that may lack a county."""
+    the votes whose winner is less certain and that nobody else confirms: the nearest ones of the two school boards associations, and close ones that may lack a county.
+    Then with only the wrong winners put right, or left out where nothing but the winner is known, and with the share that the second record says was needed.
+    Where both records name the same winner and the second one's own numbers say otherwise, those numbers are a slip, and the study's row stays."""
     s = sample_new_money(v)
-    shares = differing(p)
-    hit = s["vote_id"].isin(shares.index)
+    shares, wrong, needed = differing(p), differing(p[p["differ"] & p["finding"].eq("second right")]), other_line(p)
+    hit, bad, line = (s["vote_id"].isin(x.index) for x in (shares, wrong, needed))
     alone = s["source"].isin(EARLY) & (s["margin"].abs() <= NEAREST) & ~s["vote_id"].isin(p["vote_id"])
     lacking = may_lack_a_county(s, p["vote_id"], county_shares())
-    other = s["vote_id"].map(shares) - s["threshold"]
+    other, righted, moved = s["vote_id"].map(shares) - s["threshold"], s["vote_id"].map(wrong) - s["threshold"], s["margin"] + s["threshold"] - s["vote_id"].map(needed)
+    same = ~s["vote_id"].isin(p.loc[p["differ"], "vote_id"])
+    slip = lambda margin: same & ((margin >= 0) != (s["margin"] >= 0))
     kw = dict(y="hv_3", covs=ADJ)
-    second = s.assign(margin=np.where(hit, other, s["margin"]))
+    put, line = hit & ~slip(other), line & ~slip(moved)
+    second, mended, lines = (s.assign(margin=np.where(which, margin, s["margin"])) for which, margin in ((put, other), (bad, righted), (line, moved)))
     t = run_jobs([(s, dict(votes_used="as in the study"), kw), (second[second["margin"].notna()], dict(votes_used="the second record where the two differ"), kw),
                   (s[~hit], dict(votes_used="without the votes on which the two differ"), kw),
                   (s[~alone], dict(votes_used="without the nearest votes that only a school boards association counts"), kw),
-                  (s[~lacking], dict(votes_used="without close votes that may lack a county and that nobody else confirms"), kw)])
+                  (s[~lacking], dict(votes_used="without close votes that may lack a county and that nobody else confirms"), kw),
+                  (mended[mended["margin"].notna()], dict(votes_used="only the wrong winners put right, or left out where no count is known"), kw),
+                  (lines, dict(votes_used="the share that was needed as the second record has it"), kw)])
     t[["est", "se", "lo", "hi"]] *= 100
-    return t.assign(votes_changed=[0, int(hit.sum()), int(hit.sum()), int(alone.sum()), int(lacking.sum())], moves_by=t["est"] - t["est"].iloc[0], worth_saying=(t["est"] - t["est"].iloc[0]).abs() > WORTH_SAYING)
+    return t.assign(votes_changed=[int(x.sum()) for x in (hit & False, put, hit, alone, lacking, bad, line)], moves_by=t["est"] - t["est"].iloc[0], worth_saying=(t["est"] - t["est"].iloc[0]).abs() > WORTH_SAYING)
 
 
 def main(argv=None):
@@ -180,12 +208,15 @@ def main(argv=None):
     folder = RESULTS / "extra" / "real"
     folder.mkdir(parents=True, exist_ok=True)
     p, t = pairs(), traced()
+    p["margin"] = p["margin"].fillna(p["vote_id"].map(pd.concat([load_votes(), load_extra()]).drop_duplicates("vote_id").set_index("vote_id")["margin"]))      # a few files say only who won
     picked = lambda d: d["pair"].str.endswith(LOOKED_UP)
     out = by_list(p[~picked(p)], t)
     out.to_csv(folder / "second_records.csv", index=False)
     v = pd.read_parquet(ROOT / "data" / "interim" / "wide.parquet", columns=None if a.unblind else ["vote_id"])
     p = of_the_study(p[p["source"].isin(STUDY)], t, v["vote_id"])
-    total, near = in_all(p[~picked(p)]), looked_up(p[picked(p)], pd.read_csv(PRIVATE / "second_source" / "looked_up_summary.csv"))
+    asked = pd.read_csv(PRIVATE / "second_source" / "looked_up_summary.csv")
+    also = int(asked["vote_id"].map(dict(zip(p["vote_id"], p["one"]))).isin(p.loc[~picked(p), "one"]).sum())
+    total, near = in_all(p[~picked(p)]).assign(wrong_winner_with_looked_up=in_all(p)["wrong_winner"], looked_up=len(asked), looked_up_also_above=also), looked_up(p[picked(p)], asked)
     total.to_csv(folder / "second_records_total.csv", index=False)
     near.to_csv(folder / "second_records_looked_up.csv", index=False)
     print(out.round(3).to_string(), total.to_string(index=False), near.to_string(index=False), sep="\n\n")

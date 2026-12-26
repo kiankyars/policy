@@ -246,13 +246,23 @@ def after_a_loss(study: pd.DataFrame, fresh: pd.DataFrame, every: pd.DataFrame) 
     names = [c for c in study.columns if c in fresh.columns]
     t = second_try(pd.concat([study[names], fresh[names]], ignore_index=True))
     t = t[t["vote_id"].isin(fresh["vote_id"])]
-    t = t[watched(t, every)]
-    school = t["gov_type"].eq("school_district")
-    rows = []
-    for who, g in (("all", t), ("school districts", t[school]), ("cities, towns and counties", t[~school])):
-        rows.append(dict(places=who, lost=len(g), asked_again=g["asked"].mean(), won_within_3_years=g["won_later"].mean(),
+    t, lost = t[watched(t, every)], sample_new_money(fresh)
+    lost, rows = lost[lost["margin"].between(-5, 0, inclusive="neither")], []
+    for who, pick in (("all", lambda d: d), ("school districts", lambda d: d[d["gov_type"].eq("school_district")]), ("cities, towns and counties", lambda d: d[d["gov_type"].ne("school_district")])):
+        g = pick(t)
+        rows.append(dict(places=who, all_lost=len(pick(lost)), lost=len(g), asked_again=g["asked"].mean(), won_within_3_years=g["won_later"].mean(),
                          next_tries=int(g["asked"].sum()), next_tries_won=g.loc[g["asked"], "passed_next"].astype(bool).mean()))
     return pd.DataFrame(rows)
+
+
+def hush(t: pd.DataFrame, lists=None) -> pd.DataFrame:
+    """Leaves out who won in small groups from lists that may not be passed on. There a count of one or two votes would give single votes away."""
+    lists = {f.name.split(".")[0] for f in PRIVATE.glob("*.csv.gz")} if lists is None else lists
+    t, ours = t.copy(), t["source"].isin(lists)
+    for won, of in (("lost", "measures"), ("close_passed", "close_days"), ("p", "close_days")):
+        if won in t:
+            t[won] = t[won].mask(ours & t[of].between(1, 4))
+    return t
 
 
 def main(argv=None):
@@ -268,8 +278,8 @@ def main(argv=None):
 
     votes, records, log, count = fresh_votes()
     out("fresh_count", count)
-    records.to_csv(folder / "fresh_records.csv", index=False)
-    log.to_csv(folder / "fresh_screen.csv", index=False)
+    hush(records).to_csv(folder / "fresh_records.csv", index=False)
+    hush(log[log["measures"].gt(0)]).to_csv(folder / "fresh_screen.csv", index=False)
     study, fresh = with_outcomes(votes)
     if not a.unblind:
         fresh = scramble(fresh).drop(columns=[c for c in ("yes", "no", "yes_share") if c in fresh])        # the counts would give the real result away

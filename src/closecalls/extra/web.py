@@ -33,7 +33,8 @@ TERMS = ("ecode360.com", "codepublishing.com", "municipal.codes", "scribd.com", 
          "13abc.com", "cleveland19.com", "fox19.com", "wlwt.com", "lansingcitypulse.com", "nuggetnews.com", "iheart.com",
          "nbc4i.com", "fox8.com", "wdtn.com", "wtrf.com", "wktn.com", "wjer.com", "mankatofreepress.com", "ksl.com", "dayton247now.com", "boardbook.org",
          "midcountymemo.com", "starlocalmedia.com", "kxii.com", "vindy.com", "fox7austin.com",
-         "michigan.gov", "brookings.edu", "libertycountyflsoe.gov", "votecalhounfl.gov")           # nbc4i.com to dayton247now.com refuse to show theirs
+         "michigan.gov", "brookings.edu", "libertycountyflsoe.gov", "votecalhounfl.gov",           # nbc4i.com to dayton247now.com refuse to show theirs
+         "tea.texas.gov")                                                                          # Texas's education agency asks for written permission before any use
 # Hosts of files that have no terms page of their own. For all others terms() looks for the terms first.
 FILES = re.compile(r"(^|\.)(archive\.org|clarityelections\.com|commoncrawl\.org|wikipedia\.org|googleapis\.com|amazonaws\.com|windows\.net|quartexcollections\.com|finalsite\.net|cloudfront\.net|arcgis\.com|electionsfl\.org)$")
 PUBLIC = re.compile(r"\.(gov|edu|mil|us)(:443)?$")                                    # public bodies: their records are open by law, but the state of Michigan's terms still keep programs out

@@ -442,3 +442,7 @@ about 400 more, and nobody here has seen what followed these votes. So this is t
 
 **Second records for lists that had none** (06:02 UTC). Missouri's auditor keeps a register of local bonds with a scanned page for each, many with the count of votes. Texas and Arkansas list the places in which alcohol may be sold. The first is set beside our Missouri lists, the others beside the votes on alcohol of both states.
 The rules are those of section 2. No list is changed.
+
+**Texas's own test scores: not run** (06:12 UTC). The agency's [site policies](https://tea.texas.gov/about-tea/welcome-and-overview/site-policies) say that everything on its site "is copyrighted by the Texas Education Agency and cannot be used without the express written permission
+of TEA", with exceptions for the state's public schools and for the personal use of its residents. Another page of the agency invites readers to download the whole set. A person has to settle that, for example by writing to the agency. So no score was read, no table was made and nothing was computed.
+The block above stays as it is, for whoever gets the permission. A list that links the agency's district numbers to our places was made from federal files alone and found right in 40 of 40 districts drawn by lot.

@@ -1,0 +1,1654 @@
+source,mechanism,governments,kind,block,measures,close_days,close_passed,expected,p,verdict
+al_counties,alcohol,others,new or unknown,2010,4,1,0.0,0.5,1.0,kept
+al_counties,alcohol,others,new or unknown,2015,3,0,0.0,0.5,,kept
+al_counties,alcohol,others,new or unknown,2020,4,0,0.0,0.5,,kept
+al_counties,alcohol,others,new or unknown,-1,11,1,0.0,0.5,,cell kept
+al_counties,bond,others,renewals,2000,1,1,1.0,0.5,1.0,kept
+al_counties,bond,others,renewals,2010,3,0,0.0,0.5,,kept
+al_counties,bond,others,renewals,2015,1,0,0.0,0.5,,kept
+al_counties,bond,others,renewals,2020,3,0,0.0,0.5,,kept
+al_counties,bond,others,renewals,2025,1,0,0.0,0.5,,kept
+al_counties,bond,others,renewals,-1,9,1,1.0,0.5,,cell kept
+al_counties,governance,others,new or unknown,2000,22,1,1.0,0.571,1.0,kept
+al_counties,governance,others,new or unknown,2010,28,2,0.0,0.571,0.1844684399846368,kept
+al_counties,governance,others,new or unknown,2015,32,3,2.0,0.571,1.0,kept
+al_counties,governance,others,new or unknown,2020,54,4,2.0,0.571,1.0,kept
+al_counties,governance,others,new or unknown,2025,12,1,1.0,0.571,1.0,kept
+al_counties,governance,others,new or unknown,-1,148,11,6.0,0.571,,cell kept
+al_counties,other,others,new or unknown,2000,3,1,0.0,0.5,1.0,kept
+al_counties,other,others,new or unknown,2010,24,4,2.0,0.5,1.0,kept
+al_counties,other,others,new or unknown,2015,4,0,0.0,0.5,,kept
+al_counties,other,others,new or unknown,2020,10,1,1.0,0.5,1.0,kept
+al_counties,other,others,new or unknown,2025,20,0,0.0,0.5,,kept
+al_counties,other,others,new or unknown,-1,61,6,3.0,0.5,,cell kept
+al_counties,other_tax,others,new or unknown,2015,3,0,0.0,0.5,,kept
+al_counties,other_tax,others,new or unknown,2020,5,2,1.0,0.5,1.0,kept
+al_counties,other_tax,others,new or unknown,2025,2,0,0.0,0.5,,kept
+al_counties,other_tax,others,new or unknown,-1,10,2,1.0,0.5,,cell kept
+al_counties,other_tax,school districts,new or unknown,2015,1,0,0.0,0.5,,kept
+al_counties,other_tax,school districts,new or unknown,-1,1,0,0.0,0.5,,cell kept
+al_counties,property_tax,others,new or unknown,2000,2,0,0.0,0.5,,kept
+al_counties,property_tax,others,new or unknown,2010,1,0,0.0,0.5,,kept
+al_counties,property_tax,others,new or unknown,2015,4,0,0.0,0.5,,kept
+al_counties,property_tax,others,new or unknown,2020,4,1,0.0,0.5,1.0,kept
+al_counties,property_tax,others,new or unknown,2025,1,0,0.0,0.5,,kept
+al_counties,property_tax,others,new or unknown,-1,12,1,0.0,0.5,,cell kept
+al_counties,property_tax,others,renewals,2000,1,0,0.0,0.5,,kept
+al_counties,property_tax,others,renewals,2010,2,0,0.0,0.5,,kept
+al_counties,property_tax,others,renewals,2015,4,0,0.0,0.5,,kept
+al_counties,property_tax,others,renewals,2020,8,1,0.0,0.5,1.0,kept
+al_counties,property_tax,others,renewals,2025,6,1,1.0,0.5,1.0,kept
+al_counties,property_tax,others,renewals,-1,21,2,1.0,0.5,,cell kept
+al_counties,property_tax,school districts,new or unknown,2000,1,0,0.0,0.5,,kept
+al_counties,property_tax,school districts,new or unknown,2010,3,1,1.0,0.5,1.0,kept
+al_counties,property_tax,school districts,new or unknown,2015,1,0,0.0,0.5,,kept
+al_counties,property_tax,school districts,new or unknown,2020,9,1,0.0,0.5,1.0,kept
+al_counties,property_tax,school districts,new or unknown,2025,1,0,0.0,0.5,,kept
+al_counties,property_tax,school districts,new or unknown,-1,15,2,1.0,0.5,,cell kept
+al_counties,property_tax,school districts,renewals,2010,4,0,0.0,0.5,,kept
+al_counties,property_tax,school districts,renewals,2015,11,2,1.0,0.5,1.0,kept
+al_counties,property_tax,school districts,renewals,2020,8,0,0.0,0.5,,kept
+al_counties,property_tax,school districts,renewals,2025,2,1,0.0,0.5,1.0,kept
+al_counties,property_tax,school districts,renewals,-1,25,3,1.0,0.5,,cell kept
+al_counties,sales_tax,others,new or unknown,2000,1,0,0.0,0.5,,kept
+al_counties,sales_tax,others,new or unknown,2010,4,2,1.0,0.5,1.0,kept
+al_counties,sales_tax,others,new or unknown,2015,5,1,1.0,0.5,1.0,kept
+al_counties,sales_tax,others,new or unknown,2020,1,0,0.0,0.5,,kept
+al_counties,sales_tax,others,new or unknown,-1,11,3,2.0,0.5,,cell kept
+al_counties,sales_tax,school districts,new or unknown,2010,2,0,0.0,0.5,,kept
+al_counties,sales_tax,school districts,new or unknown,-1,2,0,0.0,0.5,,cell kept
+az_pima,bond,others,new or unknown,2010,2,1,1.0,0.5,1.0,kept
+az_pima,bond,others,new or unknown,2015,2,0,0.0,0.5,,kept
+az_pima,bond,others,new or unknown,2020,2,0,0.0,0.5,,kept
+az_pima,bond,others,new or unknown,-1,6,1,1.0,0.5,,cell kept
+az_pima,bond,school districts,new or unknown,2010,5,0,0.0,0.5,,kept
+az_pima,bond,school districts,new or unknown,2015,8,3,1.0,0.5,1.0,kept
+az_pima,bond,school districts,new or unknown,2020,6,1,1.0,0.5,1.0,kept
+az_pima,bond,school districts,new or unknown,2025,2,0,0.0,0.5,,kept
+az_pima,bond,school districts,new or unknown,-1,21,4,2.0,0.5,,cell kept
+az_pima,governance,others,new or unknown,2010,6,0,0.0,0.5,,kept
+az_pima,governance,others,new or unknown,2015,10,0,0.0,0.5,,kept
+az_pima,governance,others,new or unknown,2020,10,1,1.0,0.5,1.0,kept
+az_pima,governance,others,new or unknown,2025,2,1,1.0,0.5,1.0,kept
+az_pima,governance,others,new or unknown,-1,28,2,2.0,0.5,,cell kept
+az_pima,land_use,others,new or unknown,2010,1,0,0.0,0.5,,kept
+az_pima,land_use,others,new or unknown,2015,3,1,0.0,0.5,1.0,kept
+az_pima,land_use,others,new or unknown,2020,1,0,0.0,0.5,,kept
+az_pima,land_use,others,new or unknown,2025,3,0,0.0,0.5,,kept
+az_pima,land_use,others,new or unknown,-1,8,1,0.0,0.5,,cell kept
+az_pima,levy_limit_override,school districts,new or unknown,2010,7,4,0.0,0.5,0.125,kept
+az_pima,levy_limit_override,school districts,new or unknown,2015,6,1,0.0,0.5,1.0,kept
+az_pima,levy_limit_override,school districts,new or unknown,2020,2,0,0.0,0.5,,kept
+az_pima,levy_limit_override,school districts,new or unknown,2025,1,0,0.0,0.5,,kept
+az_pima,levy_limit_override,school districts,new or unknown,-1,16,5,0.0,0.5,,cell kept
+az_pima,levy_limit_override,school districts,renewals,2010,18,7,2.0,0.5,0.453125,kept
+az_pima,levy_limit_override,school districts,renewals,2015,13,3,1.0,0.5,1.0,kept
+az_pima,levy_limit_override,school districts,renewals,2020,13,1,1.0,0.5,1.0,kept
+az_pima,levy_limit_override,school districts,renewals,2025,3,1,1.0,0.5,1.0,kept
+az_pima,levy_limit_override,school districts,renewals,-1,47,12,5.0,0.5,,cell kept
+az_pima,other,others,new or unknown,2010,2,0,0.0,0.5,,kept
+az_pima,other,others,new or unknown,2015,2,1,0.0,0.5,1.0,kept
+az_pima,other,others,new or unknown,-1,4,1,0.0,0.5,,cell kept
+az_pima,other,school districts,new or unknown,2010,2,0,0.0,0.5,,kept
+az_pima,other,school districts,new or unknown,2025,1,0,0.0,0.5,,kept
+az_pima,other,school districts,new or unknown,-1,3,0,0.0,0.5,,cell kept
+az_pima,sales_tax,others,new or unknown,2010,1,0,0.0,0.5,,kept
+az_pima,sales_tax,others,new or unknown,2015,3,1,1.0,0.5,1.0,kept
+az_pima,sales_tax,others,new or unknown,-1,4,1,1.0,0.5,,cell kept
+az_pima,sales_tax,others,renewals,2025,1,0,0.0,0.5,,kept
+az_pima,sales_tax,others,renewals,-1,1,0,0.0,0.5,,cell kept
+az_stifel,bond,others,new or unknown,2020,25,1,,0.5,,kept
+az_stifel,bond,others,new or unknown,2025,10,3,,0.5,,kept
+az_stifel,bond,others,new or unknown,-1,35,4,,0.5,,cell kept
+az_stifel,bond,school districts,new or unknown,2020,49,15,9.0,0.504,0.6074511296654266,kept
+az_stifel,bond,school districts,new or unknown,2025,13,5,2.0,0.504,0.6848019314403784,kept
+az_stifel,bond,school districts,new or unknown,-1,62,20,11.0,0.504,0.5922916036302983,cell kept
+az_stifel,governance,others,new or unknown,2020,107,2,,0.602,,kept
+az_stifel,governance,others,new or unknown,2025,17,1,,0.602,,kept
+az_stifel,governance,others,new or unknown,-1,124,3,,0.602,,cell kept
+az_stifel,land_use,others,new or unknown,2020,18,2,,0.5,,kept
+az_stifel,land_use,others,new or unknown,-1,18,2,,0.5,,cell kept
+az_stifel,levy_limit_override,school districts,new or unknown,2020,47,4,,0.612,,kept
+az_stifel,levy_limit_override,school districts,new or unknown,2025,17,1,,0.612,,kept
+az_stifel,levy_limit_override,school districts,new or unknown,-1,64,5,2.0,0.612,,cell kept
+az_stifel,levy_limit_override,school districts,renewals,2020,20,9,5.0,0.5,1.0,kept
+az_stifel,levy_limit_override,school districts,renewals,2025,9,5,4.0,0.5,0.375,kept
+az_stifel,levy_limit_override,school districts,renewals,-1,29,14,9.0,0.5,,cell kept
+az_stifel,other,others,new or unknown,2020,4,0,0.0,0.5,,kept
+az_stifel,other,others,new or unknown,2025,1,0,0.0,0.5,,kept
+az_stifel,other,others,new or unknown,-1,5,0,0.0,0.5,,cell kept
+az_stifel,other,school districts,new or unknown,2020,14,1,,0.5,,kept
+az_stifel,other,school districts,new or unknown,2025,4,0,0.0,0.5,,kept
+az_stifel,other,school districts,new or unknown,-1,18,1,,0.5,,cell kept
+az_stifel,other_tax,others,renewals,2020,2,0,0.0,0.5,,kept
+az_stifel,other_tax,others,renewals,-1,2,0,0.0,0.5,,cell kept
+az_stifel,property_tax,others,new or unknown,2020,1,0,0.0,0.5,,kept
+az_stifel,property_tax,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+az_stifel,sales_tax,others,new or unknown,2020,4,1,,0.5,,kept
+az_stifel,sales_tax,others,new or unknown,-1,4,1,,0.5,,cell kept
+az_stifel,sales_tax,others,renewals,2020,4,0,0.0,0.5,,kept
+az_stifel,sales_tax,others,renewals,-1,4,0,0.0,0.5,,cell kept
+ca_debtwatch,bond,others,new or unknown,1990,17,4,1.0,0.5,0.625,kept
+ca_debtwatch,bond,others,new or unknown,2025,1,0,0.0,0.5,,kept
+ca_debtwatch,bond,others,new or unknown,-1,18,4,1.0,0.5,,cell kept
+ca_debtwatch,bond,school districts,new or unknown,1990,28,9,3.0,0.488,0.5088582848890428,kept
+ca_debtwatch,bond,school districts,new or unknown,1995,1,0,0.0,0.488,,kept
+ca_debtwatch,bond,school districts,new or unknown,2000,5,1,0.0,0.488,1.0,kept
+ca_debtwatch,bond,school districts,new or unknown,2005,1,0,0.0,0.488,,kept
+ca_debtwatch,bond,school districts,new or unknown,2010,1,1,1.0,0.488,0.4884715992231844,kept
+ca_debtwatch,bond,school districts,new or unknown,2025,24,5,4.0,0.488,0.2084443016501077,kept
+ca_debtwatch,bond,school districts,new or unknown,-1,60,16,8.0,0.488,,cell kept
+ca_debtwatch,other,others,new or unknown,1990,6,0,0.0,0.5,,kept
+ca_debtwatch,other,others,new or unknown,2000,1,0,0.0,0.5,,kept
+ca_debtwatch,other,others,new or unknown,2010,1,0,0.0,0.5,,kept
+ca_debtwatch,other,others,new or unknown,2025,1,0,0.0,0.5,,kept
+ca_debtwatch,other,others,new or unknown,-1,9,0,0.0,0.5,,cell kept
+ca_debtwatch,other,school districts,new or unknown,1990,6,0,0.0,0.5,,kept
+ca_debtwatch,other,school districts,new or unknown,-1,6,0,0.0,0.5,,cell kept
+ca_debtwatch,other_tax,others,new or unknown,1990,22,5,2.0,0.5,1.0,kept
+ca_debtwatch,other_tax,others,new or unknown,2000,3,0,0.0,0.5,,kept
+ca_debtwatch,other_tax,others,new or unknown,2010,2,0,0.0,0.5,,kept
+ca_debtwatch,other_tax,others,new or unknown,2025,6,1,0.0,0.5,1.0,kept
+ca_debtwatch,other_tax,others,new or unknown,-1,33,6,2.0,0.5,,cell kept
+ca_debtwatch,other_tax,others,renewals,2015,1,0,0.0,0.5,,kept
+ca_debtwatch,other_tax,others,renewals,-1,1,0,0.0,0.5,,cell kept
+ca_debtwatch,property_tax,others,new or unknown,1990,21,2,1.0,0.5,1.0,kept
+ca_debtwatch,property_tax,others,new or unknown,1995,1,0,0.0,0.5,,kept
+ca_debtwatch,property_tax,others,new or unknown,2000,4,0,0.0,0.5,,kept
+ca_debtwatch,property_tax,others,new or unknown,2010,1,0,0.0,0.5,,kept
+ca_debtwatch,property_tax,others,new or unknown,2020,2,1,0.0,0.5,1.0,kept
+ca_debtwatch,property_tax,others,new or unknown,2025,5,0,0.0,0.5,,kept
+ca_debtwatch,property_tax,others,new or unknown,-1,34,3,1.0,0.5,,cell kept
+ca_debtwatch,property_tax,others,renewals,1990,1,0,0.0,0.5,,kept
+ca_debtwatch,property_tax,others,renewals,2025,3,0,0.0,0.5,,kept
+ca_debtwatch,property_tax,others,renewals,-1,4,0,0.0,0.5,,cell kept
+ca_debtwatch,property_tax,school districts,new or unknown,1990,5,0,0.0,0.5,,kept
+ca_debtwatch,property_tax,school districts,new or unknown,2005,1,0,0.0,0.5,,kept
+ca_debtwatch,property_tax,school districts,new or unknown,2025,6,3,0.0,0.5,0.25,kept
+ca_debtwatch,property_tax,school districts,new or unknown,-1,12,3,0.0,0.5,,cell kept
+ca_debtwatch,property_tax,school districts,renewals,1990,1,0,0.0,0.5,,kept
+ca_debtwatch,property_tax,school districts,renewals,2005,1,1,1.0,0.5,1.0,kept
+ca_debtwatch,property_tax,school districts,renewals,2015,1,1,0.0,0.5,1.0,kept
+ca_debtwatch,property_tax,school districts,renewals,2025,9,0,0.0,0.5,,kept
+ca_debtwatch,property_tax,school districts,renewals,-1,12,2,1.0,0.5,,cell kept
+ca_debtwatch,sales_tax,others,new or unknown,1990,4,0,0.0,0.5,,kept
+ca_debtwatch,sales_tax,others,new or unknown,1995,1,0,0.0,0.5,,kept
+ca_debtwatch,sales_tax,others,new or unknown,2005,4,2,1.0,0.5,1.0,kept
+ca_debtwatch,sales_tax,others,new or unknown,2015,2,1,1.0,0.5,1.0,kept
+ca_debtwatch,sales_tax,others,new or unknown,2020,2,0,0.0,0.5,,kept
+ca_debtwatch,sales_tax,others,new or unknown,2025,16,3,1.0,0.5,1.0,kept
+ca_debtwatch,sales_tax,others,new or unknown,-1,29,6,3.0,0.5,,cell kept
+ca_debtwatch,sales_tax,others,renewals,2000,1,0,0.0,0.5,,kept
+ca_debtwatch,sales_tax,others,renewals,2005,1,0,0.0,0.5,,kept
+ca_debtwatch,sales_tax,others,renewals,2025,3,0,0.0,0.5,,kept
+ca_debtwatch,sales_tax,others,renewals,-1,5,0,0.0,0.5,,cell kept
+ca_santa_cruz,bond,school districts,new or unknown,1990,3,0,0.0,0.5,,kept
+ca_santa_cruz,bond,school districts,new or unknown,-1,3,0,0.0,0.5,,cell kept
+ca_santa_cruz,cannabis,others,new or unknown,1990,1,0,0.0,0.5,,kept
+ca_santa_cruz,cannabis,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+ca_santa_cruz,governance,others,new or unknown,1980,16,1,0.0,0.5,1.0,kept
+ca_santa_cruz,governance,others,new or unknown,1985,10,1,1.0,0.5,1.0,kept
+ca_santa_cruz,governance,others,new or unknown,1990,23,2,1.0,0.5,1.0,kept
+ca_santa_cruz,governance,others,new or unknown,1995,1,0,0.0,0.5,,kept
+ca_santa_cruz,governance,others,new or unknown,2000,1,0,0.0,0.5,,kept
+ca_santa_cruz,governance,others,new or unknown,-1,51,4,2.0,0.5,,cell kept
+ca_santa_cruz,governance,school districts,new or unknown,1990,1,0,0.0,0.5,,kept
+ca_santa_cruz,governance,school districts,new or unknown,-1,1,0,0.0,0.5,,cell kept
+ca_santa_cruz,land_use,others,new or unknown,1980,5,1,0.0,0.5,1.0,kept
+ca_santa_cruz,land_use,others,new or unknown,1985,7,0,0.0,0.5,,kept
+ca_santa_cruz,land_use,others,new or unknown,1990,3,1,1.0,0.5,1.0,kept
+ca_santa_cruz,land_use,others,new or unknown,2000,1,0,0.0,0.5,,kept
+ca_santa_cruz,land_use,others,new or unknown,2020,1,0,0.0,0.5,,kept
+ca_santa_cruz,land_use,others,new or unknown,-1,17,2,1.0,0.5,,cell kept
+ca_santa_cruz,other,others,new or unknown,1980,6,0,0.0,0.5,,kept
+ca_santa_cruz,other,others,new or unknown,1990,9,0,0.0,0.5,,kept
+ca_santa_cruz,other,others,new or unknown,1995,1,0,0.0,0.5,,kept
+ca_santa_cruz,other,others,new or unknown,2000,4,1,1.0,0.5,1.0,kept
+ca_santa_cruz,other,others,new or unknown,2020,1,0,0.0,0.5,,kept
+ca_santa_cruz,other,others,new or unknown,-1,21,1,1.0,0.5,,cell kept
+ca_santa_cruz,other_tax,others,new or unknown,1980,6,0,0.0,0.5,,kept
+ca_santa_cruz,other_tax,others,new or unknown,1990,1,0,0.0,0.5,,kept
+ca_santa_cruz,other_tax,others,new or unknown,1995,1,0,0.0,0.5,,kept
+ca_santa_cruz,other_tax,others,new or unknown,-1,8,0,0.0,0.5,,cell kept
+ca_santa_cruz,other_tax,others,renewals,1995,1,0,0.0,0.5,,kept
+ca_santa_cruz,other_tax,others,renewals,-1,1,0,0.0,0.5,,cell kept
+ca_santa_cruz,property_tax,others,new or unknown,1980,1,0,0.0,0.5,,kept
+ca_santa_cruz,property_tax,others,new or unknown,1985,1,0,0.0,0.5,,kept
+ca_santa_cruz,property_tax,others,new or unknown,-1,2,0,0.0,0.5,,cell kept
+ca_santa_cruz,property_tax,school districts,new or unknown,1990,3,0,0.0,0.5,,kept
+ca_santa_cruz,property_tax,school districts,new or unknown,-1,3,0,0.0,0.5,,cell kept
+ca_santa_cruz,sales_tax,others,new or unknown,1990,1,1,1.0,0.5,1.0,kept
+ca_santa_cruz,sales_tax,others,new or unknown,-1,1,1,1.0,0.5,,cell kept
+ca_santa_cruz,sales_tax,others,renewals,1990,1,1,0.0,0.5,1.0,kept
+ca_santa_cruz,sales_tax,others,renewals,-1,1,1,0.0,0.5,,cell kept
+de_referendums,bond,school districts,new or unknown,1990,7,1,1.0,0.53,1.0,kept
+de_referendums,bond,school districts,new or unknown,1995,10,1,1.0,0.53,1.0,kept
+de_referendums,bond,school districts,new or unknown,2000,10,2,1.0,0.53,1.0,kept
+de_referendums,bond,school districts,new or unknown,2005,9,3,1.0,0.53,0.6037410421584354,kept
+de_referendums,bond,school districts,new or unknown,2010,14,1,1.0,0.53,1.0,kept
+de_referendums,bond,school districts,new or unknown,2015,7,1,0.0,0.53,0.469708377906328,kept
+de_referendums,bond,school districts,new or unknown,2020,14,2,1.0,0.53,1.0,kept
+de_referendums,bond,school districts,new or unknown,-1,71,11,6.0,0.53,,cell kept
+de_referendums,other,school districts,new or unknown,2000,1,0,0.0,0.5,,kept
+de_referendums,other,school districts,new or unknown,2005,4,1,0.0,0.5,1.0,kept
+de_referendums,other,school districts,new or unknown,2010,1,0,0.0,0.5,,kept
+de_referendums,other,school districts,new or unknown,-1,6,1,0.0,0.5,,cell kept
+de_referendums,property_tax,school districts,new or unknown,1985,2,1,0.0,0.52,0.4796953190368925,kept
+de_referendums,property_tax,school districts,new or unknown,1990,5,1,0.0,0.52,0.4796953190368925,kept
+de_referendums,property_tax,school districts,new or unknown,1995,6,2,1.0,0.52,1.0,kept
+de_referendums,property_tax,school districts,new or unknown,2000,6,0,0.0,0.52,,kept
+de_referendums,property_tax,school districts,new or unknown,2005,13,2,0.0,0.52,0.2301075991059061,kept
+de_referendums,property_tax,school districts,new or unknown,2010,12,3,3.0,0.52,0.2512368402070407,kept
+de_referendums,property_tax,school districts,new or unknown,2015,21,3,1.0,0.52,0.610415023026996,kept
+de_referendums,property_tax,school districts,new or unknown,2020,15,2,0.0,0.52,0.2301075991059061,kept
+de_referendums,property_tax,school districts,new or unknown,2025,5,0,0.0,0.52,,kept
+de_referendums,property_tax,school districts,new or unknown,-1,85,14,5.0,0.52,0.9073866578774348,cell kept
+fl_counties,alcohol,others,new or unknown,2015,2,0,0.0,0.5,,kept
+fl_counties,alcohol,others,new or unknown,-1,2,0,0.0,0.5,,cell kept
+fl_counties,bond,others,new or unknown,2005,2,0,0.0,0.557,,kept
+fl_counties,bond,others,new or unknown,2010,7,2,0.0,0.557,0.1964591341147718,kept
+fl_counties,bond,others,new or unknown,2015,50,4,3.0,0.557,0.6346037889405529,kept
+fl_counties,bond,others,new or unknown,2020,25,1,1.0,0.557,1.0,kept
+fl_counties,bond,others,new or unknown,2025,9,1,0.0,0.557,0.4432371082330222,kept
+fl_counties,bond,others,new or unknown,-1,93,8,4.0,0.557,,cell kept
+fl_counties,bond,school districts,new or unknown,2010,2,0,0.0,0.5,,kept
+fl_counties,bond,school districts,new or unknown,2020,1,0,0.0,0.5,,kept
+fl_counties,bond,school districts,new or unknown,-1,3,0,0.0,0.5,,cell kept
+fl_counties,governance,others,new or unknown,2005,29,2,2.0,0.524,0.501142766876591,kept
+fl_counties,governance,others,new or unknown,2010,142,12,6.0,0.524,1.0,kept
+fl_counties,governance,others,new or unknown,2015,193,14,10.0,0.524,0.1865313210368228,kept
+fl_counties,governance,others,new or unknown,2020,241,17,8.0,0.524,0.8091876024805174,kept
+fl_counties,governance,others,new or unknown,2025,83,6,3.0,0.524,1.0,kept
+fl_counties,governance,others,new or unknown,-1,688,51,29.0,0.524,0.214885099068848,cell kept
+fl_counties,governance,school districts,new or unknown,2015,1,1,1.0,0.5,1.0,kept
+fl_counties,governance,school districts,new or unknown,2020,1,0,0.0,0.5,,kept
+fl_counties,governance,school districts,new or unknown,-1,2,1,1.0,0.5,,cell kept
+fl_counties,land_use,others,new or unknown,2005,2,0,0.0,0.5,,kept
+fl_counties,land_use,others,new or unknown,2010,4,1,0.0,0.5,1.0,kept
+fl_counties,land_use,others,new or unknown,2015,7,1,0.0,0.5,1.0,kept
+fl_counties,land_use,others,new or unknown,2020,13,1,0.0,0.5,1.0,kept
+fl_counties,land_use,others,new or unknown,-1,26,3,0.0,0.5,,cell kept
+fl_counties,other,others,new or unknown,2005,4,0,0.0,0.584,,kept
+fl_counties,other,others,new or unknown,2010,22,1,1.0,0.584,1.0,kept
+fl_counties,other,others,new or unknown,2015,24,1,0.0,0.584,0.4157763251419407,kept
+fl_counties,other,others,new or unknown,2020,38,4,2.0,0.584,1.0,kept
+fl_counties,other,others,new or unknown,2025,6,1,0.0,0.584,0.4157763251419407,kept
+fl_counties,other,others,new or unknown,-1,94,7,3.0,0.584,,cell kept
+fl_counties,other,others,renewals,2010,1,0,0.0,0.5,,kept
+fl_counties,other,others,renewals,2020,2,0,0.0,0.5,,kept
+fl_counties,other,others,renewals,-1,3,0,0.0,0.5,,cell kept
+fl_counties,other_tax,others,new or unknown,2010,2,0,0.0,0.5,,kept
+fl_counties,other_tax,others,new or unknown,2015,1,0,0.0,0.5,,kept
+fl_counties,other_tax,others,new or unknown,2020,5,0,0.0,0.5,,kept
+fl_counties,other_tax,others,new or unknown,-1,8,0,0.0,0.5,,cell kept
+fl_counties,property_tax,others,new or unknown,2015,1,0,0.0,0.5,,kept
+fl_counties,property_tax,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+fl_counties,property_tax,others,renewals,2010,1,0,0.0,0.5,,kept
+fl_counties,property_tax,others,renewals,2015,2,0,0.0,0.5,,kept
+fl_counties,property_tax,others,renewals,2020,2,0,0.0,0.5,,kept
+fl_counties,property_tax,others,renewals,-1,5,0,0.0,0.5,,cell kept
+fl_counties,property_tax,school districts,new or unknown,2010,1,0,0.0,0.5,,kept
+fl_counties,property_tax,school districts,new or unknown,2015,8,1,1.0,0.5,1.0,kept
+fl_counties,property_tax,school districts,new or unknown,2020,9,1,0.0,0.5,1.0,kept
+fl_counties,property_tax,school districts,new or unknown,2025,2,0,0.0,0.5,,kept
+fl_counties,property_tax,school districts,new or unknown,-1,20,2,1.0,0.5,,cell kept
+fl_counties,property_tax,school districts,renewals,2010,5,0,0.0,0.65,,kept
+fl_counties,property_tax,school districts,renewals,2015,9,0,0.0,0.65,,kept
+fl_counties,property_tax,school districts,renewals,2020,31,1,1.0,0.65,1.0,kept
+fl_counties,property_tax,school districts,renewals,2025,11,0,0.0,0.65,,kept
+fl_counties,property_tax,school districts,renewals,-1,56,1,1.0,0.65,,cell kept
+fl_counties,sales_tax,others,new or unknown,2005,1,0,0.0,0.5,,kept
+fl_counties,sales_tax,others,new or unknown,2010,5,1,0.0,0.5,1.0,kept
+fl_counties,sales_tax,others,new or unknown,2015,16,1,1.0,0.5,1.0,kept
+fl_counties,sales_tax,others,new or unknown,2020,9,3,1.0,0.5,1.0,kept
+fl_counties,sales_tax,others,new or unknown,2025,1,0,0.0,0.5,,kept
+fl_counties,sales_tax,others,new or unknown,-1,32,5,2.0,0.5,,cell kept
+fl_counties,sales_tax,others,renewals,2005,1,0,0.0,0.5,,kept
+fl_counties,sales_tax,others,renewals,2010,4,0,0.0,0.5,,kept
+fl_counties,sales_tax,others,renewals,2015,5,0,0.0,0.5,,kept
+fl_counties,sales_tax,others,renewals,2020,10,1,1.0,0.5,1.0,kept
+fl_counties,sales_tax,others,renewals,2025,3,0,0.0,0.5,,kept
+fl_counties,sales_tax,others,renewals,-1,23,1,1.0,0.5,,cell kept
+fl_counties,sales_tax,school districts,new or unknown,2010,2,1,0.0,0.5,1.0,kept
+fl_counties,sales_tax,school districts,new or unknown,2015,9,1,1.0,0.5,1.0,kept
+fl_counties,sales_tax,school districts,new or unknown,2020,11,5,3.0,0.5,1.0,kept
+fl_counties,sales_tax,school districts,new or unknown,2025,3,1,1.0,0.5,1.0,kept
+fl_counties,sales_tax,school districts,new or unknown,-1,25,8,5.0,0.5,,cell kept
+fl_counties,sales_tax,school districts,renewals,2005,1,0,0.0,0.5,,kept
+fl_counties,sales_tax,school districts,renewals,2010,2,0,0.0,0.5,,kept
+fl_counties,sales_tax,school districts,renewals,2015,5,0,0.0,0.5,,kept
+fl_counties,sales_tax,school districts,renewals,2020,10,1,0.0,0.5,1.0,kept
+fl_counties,sales_tax,school districts,renewals,2025,4,0,0.0,0.5,,kept
+fl_counties,sales_tax,school districts,renewals,-1,22,1,0.0,0.5,,cell kept
+fl_taxwatch,bond,others,new or unknown,2010,3,0,0.0,0.5,,kept
+fl_taxwatch,bond,others,new or unknown,2015,6,2,,0.5,,kept
+fl_taxwatch,bond,others,new or unknown,-1,9,2,,0.5,,cell kept
+fl_taxwatch,other_tax,others,new or unknown,2010,2,0,0.0,0.5,,kept
+fl_taxwatch,other_tax,others,new or unknown,-1,2,0,0.0,0.5,,cell kept
+fl_taxwatch,property_tax,others,new or unknown,2010,1,0,0.0,0.5,,kept
+fl_taxwatch,property_tax,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+fl_taxwatch,property_tax,others,renewals,2010,2,0,0.0,0.5,,kept
+fl_taxwatch,property_tax,others,renewals,-1,2,0,0.0,0.5,,cell kept
+fl_taxwatch,property_tax,school districts,new or unknown,2010,4,0,0.0,0.5,,kept
+fl_taxwatch,property_tax,school districts,new or unknown,2015,1,0,0.0,0.5,,kept
+fl_taxwatch,property_tax,school districts,new or unknown,-1,5,0,0.0,0.5,,cell kept
+fl_taxwatch,property_tax,school districts,renewals,2010,37,4,,0.5,,kept
+fl_taxwatch,property_tax,school districts,renewals,2015,2,0,0.0,0.5,,kept
+fl_taxwatch,property_tax,school districts,renewals,2020,2,0,0.0,0.5,,kept
+fl_taxwatch,property_tax,school districts,renewals,-1,41,4,,0.5,,cell kept
+fl_taxwatch,sales_tax,others,new or unknown,2010,9,1,,0.5,,kept
+fl_taxwatch,sales_tax,others,new or unknown,2015,4,1,,0.5,,kept
+fl_taxwatch,sales_tax,others,new or unknown,2020,1,0,0.0,0.5,,kept
+fl_taxwatch,sales_tax,others,new or unknown,-1,14,2,,0.5,,cell kept
+fl_taxwatch,sales_tax,others,renewals,2010,1,0,0.0,0.5,,kept
+fl_taxwatch,sales_tax,others,renewals,2015,2,0,0.0,0.5,,kept
+fl_taxwatch,sales_tax,others,renewals,-1,3,0,0.0,0.5,,cell kept
+fl_taxwatch,sales_tax,school districts,new or unknown,2010,4,2,,0.5,,kept
+fl_taxwatch,sales_tax,school districts,new or unknown,2015,1,0,0.0,0.5,,kept
+fl_taxwatch,sales_tax,school districts,new or unknown,-1,5,2,,0.5,,cell kept
+fl_taxwatch,sales_tax,school districts,renewals,2010,4,0,0.0,0.5,,kept
+fl_taxwatch,sales_tax,school districts,renewals,-1,4,0,0.0,0.5,,cell kept
+ia_counties,bond,others,new or unknown,1975,5,1,1.0,0.506,1.0,kept
+ia_counties,bond,others,new or unknown,1980,4,1,0.0,0.506,0.4937570566040211,kept
+ia_counties,bond,others,new or unknown,1985,2,0,0.0,0.506,,kept
+ia_counties,bond,others,new or unknown,1990,2,1,1.0,0.506,1.0,kept
+ia_counties,bond,others,new or unknown,1995,8,0,0.0,0.506,,kept
+ia_counties,bond,others,new or unknown,2000,12,1,1.0,0.506,1.0,kept
+ia_counties,bond,others,new or unknown,2005,16,0,0.0,0.506,,kept
+ia_counties,bond,others,new or unknown,2010,16,1,0.0,0.506,0.4937570566040211,kept
+ia_counties,bond,others,new or unknown,2015,23,4,1.0,0.506,0.3688749498512087,kept
+ia_counties,bond,others,new or unknown,2020,14,1,0.0,0.506,0.4937570566040211,kept
+ia_counties,bond,others,new or unknown,2025,2,0,0.0,0.506,,kept
+ia_counties,bond,others,new or unknown,-1,104,10,4.0,0.506,0.1477900415741677,cell kept
+ia_counties,bond,school districts,new or unknown,1975,2,1,1.0,0.515,1.0,kept
+ia_counties,bond,school districts,new or unknown,1980,1,0,0.0,0.515,,kept
+ia_counties,bond,school districts,new or unknown,1985,1,0,0.0,0.515,,kept
+ia_counties,bond,school districts,new or unknown,1990,5,2,1.0,0.515,1.0,kept
+ia_counties,bond,school districts,new or unknown,1995,7,0,0.0,0.515,,kept
+ia_counties,bond,school districts,new or unknown,2000,9,0,0.0,0.515,,kept
+ia_counties,bond,school districts,new or unknown,2005,18,2,1.0,0.515,1.0,kept
+ia_counties,bond,school districts,new or unknown,2010,28,4,3.0,0.515,0.6257128610758116,kept
+ia_counties,bond,school districts,new or unknown,2015,58,9,7.0,0.515,0.1815587597600952,kept
+ia_counties,bond,school districts,new or unknown,2020,35,7,4.0,0.515,1.0,kept
+ia_counties,bond,school districts,new or unknown,-1,164,25,17.0,0.515,0.7346985633404322,cell kept
+ia_counties,governance,others,new or unknown,1975,8,1,1.0,0.518,1.0,kept
+ia_counties,governance,others,new or unknown,1980,4,0,0.0,0.518,,kept
+ia_counties,governance,others,new or unknown,1985,4,0,0.0,0.518,,kept
+ia_counties,governance,others,new or unknown,1995,11,0,0.0,0.518,,kept
+ia_counties,governance,others,new or unknown,2000,8,0,0.0,0.518,,kept
+ia_counties,governance,others,new or unknown,2005,31,1,1.0,0.518,1.0,kept
+ia_counties,governance,others,new or unknown,2010,9,1,1.0,0.518,1.0,kept
+ia_counties,governance,others,new or unknown,2015,15,0,0.0,0.518,,kept
+ia_counties,governance,others,new or unknown,2020,8,1,0.0,0.518,0.4816820894112278,kept
+ia_counties,governance,others,new or unknown,2025,2,0,0.0,0.518,,kept
+ia_counties,governance,others,new or unknown,-1,100,4,3.0,0.518,,cell kept
+ia_counties,governance,school districts,new or unknown,1990,1,0,0.0,0.5,,kept
+ia_counties,governance,school districts,new or unknown,1995,1,0,0.0,0.5,,kept
+ia_counties,governance,school districts,new or unknown,2005,2,0,0.0,0.5,,kept
+ia_counties,governance,school districts,new or unknown,2010,6,0,0.0,0.5,,kept
+ia_counties,governance,school districts,new or unknown,2015,3,0,0.0,0.5,,kept
+ia_counties,governance,school districts,new or unknown,2020,2,0,0.0,0.5,,kept
+ia_counties,governance,school districts,new or unknown,2025,1,0,0.0,0.5,,kept
+ia_counties,governance,school districts,new or unknown,-1,16,0,0.0,0.5,,cell kept
+ia_counties,land_use,others,new or unknown,1985,1,0,0.0,0.5,,kept
+ia_counties,land_use,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+ia_counties,levy_limit_override,others,new or unknown,1995,1,0,0.0,0.5,,kept
+ia_counties,levy_limit_override,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+ia_counties,levy_limit_override,school districts,new or unknown,1995,1,0,0.0,0.5,,kept
+ia_counties,levy_limit_override,school districts,new or unknown,2000,1,0,0.0,0.5,,kept
+ia_counties,levy_limit_override,school districts,new or unknown,2005,4,1,1.0,0.5,1.0,kept
+ia_counties,levy_limit_override,school districts,new or unknown,2015,10,3,3.0,0.5,0.25,kept
+ia_counties,levy_limit_override,school districts,new or unknown,2020,11,4,1.0,0.5,0.625,kept
+ia_counties,levy_limit_override,school districts,new or unknown,-1,27,8,5.0,0.5,,cell kept
+ia_counties,other,others,new or unknown,2000,1,0,0.0,0.5,,kept
+ia_counties,other,others,new or unknown,2005,16,0,0.0,0.5,,kept
+ia_counties,other,others,new or unknown,2010,12,1,0.0,0.5,1.0,kept
+ia_counties,other,others,new or unknown,2015,10,1,0.0,0.5,1.0,kept
+ia_counties,other,others,new or unknown,2020,1,0,0.0,0.5,,kept
+ia_counties,other,others,new or unknown,-1,40,2,0.0,0.5,,cell kept
+ia_counties,other,others,renewals,2000,1,0,0.0,0.5,,kept
+ia_counties,other,others,renewals,2010,1,0,0.0,0.5,,kept
+ia_counties,other,others,renewals,-1,2,0,0.0,0.5,,cell kept
+ia_counties,other,school districts,new or unknown,1980,3,0,0.0,0.633,,kept
+ia_counties,other,school districts,new or unknown,1985,1,0,0.0,0.633,,kept
+ia_counties,other,school districts,new or unknown,2000,1,0,0.0,0.633,,kept
+ia_counties,other,school districts,new or unknown,2005,25,0,0.0,0.633,,kept
+ia_counties,other,school districts,new or unknown,2010,25,0,0.0,0.633,,kept
+ia_counties,other,school districts,new or unknown,2015,15,0,0.0,0.633,,kept
+ia_counties,other,school districts,new or unknown,2020,40,0,0.0,0.633,,kept
+ia_counties,other,school districts,new or unknown,2025,3,0,0.0,0.633,,kept
+ia_counties,other,school districts,new or unknown,-1,113,0,0.0,0.633,,cell kept
+ia_counties,other_tax,others,new or unknown,1975,2,0,0.0,0.5,,kept
+ia_counties,other_tax,others,new or unknown,1980,2,0,0.0,0.5,,kept
+ia_counties,other_tax,others,new or unknown,1990,2,1,1.0,0.5,1.0,kept
+ia_counties,other_tax,others,new or unknown,2000,1,0,0.0,0.5,,kept
+ia_counties,other_tax,others,new or unknown,2005,5,0,0.0,0.5,,kept
+ia_counties,other_tax,others,new or unknown,2010,8,1,0.0,0.5,1.0,kept
+ia_counties,other_tax,others,new or unknown,2015,8,0,0.0,0.5,,kept
+ia_counties,other_tax,others,new or unknown,2020,5,0,0.0,0.5,,kept
+ia_counties,other_tax,others,new or unknown,2025,2,1,0.0,0.5,1.0,kept
+ia_counties,other_tax,others,new or unknown,-1,35,3,1.0,0.5,,cell kept
+ia_counties,property_tax,others,new or unknown,1980,1,0,0.0,0.5,,kept
+ia_counties,property_tax,others,new or unknown,1990,1,0,0.0,0.5,,kept
+ia_counties,property_tax,others,new or unknown,2000,1,0,0.0,0.5,,kept
+ia_counties,property_tax,others,new or unknown,2005,9,1,0.0,0.5,1.0,kept
+ia_counties,property_tax,others,new or unknown,2010,4,1,1.0,0.5,1.0,kept
+ia_counties,property_tax,others,new or unknown,2015,8,0,0.0,0.5,,kept
+ia_counties,property_tax,others,new or unknown,2020,7,1,1.0,0.5,1.0,kept
+ia_counties,property_tax,others,new or unknown,-1,31,3,2.0,0.5,,cell kept
+ia_counties,property_tax,others,renewals,2020,1,0,0.0,0.5,,kept
+ia_counties,property_tax,others,renewals,-1,1,0,0.0,0.5,,cell kept
+ia_counties,property_tax,school districts,new or unknown,1975,1,0,0.0,0.547,,kept
+ia_counties,property_tax,school districts,new or unknown,1980,2,0,0.0,0.547,,kept
+ia_counties,property_tax,school districts,new or unknown,1985,7,2,1.0,0.547,1.0,kept
+ia_counties,property_tax,school districts,new or unknown,1990,5,0,0.0,0.547,,kept
+ia_counties,property_tax,school districts,new or unknown,1995,7,2,1.0,0.547,1.0,kept
+ia_counties,property_tax,school districts,new or unknown,2000,19,1,0.0,0.547,0.4527771713785997,kept
+ia_counties,property_tax,school districts,new or unknown,2005,23,2,2.0,0.547,0.5044599910860122,kept
+ia_counties,property_tax,school districts,new or unknown,2010,27,1,0.0,0.547,0.4527771713785997,kept
+ia_counties,property_tax,school districts,new or unknown,2015,59,3,1.0,0.547,0.5932437919405206,kept
+ia_counties,property_tax,school districts,new or unknown,2020,36,3,1.0,0.547,0.5932437919405206,kept
+ia_counties,property_tax,school districts,new or unknown,2025,17,0,0.0,0.547,,kept
+ia_counties,property_tax,school districts,new or unknown,-1,203,14,6.0,0.547,0.4240283065537522,cell kept
+ia_counties,property_tax,school districts,renewals,2005,3,1,1.0,0.5,1.0,kept
+ia_counties,property_tax,school districts,renewals,2010,5,0,0.0,0.5,,kept
+ia_counties,property_tax,school districts,renewals,2015,5,0,0.0,0.5,,kept
+ia_counties,property_tax,school districts,renewals,2020,4,0,0.0,0.5,,kept
+ia_counties,property_tax,school districts,renewals,-1,17,1,1.0,0.5,,cell kept
+ia_counties,sales_tax,others,new or unknown,1985,6,0,0.0,0.521,,kept
+ia_counties,sales_tax,others,new or unknown,1995,9,0,0.0,0.521,,kept
+ia_counties,sales_tax,others,new or unknown,2000,6,2,1.0,0.521,1.0,kept
+ia_counties,sales_tax,others,new or unknown,2005,20,4,3.0,0.521,0.6263533986454375,kept
+ia_counties,sales_tax,others,new or unknown,2010,24,3,1.0,0.521,0.6097689814314315,kept
+ia_counties,sales_tax,others,new or unknown,2015,28,1,0.0,0.521,0.4787505138945127,kept
+ia_counties,sales_tax,others,new or unknown,2020,6,0,0.0,0.521,,kept
+ia_counties,sales_tax,others,new or unknown,2025,1,0,0.0,0.521,,kept
+ia_counties,sales_tax,others,new or unknown,-1,100,10,5.0,0.521,,cell kept
+ia_counties,sales_tax,others,renewals,2010,3,0,0.0,0.5,,kept
+ia_counties,sales_tax,others,renewals,2015,2,0,0.0,0.5,,kept
+ia_counties,sales_tax,others,renewals,2020,4,0,0.0,0.5,,kept
+ia_counties,sales_tax,others,renewals,2025,5,0,0.0,0.5,,kept
+ia_counties,sales_tax,others,renewals,-1,14,0,0.0,0.5,,cell kept
+ia_measures,bond,others,new or unknown,2020,16,3,2.0,0.5,1.0,kept
+ia_measures,bond,others,new or unknown,2025,4,0,0.0,0.5,,kept
+ia_measures,bond,others,new or unknown,-1,20,3,2.0,0.5,,cell kept
+ia_measures,bond,school districts,new or unknown,2020,65,17,8.0,0.486,1.0,kept
+ia_measures,bond,school districts,new or unknown,2025,65,13,6.0,0.486,1.0,kept
+ia_measures,bond,school districts,new or unknown,-1,130,30,14.0,0.486,0.304678394120663,cell kept
+ia_measures,governance,others,new or unknown,2020,18,1,0.0,0.5,1.0,kept
+ia_measures,governance,others,new or unknown,2025,11,0,0.0,0.5,,kept
+ia_measures,governance,others,new or unknown,-1,29,1,0.0,0.5,,cell kept
+ia_measures,governance,school districts,new or unknown,2020,2,1,1.0,0.5,1.0,kept
+ia_measures,governance,school districts,new or unknown,2025,1,0,0.0,0.5,,kept
+ia_measures,governance,school districts,new or unknown,-1,3,1,1.0,0.5,,cell kept
+ia_measures,levy_limit_override,school districts,new or unknown,2020,7,1,1.0,0.5,1.0,kept
+ia_measures,levy_limit_override,school districts,new or unknown,2025,3,0,0.0,0.5,,kept
+ia_measures,levy_limit_override,school districts,new or unknown,-1,10,1,1.0,0.5,,cell kept
+ia_measures,other,others,new or unknown,2020,8,0,0.0,0.5,,kept
+ia_measures,other,others,new or unknown,2025,6,0,0.0,0.5,,kept
+ia_measures,other,others,new or unknown,-1,14,0,0.0,0.5,,cell kept
+ia_measures,other,school districts,new or unknown,2020,48,0,0.0,0.5,,kept
+ia_measures,other,school districts,new or unknown,2025,8,0,0.0,0.5,,kept
+ia_measures,other,school districts,new or unknown,-1,56,0,0.0,0.5,,cell kept
+ia_measures,other_tax,others,new or unknown,2020,2,0,0.0,0.5,,kept
+ia_measures,other_tax,others,new or unknown,2025,2,0,0.0,0.5,,kept
+ia_measures,other_tax,others,new or unknown,-1,4,0,0.0,0.5,,cell kept
+ia_measures,property_tax,others,new or unknown,2020,9,2,0.0,0.5,0.5,kept
+ia_measures,property_tax,others,new or unknown,2025,7,2,1.0,0.5,1.0,kept
+ia_measures,property_tax,others,new or unknown,-1,16,4,1.0,0.5,,cell kept
+ia_measures,property_tax,school districts,new or unknown,2020,29,5,2.0,0.5,1.0,kept
+ia_measures,property_tax,school districts,new or unknown,2025,15,1,1.0,0.5,1.0,kept
+ia_measures,property_tax,school districts,new or unknown,-1,44,6,3.0,0.5,,cell kept
+ia_measures,property_tax,school districts,renewals,2020,4,1,0.0,0.5,1.0,kept
+ia_measures,property_tax,school districts,renewals,-1,4,1,0.0,0.5,,cell kept
+ia_measures,sales_tax,others,new or unknown,2020,8,0,0.0,0.5,,kept
+ia_measures,sales_tax,others,new or unknown,2025,2,0,0.0,0.5,,kept
+ia_measures,sales_tax,others,new or unknown,-1,10,0,0.0,0.5,,cell kept
+ia_measures,sales_tax,others,renewals,2020,3,0,0.0,0.5,,kept
+ia_measures,sales_tax,others,renewals,2025,9,0,0.0,0.5,,kept
+ia_measures,sales_tax,others,renewals,-1,12,0,0.0,0.5,,cell kept
+id_questions,bond,others,new or unknown,2010,10,0,0.0,0.5,,kept
+id_questions,bond,others,new or unknown,2015,21,3,2.0,0.5,1.0,kept
+id_questions,bond,others,new or unknown,2020,14,2,0.0,0.5,0.5,kept
+id_questions,bond,others,new or unknown,2025,8,0,0.0,0.5,,kept
+id_questions,bond,others,new or unknown,-1,53,5,2.0,0.5,,cell kept
+id_questions,bond,school districts,new or unknown,2010,3,0,0.0,0.5,,kept
+id_questions,bond,school districts,new or unknown,2015,10,2,2.0,0.5,0.5,kept
+id_questions,bond,school districts,new or unknown,2020,7,0,0.0,0.5,,kept
+id_questions,bond,school districts,new or unknown,2025,5,0,0.0,0.5,,kept
+id_questions,bond,school districts,new or unknown,-1,25,2,2.0,0.5,,cell kept
+id_questions,governance,others,new or unknown,2020,1,0,0.0,0.5,,kept
+id_questions,governance,others,new or unknown,2025,2,0,0.0,0.5,,kept
+id_questions,governance,others,new or unknown,-1,3,0,0.0,0.5,,cell kept
+id_questions,governance,school districts,new or unknown,2025,1,0,0.0,0.5,,kept
+id_questions,governance,school districts,new or unknown,-1,1,0,0.0,0.5,,cell kept
+id_questions,levy_limit_override,others,new or unknown,2010,1,0,0.0,0.5,,kept
+id_questions,levy_limit_override,others,new or unknown,2015,5,1,1.0,0.5,1.0,kept
+id_questions,levy_limit_override,others,new or unknown,2020,5,1,1.0,0.5,1.0,kept
+id_questions,levy_limit_override,others,new or unknown,2025,4,0,0.0,0.5,,kept
+id_questions,levy_limit_override,others,new or unknown,-1,15,2,2.0,0.5,,cell kept
+id_questions,levy_limit_override,others,renewals,2015,1,0,0.0,0.5,,kept
+id_questions,levy_limit_override,others,renewals,2020,2,0,0.0,0.5,,kept
+id_questions,levy_limit_override,others,renewals,2025,3,0,0.0,0.5,,kept
+id_questions,levy_limit_override,others,renewals,-1,6,0,0.0,0.5,,cell kept
+id_questions,other,others,new or unknown,2010,1,1,0.0,0.5,1.0,kept
+id_questions,other,others,new or unknown,2025,5,0,0.0,0.5,,kept
+id_questions,other,others,new or unknown,-1,6,1,0.0,0.5,,cell kept
+id_questions,other_tax,others,new or unknown,2010,1,0,0.0,0.5,,kept
+id_questions,other_tax,others,new or unknown,2015,1,0,0.0,0.5,,kept
+id_questions,other_tax,others,new or unknown,2020,5,0,0.0,0.5,,kept
+id_questions,other_tax,others,new or unknown,2025,6,0,0.0,0.5,,kept
+id_questions,other_tax,others,new or unknown,-1,13,0,0.0,0.5,,cell kept
+id_questions,property_tax,school districts,new or unknown,2010,20,3,3.0,0.569,0.2642340961790287,kept
+id_questions,property_tax,school districts,new or unknown,2015,34,0,0.0,0.569,,kept
+id_questions,property_tax,school districts,new or unknown,2020,41,2,0.0,0.569,0.1858629251839688,kept
+id_questions,property_tax,school districts,new or unknown,2025,65,19,9.0,0.569,0.4888947847956372,kept
+id_questions,property_tax,school districts,new or unknown,-1,160,24,12.0,0.569,0.113164245352749,cell kept
+id_questions,property_tax,school districts,renewals,2025,31,3,0.0,0.5,0.25,kept
+id_questions,property_tax,school districts,renewals,-1,31,3,0.0,0.5,,cell kept
+id_questions,sales_tax,others,new or unknown,2010,1,1,0.0,0.5,1.0,kept
+id_questions,sales_tax,others,new or unknown,2015,3,0,0.0,0.5,,kept
+id_questions,sales_tax,others,new or unknown,2020,10,1,1.0,0.5,1.0,kept
+id_questions,sales_tax,others,new or unknown,2025,8,1,0.0,0.5,1.0,kept
+id_questions,sales_tax,others,new or unknown,-1,22,3,1.0,0.5,,cell kept
+id_questions,sales_tax,others,renewals,2025,3,0,0.0,0.5,,kept
+id_questions,sales_tax,others,renewals,-1,3,0,0.0,0.5,,cell kept
+il_counties,alcohol,others,new or unknown,1985,1,0,0.0,0.5,,kept
+il_counties,alcohol,others,new or unknown,1990,1,0,0.0,0.5,,kept
+il_counties,alcohol,others,new or unknown,2000,4,0,0.0,0.5,,kept
+il_counties,alcohol,others,new or unknown,2005,2,0,0.0,0.5,,kept
+il_counties,alcohol,others,new or unknown,2010,5,0,0.0,0.5,,kept
+il_counties,alcohol,others,new or unknown,2015,3,1,0.0,0.5,1.0,kept
+il_counties,alcohol,others,new or unknown,2020,4,1,0.0,0.5,1.0,kept
+il_counties,alcohol,others,new or unknown,-1,20,2,0.0,0.5,,cell kept
+il_counties,bond,others,new or unknown,1980,1,0,0.0,0.5,,kept
+il_counties,bond,others,new or unknown,1985,2,1,1.0,0.5,1.0,kept
+il_counties,bond,others,new or unknown,1990,3,2,0.0,0.5,0.5,kept
+il_counties,bond,others,new or unknown,1995,4,0,0.0,0.5,,kept
+il_counties,bond,others,new or unknown,2000,4,0,0.0,0.5,,kept
+il_counties,bond,others,new or unknown,2005,3,0,0.0,0.5,,kept
+il_counties,bond,others,new or unknown,2010,6,0,0.0,0.5,,kept
+il_counties,bond,others,new or unknown,2015,6,1,0.0,0.5,1.0,kept
+il_counties,bond,others,new or unknown,2020,9,0,0.0,0.5,,kept
+il_counties,bond,others,new or unknown,2025,3,0,0.0,0.5,,kept
+il_counties,bond,others,new or unknown,-1,41,4,1.0,0.5,,cell kept
+il_counties,bond,school districts,new or unknown,1990,1,0,0.0,0.527,,kept
+il_counties,bond,school districts,new or unknown,1995,31,6,4.0,0.527,0.6902515481244158,kept
+il_counties,bond,school districts,new or unknown,2000,37,8,5.0,0.527,0.7297679193719113,kept
+il_counties,bond,school districts,new or unknown,2005,33,3,2.0,0.527,1.0,kept
+il_counties,bond,school districts,new or unknown,2010,29,2,2.0,0.527,0.5014718205936215,kept
+il_counties,bond,school districts,new or unknown,2015,33,6,4.0,0.527,0.6902515481244158,kept
+il_counties,bond,school districts,new or unknown,2020,62,11,7.0,0.527,0.555429586330028,kept
+il_counties,bond,school districts,new or unknown,2025,13,2,1.0,0.527,1.0,kept
+il_counties,bond,school districts,new or unknown,-1,239,38,25.0,0.527,0.1121611410072518,cell kept
+il_counties,governance,others,new or unknown,1985,3,0,0.0,0.494,,kept
+il_counties,governance,others,new or unknown,1990,1,1,1.0,0.494,0.4941524071409448,kept
+il_counties,governance,others,new or unknown,1995,10,0,0.0,0.494,,kept
+il_counties,governance,others,new or unknown,2000,9,2,1.0,0.494,1.0,kept
+il_counties,governance,others,new or unknown,2005,12,1,1.0,0.494,0.4941524071409448,kept
+il_counties,governance,others,new or unknown,2010,27,2,1.0,0.494,1.0,kept
+il_counties,governance,others,new or unknown,2015,28,2,0.0,0.494,0.5000683886844906,kept
+il_counties,governance,others,new or unknown,2020,57,5,2.0,0.494,1.0,kept
+il_counties,governance,others,new or unknown,2025,8,1,1.0,0.494,0.4941524071409448,kept
+il_counties,governance,others,new or unknown,-1,155,14,7.0,0.494,0.4789368132111458,cell kept
+il_counties,governance,school districts,new or unknown,2005,2,0,0.0,0.5,,kept
+il_counties,governance,school districts,new or unknown,2010,1,0,0.0,0.5,,kept
+il_counties,governance,school districts,new or unknown,-1,3,0,0.0,0.5,,cell kept
+il_counties,land_use,others,new or unknown,1990,1,0,0.0,0.5,,kept
+il_counties,land_use,others,new or unknown,2005,1,0,0.0,0.5,,kept
+il_counties,land_use,others,new or unknown,-1,2,0,0.0,0.5,,cell kept
+il_counties,levy_limit_override,others,new or unknown,1995,2,0,0.0,0.5,,kept
+il_counties,levy_limit_override,others,new or unknown,2000,5,1,0.0,0.5,1.0,kept
+il_counties,levy_limit_override,others,new or unknown,2010,6,0,0.0,0.5,,kept
+il_counties,levy_limit_override,others,new or unknown,2015,4,1,1.0,0.5,1.0,kept
+il_counties,levy_limit_override,others,new or unknown,2020,6,1,1.0,0.5,1.0,kept
+il_counties,levy_limit_override,others,new or unknown,2025,2,0,0.0,0.5,,kept
+il_counties,levy_limit_override,others,new or unknown,-1,25,3,2.0,0.5,,cell kept
+il_counties,levy_limit_override,school districts,new or unknown,1995,3,1,0.0,0.49,1.0,kept
+il_counties,levy_limit_override,school districts,new or unknown,2000,4,1,1.0,0.49,0.4900198047492925,kept
+il_counties,levy_limit_override,school districts,new or unknown,2005,8,2,2.0,0.49,0.2401194090465347,kept
+il_counties,levy_limit_override,school districts,new or unknown,2010,12,1,1.0,0.49,0.4900198047492925,kept
+il_counties,levy_limit_override,school districts,new or unknown,2015,9,1,1.0,0.49,0.4900198047492925,kept
+il_counties,levy_limit_override,school districts,new or unknown,2020,19,3,2.0,0.49,0.6176672422188356,kept
+il_counties,levy_limit_override,school districts,new or unknown,2025,2,1,0.0,0.49,1.0,kept
+il_counties,levy_limit_override,school districts,new or unknown,-1,57,10,7.0,0.49,,cell kept
+il_counties,other,others,new or unknown,1980,3,0,0.0,0.54,,kept
+il_counties,other,others,new or unknown,1990,1,0,0.0,0.54,,kept
+il_counties,other,others,new or unknown,1995,1,0,0.0,0.54,,kept
+il_counties,other,others,new or unknown,2005,2,1,0.0,0.54,0.4603243752016906,kept
+il_counties,other,others,new or unknown,2010,135,13,8.0,0.54,0.7823138799999466,kept
+il_counties,other,others,new or unknown,2015,5,2,0.0,0.54,0.2118985304048269,kept
+il_counties,other,others,new or unknown,2020,1,0,0.0,0.54,,kept
+il_counties,other,others,new or unknown,2025,2,0,0.0,0.54,,kept
+il_counties,other,others,new or unknown,-1,150,16,8.0,0.54,0.2238955985097104,cell kept
+il_counties,other,school districts,new or unknown,2010,1,0,0.0,0.5,,kept
+il_counties,other,school districts,new or unknown,2015,2,0,0.0,0.5,,kept
+il_counties,other,school districts,new or unknown,-1,3,0,0.0,0.5,,cell kept
+il_counties,other_tax,others,new or unknown,1985,2,0,0.0,0.5,,kept
+il_counties,other_tax,others,new or unknown,1990,3,1,0.0,0.5,1.0,kept
+il_counties,other_tax,others,new or unknown,1995,2,0,0.0,0.5,,kept
+il_counties,other_tax,others,new or unknown,2005,3,1,0.0,0.5,1.0,kept
+il_counties,other_tax,others,new or unknown,2010,6,3,0.0,0.5,0.25,kept
+il_counties,other_tax,others,new or unknown,2015,3,0,0.0,0.5,,kept
+il_counties,other_tax,others,new or unknown,2020,2,1,0.0,0.5,1.0,kept
+il_counties,other_tax,others,new or unknown,-1,21,6,0.0,0.5,,cell kept
+il_counties,property_tax,others,new or unknown,1980,14,3,3.0,0.488,0.1160976495960469,kept
+il_counties,property_tax,others,new or unknown,1985,7,0,0.0,0.488,,kept
+il_counties,property_tax,others,new or unknown,1990,8,0,0.0,0.488,,kept
+il_counties,property_tax,others,new or unknown,1995,6,0,0.0,0.488,,kept
+il_counties,property_tax,others,new or unknown,2000,11,2,1.0,0.488,1.0,kept
+il_counties,property_tax,others,new or unknown,2005,15,2,0.0,0.488,0.500295891372219,kept
+il_counties,property_tax,others,new or unknown,2010,15,3,0.0,0.488,0.2504438370583283,kept
+il_counties,property_tax,others,new or unknown,2015,12,4,4.0,0.488,0.0566366951194595,kept
+il_counties,property_tax,others,new or unknown,2020,22,6,3.0,0.488,1.0,kept
+il_counties,property_tax,others,new or unknown,2025,4,1,0.0,0.488,1.0,kept
+il_counties,property_tax,others,new or unknown,-1,114,21,11.0,0.488,0.1840173288731112,cell kept
+il_counties,property_tax,school districts,new or unknown,1980,8,0,0.0,0.485,,kept
+il_counties,property_tax,school districts,new or unknown,1985,13,1,1.0,0.485,0.4851254961669989,kept
+il_counties,property_tax,school districts,new or unknown,1990,9,1,1.0,0.485,0.4851254961669989,kept
+il_counties,property_tax,school districts,new or unknown,1995,13,1,0.0,0.485,1.0,kept
+il_counties,property_tax,school districts,new or unknown,2000,73,23,7.0,0.485,0.0964502503266072,kept
+il_counties,property_tax,school districts,new or unknown,2005,17,3,0.0,0.485,0.2506637525928338,kept
+il_counties,property_tax,school districts,new or unknown,2010,7,2,1.0,0.485,1.0,kept
+il_counties,property_tax,school districts,new or unknown,2015,7,0,0.0,0.485,,kept
+il_counties,property_tax,school districts,new or unknown,2020,2,0,0.0,0.485,,kept
+il_counties,property_tax,school districts,new or unknown,-1,149,31,10.0,0.485,0.0156549394079821,cell kept
+il_counties,sales_tax,others,new or unknown,1995,1,0,0.0,0.497,,kept
+il_counties,sales_tax,others,new or unknown,2000,7,0,0.0,0.497,,kept
+il_counties,sales_tax,others,new or unknown,2005,14,0,0.0,0.497,,kept
+il_counties,sales_tax,others,new or unknown,2010,26,4,2.0,0.497,1.0,kept
+il_counties,sales_tax,others,new or unknown,2015,30,8,3.0,0.497,0.7266101372623159,kept
+il_counties,sales_tax,others,new or unknown,2020,20,4,0.0,0.497,0.1250326679227466,kept
+il_counties,sales_tax,others,new or unknown,2025,7,1,1.0,0.497,0.4967001168911579,kept
+il_counties,sales_tax,others,new or unknown,-1,105,17,6.0,0.497,0.9705995429819214,cell kept
+in_referendums,bond,others,new or unknown,2010,2,0,0.0,0.5,,kept
+in_referendums,bond,others,new or unknown,2015,2,1,,0.5,,kept
+in_referendums,bond,others,new or unknown,-1,4,1,,0.5,,cell kept
+in_referendums,bond,school districts,new or unknown,2005,14,2,,0.509,,kept
+in_referendums,bond,school districts,new or unknown,2010,17,3,,0.509,,kept
+in_referendums,bond,school districts,new or unknown,2015,34,2,,0.509,,kept
+in_referendums,bond,school districts,new or unknown,2020,11,0,0.0,0.509,,kept
+in_referendums,bond,school districts,new or unknown,2025,2,0,0.0,0.509,,kept
+in_referendums,bond,school districts,new or unknown,-1,78,7,2.0,0.509,0.9637413427610066,cell kept
+in_referendums,bond,school districts,renewals,2010,1,0,0.0,0.5,,kept
+in_referendums,bond,school districts,renewals,-1,1,0,0.0,0.5,,cell kept
+in_referendums,governance,others,new or unknown,2010,5,0,0.0,0.5,,kept
+in_referendums,governance,others,new or unknown,2015,5,0,0.0,0.5,,kept
+in_referendums,governance,others,new or unknown,2020,8,2,,0.5,,kept
+in_referendums,governance,others,new or unknown,2025,1,0,0.0,0.5,,kept
+in_referendums,governance,others,new or unknown,-1,19,2,,0.5,,cell kept
+in_referendums,governance,school districts,new or unknown,2010,1,0,0.0,0.5,,kept
+in_referendums,governance,school districts,new or unknown,2020,1,0,0.0,0.5,,kept
+in_referendums,governance,school districts,new or unknown,-1,2,0,0.0,0.5,,cell kept
+in_referendums,income_tax,others,new or unknown,2015,1,0,0.0,0.5,,kept
+in_referendums,income_tax,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+in_referendums,other,others,new or unknown,2015,1,0,0.0,0.5,,kept
+in_referendums,other,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+in_referendums,property_tax,school districts,new or unknown,2005,5,1,,0.518,,kept
+in_referendums,property_tax,school districts,new or unknown,2010,36,5,4.0,0.518,0.3765589939072794,kept
+in_referendums,property_tax,school districts,new or unknown,2015,55,4,,0.518,,kept
+in_referendums,property_tax,school districts,new or unknown,2020,31,5,2.0,0.518,0.6772674485871786,kept
+in_referendums,property_tax,school districts,new or unknown,2025,1,0,0.0,0.518,,kept
+in_referendums,property_tax,school districts,new or unknown,-1,128,15,7.0,0.518,0.9321376546996468,cell kept
+in_referendums,property_tax,school districts,renewals,2015,10,1,,0.5,,kept
+in_referendums,property_tax,school districts,renewals,2020,29,3,,0.5,,kept
+in_referendums,property_tax,school districts,renewals,2025,3,0,0.0,0.5,,kept
+in_referendums,property_tax,school districts,renewals,-1,42,4,,0.5,,cell kept
+ks_johnson,alcohol,others,new or unknown,2000,4,0,0.0,0.5,,kept
+ks_johnson,alcohol,others,new or unknown,2005,1,0,0.0,0.5,,kept
+ks_johnson,alcohol,others,new or unknown,-1,5,0,0.0,0.5,,cell kept
+ks_johnson,bond,others,new or unknown,1995,2,0,0.0,0.5,,kept
+ks_johnson,bond,others,new or unknown,2000,3,2,0.0,0.5,0.5,kept
+ks_johnson,bond,others,new or unknown,2010,1,0,0.0,0.5,,kept
+ks_johnson,bond,others,new or unknown,2015,1,0,0.0,0.5,,kept
+ks_johnson,bond,others,new or unknown,2020,1,1,0.0,0.5,1.0,kept
+ks_johnson,bond,others,new or unknown,-1,8,3,0.0,0.5,,cell kept
+ks_johnson,bond,school districts,new or unknown,1995,2,0,0.0,0.5,,kept
+ks_johnson,bond,school districts,new or unknown,2000,7,2,1.0,0.5,1.0,kept
+ks_johnson,bond,school districts,new or unknown,2005,8,2,0.0,0.5,0.5,kept
+ks_johnson,bond,school districts,new or unknown,2010,3,0,0.0,0.5,,kept
+ks_johnson,bond,school districts,new or unknown,2015,5,0,0.0,0.5,,kept
+ks_johnson,bond,school districts,new or unknown,2020,4,0,0.0,0.5,,kept
+ks_johnson,bond,school districts,new or unknown,2025,4,0,0.0,0.5,,kept
+ks_johnson,bond,school districts,new or unknown,-1,33,4,1.0,0.5,,cell kept
+ks_johnson,governance,others,new or unknown,1995,2,1,0.0,0.5,1.0,kept
+ks_johnson,governance,others,new or unknown,2000,9,1,1.0,0.5,1.0,kept
+ks_johnson,governance,others,new or unknown,2025,1,0,0.0,0.5,,kept
+ks_johnson,governance,others,new or unknown,-1,12,2,1.0,0.5,,cell kept
+ks_johnson,governance,school districts,new or unknown,2000,1,0,0.0,0.5,,kept
+ks_johnson,governance,school districts,new or unknown,-1,1,0,0.0,0.5,,cell kept
+ks_johnson,levy_limit_override,others,new or unknown,2000,1,1,0.0,0.5,1.0,kept
+ks_johnson,levy_limit_override,others,new or unknown,-1,1,1,0.0,0.5,,cell kept
+ks_johnson,levy_limit_override,school districts,new or unknown,2005,1,0,0.0,0.5,,kept
+ks_johnson,levy_limit_override,school districts,new or unknown,2015,1,0,0.0,0.5,,kept
+ks_johnson,levy_limit_override,school districts,new or unknown,-1,2,0,0.0,0.5,,cell kept
+ks_johnson,levy_limit_override,school districts,renewals,2015,4,0,0.0,0.5,,kept
+ks_johnson,levy_limit_override,school districts,renewals,-1,4,0,0.0,0.5,,cell kept
+ks_johnson,other,others,new or unknown,2025,1,1,0.0,0.5,1.0,kept
+ks_johnson,other,others,new or unknown,-1,1,1,0.0,0.5,,cell kept
+ks_johnson,property_tax,school districts,new or unknown,2005,1,0,0.0,0.5,,kept
+ks_johnson,property_tax,school districts,new or unknown,-1,1,0,0.0,0.5,,cell kept
+ks_johnson,sales_tax,others,new or unknown,1995,2,0,0.0,0.5,,kept
+ks_johnson,sales_tax,others,new or unknown,2000,11,0,0.0,0.5,,kept
+ks_johnson,sales_tax,others,new or unknown,2005,3,0,0.0,0.5,,kept
+ks_johnson,sales_tax,others,new or unknown,2010,5,2,0.0,0.5,0.5,kept
+ks_johnson,sales_tax,others,new or unknown,2015,2,1,1.0,0.5,1.0,kept
+ks_johnson,sales_tax,others,new or unknown,2025,1,1,1.0,0.5,1.0,kept
+ks_johnson,sales_tax,others,new or unknown,-1,24,4,2.0,0.5,,cell kept
+ks_johnson,sales_tax,others,renewals,2000,3,0,0.0,0.5,,kept
+ks_johnson,sales_tax,others,renewals,2005,4,0,0.0,0.5,,kept
+ks_johnson,sales_tax,others,renewals,2010,6,0,0.0,0.5,,kept
+ks_johnson,sales_tax,others,renewals,2015,1,0,0.0,0.5,,kept
+ks_johnson,sales_tax,others,renewals,2020,9,0,0.0,0.5,,kept
+ks_johnson,sales_tax,others,renewals,2025,2,0,0.0,0.5,,kept
+ks_johnson,sales_tax,others,renewals,-1,25,0,0.0,0.5,,cell kept
+ks_sedgwick,alcohol,others,new or unknown,2000,1,0,0.0,0.5,,kept
+ks_sedgwick,alcohol,others,new or unknown,2005,3,1,1.0,0.5,1.0,kept
+ks_sedgwick,alcohol,others,new or unknown,-1,4,1,1.0,0.5,,cell kept
+ks_sedgwick,bond,others,new or unknown,2000,1,1,0.0,0.5,1.0,kept
+ks_sedgwick,bond,others,new or unknown,2005,1,1,1.0,0.5,1.0,kept
+ks_sedgwick,bond,others,new or unknown,2010,1,0,0.0,0.5,,kept
+ks_sedgwick,bond,others,new or unknown,-1,3,2,1.0,0.5,,cell kept
+ks_sedgwick,bond,school districts,new or unknown,2000,1,0,0.0,0.5,,kept
+ks_sedgwick,bond,school districts,new or unknown,2005,4,1,1.0,0.5,1.0,kept
+ks_sedgwick,bond,school districts,new or unknown,2010,1,0,0.0,0.5,,kept
+ks_sedgwick,bond,school districts,new or unknown,2015,11,0,0.0,0.5,,kept
+ks_sedgwick,bond,school districts,new or unknown,2020,2,2,1.0,0.5,1.0,kept
+ks_sedgwick,bond,school districts,new or unknown,2025,5,1,0.0,0.5,1.0,kept
+ks_sedgwick,bond,school districts,new or unknown,-1,24,4,2.0,0.5,,cell kept
+ks_sedgwick,governance,others,new or unknown,2000,1,0,0.0,0.5,,kept
+ks_sedgwick,governance,others,new or unknown,2005,2,0,0.0,0.5,,kept
+ks_sedgwick,governance,others,new or unknown,2020,1,1,1.0,0.5,1.0,kept
+ks_sedgwick,governance,others,new or unknown,-1,4,1,1.0,0.5,,cell kept
+ks_sedgwick,governance,school districts,new or unknown,2005,1,0,0.0,0.5,,kept
+ks_sedgwick,governance,school districts,new or unknown,-1,1,0,0.0,0.5,,cell kept
+ks_sedgwick,levy_limit_override,school districts,new or unknown,2005,2,0,0.0,0.5,,kept
+ks_sedgwick,levy_limit_override,school districts,new or unknown,-1,2,0,0.0,0.5,,cell kept
+ks_sedgwick,other,others,new or unknown,2005,4,1,0.0,0.5,1.0,kept
+ks_sedgwick,other,others,new or unknown,2010,1,0,0.0,0.5,,kept
+ks_sedgwick,other,others,new or unknown,2020,1,0,0.0,0.5,,kept
+ks_sedgwick,other,others,new or unknown,2025,2,0,0.0,0.5,,kept
+ks_sedgwick,other,others,new or unknown,-1,8,1,0.0,0.5,,cell kept
+ks_sedgwick,property_tax,others,new or unknown,2000,1,0,0.0,0.5,,kept
+ks_sedgwick,property_tax,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+ks_sedgwick,property_tax,school districts,new or unknown,2000,1,1,0.0,0.5,1.0,kept
+ks_sedgwick,property_tax,school districts,new or unknown,-1,1,1,0.0,0.5,,cell kept
+ks_sedgwick,sales_tax,others,new or unknown,2000,1,1,1.0,0.5,1.0,kept
+ks_sedgwick,sales_tax,others,new or unknown,2005,3,0,0.0,0.5,,kept
+ks_sedgwick,sales_tax,others,new or unknown,2010,5,1,1.0,0.5,1.0,kept
+ks_sedgwick,sales_tax,others,new or unknown,2020,6,0,0.0,0.5,,kept
+ks_sedgwick,sales_tax,others,new or unknown,2025,4,0,0.0,0.5,,kept
+ks_sedgwick,sales_tax,others,new or unknown,-1,19,2,2.0,0.5,,cell kept
+ks_sedgwick,sales_tax,others,renewals,2005,1,0,0.0,0.5,,kept
+ks_sedgwick,sales_tax,others,renewals,2010,1,0,0.0,0.5,,kept
+ks_sedgwick,sales_tax,others,renewals,2020,2,1,0.0,0.5,1.0,kept
+ks_sedgwick,sales_tax,others,renewals,-1,4,1,0.0,0.5,,cell kept
+mi_counties,alcohol,others,new or unknown,2000,1,0,0.0,0.5,,kept
+mi_counties,alcohol,others,new or unknown,2005,4,0,0.0,0.5,,kept
+mi_counties,alcohol,others,new or unknown,2010,1,0,0.0,0.5,,kept
+mi_counties,alcohol,others,new or unknown,2015,1,0,0.0,0.5,,kept
+mi_counties,alcohol,others,new or unknown,2020,1,0,0.0,0.5,,kept
+mi_counties,alcohol,others,new or unknown,-1,8,0,0.0,0.5,,cell kept
+mi_counties,bond,others,new or unknown,1990,1,0,0.0,0.518,,kept
+mi_counties,bond,others,new or unknown,1995,6,2,2.0,0.518,0.5006802961256558,kept
+mi_counties,bond,others,new or unknown,2000,4,1,1.0,0.518,1.0,kept
+mi_counties,bond,others,new or unknown,2005,11,0,0.0,0.518,,kept
+mi_counties,bond,others,new or unknown,2010,12,1,1.0,0.518,1.0,kept
+mi_counties,bond,others,new or unknown,2015,22,4,3.0,0.518,0.6260197499842557,kept
+mi_counties,bond,others,new or unknown,2020,35,4,2.0,0.518,1.0,kept
+mi_counties,bond,others,new or unknown,2025,12,2,1.0,0.518,1.0,kept
+mi_counties,bond,others,new or unknown,-1,103,14,10.0,0.518,0.2187417611104436,cell kept
+mi_counties,bond,school districts,new or unknown,1990,4,2,1.0,0.532,1.0,kept
+mi_counties,bond,school districts,new or unknown,1995,5,1,1.0,0.532,1.0,kept
+mi_counties,bond,school districts,new or unknown,2000,5,1,0.0,0.532,0.4677856846575692,kept
+mi_counties,bond,school districts,new or unknown,2005,4,0,0.0,0.532,,kept
+mi_counties,bond,school districts,new or unknown,2010,23,3,0.0,0.532,0.1023624758666912,kept
+mi_counties,bond,school districts,new or unknown,2015,21,4,3.0,0.532,0.6281068246377259,kept
+mi_counties,bond,school districts,new or unknown,2020,26,4,3.0,0.532,0.6281068246377259,kept
+mi_counties,bond,school districts,new or unknown,2025,27,5,2.0,0.532,0.6701218804900744,kept
+mi_counties,bond,school districts,new or unknown,-1,115,20,10.0,0.532,0.4938261540448945,cell kept
+mi_counties,cannabis,others,new or unknown,2000,1,0,0.0,0.491,,kept
+mi_counties,cannabis,others,new or unknown,2005,1,0,0.0,0.491,,kept
+mi_counties,cannabis,others,new or unknown,2010,3,0,0.0,0.491,,kept
+mi_counties,cannabis,others,new or unknown,2015,9,1,1.0,0.491,0.491106843045012,kept
+mi_counties,cannabis,others,new or unknown,2020,38,6,2.0,0.491,0.6877964870879946,kept
+mi_counties,cannabis,others,new or unknown,2025,5,1,0.0,0.491,1.0,kept
+mi_counties,cannabis,others,new or unknown,-1,57,8,3.0,0.491,,cell kept
+mi_counties,governance,others,new or unknown,1995,2,0,0.0,0.525,,kept
+mi_counties,governance,others,new or unknown,2000,22,6,2.0,0.525,0.4324733037891807,kept
+mi_counties,governance,others,new or unknown,2005,80,5,1.0,0.525,0.1974169158155133,kept
+mi_counties,governance,others,new or unknown,2010,114,17,11.0,0.525,0.3429357923854517,kept
+mi_counties,governance,others,new or unknown,2015,95,8,4.0,0.525,1.0,kept
+mi_counties,governance,others,new or unknown,2020,142,11,7.0,0.525,0.5546074490399459,kept
+mi_counties,governance,others,new or unknown,2025,37,3,1.0,0.525,0.6069849747250999,kept
+mi_counties,governance,others,new or unknown,-1,492,50,26.0,0.525,0.3173169461968639,cell kept
+mi_counties,governance,others,renewals,2005,1,0,0.0,0.5,,kept
+mi_counties,governance,others,renewals,2010,1,0,0.0,0.5,,kept
+mi_counties,governance,others,renewals,2015,1,1,1.0,0.5,1.0,kept
+mi_counties,governance,others,renewals,2025,1,1,0.0,0.5,1.0,kept
+mi_counties,governance,others,renewals,-1,4,2,1.0,0.5,,cell kept
+mi_counties,income_tax,others,new or unknown,2005,1,0,0.0,0.5,,kept
+mi_counties,income_tax,others,new or unknown,2010,2,1,1.0,0.5,1.0,kept
+mi_counties,income_tax,others,new or unknown,2015,1,0,0.0,0.5,,kept
+mi_counties,income_tax,others,new or unknown,-1,4,1,1.0,0.5,,cell kept
+mi_counties,income_tax,others,renewals,2010,1,0,0.0,0.5,,kept
+mi_counties,income_tax,others,renewals,-1,1,0,0.0,0.5,,cell kept
+mi_counties,land_use,others,new or unknown,1995,4,1,0.0,0.5,1.0,kept
+mi_counties,land_use,others,new or unknown,2000,6,3,2.0,0.5,1.0,kept
+mi_counties,land_use,others,new or unknown,2005,5,0,0.0,0.5,,kept
+mi_counties,land_use,others,new or unknown,2010,2,0,0.0,0.5,,kept
+mi_counties,land_use,others,new or unknown,2015,9,1,0.0,0.5,1.0,kept
+mi_counties,land_use,others,new or unknown,2020,8,0,0.0,0.5,,kept
+mi_counties,land_use,others,new or unknown,2025,3,1,1.0,0.5,1.0,kept
+mi_counties,land_use,others,new or unknown,-1,37,6,3.0,0.5,,cell kept
+mi_counties,levy_limit_override,others,new or unknown,2000,4,0,0.0,0.483,,kept
+mi_counties,levy_limit_override,others,new or unknown,2005,5,0,0.0,0.483,,kept
+mi_counties,levy_limit_override,others,new or unknown,2010,8,2,2.0,0.483,0.2328799868980335,kept
+mi_counties,levy_limit_override,others,new or unknown,2015,6,1,1.0,0.483,0.4825764052438054,kept
+mi_counties,levy_limit_override,others,new or unknown,2020,21,2,0.0,0.483,0.5006071633084561,kept
+mi_counties,levy_limit_override,others,new or unknown,2025,11,2,1.0,0.483,1.0,kept
+mi_counties,levy_limit_override,others,new or unknown,-1,55,7,4.0,0.483,,cell kept
+mi_counties,levy_limit_override,school districts,new or unknown,1990,7,2,0.0,0.5,0.5,kept
+mi_counties,levy_limit_override,school districts,new or unknown,2000,3,0,0.0,0.5,,kept
+mi_counties,levy_limit_override,school districts,new or unknown,2005,4,2,1.0,0.5,1.0,kept
+mi_counties,levy_limit_override,school districts,new or unknown,2010,4,2,0.0,0.5,0.5,kept
+mi_counties,levy_limit_override,school districts,new or unknown,2015,2,0,0.0,0.5,,kept
+mi_counties,levy_limit_override,school districts,new or unknown,2020,11,2,1.0,0.5,1.0,kept
+mi_counties,levy_limit_override,school districts,new or unknown,2025,2,1,1.0,0.5,1.0,kept
+mi_counties,levy_limit_override,school districts,new or unknown,-1,33,9,3.0,0.5,,cell kept
+mi_counties,other,others,new or unknown,1990,8,0,0.0,0.526,,kept
+mi_counties,other,others,new or unknown,1995,13,2,0.0,0.526,0.2249351121041209,kept
+mi_counties,other,others,new or unknown,2000,14,2,0.0,0.526,0.2249351121041209,kept
+mi_counties,other,others,new or unknown,2005,57,4,2.0,0.526,1.0,kept
+mi_counties,other,others,new or unknown,2010,103,7,4.0,0.526,1.0,kept
+mi_counties,other,others,new or unknown,2015,74,7,6.0,0.526,0.128474787640091,kept
+mi_counties,other,others,new or unknown,2020,47,2,1.0,0.526,1.0,kept
+mi_counties,other,others,new or unknown,2025,15,1,1.0,0.526,1.0,kept
+mi_counties,other,others,new or unknown,-1,331,25,14.0,0.526,0.5706790119022105,cell kept
+mi_counties,other,school districts,new or unknown,2005,13,0,0.0,0.592,,kept
+mi_counties,other,school districts,new or unknown,2010,39,2,2.0,0.592,0.5170772608913932,kept
+mi_counties,other,school districts,new or unknown,2015,31,5,2.0,0.592,0.4036070862970651,kept
+mi_counties,other,school districts,new or unknown,2020,8,0,0.0,0.592,,kept
+mi_counties,other,school districts,new or unknown,-1,91,7,4.0,0.592,,cell kept
+mi_counties,other_tax,others,new or unknown,1995,1,1,1.0,0.5,1.0,kept
+mi_counties,other_tax,others,new or unknown,2000,3,0,0.0,0.5,,kept
+mi_counties,other_tax,others,new or unknown,2005,2,0,0.0,0.5,,kept
+mi_counties,other_tax,others,new or unknown,2010,4,1,0.0,0.5,1.0,kept
+mi_counties,other_tax,others,new or unknown,2015,10,1,0.0,0.5,1.0,kept
+mi_counties,other_tax,others,new or unknown,2020,12,2,1.0,0.5,1.0,kept
+mi_counties,other_tax,others,new or unknown,2025,4,0,0.0,0.5,,kept
+mi_counties,other_tax,others,new or unknown,-1,36,5,2.0,0.5,,cell kept
+mi_counties,other_tax,others,renewals,1995,1,0,0.0,0.5,,kept
+mi_counties,other_tax,others,renewals,2005,2,1,1.0,0.5,1.0,kept
+mi_counties,other_tax,others,renewals,2010,2,0,0.0,0.5,,kept
+mi_counties,other_tax,others,renewals,2015,2,0,0.0,0.5,,kept
+mi_counties,other_tax,others,renewals,2020,9,0,0.0,0.5,,kept
+mi_counties,other_tax,others,renewals,2025,1,0,0.0,0.5,,kept
+mi_counties,other_tax,others,renewals,-1,17,1,1.0,0.5,,cell kept
+mi_counties,property_tax,others,new or unknown,1990,2,0,0.0,0.544,,kept
+mi_counties,property_tax,others,new or unknown,1995,21,1,1.0,0.544,1.0,kept
+mi_counties,property_tax,others,new or unknown,2000,70,16,10.0,0.544,0.6197321177330938,kept
+mi_counties,property_tax,others,new or unknown,2005,90,9,4.0,0.544,0.7404624287094427,kept
+mi_counties,property_tax,others,new or unknown,2010,268,37,17.0,0.544,0.325235230937796,kept
+mi_counties,property_tax,others,new or unknown,2015,155,16,11.0,0.544,0.3188016237854977,kept
+mi_counties,property_tax,others,new or unknown,2020,569,46,31.0,0.544,0.102440319753951,kept
+mi_counties,property_tax,others,new or unknown,2025,186,25,14.0,0.544,1.0,kept
+mi_counties,property_tax,others,new or unknown,-1,1361,150,88.0,0.544,0.4449333136514044,cell kept
+mi_counties,property_tax,others,renewals,1990,1,0,0.0,0.65,,kept
+mi_counties,property_tax,others,renewals,1995,15,1,0.0,0.65,0.35,kept
+mi_counties,property_tax,others,renewals,2000,45,5,4.0,0.65,0.6635843749999999,kept
+mi_counties,property_tax,others,renewals,2005,63,5,2.0,0.65,0.3511984375,kept
+mi_counties,property_tax,others,renewals,2010,154,5,1.0,0.65,0.0540224999999999,kept
+mi_counties,property_tax,others,renewals,2015,171,4,4.0,0.65,0.3049875,kept
+mi_counties,property_tax,others,renewals,2020,566,11,7.0,0.65,1.0,dropped: failures far too rare
+mi_counties,property_tax,others,renewals,2025,252,12,7.0,0.65,0.763307645689723,kept
+mi_counties,property_tax,others,renewals,-1,701,32,18.0,0.65,,cell kept
+mi_counties,property_tax,school districts,new or unknown,1990,8,2,2.0,0.554,0.5059131657346007,kept
+mi_counties,property_tax,school districts,new or unknown,1995,5,0,0.0,0.554,,kept
+mi_counties,property_tax,school districts,new or unknown,2000,5,0,0.0,0.554,,kept
+mi_counties,property_tax,school districts,new or unknown,2005,29,2,0.0,0.554,0.1985821139751785,kept
+mi_counties,property_tax,school districts,new or unknown,2010,33,9,4.0,0.554,0.5240453765937972,kept
+mi_counties,property_tax,school districts,new or unknown,2015,63,11,4.0,0.554,0.2352010954027562,kept
+mi_counties,property_tax,school districts,new or unknown,2020,72,14,8.0,0.554,1.0,kept
+mi_counties,property_tax,school districts,new or unknown,2025,34,6,3.0,0.554,1.0,kept
+mi_counties,property_tax,school districts,new or unknown,-1,249,44,21.0,0.554,0.5427810663598303,cell kept
+mi_counties,property_tax,school districts,renewals,1990,12,2,0.0,0.65,0.1224999999999999,kept
+mi_counties,property_tax,school districts,renewals,1995,6,0,0.0,0.65,,kept
+mi_counties,property_tax,school districts,renewals,2000,5,1,1.0,0.65,1.0,kept
+mi_counties,property_tax,school districts,renewals,2005,44,0,0.0,0.65,,kept
+mi_counties,property_tax,school districts,renewals,2010,88,4,4.0,0.65,0.3049875,kept
+mi_counties,property_tax,school districts,renewals,2015,72,2,2.0,0.65,0.545,kept
+mi_counties,property_tax,school districts,renewals,2020,139,6,5.0,0.65,0.671994765625,kept
+mi_counties,property_tax,school districts,renewals,2025,62,8,5.0,0.65,1.0,kept
+mi_counties,property_tax,school districts,renewals,-1,428,23,17.0,0.65,,cell kept
+mo_jackson,bond,others,new or unknown,2010,1,1,1.0,0.5,1.0,kept
+mo_jackson,bond,others,new or unknown,2020,10,1,1.0,0.5,1.0,kept
+mo_jackson,bond,others,new or unknown,2025,5,1,0.0,0.5,1.0,kept
+mo_jackson,bond,others,new or unknown,-1,16,3,2.0,0.5,,cell kept
+mo_jackson,bond,others,renewals,2010,1,0,0.0,0.5,,kept
+mo_jackson,bond,others,renewals,-1,1,0,0.0,0.5,,cell kept
+mo_jackson,bond,school districts,new or unknown,2005,2,1,1.0,0.5,1.0,kept
+mo_jackson,bond,school districts,new or unknown,2010,7,1,0.0,0.5,1.0,kept
+mo_jackson,bond,school districts,new or unknown,2015,6,0,0.0,0.5,,kept
+mo_jackson,bond,school districts,new or unknown,2020,9,0,0.0,0.5,,kept
+mo_jackson,bond,school districts,new or unknown,2025,2,0,0.0,0.5,,kept
+mo_jackson,bond,school districts,new or unknown,-1,26,2,1.0,0.5,,cell kept
+mo_jackson,governance,others,new or unknown,2010,8,1,1.0,0.5,1.0,kept
+mo_jackson,governance,others,new or unknown,2015,18,2,0.0,0.5,0.5,kept
+mo_jackson,governance,others,new or unknown,2020,7,2,2.0,0.5,0.5,kept
+mo_jackson,governance,others,new or unknown,2025,7,0,0.0,0.5,,kept
+mo_jackson,governance,others,new or unknown,-1,40,5,3.0,0.5,,cell kept
+mo_jackson,other,others,new or unknown,2015,6,0,0.0,0.5,,kept
+mo_jackson,other,others,new or unknown,2020,2,0,0.0,0.5,,kept
+mo_jackson,other,others,new or unknown,2025,1,0,0.0,0.5,,kept
+mo_jackson,other,others,new or unknown,-1,9,0,0.0,0.5,,cell kept
+mo_jackson,other_tax,others,new or unknown,2010,1,0,0.0,0.5,,kept
+mo_jackson,other_tax,others,new or unknown,2020,2,1,1.0,0.5,1.0,kept
+mo_jackson,other_tax,others,new or unknown,-1,3,1,1.0,0.5,,cell kept
+mo_jackson,property_tax,others,new or unknown,2010,1,0,0.0,0.5,,kept
+mo_jackson,property_tax,others,new or unknown,2020,1,0,0.0,0.5,,kept
+mo_jackson,property_tax,others,new or unknown,-1,2,0,0.0,0.5,,cell kept
+mo_jackson,property_tax,others,renewals,2015,1,0,0.0,0.5,,kept
+mo_jackson,property_tax,others,renewals,-1,1,0,0.0,0.5,,cell kept
+mo_jackson,property_tax,school districts,new or unknown,2010,1,0,0.0,0.5,,kept
+mo_jackson,property_tax,school districts,new or unknown,2015,1,0,0.0,0.5,,kept
+mo_jackson,property_tax,school districts,new or unknown,2020,5,0,0.0,0.5,,kept
+mo_jackson,property_tax,school districts,new or unknown,2025,1,0,0.0,0.5,,kept
+mo_jackson,property_tax,school districts,new or unknown,-1,8,0,0.0,0.5,,cell kept
+mo_jackson,sales_tax,others,new or unknown,2010,4,0,0.0,0.5,,kept
+mo_jackson,sales_tax,others,new or unknown,2015,11,2,0.0,0.5,0.5,kept
+mo_jackson,sales_tax,others,new or unknown,2020,12,1,0.0,0.5,1.0,kept
+mo_jackson,sales_tax,others,new or unknown,2025,1,0,0.0,0.5,,kept
+mo_jackson,sales_tax,others,new or unknown,-1,28,3,0.0,0.5,,cell kept
+mo_jackson,sales_tax,others,renewals,2005,1,0,0.0,0.5,,kept
+mo_jackson,sales_tax,others,renewals,2010,2,0,0.0,0.5,,kept
+mo_jackson,sales_tax,others,renewals,2015,3,0,0.0,0.5,,kept
+mo_jackson,sales_tax,others,renewals,2020,5,0,0.0,0.5,,kept
+mo_jackson,sales_tax,others,renewals,2025,3,0,0.0,0.5,,kept
+mo_jackson,sales_tax,others,renewals,-1,14,0,0.0,0.5,,cell kept
+mo_more_counties,bond,others,new or unknown,1995,2,0,0.0,0.5,,kept
+mo_more_counties,bond,others,new or unknown,2000,8,1,0.0,0.5,1.0,kept
+mo_more_counties,bond,others,new or unknown,2005,3,0,0.0,0.5,,kept
+mo_more_counties,bond,others,new or unknown,2015,2,0,0.0,0.5,,kept
+mo_more_counties,bond,others,new or unknown,2020,8,0,0.0,0.5,,kept
+mo_more_counties,bond,others,new or unknown,-1,23,1,0.0,0.5,,cell kept
+mo_more_counties,bond,school districts,new or unknown,1995,7,2,0.0,0.623,0.141978421023305,kept
+mo_more_counties,bond,school districts,new or unknown,2000,9,0,0.0,0.623,,kept
+mo_more_counties,bond,school districts,new or unknown,2005,13,3,1.0,0.623,0.5609772960666699,kept
+mo_more_counties,bond,school districts,new or unknown,2010,5,1,1.0,0.623,1.0,kept
+mo_more_counties,bond,school districts,new or unknown,2015,8,3,2.0,0.623,1.0,kept
+mo_more_counties,bond,school districts,new or unknown,2020,12,2,1.0,0.623,1.0,kept
+mo_more_counties,bond,school districts,new or unknown,-1,54,11,5.0,0.623,,cell kept
+mo_more_counties,bond,school districts,renewals,1995,1,1,1.0,0.5,1.0,kept
+mo_more_counties,bond,school districts,renewals,2010,1,0,0.0,0.5,,kept
+mo_more_counties,bond,school districts,renewals,-1,2,1,1.0,0.5,,cell kept
+mo_more_counties,levy_limit_override,school districts,new or unknown,1995,4,2,1.0,0.5,1.0,kept
+mo_more_counties,levy_limit_override,school districts,new or unknown,2000,2,0,0.0,0.5,,kept
+mo_more_counties,levy_limit_override,school districts,new or unknown,2015,1,0,0.0,0.5,,kept
+mo_more_counties,levy_limit_override,school districts,new or unknown,-1,7,2,1.0,0.5,,cell kept
+mo_more_counties,levy_limit_override,school districts,renewals,2010,1,0,0.0,0.5,,kept
+mo_more_counties,levy_limit_override,school districts,renewals,-1,1,0,0.0,0.5,,cell kept
+mo_more_counties,other,others,new or unknown,1995,1,0,0.0,0.5,,kept
+mo_more_counties,other,others,new or unknown,2000,4,0,0.0,0.5,,kept
+mo_more_counties,other,others,new or unknown,2015,11,0,0.0,0.5,,kept
+mo_more_counties,other,others,new or unknown,-1,16,0,0.0,0.5,,cell kept
+mo_more_counties,other_tax,others,new or unknown,1995,2,0,0.0,0.5,,kept
+mo_more_counties,other_tax,others,new or unknown,2000,2,0,0.0,0.5,,kept
+mo_more_counties,other_tax,others,new or unknown,2005,5,0,0.0,0.5,,kept
+mo_more_counties,other_tax,others,new or unknown,2010,4,0,0.0,0.5,,kept
+mo_more_counties,other_tax,others,new or unknown,2015,5,0,0.0,0.5,,kept
+mo_more_counties,other_tax,others,new or unknown,-1,18,0,0.0,0.5,,cell kept
+mo_more_counties,property_tax,others,new or unknown,1995,2,0,0.0,0.5,,kept
+mo_more_counties,property_tax,others,new or unknown,2000,1,0,0.0,0.5,,kept
+mo_more_counties,property_tax,others,new or unknown,2005,2,0,0.0,0.5,,kept
+mo_more_counties,property_tax,others,new or unknown,2010,3,0,0.0,0.5,,kept
+mo_more_counties,property_tax,others,new or unknown,2015,2,0,0.0,0.5,,kept
+mo_more_counties,property_tax,others,new or unknown,2020,1,0,0.0,0.5,,kept
+mo_more_counties,property_tax,others,new or unknown,-1,11,0,0.0,0.5,,cell kept
+mo_more_counties,property_tax,school districts,new or unknown,1995,3,1,0.0,0.5,1.0,kept
+mo_more_counties,property_tax,school districts,new or unknown,2000,11,2,1.0,0.5,1.0,kept
+mo_more_counties,property_tax,school districts,new or unknown,2005,4,2,1.0,0.5,1.0,kept
+mo_more_counties,property_tax,school districts,new or unknown,2015,4,2,0.0,0.5,0.5,kept
+mo_more_counties,property_tax,school districts,new or unknown,2020,2,0,0.0,0.5,,kept
+mo_more_counties,property_tax,school districts,new or unknown,-1,24,7,2.0,0.5,,cell kept
+mo_more_counties,property_tax,school districts,renewals,2015,2,0,0.0,0.5,,kept
+mo_more_counties,property_tax,school districts,renewals,2020,3,0,0.0,0.5,,kept
+mo_more_counties,property_tax,school districts,renewals,-1,5,0,0.0,0.5,,cell kept
+mo_more_counties,sales_tax,others,new or unknown,1995,7,0,0.0,0.5,,kept
+mo_more_counties,sales_tax,others,new or unknown,2000,5,0,0.0,0.5,,kept
+mo_more_counties,sales_tax,others,new or unknown,2005,6,1,1.0,0.5,1.0,kept
+mo_more_counties,sales_tax,others,new or unknown,2010,3,1,1.0,0.5,1.0,kept
+mo_more_counties,sales_tax,others,new or unknown,2015,20,4,0.0,0.5,0.0624140326528914,kept
+mo_more_counties,sales_tax,others,new or unknown,2020,34,1,1.0,0.5,1.0,kept
+mo_more_counties,sales_tax,others,new or unknown,-1,75,7,3.0,0.5,0.2818490772651425,cell kept
+mo_more_counties,sales_tax,others,renewals,1995,1,0,0.0,0.5,,kept
+mo_more_counties,sales_tax,others,renewals,2000,2,0,0.0,0.5,,kept
+mo_more_counties,sales_tax,others,renewals,2010,2,0,0.0,0.5,,kept
+mo_more_counties,sales_tax,others,renewals,2015,1,0,0.0,0.5,,kept
+mo_more_counties,sales_tax,others,renewals,2020,2,0,0.0,0.5,,kept
+mo_more_counties,sales_tax,others,renewals,-1,8,0,0.0,0.5,,cell kept
+mo_st_charles,bond,others,new or unknown,2005,10,1,0.0,0.5,1.0,kept
+mo_st_charles,bond,others,new or unknown,2010,6,1,1.0,0.5,1.0,kept
+mo_st_charles,bond,others,new or unknown,-1,16,2,1.0,0.5,,cell kept
+mo_st_charles,bond,school districts,new or unknown,2005,8,2,0.0,0.5,0.5,kept
+mo_st_charles,bond,school districts,new or unknown,2010,2,0,0.0,0.5,,kept
+mo_st_charles,bond,school districts,new or unknown,-1,10,2,0.0,0.5,,cell kept
+mo_st_charles,other,others,new or unknown,2005,3,0,0.0,0.5,,kept
+mo_st_charles,other,others,new or unknown,2010,4,1,1.0,0.5,1.0,kept
+mo_st_charles,other,others,new or unknown,-1,7,1,1.0,0.5,,cell kept
+mo_st_charles,other_tax,others,new or unknown,2010,3,0,0.0,0.5,,kept
+mo_st_charles,other_tax,others,new or unknown,-1,3,0,0.0,0.5,,cell kept
+mo_st_charles,property_tax,others,new or unknown,2010,3,1,1.0,0.5,1.0,kept
+mo_st_charles,property_tax,others,new or unknown,-1,3,1,1.0,0.5,,cell kept
+mo_st_charles,property_tax,school districts,new or unknown,2005,3,0,0.0,0.5,,kept
+mo_st_charles,property_tax,school districts,new or unknown,2010,3,2,1.0,0.5,1.0,kept
+mo_st_charles,property_tax,school districts,new or unknown,-1,6,2,1.0,0.5,,cell kept
+mo_st_charles,property_tax,school districts,renewals,2005,2,0,0.0,0.5,,kept
+mo_st_charles,property_tax,school districts,renewals,-1,2,0,0.0,0.5,,cell kept
+mo_st_charles,sales_tax,others,new or unknown,2005,4,2,1.0,0.5,1.0,kept
+mo_st_charles,sales_tax,others,new or unknown,2010,5,2,1.0,0.5,1.0,kept
+mo_st_charles,sales_tax,others,new or unknown,-1,9,4,2.0,0.5,,cell kept
+ne_counties,alcohol,others,new or unknown,2015,1,0,0.0,0.5,,kept
+ne_counties,alcohol,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+ne_counties,bond,others,new or unknown,2000,2,0,0.0,0.5,,kept
+ne_counties,bond,others,new or unknown,2010,5,2,2.0,0.5,0.5,kept
+ne_counties,bond,others,new or unknown,2015,4,0,0.0,0.5,,kept
+ne_counties,bond,others,new or unknown,2020,16,1,0.0,0.5,1.0,kept
+ne_counties,bond,others,new or unknown,2025,2,0,0.0,0.5,,kept
+ne_counties,bond,others,new or unknown,-1,29,3,2.0,0.5,,cell kept
+ne_counties,bond,others,renewals,2010,1,0,0.0,0.5,,kept
+ne_counties,bond,others,renewals,-1,1,0,0.0,0.5,,cell kept
+ne_counties,bond,school districts,new or unknown,2010,4,0,0.0,0.5,,kept
+ne_counties,bond,school districts,new or unknown,2015,6,1,0.0,0.5,1.0,kept
+ne_counties,bond,school districts,new or unknown,2020,19,4,1.0,0.5,0.625,kept
+ne_counties,bond,school districts,new or unknown,2025,14,3,3.0,0.5,0.25,kept
+ne_counties,bond,school districts,new or unknown,-1,43,8,4.0,0.5,,cell kept
+ne_counties,governance,others,new or unknown,2010,4,0,0.0,0.5,,kept
+ne_counties,governance,others,new or unknown,2015,5,0,0.0,0.5,,kept
+ne_counties,governance,others,new or unknown,2020,35,3,2.0,0.5,1.0,kept
+ne_counties,governance,others,new or unknown,2025,6,0,0.0,0.5,,kept
+ne_counties,governance,others,new or unknown,-1,50,3,2.0,0.5,,cell kept
+ne_counties,governance,school districts,new or unknown,2020,2,0,0.0,0.5,,kept
+ne_counties,governance,school districts,new or unknown,-1,2,0,0.0,0.5,,cell kept
+ne_counties,levy_limit_override,others,new or unknown,2010,32,6,3.0,0.556,1.0,kept
+ne_counties,levy_limit_override,others,new or unknown,2015,10,2,0.0,0.556,0.1971082306525985,kept
+ne_counties,levy_limit_override,others,new or unknown,2020,68,9,3.0,0.556,0.1982374201559361,kept
+ne_counties,levy_limit_override,others,new or unknown,2025,22,5,3.0,0.556,1.0,kept
+ne_counties,levy_limit_override,others,new or unknown,-1,132,22,9.0,0.556,0.5051178856418705,cell kept
+ne_counties,levy_limit_override,others,renewals,2020,2,1,1.0,0.5,1.0,kept
+ne_counties,levy_limit_override,others,renewals,-1,2,1,1.0,0.5,,cell kept
+ne_counties,levy_limit_override,school districts,new or unknown,2020,1,0,0.0,0.5,,kept
+ne_counties,levy_limit_override,school districts,new or unknown,-1,1,0,0.0,0.5,,cell kept
+ne_counties,other,others,new or unknown,2005,1,0,0.0,0.65,,kept
+ne_counties,other,others,new or unknown,2010,3,0,0.0,0.65,,kept
+ne_counties,other,others,new or unknown,2015,8,0,0.0,0.65,,kept
+ne_counties,other,others,new or unknown,2020,59,1,1.0,0.65,1.0,kept
+ne_counties,other,others,new or unknown,2025,23,1,1.0,0.65,1.0,kept
+ne_counties,other,others,new or unknown,-1,94,2,2.0,0.65,,cell kept
+ne_counties,other,others,renewals,2015,2,0,0.0,0.5,,kept
+ne_counties,other,others,renewals,2020,4,0,0.0,0.5,,kept
+ne_counties,other,others,renewals,2025,2,0,0.0,0.5,,kept
+ne_counties,other,others,renewals,-1,8,0,0.0,0.5,,cell kept
+ne_counties,other_tax,others,new or unknown,2015,2,0,0.0,0.5,,kept
+ne_counties,other_tax,others,new or unknown,2020,1,0,0.0,0.5,,kept
+ne_counties,other_tax,others,new or unknown,-1,3,0,0.0,0.5,,cell kept
+ne_counties,property_tax,others,new or unknown,2005,1,0,0.0,0.5,,kept
+ne_counties,property_tax,others,new or unknown,2025,2,1,0.0,0.5,1.0,kept
+ne_counties,property_tax,others,new or unknown,-1,3,1,0.0,0.5,,cell kept
+ne_counties,sales_tax,others,new or unknown,2000,2,1,0.0,0.517,0.4828614759691257,kept
+ne_counties,sales_tax,others,new or unknown,2005,4,1,0.0,0.517,0.4828614759691257,kept
+ne_counties,sales_tax,others,new or unknown,2010,20,4,1.0,0.517,0.358762626760047,kept
+ne_counties,sales_tax,others,new or unknown,2015,21,3,3.0,0.517,0.2508811870178706,kept
+ne_counties,sales_tax,others,new or unknown,2020,68,10,5.0,0.517,1.0,kept
+ne_counties,sales_tax,others,new or unknown,2025,20,5,4.0,0.517,0.3764677822624949,kept
+ne_counties,sales_tax,others,new or unknown,-1,135,24,13.0,0.517,0.3336618373835769,cell kept
+ne_counties,sales_tax,others,renewals,2000,1,0,0.0,0.5,,kept
+ne_counties,sales_tax,others,renewals,2005,1,0,0.0,0.5,,kept
+ne_counties,sales_tax,others,renewals,2010,1,0,0.0,0.5,,kept
+ne_counties,sales_tax,others,renewals,2015,3,0,0.0,0.5,,kept
+ne_counties,sales_tax,others,renewals,2020,6,0,0.0,0.5,,kept
+ne_counties,sales_tax,others,renewals,2025,2,0,0.0,0.5,,kept
+ne_counties,sales_tax,others,renewals,-1,14,0,0.0,0.5,,cell kept
+nh_sb2,bond,others,new or unknown,1995,44,8,3.0,0.495,0.7266819657298074,kept
+nh_sb2,bond,others,new or unknown,2000,104,22,13.0,0.495,0.4004629772520307,kept
+nh_sb2,bond,others,new or unknown,2005,112,12,4.0,0.495,0.3880120984798143,kept
+nh_sb2,bond,others,new or unknown,2010,38,8,1.0,0.495,0.0704319918335624,kept
+nh_sb2,bond,others,new or unknown,2015,29,8,6.0,0.495,0.1752825349316663,kept
+nh_sb2,bond,others,new or unknown,2020,4,1,1.0,0.495,0.49477401420572,kept
+nh_sb2,bond,others,new or unknown,-1,331,59,28.0,0.495,0.6457041064099998,cell kept
+nh_sb2,bond,school districts,new or unknown,1995,4,2,2.0,0.5,0.5,kept
+nh_sb2,bond,school districts,new or unknown,2000,19,5,0.0,0.5,0.0625,kept
+nh_sb2,bond,school districts,new or unknown,2005,10,2,0.0,0.5,0.5,kept
+nh_sb2,bond,school districts,new or unknown,2020,1,0,0.0,0.5,,kept
+nh_sb2,bond,school districts,new or unknown,-1,34,9,2.0,0.5,,cell kept
+nh_sb2,budget,others,new or unknown,1995,111,6,3.0,0.561,1.0,kept
+nh_sb2,budget,others,new or unknown,2000,352,25,15.0,0.561,0.8409036861613088,kept
+nh_sb2,budget,others,new or unknown,2005,344,27,16.0,0.561,0.8472072782964244,kept
+nh_sb2,budget,others,new or unknown,2010,191,12,6.0,0.561,0.7741107025854873,kept
+nh_sb2,budget,others,new or unknown,2015,123,5,3.0,0.561,1.0,kept
+nh_sb2,budget,others,new or unknown,2020,23,0,0.0,0.561,,kept
+nh_sb2,budget,others,new or unknown,-1,1144,75,43.0,0.561,0.6648549677625617,cell kept
+nh_sb2,budget,school districts,new or unknown,1995,27,4,0.0,0.58,0.0310054836084979,kept
+nh_sb2,budget,school districts,new or unknown,2000,73,10,4.0,0.58,0.338597455423173,kept
+nh_sb2,budget,school districts,new or unknown,2005,85,11,8.0,0.58,0.3772414399676181,kept
+nh_sb2,budget,school districts,new or unknown,2010,42,2,1.0,0.58,1.0,kept
+nh_sb2,budget,school districts,new or unknown,2015,17,1,0.0,0.58,0.4196233314887317,kept
+nh_sb2,budget,school districts,new or unknown,2020,6,0,0.0,0.58,,kept
+nh_sb2,budget,school districts,new or unknown,-1,250,28,13.0,0.58,,cell kept
+nh_sb2,governance,others,new or unknown,1995,66,8,2.0,0.512,0.1702118857512076,kept
+nh_sb2,governance,others,new or unknown,2000,98,9,5.0,0.512,1.0,kept
+nh_sb2,governance,others,new or unknown,2005,92,8,3.0,0.512,0.498348069849887,kept
+nh_sb2,governance,others,new or unknown,2010,41,3,3.0,0.512,0.2504185987890228,kept
+nh_sb2,governance,others,new or unknown,2015,18,0,0.0,0.512,,kept
+nh_sb2,governance,others,new or unknown,2020,2,0,0.0,0.512,,kept
+nh_sb2,governance,others,new or unknown,-1,317,28,13.0,0.512,0.5405579916436849,cell kept
+nh_sb2,governance,school districts,new or unknown,1995,13,1,1.0,0.5,1.0,kept
+nh_sb2,governance,school districts,new or unknown,2000,8,1,1.0,0.5,1.0,kept
+nh_sb2,governance,school districts,new or unknown,2005,13,1,1.0,0.5,1.0,kept
+nh_sb2,governance,school districts,new or unknown,2010,1,0,0.0,0.5,,kept
+nh_sb2,governance,school districts,new or unknown,-1,35,3,3.0,0.5,,cell kept
+nh_sb2,land_use,others,new or unknown,1995,436,14,9.0,0.549,0.595558461449553,kept
+nh_sb2,land_use,others,new or unknown,2000,875,27,18.0,0.549,0.2495318826335991,kept
+nh_sb2,land_use,others,new or unknown,2005,732,35,17.0,0.549,0.4990916727029355,kept
+nh_sb2,land_use,others,new or unknown,2010,262,10,7.0,0.549,0.5276297806507355,kept
+nh_sb2,land_use,others,new or unknown,2015,140,6,5.0,0.549,0.231992863799086,kept
+nh_sb2,land_use,others,new or unknown,2020,11,0,0.0,0.549,,kept
+nh_sb2,land_use,others,new or unknown,-1,2456,92,56.0,0.549,0.9684991797804894,cell kept
+nh_sb2,other,others,new or unknown,1995,292,12,7.0,0.529,0.7790739832181479,kept
+nh_sb2,other,others,new or unknown,2000,622,36,24.0,0.529,0.1319025809507218,kept
+nh_sb2,other,others,new or unknown,2005,592,29,16.0,0.529,0.8542943062423825,kept
+nh_sb2,other,others,new or unknown,2010,219,14,7.0,0.529,1.0,kept
+nh_sb2,other,others,new or unknown,2015,131,11,2.0,0.529,0.030659122795728,kept
+nh_sb2,other,others,new or unknown,2020,8,0,0.0,0.529,,kept
+nh_sb2,other,others,new or unknown,-1,1864,102,56.0,0.529,0.856244537987441,cell kept
+nh_sb2,other,school districts,new or unknown,1995,48,3,1.0,0.552,0.5905082243517639,kept
+nh_sb2,other,school districts,new or unknown,2000,93,7,3.0,0.552,0.7078232617390621,kept
+nh_sb2,other,school districts,new or unknown,2005,48,5,3.0,0.552,1.0,kept
+nh_sb2,other,school districts,new or unknown,2010,13,1,0.0,0.552,0.448053355573958,kept
+nh_sb2,other,school districts,new or unknown,2015,5,1,0.0,0.552,0.448053355573958,kept
+nh_sb2,other,school districts,new or unknown,2020,5,1,1.0,0.552,1.0,kept
+nh_sb2,other,school districts,new or unknown,-1,212,18,8.0,0.552,,cell kept
+nh_sb2,property_tax,others,new or unknown,1995,560,28,18.0,0.523,0.2567718088579592,kept
+nh_sb2,property_tax,others,new or unknown,2000,1521,74,40.0,0.523,0.816376791148768,kept
+nh_sb2,property_tax,others,new or unknown,2005,1314,69,33.0,0.523,0.4720094130118272,kept
+nh_sb2,property_tax,others,new or unknown,2010,715,34,20.0,0.523,0.4950580764953464,kept
+nh_sb2,property_tax,others,new or unknown,2015,483,19,10.0,0.523,1.0,kept
+nh_sb2,property_tax,others,new or unknown,2020,49,2,2.0,0.523,0.5010420210587936,dropped: failures far too rare
+nh_sb2,property_tax,others,new or unknown,-1,4593,224,121.0,0.523,0.1886972149695729,cell kept
+nh_sb2,property_tax,school districts,new or unknown,1995,63,4,3.0,0.541,0.6300678919558917,kept
+nh_sb2,property_tax,school districts,new or unknown,2000,191,19,12.0,0.541,0.4954323903712676,kept
+nh_sb2,property_tax,school districts,new or unknown,2005,84,13,11.0,0.541,0.0469824677403888,kept
+nh_sb2,property_tax,school districts,new or unknown,2010,41,8,4.0,0.541,1.0,kept
+nh_sb2,property_tax,school districts,new or unknown,2015,13,2,2.0,0.541,0.5033900873293619,kept
+nh_sb2,property_tax,school districts,new or unknown,2020,3,1,1.0,0.541,1.0,kept
+nh_sb2,property_tax,school districts,new or unknown,-1,395,47,33.0,0.541,0.0313317589227712,cell kept
+nj_counties,bond,others,new or unknown,2020,1,0,0.0,0.5,,kept
+nj_counties,bond,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+nj_counties,bond,school districts,new or unknown,2010,4,1,1.0,0.527,1.0,kept
+nj_counties,bond,school districts,new or unknown,2015,21,3,1.0,0.527,0.6057470857535642,kept
+nj_counties,bond,school districts,new or unknown,2020,20,2,2.0,0.527,0.5014834717413774,kept
+nj_counties,bond,school districts,new or unknown,2025,18,1,1.0,0.527,1.0,kept
+nj_counties,bond,school districts,new or unknown,-1,63,7,5.0,0.527,,cell kept
+nj_counties,budget,school districts,new or unknown,2015,3,0,0.0,0.5,,kept
+nj_counties,budget,school districts,new or unknown,2020,13,0,0.0,0.5,,kept
+nj_counties,budget,school districts,new or unknown,2025,1,0,0.0,0.5,,kept
+nj_counties,budget,school districts,new or unknown,-1,17,0,0.0,0.5,,cell kept
+nj_counties,governance,others,new or unknown,2020,2,0,0.0,0.5,,kept
+nj_counties,governance,others,new or unknown,2025,2,1,0.0,0.5,1.0,kept
+nj_counties,governance,others,new or unknown,-1,4,1,0.0,0.5,,cell kept
+nj_counties,governance,school districts,new or unknown,2015,3,0,0.0,0.5,,kept
+nj_counties,governance,school districts,new or unknown,2020,4,1,1.0,0.5,1.0,kept
+nj_counties,governance,school districts,new or unknown,-1,7,1,1.0,0.5,,cell kept
+nj_counties,levy_limit_override,school districts,new or unknown,2015,7,2,2.0,0.5,0.5,kept
+nj_counties,levy_limit_override,school districts,new or unknown,2020,10,2,2.0,0.5,0.5,kept
+nj_counties,levy_limit_override,school districts,new or unknown,2025,3,1,0.0,0.5,1.0,kept
+nj_counties,levy_limit_override,school districts,new or unknown,-1,20,5,4.0,0.5,,cell kept
+nj_counties,other,others,new or unknown,2015,3,0,0.0,0.5,,kept
+nj_counties,other,others,new or unknown,2020,4,0,0.0,0.5,,kept
+nj_counties,other,others,new or unknown,-1,7,0,0.0,0.5,,cell kept
+nj_counties,property_tax,others,new or unknown,2015,1,0,0.0,0.5,,kept
+nj_counties,property_tax,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+nm_older,alcohol,others,new or unknown,2010,1,0,0.0,0.5,,kept
+nm_older,alcohol,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+nm_older,bond,others,new or unknown,2000,8,1,1.0,0.5,1.0,kept
+nm_older,bond,others,new or unknown,2005,14,1,1.0,0.5,1.0,kept
+nm_older,bond,others,new or unknown,2010,17,1,1.0,0.5,1.0,kept
+nm_older,bond,others,new or unknown,-1,39,3,3.0,0.5,,cell kept
+nm_older,governance,others,new or unknown,2000,2,0,0.0,0.5,,kept
+nm_older,governance,others,new or unknown,2010,15,1,1.0,0.5,1.0,kept
+nm_older,governance,others,new or unknown,-1,17,1,1.0,0.5,,cell kept
+nm_older,other,others,new or unknown,2000,4,1,1.0,0.5,1.0,kept
+nm_older,other,others,new or unknown,2010,2,0,0.0,0.5,,kept
+nm_older,other,others,new or unknown,-1,6,1,1.0,0.5,,cell kept
+nm_older,other_tax,others,renewals,2000,1,0,0.0,0.5,,kept
+nm_older,other_tax,others,renewals,2005,2,0,0.0,0.5,,kept
+nm_older,other_tax,others,renewals,2010,2,0,0.0,0.5,,kept
+nm_older,other_tax,others,renewals,-1,5,0,0.0,0.5,,cell kept
+nm_older,property_tax,others,new or unknown,2000,5,0,0.0,0.5,,kept
+nm_older,property_tax,others,new or unknown,2005,3,0,0.0,0.5,,kept
+nm_older,property_tax,others,new or unknown,-1,8,0,0.0,0.5,,cell kept
+nm_older,property_tax,others,renewals,2005,1,0,0.0,0.5,,kept
+nm_older,property_tax,others,renewals,2010,3,0,0.0,0.5,,kept
+nm_older,property_tax,others,renewals,-1,4,0,0.0,0.5,,cell kept
+nm_older,sales_tax,others,new or unknown,2000,11,1,0.0,0.5,1.0,kept
+nm_older,sales_tax,others,new or unknown,2005,10,3,2.0,0.5,1.0,kept
+nm_older,sales_tax,others,new or unknown,2010,8,2,1.0,0.5,1.0,kept
+nm_older,sales_tax,others,new or unknown,-1,29,6,3.0,0.5,,cell kept
+ny_dissolutions,governance,others,new or unknown,2005,4,2,0.0,0.5,0.5,kept
+ny_dissolutions,governance,others,new or unknown,2010,25,1,0.0,0.5,1.0,kept
+ny_dissolutions,governance,others,new or unknown,2015,7,1,0.0,0.5,1.0,kept
+ny_dissolutions,governance,others,new or unknown,2020,3,0,0.0,0.5,,kept
+ny_dissolutions,governance,others,new or unknown,-1,39,4,0.0,0.5,,cell kept
+oh_more_counties,bond,others,new or unknown,1990,1,0,0.0,0.5,,kept
+oh_more_counties,bond,others,new or unknown,1995,7,3,1.0,0.5,1.0,kept
+oh_more_counties,bond,others,new or unknown,2010,1,0,0.0,0.5,,kept
+oh_more_counties,bond,others,new or unknown,2020,2,0,0.0,0.5,,kept
+oh_more_counties,bond,others,new or unknown,2025,3,2,1.0,0.5,1.0,kept
+oh_more_counties,bond,others,new or unknown,-1,14,5,2.0,0.5,,cell kept
+oh_more_counties,bond,school districts,new or unknown,1995,9,1,1.0,0.5,1.0,kept
+oh_more_counties,bond,school districts,new or unknown,2000,4,0,0.0,0.5,,kept
+oh_more_counties,bond,school districts,new or unknown,2005,5,0,0.0,0.5,,kept
+oh_more_counties,bond,school districts,new or unknown,2015,1,0,0.0,0.5,,kept
+oh_more_counties,bond,school districts,new or unknown,-1,19,1,1.0,0.5,,cell kept
+oh_more_counties,cannabis,others,new or unknown,2015,1,1,1.0,0.5,1.0,kept
+oh_more_counties,cannabis,others,new or unknown,2020,2,0,0.0,0.5,,kept
+oh_more_counties,cannabis,others,new or unknown,-1,3,1,1.0,0.5,,cell kept
+oh_more_counties,governance,others,new or unknown,1990,1,0,0.0,0.523,,kept
+oh_more_counties,governance,others,new or unknown,1995,16,2,1.0,0.523,1.0,kept
+oh_more_counties,governance,others,new or unknown,2000,16,1,0.0,0.523,0.4772213994582693,kept
+oh_more_counties,governance,others,new or unknown,2005,7,1,1.0,0.523,1.0,kept
+oh_more_counties,governance,others,new or unknown,2010,3,0,0.0,0.523,,kept
+oh_more_counties,governance,others,new or unknown,2015,12,0,0.0,0.523,,kept
+oh_more_counties,governance,others,new or unknown,2020,17,2,1.0,0.523,1.0,kept
+oh_more_counties,governance,others,new or unknown,2025,163,11,7.0,0.523,0.5534906736110823,kept
+oh_more_counties,governance,others,new or unknown,-1,235,17,10.0,0.523,,cell kept
+oh_more_counties,income_tax,others,new or unknown,1990,2,0,0.0,0.5,,kept
+oh_more_counties,income_tax,others,new or unknown,1995,2,0,0.0,0.5,,kept
+oh_more_counties,income_tax,others,new or unknown,2000,3,1,0.0,0.5,1.0,kept
+oh_more_counties,income_tax,others,new or unknown,2005,2,0,0.0,0.5,,kept
+oh_more_counties,income_tax,others,new or unknown,2010,4,0,0.0,0.5,,kept
+oh_more_counties,income_tax,others,new or unknown,2015,5,0,0.0,0.5,,kept
+oh_more_counties,income_tax,others,new or unknown,2020,9,1,0.0,0.5,1.0,kept
+oh_more_counties,income_tax,others,new or unknown,2025,12,2,2.0,0.5,0.5,kept
+oh_more_counties,income_tax,others,new or unknown,-1,39,4,2.0,0.5,,cell kept
+oh_more_counties,income_tax,others,renewals,2000,2,0,0.0,0.5,,kept
+oh_more_counties,income_tax,others,renewals,2015,1,0,0.0,0.5,,kept
+oh_more_counties,income_tax,others,renewals,-1,3,0,0.0,0.5,,cell kept
+oh_more_counties,income_tax,school districts,new or unknown,1995,3,0,0.0,0.5,,kept
+oh_more_counties,income_tax,school districts,new or unknown,2005,1,0,0.0,0.5,,kept
+oh_more_counties,income_tax,school districts,new or unknown,-1,4,0,0.0,0.5,,cell kept
+oh_more_counties,income_tax,school districts,renewals,2000,1,0,0.0,0.5,,kept
+oh_more_counties,income_tax,school districts,renewals,2015,2,0,0.0,0.5,,kept
+oh_more_counties,income_tax,school districts,renewals,-1,3,0,0.0,0.5,,cell kept
+oh_more_counties,land_use,others,new or unknown,1985,4,0,0.0,0.5,,kept
+oh_more_counties,land_use,others,new or unknown,1990,4,0,0.0,0.5,,kept
+oh_more_counties,land_use,others,new or unknown,1995,12,2,1.0,0.5,1.0,kept
+oh_more_counties,land_use,others,new or unknown,2000,9,1,0.0,0.5,1.0,kept
+oh_more_counties,land_use,others,new or unknown,2005,4,0,0.0,0.5,,kept
+oh_more_counties,land_use,others,new or unknown,2010,2,0,0.0,0.5,,kept
+oh_more_counties,land_use,others,new or unknown,2015,1,0,0.0,0.5,,kept
+oh_more_counties,land_use,others,new or unknown,2020,2,0,0.0,0.5,,kept
+oh_more_counties,land_use,others,new or unknown,2025,9,1,1.0,0.5,1.0,kept
+oh_more_counties,land_use,others,new or unknown,-1,47,4,2.0,0.5,,cell kept
+oh_more_counties,other,others,new or unknown,1990,3,0,0.0,0.574,,kept
+oh_more_counties,other,others,new or unknown,1995,3,1,0.0,0.574,0.4260773978893565,kept
+oh_more_counties,other,others,new or unknown,2000,14,1,0.0,0.574,0.4260773978893565,kept
+oh_more_counties,other,others,new or unknown,2005,4,0,0.0,0.574,,kept
+oh_more_counties,other,others,new or unknown,2010,40,3,2.0,0.574,1.0,kept
+oh_more_counties,other,others,new or unknown,2015,4,0,0.0,0.574,,kept
+oh_more_counties,other,others,new or unknown,2020,15,1,1.0,0.574,1.0,kept
+oh_more_counties,other,others,new or unknown,2025,6,1,1.0,0.574,1.0,kept
+oh_more_counties,other,others,new or unknown,-1,89,7,4.0,0.574,,cell kept
+oh_more_counties,other,school districts,new or unknown,2020,6,0,0.0,0.5,,kept
+oh_more_counties,other,school districts,new or unknown,-1,6,0,0.0,0.5,,cell kept
+oh_more_counties,other_tax,others,new or unknown,2025,2,1,1.0,0.5,1.0,kept
+oh_more_counties,other_tax,others,new or unknown,-1,2,1,1.0,0.5,,cell kept
+oh_more_counties,property_tax,others,new or unknown,1985,4,0,0.0,0.554,,kept
+oh_more_counties,property_tax,others,new or unknown,1990,37,7,4.0,0.554,1.0,kept
+oh_more_counties,property_tax,others,new or unknown,1995,35,5,4.0,0.554,0.3893781437593846,kept
+oh_more_counties,property_tax,others,new or unknown,2000,39,8,2.0,0.554,0.1508222456472573,kept
+oh_more_counties,property_tax,others,new or unknown,2005,80,13,6.0,0.554,0.582259433888084,kept
+oh_more_counties,property_tax,others,new or unknown,2010,48,6,5.0,0.554,0.2349565413159984,kept
+oh_more_counties,property_tax,others,new or unknown,2015,110,18,10.0,0.554,1.0,kept
+oh_more_counties,property_tax,others,new or unknown,2020,160,13,9.0,0.554,0.4079251907461952,kept
+oh_more_counties,property_tax,others,new or unknown,2025,76,7,3.0,0.554,0.707541429528937,kept
+oh_more_counties,property_tax,others,new or unknown,-1,589,77,43.0,0.554,0.4767556675711537,cell kept
+oh_more_counties,property_tax,others,renewals,1985,6,0,0.0,0.65,,kept
+oh_more_counties,property_tax,others,renewals,1990,23,0,0.0,0.65,,kept
+oh_more_counties,property_tax,others,renewals,1995,96,2,2.0,0.65,0.545,kept
+oh_more_counties,property_tax,others,renewals,2000,100,4,2.0,0.65,0.6155250000000001,kept
+oh_more_counties,property_tax,others,renewals,2005,38,1,0.0,0.65,0.35,kept
+oh_more_counties,property_tax,others,renewals,2010,69,2,1.0,0.65,1.0,kept
+oh_more_counties,property_tax,others,renewals,2015,111,6,4.0,0.65,1.0,kept
+oh_more_counties,property_tax,others,renewals,2020,112,5,2.0,0.65,0.3511984375,kept
+oh_more_counties,property_tax,others,renewals,2025,143,12,6.0,0.65,0.364022961055927,kept
+oh_more_counties,property_tax,others,renewals,-1,698,32,17.0,0.65,,cell kept
+oh_more_counties,property_tax,school districts,new or unknown,1985,1,0,0.0,0.521,,kept
+oh_more_counties,property_tax,school districts,new or unknown,1990,10,4,4.0,0.521,0.1263377014724886,kept
+oh_more_counties,property_tax,school districts,new or unknown,1995,14,5,1.0,0.521,0.2006510404198169,kept
+oh_more_counties,property_tax,school districts,new or unknown,2000,16,10,6.0,0.521,0.756092454230777,kept
+oh_more_counties,property_tax,school districts,new or unknown,2005,10,4,2.0,0.521,1.0,kept
+oh_more_counties,property_tax,school districts,new or unknown,2015,3,0,0.0,0.521,,kept
+oh_more_counties,property_tax,school districts,new or unknown,2020,4,1,1.0,0.521,1.0,kept
+oh_more_counties,property_tax,school districts,new or unknown,2025,2,0,0.0,0.521,,kept
+oh_more_counties,property_tax,school districts,new or unknown,-1,60,24,14.0,0.521,,cell kept
+oh_more_counties,property_tax,school districts,renewals,1985,1,0,0.0,0.626,,kept
+oh_more_counties,property_tax,school districts,renewals,1990,6,0,0.0,0.626,,kept
+oh_more_counties,property_tax,school districts,renewals,1995,20,1,1.0,0.626,1.0,kept
+oh_more_counties,property_tax,school districts,renewals,2000,18,2,1.0,0.626,1.0,kept
+oh_more_counties,property_tax,school districts,renewals,2005,10,2,2.0,0.626,0.5318861221654553,kept
+oh_more_counties,property_tax,school districts,renewals,2010,1,0,0.0,0.626,,kept
+oh_more_counties,property_tax,school districts,renewals,2015,2,0,0.0,0.626,,kept
+oh_more_counties,property_tax,school districts,renewals,2020,1,0,0.0,0.626,,kept
+oh_more_counties,property_tax,school districts,renewals,2025,1,0,0.0,0.626,,kept
+oh_more_counties,property_tax,school districts,renewals,-1,60,5,4.0,0.626,,cell kept
+oh_more_counties,sales_tax,others,new or unknown,1995,2,1,0.0,0.5,1.0,kept
+oh_more_counties,sales_tax,others,new or unknown,-1,2,1,0.0,0.5,,cell kept
+oh_web_archive,bond,others,new or unknown,2000,1,0,0.0,0.5,,kept
+oh_web_archive,bond,others,new or unknown,2010,1,0,0.0,0.5,,kept
+oh_web_archive,bond,others,new or unknown,2015,3,0,0.0,0.5,,kept
+oh_web_archive,bond,others,new or unknown,-1,5,0,0.0,0.5,,cell kept
+oh_web_archive,bond,school districts,new or unknown,2000,1,1,,0.5,,kept
+oh_web_archive,bond,school districts,new or unknown,2005,3,0,0.0,0.5,,kept
+oh_web_archive,bond,school districts,new or unknown,-1,4,1,,0.5,,cell kept
+oh_web_archive,cannabis,others,new or unknown,2015,1,0,0.0,0.5,,kept
+oh_web_archive,cannabis,others,new or unknown,2020,11,3,,0.5,,kept
+oh_web_archive,cannabis,others,new or unknown,-1,12,3,,0.5,,cell kept
+oh_web_archive,governance,others,new or unknown,2000,3,0,0.0,0.5,,kept
+oh_web_archive,governance,others,new or unknown,2005,2,2,,0.5,,kept
+oh_web_archive,governance,others,new or unknown,2010,9,0,0.0,0.5,,kept
+oh_web_archive,governance,others,new or unknown,2015,29,2,,0.5,,kept
+oh_web_archive,governance,others,new or unknown,2020,25,0,0.0,0.5,,kept
+oh_web_archive,governance,others,new or unknown,-1,68,4,,0.5,,cell kept
+oh_web_archive,income_tax,others,new or unknown,2000,2,0,0.0,0.5,,kept
+oh_web_archive,income_tax,others,new or unknown,2005,5,0,0.0,0.5,,kept
+oh_web_archive,income_tax,others,new or unknown,2010,6,1,,0.5,,kept
+oh_web_archive,income_tax,others,new or unknown,2015,11,4,,0.5,,kept
+oh_web_archive,income_tax,others,new or unknown,2020,3,1,,0.5,,kept
+oh_web_archive,income_tax,others,new or unknown,-1,27,6,2.0,0.5,,cell kept
+oh_web_archive,income_tax,others,renewals,2000,5,3,,0.5,,kept
+oh_web_archive,income_tax,others,renewals,-1,5,3,,0.5,,cell kept
+oh_web_archive,income_tax,school districts,new or unknown,2000,1,0,0.0,0.5,,kept
+oh_web_archive,income_tax,school districts,new or unknown,-1,1,0,0.0,0.5,,cell kept
+oh_web_archive,income_tax,school districts,renewals,2010,1,1,,0.5,,kept
+oh_web_archive,income_tax,school districts,renewals,2015,1,0,0.0,0.5,,kept
+oh_web_archive,income_tax,school districts,renewals,-1,2,1,,0.5,,cell kept
+oh_web_archive,land_use,others,new or unknown,2000,2,1,,0.5,,kept
+oh_web_archive,land_use,others,new or unknown,2010,1,0,0.0,0.5,,kept
+oh_web_archive,land_use,others,new or unknown,2015,1,0,0.0,0.5,,kept
+oh_web_archive,land_use,others,new or unknown,-1,4,1,,0.5,,cell kept
+oh_web_archive,other,others,new or unknown,2000,1,0,0.0,0.5,,kept
+oh_web_archive,other,others,new or unknown,2005,5,0,0.0,0.5,,kept
+oh_web_archive,other,others,new or unknown,2010,13,0,0.0,0.5,,kept
+oh_web_archive,other,others,new or unknown,2015,23,5,4.0,0.5,0.375,kept
+oh_web_archive,other,others,new or unknown,2020,9,1,,0.5,,kept
+oh_web_archive,other,others,new or unknown,-1,51,6,5.0,0.5,,cell kept
+oh_web_archive,property_tax,others,new or unknown,2000,11,2,,0.558,,kept
+oh_web_archive,property_tax,others,new or unknown,2005,89,4,,0.558,,kept
+oh_web_archive,property_tax,others,new or unknown,2010,98,12,5.0,0.558,0.3893727120136703,kept
+oh_web_archive,property_tax,others,new or unknown,2015,160,14,7.0,0.558,0.7895345516155261,kept
+oh_web_archive,property_tax,others,new or unknown,2020,122,3,,0.558,,kept
+oh_web_archive,property_tax,others,new or unknown,-1,480,35,14.0,0.558,0.1759158387781814,cell kept
+oh_web_archive,property_tax,others,renewals,2000,27,1,,0.65,,kept
+oh_web_archive,property_tax,others,renewals,2005,10,0,0.0,0.65,,kept
+oh_web_archive,property_tax,others,renewals,2010,77,2,,0.65,,kept
+oh_web_archive,property_tax,others,renewals,2015,139,3,,0.65,,kept
+oh_web_archive,property_tax,others,renewals,2020,54,2,,0.65,,kept
+oh_web_archive,property_tax,others,renewals,-1,307,8,4.0,0.65,,cell kept
+oh_web_archive,property_tax,school districts,new or unknown,2005,5,2,,0.5,,kept
+oh_web_archive,property_tax,school districts,new or unknown,-1,5,2,,0.5,,cell kept
+oh_web_archive,property_tax,school districts,renewals,2000,1,0,0.0,0.5,,kept
+oh_web_archive,property_tax,school districts,renewals,2005,1,0,0.0,0.5,,kept
+oh_web_archive,property_tax,school districts,renewals,-1,2,0,0.0,0.5,,cell kept
+or_cities,bond,others,new or unknown,2020,4,0,0.0,0.5,,kept
+or_cities,bond,others,new or unknown,-1,4,0,0.0,0.5,,cell kept
+or_cities,governance,others,new or unknown,2020,1,0,0.0,0.5,,kept
+or_cities,governance,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+or_cities,other_tax,others,new or unknown,2020,6,0,0.0,0.5,,kept
+or_cities,other_tax,others,new or unknown,-1,6,0,0.0,0.5,,cell kept
+or_cities,other_tax,others,renewals,2020,1,0,0.0,0.5,,kept
+or_cities,other_tax,others,renewals,-1,1,0,0.0,0.5,,cell kept
+or_cities,property_tax,others,new or unknown,2020,3,0,0.0,0.5,,kept
+or_cities,property_tax,others,new or unknown,-1,3,0,0.0,0.5,,cell kept
+or_cities,property_tax,others,renewals,2020,3,0,0.0,0.5,,kept
+or_cities,property_tax,others,renewals,-1,3,0,0.0,0.5,,cell kept
+or_cities,sales_tax,others,new or unknown,2020,1,0,0.0,0.5,,kept
+or_cities,sales_tax,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+or_counties,bond,others,new or unknown,1990,4,0,0.0,0.499,,kept
+or_counties,bond,others,new or unknown,1995,15,4,3.0,0.499,0.3744890722847289,kept
+or_counties,bond,others,new or unknown,2000,23,6,1.0,0.499,0.2187514729114585,kept
+or_counties,bond,others,new or unknown,2005,10,1,0.0,0.499,1.0,kept
+or_counties,bond,others,new or unknown,2010,12,2,0.0,0.499,0.5000005237020347,kept
+or_counties,bond,others,new or unknown,2015,16,2,1.0,0.499,1.0,kept
+or_counties,bond,others,new or unknown,2020,10,2,2.0,0.499,0.2494885480468601,kept
+or_counties,bond,others,new or unknown,2025,5,2,0.0,0.499,0.5000005237020347,kept
+or_counties,bond,others,new or unknown,-1,95,19,7.0,0.499,0.2559219548251426,cell kept
+or_counties,bond,others,renewals,2000,2,1,0.0,0.5,1.0,kept
+or_counties,bond,others,renewals,-1,2,1,0.0,0.5,,cell kept
+or_counties,bond,school districts,new or unknown,1990,13,5,0.0,0.5,0.0625,kept
+or_counties,bond,school districts,new or unknown,1995,13,3,0.0,0.5,0.25,kept
+or_counties,bond,school districts,new or unknown,2020,1,0,0.0,0.5,,kept
+or_counties,bond,school districts,new or unknown,-1,27,8,0.0,0.5,,cell kept
+or_counties,cannabis,others,new or unknown,2015,19,5,3.0,0.5,1.0,kept
+or_counties,cannabis,others,new or unknown,2020,2,0,0.0,0.5,,kept
+or_counties,cannabis,others,new or unknown,2025,1,0,0.0,0.5,,kept
+or_counties,cannabis,others,new or unknown,-1,22,5,3.0,0.5,,cell kept
+or_counties,governance,others,new or unknown,1990,20,1,0.0,0.555,0.4446725538593792,kept
+or_counties,governance,others,new or unknown,1995,96,4,2.0,0.555,1.0,kept
+or_counties,governance,others,new or unknown,2000,164,15,9.0,0.555,0.7999106698084781,kept
+or_counties,governance,others,new or unknown,2005,182,13,8.0,0.555,0.7839256577245387,kept
+or_counties,governance,others,new or unknown,2010,108,12,8.0,0.555,0.5662182857796952,kept
+or_counties,governance,others,new or unknown,2015,51,4,3.0,0.555,0.6341271559241133,kept
+or_counties,governance,others,new or unknown,2020,35,4,1.0,0.555,0.3295146489614879,kept
+or_counties,governance,others,new or unknown,2025,22,2,2.0,0.555,0.5061222525928866,kept
+or_counties,governance,others,new or unknown,-1,678,55,33.0,0.555,0.342319419741895,cell kept
+or_counties,governance,school districts,new or unknown,1990,3,0,0.0,0.5,,kept
+or_counties,governance,school districts,new or unknown,1995,2,0,0.0,0.5,,kept
+or_counties,governance,school districts,new or unknown,2000,2,1,1.0,0.5,1.0,kept
+or_counties,governance,school districts,new or unknown,2005,3,0,0.0,0.5,,kept
+or_counties,governance,school districts,new or unknown,2010,2,0,0.0,0.5,,kept
+or_counties,governance,school districts,new or unknown,-1,12,1,1.0,0.5,,cell kept
+or_counties,land_use,others,new or unknown,1995,1,0,0.0,0.5,,kept
+or_counties,land_use,others,new or unknown,2000,2,0,0.0,0.5,,kept
+or_counties,land_use,others,new or unknown,2005,1,0,0.0,0.5,,kept
+or_counties,land_use,others,new or unknown,2010,2,1,0.0,0.5,1.0,kept
+or_counties,land_use,others,new or unknown,2015,1,0,0.0,0.5,,kept
+or_counties,land_use,others,new or unknown,2020,1,0,0.0,0.5,,kept
+or_counties,land_use,others,new or unknown,-1,8,1,0.0,0.5,,cell kept
+or_counties,other,others,new or unknown,1990,8,0,0.0,0.569,,kept
+or_counties,other,others,new or unknown,1995,10,2,2.0,0.569,0.5094977676529417,kept
+or_counties,other,others,new or unknown,2000,9,0,0.0,0.569,,kept
+or_counties,other,others,new or unknown,2005,8,1,0.0,0.569,0.4310878542891683,kept
+or_counties,other,others,new or unknown,2010,17,2,1.0,0.569,1.0,kept
+or_counties,other,others,new or unknown,2015,14,3,1.0,0.569,0.5814209837792232,kept
+or_counties,other,others,new or unknown,2020,38,3,3.0,0.569,0.2642466514794127,kept
+or_counties,other,others,new or unknown,2025,2,1,0.0,0.569,0.4310878542891683,kept
+or_counties,other,others,new or unknown,-1,106,12,7.0,0.569,,cell kept
+or_counties,other_tax,others,new or unknown,1995,10,0,0.0,0.526,,kept
+or_counties,other_tax,others,new or unknown,2000,7,1,0.0,0.526,0.4740942601634863,kept
+or_counties,other_tax,others,new or unknown,2005,5,0,0.0,0.526,,kept
+or_counties,other_tax,others,new or unknown,2010,6,0,0.0,0.526,,kept
+or_counties,other_tax,others,new or unknown,2015,42,1,1.0,0.526,1.0,kept
+or_counties,other_tax,others,new or unknown,2020,5,0,0.0,0.526,,kept
+or_counties,other_tax,others,new or unknown,2025,1,0,0.0,0.526,,kept
+or_counties,other_tax,others,new or unknown,-1,76,2,1.0,0.526,,cell kept
+or_counties,other_tax,others,renewals,2005,1,0,0.0,0.5,,kept
+or_counties,other_tax,others,renewals,-1,1,0,0.0,0.5,,cell kept
+or_counties,property_tax,others,new or unknown,1990,37,11,8.0,0.478,0.132420163469926,kept
+or_counties,property_tax,others,new or unknown,1995,29,7,7.0,0.478,0.0057420261307095,kept
+or_counties,property_tax,others,new or unknown,2000,32,9,4.0,0.478,1.0,kept
+or_counties,property_tax,others,new or unknown,2005,16,4,3.0,0.478,0.3549113055607657,kept
+or_counties,property_tax,others,new or unknown,2010,5,2,1.0,0.478,1.0,kept
+or_counties,property_tax,others,new or unknown,2015,5,0,0.0,0.478,,kept
+or_counties,property_tax,others,new or unknown,2020,6,0,0.0,0.478,,kept
+or_counties,property_tax,others,new or unknown,2025,1,0,0.0,0.478,,kept
+or_counties,property_tax,others,new or unknown,-1,131,33,23.0,0.478,0.0027360388828183,cell dropped: density jumps at the line
+or_counties,property_tax,others,renewals,1990,2,0,0.0,0.557,,kept
+or_counties,property_tax,others,renewals,2000,9,0,0.0,0.557,,kept
+or_counties,property_tax,others,renewals,2005,13,3,1.0,0.557,0.5878206210273004,kept
+or_counties,property_tax,others,renewals,2010,19,4,3.0,0.557,0.6345970288440677,kept
+or_counties,property_tax,others,renewals,2015,20,0,0.0,0.557,,kept
+or_counties,property_tax,others,renewals,2020,22,3,0.0,0.557,0.087089832325701,kept
+or_counties,property_tax,others,renewals,2025,8,0,0.0,0.557,,kept
+or_counties,property_tax,others,renewals,-1,93,10,4.0,0.557,,cell kept
+or_counties,property_tax,school districts,new or unknown,1990,33,7,4.0,0.5,1.0,kept
+or_counties,property_tax,school districts,new or unknown,-1,33,7,4.0,0.5,,cell kept
+or_more_counties,bond,others,new or unknown,1995,3,0,0.0,0.5,,kept
+or_more_counties,bond,others,new or unknown,2000,6,0,0.0,0.5,,kept
+or_more_counties,bond,others,new or unknown,2005,5,0,0.0,0.5,,kept
+or_more_counties,bond,others,new or unknown,2010,5,3,2.0,0.5,1.0,kept
+or_more_counties,bond,others,new or unknown,2015,2,0,0.0,0.5,,kept
+or_more_counties,bond,others,new or unknown,2020,3,0,0.0,0.5,,kept
+or_more_counties,bond,others,new or unknown,-1,24,3,2.0,0.5,,cell kept
+or_more_counties,cannabis,others,new or unknown,2015,1,0,0.0,0.5,,kept
+or_more_counties,cannabis,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+or_more_counties,governance,others,new or unknown,1995,6,1,1.0,0.5,1.0,kept
+or_more_counties,governance,others,new or unknown,2000,6,1,1.0,0.5,1.0,kept
+or_more_counties,governance,others,new or unknown,2005,4,1,0.0,0.5,1.0,kept
+or_more_counties,governance,others,new or unknown,2010,5,2,0.0,0.5,0.5,kept
+or_more_counties,governance,others,new or unknown,2015,3,0,0.0,0.5,,kept
+or_more_counties,governance,others,new or unknown,-1,24,5,2.0,0.5,,cell kept
+or_more_counties,land_use,others,new or unknown,2000,1,0,0.0,0.5,,kept
+or_more_counties,land_use,others,new or unknown,2005,2,0,0.0,0.5,,kept
+or_more_counties,land_use,others,new or unknown,2015,2,1,0.0,0.5,1.0,kept
+or_more_counties,land_use,others,new or unknown,2020,1,1,0.0,0.5,1.0,kept
+or_more_counties,land_use,others,new or unknown,-1,6,2,0.0,0.5,,cell kept
+or_more_counties,other,others,new or unknown,2000,1,0,0.0,0.5,,kept
+or_more_counties,other,others,new or unknown,2005,1,1,0.0,0.5,1.0,kept
+or_more_counties,other,others,new or unknown,2010,2,0,0.0,0.5,,kept
+or_more_counties,other,others,new or unknown,2015,5,2,1.0,0.5,1.0,kept
+or_more_counties,other,others,new or unknown,2020,11,2,1.0,0.5,1.0,kept
+or_more_counties,other,others,new or unknown,-1,20,5,2.0,0.5,,cell kept
+or_more_counties,other_tax,others,new or unknown,2005,1,0,0.0,0.5,,kept
+or_more_counties,other_tax,others,new or unknown,2010,1,0,0.0,0.5,,kept
+or_more_counties,other_tax,others,new or unknown,2015,16,0,0.0,0.5,,kept
+or_more_counties,other_tax,others,new or unknown,2020,6,1,1.0,0.5,1.0,kept
+or_more_counties,other_tax,others,new or unknown,-1,24,1,1.0,0.5,,cell kept
+or_more_counties,property_tax,others,new or unknown,1995,6,2,0.0,0.5,0.5,kept
+or_more_counties,property_tax,others,new or unknown,2000,3,1,1.0,0.5,1.0,kept
+or_more_counties,property_tax,others,new or unknown,2005,9,1,0.0,0.5,1.0,kept
+or_more_counties,property_tax,others,new or unknown,2010,5,0,0.0,0.5,,kept
+or_more_counties,property_tax,others,new or unknown,2015,2,0,0.0,0.5,,kept
+or_more_counties,property_tax,others,new or unknown,2020,2,0,0.0,0.5,,kept
+or_more_counties,property_tax,others,new or unknown,-1,27,4,1.0,0.5,,cell kept
+or_more_counties,property_tax,others,renewals,2000,3,0,0.0,0.5,,kept
+or_more_counties,property_tax,others,renewals,2005,1,0,0.0,0.5,,kept
+or_more_counties,property_tax,others,renewals,2010,3,0,0.0,0.5,,kept
+or_more_counties,property_tax,others,renewals,2015,4,0,0.0,0.5,,kept
+or_more_counties,property_tax,others,renewals,2020,7,1,0.0,0.5,1.0,kept
+or_more_counties,property_tax,others,renewals,-1,18,1,0.0,0.5,,cell kept
+sd_results,alcohol,others,renewals,2010,2,0,0.0,0.5,,kept
+sd_results,alcohol,others,renewals,-1,2,0,0.0,0.5,,cell kept
+sd_results,bond,others,new or unknown,2010,1,0,0.0,0.5,,kept
+sd_results,bond,others,new or unknown,2015,1,0,0.0,0.5,,kept
+sd_results,bond,others,new or unknown,2020,1,0,0.0,0.5,,kept
+sd_results,bond,others,new or unknown,-1,3,0,0.0,0.5,,cell kept
+sd_results,bond,school districts,new or unknown,2010,2,0,0.0,0.5,,kept
+sd_results,bond,school districts,new or unknown,2020,1,0,0.0,0.5,,kept
+sd_results,bond,school districts,new or unknown,-1,3,0,0.0,0.5,,cell kept
+sd_results,governance,others,new or unknown,2010,3,0,0.0,0.5,,kept
+sd_results,governance,others,new or unknown,2015,1,0,0.0,0.5,,kept
+sd_results,governance,others,new or unknown,2020,2,0,0.0,0.5,,kept
+sd_results,governance,others,new or unknown,2025,7,0,0.0,0.5,,kept
+sd_results,governance,others,new or unknown,-1,13,0,0.0,0.5,,cell kept
+sd_results,governance,school districts,new or unknown,2020,1,0,0.0,0.5,,kept
+sd_results,governance,school districts,new or unknown,2025,1,0,0.0,0.5,,kept
+sd_results,governance,school districts,new or unknown,-1,2,0,0.0,0.5,,cell kept
+sd_results,land_use,others,new or unknown,2010,2,0,0.0,0.5,,kept
+sd_results,land_use,others,new or unknown,2015,1,0,0.0,0.5,,kept
+sd_results,land_use,others,new or unknown,2020,1,1,0.0,0.5,1.0,kept
+sd_results,land_use,others,new or unknown,2025,1,0,0.0,0.5,,kept
+sd_results,land_use,others,new or unknown,-1,5,1,0.0,0.5,,cell kept
+sd_results,levy_limit_override,school districts,new or unknown,2015,1,0,0.0,0.5,,kept
+sd_results,levy_limit_override,school districts,new or unknown,-1,1,0,0.0,0.5,,cell kept
+sd_results,other,others,new or unknown,2010,5,0,0.0,0.5,,kept
+sd_results,other,others,new or unknown,2015,4,0,0.0,0.5,,kept
+sd_results,other,others,new or unknown,2025,2,0,0.0,0.5,,kept
+sd_results,other,others,new or unknown,-1,11,0,0.0,0.5,,cell kept
+ut_counties,bond,others,new or unknown,1995,1,0,0.0,0.5,,kept
+ut_counties,bond,others,new or unknown,2000,2,0,0.0,0.5,,kept
+ut_counties,bond,others,new or unknown,2005,4,1,0.0,0.5,1.0,kept
+ut_counties,bond,others,new or unknown,2010,2,1,0.0,0.5,1.0,kept
+ut_counties,bond,others,new or unknown,2015,3,0,0.0,0.5,,kept
+ut_counties,bond,others,new or unknown,2020,2,0,0.0,0.5,,kept
+ut_counties,bond,others,new or unknown,-1,14,2,0.0,0.5,,cell kept
+ut_counties,bond,school districts,new or unknown,1995,1,0,0.0,0.5,,kept
+ut_counties,bond,school districts,new or unknown,2000,1,0,0.0,0.5,,kept
+ut_counties,bond,school districts,new or unknown,2005,1,0,0.0,0.5,,kept
+ut_counties,bond,school districts,new or unknown,2010,5,1,1.0,0.5,1.0,kept
+ut_counties,bond,school districts,new or unknown,2015,7,2,1.0,0.5,1.0,kept
+ut_counties,bond,school districts,new or unknown,2020,1,0,0.0,0.5,,kept
+ut_counties,bond,school districts,new or unknown,-1,16,3,2.0,0.5,,cell kept
+ut_counties,governance,others,new or unknown,1995,2,1,1.0,0.5,1.0,kept
+ut_counties,governance,others,new or unknown,2000,2,0,0.0,0.5,,kept
+ut_counties,governance,others,new or unknown,2010,1,0,0.0,0.5,,kept
+ut_counties,governance,others,new or unknown,2015,1,0,0.0,0.5,,kept
+ut_counties,governance,others,new or unknown,-1,6,1,1.0,0.5,,cell kept
+ut_counties,other,others,new or unknown,2000,1,0,0.0,0.5,,kept
+ut_counties,other,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+ut_counties,property_tax,school districts,new or unknown,2000,2,0,0.0,0.5,,kept
+ut_counties,property_tax,school districts,new or unknown,2010,1,1,0.0,0.5,1.0,kept
+ut_counties,property_tax,school districts,new or unknown,-1,3,1,0.0,0.5,,cell kept
+ut_counties,sales_tax,others,new or unknown,2000,2,1,1.0,0.5,1.0,kept
+ut_counties,sales_tax,others,new or unknown,2005,1,1,1.0,0.5,1.0,kept
+ut_counties,sales_tax,others,new or unknown,2015,2,1,0.0,0.5,1.0,kept
+ut_counties,sales_tax,others,new or unknown,-1,5,3,2.0,0.5,,cell kept
+ut_counties,sales_tax,others,renewals,2010,1,0,0.0,0.5,,kept
+ut_counties,sales_tax,others,renewals,-1,1,0,0.0,0.5,,cell kept
+ut_questions,bond,others,new or unknown,2020,9,3,2.0,0.5,1.0,kept
+ut_questions,bond,others,new or unknown,2025,2,1,0.0,0.5,1.0,kept
+ut_questions,bond,others,new or unknown,-1,11,4,2.0,0.5,,cell kept
+ut_questions,bond,school districts,new or unknown,2020,10,2,1.0,0.5,1.0,kept
+ut_questions,bond,school districts,new or unknown,2025,1,0,0.0,0.5,,kept
+ut_questions,bond,school districts,new or unknown,-1,11,2,1.0,0.5,,cell kept
+ut_questions,governance,others,new or unknown,2020,3,0,0.0,0.5,,kept
+ut_questions,governance,others,new or unknown,2025,1,0,0.0,0.5,,kept
+ut_questions,governance,others,new or unknown,-1,4,0,0.0,0.5,,cell kept
+ut_questions,other,others,new or unknown,2020,5,0,0.0,0.5,,kept
+ut_questions,other,others,new or unknown,2025,1,0,0.0,0.5,,kept
+ut_questions,other,others,new or unknown,-1,6,0,0.0,0.5,,cell kept
+ut_questions,property_tax,others,new or unknown,2020,2,2,0.0,0.5,0.5,kept
+ut_questions,property_tax,others,new or unknown,-1,2,2,0.0,0.5,,cell kept
+ut_questions,sales_tax,others,new or unknown,2020,9,1,1.0,0.5,1.0,kept
+ut_questions,sales_tax,others,new or unknown,2025,9,0,0.0,0.5,,kept
+ut_questions,sales_tax,others,new or unknown,-1,18,1,1.0,0.5,,cell kept
+ut_questions,sales_tax,others,renewals,2020,12,1,1.0,0.5,1.0,kept
+ut_questions,sales_tax,others,renewals,2025,13,0,0.0,0.5,,kept
+ut_questions,sales_tax,others,renewals,-1,25,1,1.0,0.5,,cell kept
+wv_counties,alcohol,others,new or unknown,2015,2,2,0.0,0.5,0.5,kept
+wv_counties,alcohol,others,new or unknown,-1,2,2,0.0,0.5,,cell kept
+wv_counties,bond,others,new or unknown,2015,1,0,0.0,0.5,,kept
+wv_counties,bond,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+wv_counties,bond,school districts,new or unknown,2010,4,2,1.0,0.5,1.0,kept
+wv_counties,bond,school districts,new or unknown,2015,3,0,0.0,0.5,,kept
+wv_counties,bond,school districts,new or unknown,2020,11,2,2.0,0.5,0.5,kept
+wv_counties,bond,school districts,new or unknown,2025,3,1,1.0,0.5,1.0,kept
+wv_counties,bond,school districts,new or unknown,-1,21,5,4.0,0.5,,cell kept
+wv_counties,cannabis,others,new or unknown,2020,4,0,0.0,0.5,,kept
+wv_counties,cannabis,others,new or unknown,-1,4,0,0.0,0.5,,cell kept
+wv_counties,governance,others,new or unknown,2010,2,1,0.0,0.5,1.0,kept
+wv_counties,governance,others,new or unknown,2015,2,2,2.0,0.5,0.5,kept
+wv_counties,governance,others,new or unknown,2020,2,0,0.0,0.5,,kept
+wv_counties,governance,others,new or unknown,-1,6,3,2.0,0.5,,cell kept
+wv_counties,other,others,new or unknown,2015,1,0,0.0,0.5,,kept
+wv_counties,other,others,new or unknown,-1,1,0,0.0,0.5,,cell kept
+wv_counties,other_tax,others,new or unknown,2015,1,0,0.0,0.5,,kept
+wv_counties,other_tax,others,new or unknown,2025,2,0,0.0,0.5,,kept
+wv_counties,other_tax,others,new or unknown,-1,3,0,0.0,0.5,,cell kept
+wv_counties,property_tax,others,new or unknown,2010,16,2,2.0,0.539,0.5030499154213317,kept
+wv_counties,property_tax,others,new or unknown,2015,30,2,1.0,0.539,1.0,kept
+wv_counties,property_tax,others,new or unknown,2020,83,11,7.0,0.539,0.5624216347184121,kept
+wv_counties,property_tax,others,new or unknown,2025,17,3,0.0,0.539,0.0979398557021252,kept
+wv_counties,property_tax,others,new or unknown,-1,146,18,10.0,0.539,,cell kept
+wv_counties,property_tax,others,renewals,2015,7,0,0.0,0.65,,kept
+wv_counties,property_tax,others,renewals,2020,77,8,7.0,0.65,0.275217767109375,kept
+wv_counties,property_tax,others,renewals,2025,35,1,1.0,0.65,1.0,kept
+wv_counties,property_tax,others,renewals,-1,119,9,8.0,0.65,,cell kept
+wv_counties,property_tax,school districts,new or unknown,2015,15,1,0.0,0.5,1.0,kept
+wv_counties,property_tax,school districts,new or unknown,2020,28,3,1.0,0.5,1.0,kept
+wv_counties,property_tax,school districts,new or unknown,2025,4,2,0.0,0.5,0.5,kept
+wv_counties,property_tax,school districts,new or unknown,-1,47,6,1.0,0.5,,cell kept
+wv_counties,property_tax,school districts,renewals,2015,3,0,0.0,0.5,,kept
+wv_counties,property_tax,school districts,renewals,2020,33,1,1.0,0.5,1.0,kept
+wv_counties,property_tax,school districts,renewals,2025,12,1,1.0,0.5,1.0,kept
+wv_counties,property_tax,school districts,renewals,-1,48,2,2.0,0.5,,cell kept

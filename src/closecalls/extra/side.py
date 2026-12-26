@@ -66,7 +66,7 @@ def crashes(v: pd.DataFrame) -> pd.DataFrame:
     for (c, name), (years, d) in product(CRASHES.items(), (("", t[~t["too_low"]]), (EVERY_YEAR, t))):
         s = Series(d.assign(rate=1000 * d[c].astype(float) / d["population"]), "rate", "year", monthly=False, log=False)
         level = s.window_mean(a["gov_id"], a["date"], -3, -1, need=2)
-        for after, when in (((1, 3), "years 1 to 3"), ((-6, -4), f"three {BEFORE}")):
+        for after, when in (((1, 3), "years 1 to 3"), ((-6, -4), "years 6 to 4 before (should be zero)")):
             d = ready(a.assign(y=winsor(s.window_change(a["gov_id"], a["date"], (-3, -1), after, need=2))), "y", ["people"])
             r = rd(d.assign(w=d["w"] * d["people"]), "y")
             ok = np.isfinite(level) & a["people"].notna()

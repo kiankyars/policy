@@ -389,8 +389,9 @@ def test_the_report_never_says_more_than_its_tables():
     assert "**Hints:** shops, home values: so much." in words and "Smoke, home values: a difference shows (so much), but it was there before the rule too" in words and words.endswith("to say anything: parking.")
     assert report.rules_words(t[t["name"].isin(["Parking", "Schools"])], say).startswith("The one rule that could be judged gives no hint. Too few")
     assert report.rules_words(t[t["name"].isin(["Smoke", "Schools"])], say).startswith("None of the two rules that could be judged gives a hint. Smoke, home values: a difference shows")
-    casino = lambda est, lo, hi: report.casino_words(dict(est=est, lo=lo, hi=hi, smallest_detectable=1.0), "so much")
+    casino = lambda est, lo, hi, plain=0.0: report.casino_words(dict(est=est, lo=lo, hi=hi, smallest_detectable=1.0, unmatched_lo=plain - 0.5, unmatched_hi=plain + 0.5), "so much", "as much")
     assert "too few places" in casino(np.nan, np.nan, np.nan) and "None shows" in casino(0.3, -0.4, 1.0) and "does not work well here" in casino(0.9, 0.2, 1.6)
+    assert "shows none either (as much). So this does not prove" in casino(0.3, -0.4, 1.0) and "with all other places does show one (as much)" in casino(0.3, -0.4, 1.0, -2.0)
     row = lambda est, lo, hi: N(est=est, lo=lo, hi=hi)
     clear, unclear, none = row(2.0, 1.0, 3.0), row(0.5, -1.0, 2.0), row(np.nan, np.nan, np.nan)
     assert report.also_before(clear, clear) and not report.also_before(clear, unclear) and not report.also_before(unclear, clear) and not report.also_before(clear, none)
@@ -596,19 +597,31 @@ def test_a_pair_starts_from_the_copy_that_the_study_kept():
     got = second_records.of_the_study(p, t, pd.Series(["oh_sos-1", "oh_sos-2", "oh_sos-3", "ct_local-4"]))
     assert got["vote_id"].tolist() == ["oh_sos-1", "oh_osba-1", "oh_sos-2", "oh_sos-3", "ct_local-4"] and got["yes_share_2"].tolist() == [60.0, 59.5, 41.0, 71.0, 45.0]
     assert got["finding"].tolist() == ["study right", "", "", "", "second right"]                    # the study kept the better copy
-    assert second_records.in_all(got).iloc[0].tolist() == [4, 2, 1, 1, 0]                             # one vote in three lists counts once
-    assert second_records.in_all(got.assign(finding="")).iloc[0].tolist() == [4, 2, 0, 0, 2]          # nobody looked at the originals
+    winners = ["votes", "other_winner", "wrong_winner", "right_winner", "not_settled"]
+    assert second_records.in_all(got)[winners].iloc[0].tolist() == [4, 2, 1, 1, 0]                    # one vote in three lists counts once
+    assert second_records.in_all(got.assign(finding=""))[winners].iloc[0].tolist() == [4, 2, 0, 0, 2]          # nobody looked at the originals
+
+
+def test_votes_far_apart_and_records_that_the_study_had_used_before():
+    p = pd.DataFrame([("a", "tx_brb_comptroller", 0.05, False, "second right"), ("b", "tx_brb_comptroller", 3.0, False, "study right"), ("b", "another", 0.5, False, ""), ("c", "another", 2.0, False, ""),
+                      ("d", "another", 5.0, True, "second right"), ("e", "another", np.nan, True, "cannot tell"), ("f", "another", 9.0, True, "both right (two questions)"), ("g", "another", 1.5, False, "cannot tell")],
+                     columns=["one", "pair", "points_apart", "differ", "finding"])
+    t = second_records.in_all(p.assign(differ=p["differ"] | p["one"].eq("a"))).iloc[0]
+    assert (t["votes"], t["with_share"], t["apart_a_tenth"], t["apart_a_point"]) == (6, 5, 4, 4)                   # f is no pair, e has no share
+    assert (t["far_study_wrong"], t["far_study_right"], t["far_open"]) == (1, 1, 1)                               # nobody looked at c
+    assert (t["used_before"], t["used_before_wrong"], t["wrong_winner"]) == (1, 1, 2)                             # b has another record too
 
 
 def test_votes_that_were_looked_up_one_by_one_are_counted_apart():
     p = pd.DataFrame([("oh_osba-1", False), ("oh_osba-2", True), ("or_osba-1", False)], columns=["vote_id", "same_winner"]).assign(differ=lambda d: ~d["same_winner"], pair="x_looked_up")
     p["source"], p["finding"] = p["vote_id"].str.split("-").str[0], ["second right", "study right", "cannot tell"]
-    asked = pd.DataFrame(dict(vote_id=["oh_osba-1", "oh_osba-2", "oh_osba-3", "oh_osba-4", "or_osba-1", "or_osba-2", "landvote-1"])).assign(source=lambda d: d["vote_id"].str.split("-").str[0], picked=["nearest"] * 6 + ["several"])
+    asked = pd.DataFrame(dict(vote_id=["oh_osba-1", "oh_osba-2", "oh_osba-3", "oh_osba-4", "or_osba-1", "or_osba-2", "landvote-1"])).assign(source=lambda d: d["vote_id"].str.split("-").str[0], picked=["nearest"] * 6 + ["several"],
+                                                                                                                                                          kind=["recount", "winner only", "nothing found", "nothing found", "official count", "nothing found", "nothing found"])
     t = second_records.looked_up(p, asked).set_index(["picked", "source"])
-    assert t.loc[("nearest", "oh_osba")].tolist() == [4, 2, 1, 1] and t.loc[("nearest", "or_osba")].tolist() == [2, 1, 1, 0] and t.loc[("several", "landvote")].tolist() == [1, 0, 0, 0]
-    near, _, several, *_ = report.looked_up_words(t.reset_index())
-    assert "6 votes of the study" in near and "found it for 3, and the study has the wrong winner in 1 of these" in near and "In 1 more the winner differs too" in near
-    assert "looked up 1 votes" in several and "found it for 0" in several
+    assert t.loc[("nearest", "oh_osba")].tolist() == [4, 2, 1, 1, 1] and t.loc[("nearest", "or_osba")].tolist() == [2, 1, 1, 1, 0] and t.loc[("several", "landvote")].tolist() == [1, 0, 0, 0, 0]
+    near, _, several, *_ = report.looked_up_words(t.reset_index(), 2)
+    assert "6 votes of the study" in near and "found out who won for 3 of them, for 2 from the final count" in near and "wrong winner in 1 of these" in near and "In 1 more the winner differs too" in near
+    assert "looked up 1 votes" in several and "found out who won for 0 of them" in several
 
 
 def test_votes_that_may_lack_a_county():
@@ -632,7 +645,9 @@ def test_which_votes_stand_behind_each_row_of_the_main_number(monkeypatch):
     v = pd.DataFrame([("oh_osba-1", 0.4), ("oh_osba-2", -0.3), ("or_osba-1", 0.6), ("tx_brb-1", 0.1), ("tx_brb-2", 8.0), ("tx_brb-3", 1.0)], columns=["vote_id", "margin"])
     v = v.assign(source=v["vote_id"].str.split("-").str[0], threshold=50.0, gov_id=["A", "A", "B", "A", "A", "A"], date=pd.Timestamp("2015-11-03"))
     p = pd.DataFrame([("oh_osba-2", 49.7, 49.7, 0.0, True), ("tx_brb-2", 58.0, 46.0, 12.0, False), ("tx_brb-3", 51.0, 51.0, 0.0, False)], columns=["vote_id", "yes_share", "yes_share_2", "points_apart", "same_winner"])
-    p = p.assign(differ=~p["same_winner"], finding="")
+    slips = [("tx_brb-1", 50.1, 49.0, 1.1, True), ("or_osba-1", 50.6, 50.6, 0.0, True)]              # the same winner, but the second record's own share says otherwise; and another needed share
+    p = pd.concat([p, pd.DataFrame(slips, columns=p.columns)], ignore_index=True)
+    p = p.assign(differ=~p["same_winner"], finding=["", "second right", "", "", ""], threshold=50.0, threshold_2=[50.0, 50.0, 50.0, 60.0, 45.0])
     seen = []
     monkeypatch.setattr(second_records, "sample_new_money", lambda v: v)
     monkeypatch.setattr(second_records, "county_shares", lambda: {"A": {"1": 0.7, "2": 0.3}, "B": {"1": 1.0}})
@@ -640,11 +655,13 @@ def test_which_votes_stand_behind_each_row_of_the_main_number(monkeypatch):
     t = second_records.main_number(p, v)
     margins = [dict(zip(d["vote_id"], d["margin"].round(6))) for d, _, _ in seen]
     assert margins[0] == dict(zip(v["vote_id"], v["margin"]))
-    assert margins[1] == {"oh_osba-1": 0.4, "oh_osba-2": -0.3, "or_osba-1": 0.6, "tx_brb-1": 0.1, "tx_brb-2": -4.0}      # tx_brb-3 lost by another rule and is left out
-    assert {*margins[2]} == {"oh_osba-1", "oh_osba-2", "or_osba-1", "tx_brb-1"}
+    assert margins[1] == {"oh_osba-1": 0.4, "oh_osba-2": -0.3, "or_osba-1": 0.6, "tx_brb-1": 0.1, "tx_brb-2": -4.0}      # tx_brb-3 lost by another rule and is left out; the slip in tx_brb-1 changes nothing
+    assert {*margins[2]} == {"oh_osba-1", "oh_osba-2", "or_osba-1"}
     assert {*margins[3]} == {*v["vote_id"]} - {"oh_osba-1"}                                          # near the line, from an association, and confirmed by nobody
-    assert {*margins[4]} == {*v["vote_id"]} - {"oh_osba-1", "tx_brb-1"}                              # close, in a place of two counties, and confirmed by nobody
-    assert t["votes_changed"].tolist() == [0, 2, 2, 1, 2] and t["worth_saying"].tolist() == [False, True, True, True, True]
+    assert {*margins[4]} == {*v["vote_id"]} - {"oh_osba-1"}                                          # close, in a place of two counties, and confirmed by nobody
+    assert margins[5] == {**margins[0], "tx_brb-2": -4.0}                                            # only the wrong winner put right
+    assert margins[6] == {**margins[0], "or_osba-1": 5.6}                                            # the lower line; the one of tx_brb-1 would turn the winner that both name
+    assert t["votes_changed"].tolist() == [0, 2, 3, 1, 1, 1, 1] and t["worth_saying"].tolist() == [False] + [True] * 6
 
 
 def test_the_reports_of_washingtons_school_office(monkeypatch, tmp_path):
